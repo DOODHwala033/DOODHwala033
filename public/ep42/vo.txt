@@ -1,0 +1,34 @@
+{ex=0.6,cfg=0.5,pause=0.12,say=Go-jo snaps the Prison Realm shut on Mah-kee-mah} Gojo snaps the Prison Realm shut on Makima —
+{ex=0.55,cfg=0.5,pause=0.2} and wins without spilling blood.
+{ex=0.5,cfg=0.5,pause=0.12} No injury.
+{ex=0.5,cfg=0.5,pause=0.2} No citizen pays.
+{ex=0.6,cfg=0.45,pause=0.35} And he knows that cage firsthand.
+{ex=0.55,cfg=0.45,pause=0.25} Every other loophole bleeds.
+{ex=0.75,cfg=0.45,pause=0.12,say=Den-jee ate Mah-kee-mah from devotion, not malice.} Denji ate Makima from devotion, not malice.
+{ex=0.75,cfg=0.45,pause=0.08,say=Go-jo could copy him,} Gojo could copy him —
+{ex=0.8,cfg=0.45,pause=0.2} if he genuinely loves her.
+{ex=0.85,cfg=0.45,pause=0.35} Six Eyes, meet romance.
+{ex=0.45,cfg=0.4,pause=0.15} Skip romance — target the soul.
+{ex=0.45,cfg=0.4,pause=0.2,seed=11,say=Fans say the Soul Split Kuh-tah-nuh, or Yoo-jee's soul-targeting Dismantle, bypasses her body contract.} Fans say the Soul Split Katana, or Yuji's soul-targeting Dismantle, bypasses her body contract.
+{ex=0.4,cfg=0.35,pause=0.45} Plausible.
+{ex=0.35,cfg=0.4,pause=0.35,say=Never proven on Mah-kee-mah.} Never proven on Makima.
+{ex=0.7,cfg=0.45,pause=0.15} Then shatter her mind.
+{ex=0.9,cfg=0.45,pause=0.12} Unlimited Void floods her brain —
+{ex=0.8,cfg=0.45,pause=0.2} but fried neurons still count as damage.
+{ex=0.6,cfg=0.4,pause=0.3} A citizen may pay.
+{ex=0.25,cfg=0.35,pause=0.55} Loophole dead.
+{ex=0.45,cfg=0.35,pause=0.12} Worse: assassinate Japan's Prime Minister,
+{ex=0.4,cfg=0.35,pause=0.2} her contract partner.
+{ex=0.45,cfg=0.4,pause=0.12} The pact redirects fatal damage to citizens —
+{ex=0.45,cfg=0.4,pause=0.25} it isn't tied to his heartbeat.
+{ex=0.35,cfg=0.4,pause=0.45} Killing him may change nothing.
+{ex=0.7,cfg=0.5,pause=0.15,seed=21,say=Your top comment screamed it!} Your top comment screamed it:
+{ex=0.95,cfg=0.4,pause=0.12} Hollow Purple — total erasure,
+{ex=0.85,cfg=0.35,pause=0.55} nothing to come back from.
+{ex=0.4,cfg=0.4,pause=0.2} Except erasure is still fatal damage.
+{ex=0.35,cfg=0.4,pause=0.5,seed=23,say=The contract bills a citizen... anyway.} The contract bills a citizen anyway.
+{ex=0.35,cfg=0.35,pause=0.2,say=Verdict: the Prison Realm is Go-jo's only clean win.} Verdict: the Prison Realm is Gojo's only clean win.
+{ex=0.35,cfg=0.35,pause=0.3} Every other plan gambles with innocent lives.
+{ex=0.35,cfg=0.3,pause=0.8} Still — is sealing victory...
+{ex=0.3,cfg=0.3,pause=0.6} or just containment?
+{ex=0.8,cfg=0.5,pause=0.1} Vote: Prison Realm — or Hollow Purple?

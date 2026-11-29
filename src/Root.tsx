@@ -1,3 +1,5 @@
+import { Ep42, EP42_DURATION, EP42_FPS, ep42Schema } from "./Ep42/Episode";
+import { Ep42Lab, ep42LabSchema } from "./Ep42/Lab";
 import {
   EP3_DURATION,
   EP3_FPS,
@@ -242,6 +244,26 @@ export const RemotionRoot: React.FC = () => {
             voiceFile: "",
             captionsFile: "wbep3/placeholder_captions.json",
           }}
+        />
+        <Composition
+          id="Ep42GojoVsMakima"
+          component={Ep42}
+          durationInFrames={EP42_DURATION}
+          fps={EP42_FPS}
+          width={1080}
+          height={1920}
+          schema={ep42Schema}
+          defaultProps={{ audioFile: "ep42/mix.mp3" }}
+        />
+        <Composition
+          id="Ep42Lab"
+          component={Ep42Lab}
+          durationInFrames={90}
+          fps={30}
+          width={1080}
+          height={1920}
+          schema={ep42LabSchema}
+          defaultProps={{ view: "cast" }}
         />
         <Still
           id="Ep3Lab"

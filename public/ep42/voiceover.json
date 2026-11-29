@@ -1,0 +1,1284 @@
+[
+ {
+  "text": "gojo",
+  "startMs": 0,
+  "endMs": 770,
+  "timestampMs": 0,
+  "confidence": null
+ },
+ {
+  "text": " snaps",
+  "startMs": 770,
+  "endMs": 930,
+  "timestampMs": 770,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 930,
+  "endMs": 1230,
+  "timestampMs": 930,
+  "confidence": null
+ },
+ {
+  "text": " prison",
+  "startMs": 1230,
+  "endMs": 1950,
+  "timestampMs": 1230,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "realm",
+  "startMs": 1950,
+  "endMs": 2390,
+  "timestampMs": 1950,
+  "confidence": null
+ },
+ {
+  "text": " shut",
+  "startMs": 2390,
+  "endMs": 2810,
+  "timestampMs": 2390,
+  "confidence": null
+ },
+ {
+  "text": " on",
+  "startMs": 2810,
+  "endMs": 3020,
+  "timestampMs": 2810,
+  "confidence": null
+ },
+ {
+  "text": " makima",
+  "startMs": 3020,
+  "endMs": 3700,
+  "timestampMs": 3020,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "and",
+  "startMs": 3700,
+  "endMs": 3850,
+  "timestampMs": 3700,
+  "confidence": null
+ },
+ {
+  "text": " wins",
+  "startMs": 3850,
+  "endMs": 4080,
+  "timestampMs": 3850,
+  "confidence": null
+ },
+ {
+  "text": " without",
+  "startMs": 4080,
+  "endMs": 4490,
+  "timestampMs": 4080,
+  "confidence": null
+ },
+ {
+  "text": " spilling",
+  "startMs": 4490,
+  "endMs": 4960,
+  "timestampMs": 4490,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "blood",
+  "startMs": 4960,
+  "endMs": 5500,
+  "timestampMs": 4960,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "no",
+  "startMs": 5500,
+  "endMs": 5680,
+  "timestampMs": 5500,
+  "confidence": null
+ },
+ {
+  "text": " injury",
+  "startMs": 5680,
+  "endMs": 6500,
+  "timestampMs": 5680,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "no",
+  "startMs": 6500,
+  "endMs": 6620,
+  "timestampMs": 6500,
+  "confidence": null
+ },
+ {
+  "text": " citizen",
+  "startMs": 6620,
+  "endMs": 7050,
+  "timestampMs": 6620,
+  "confidence": null
+ },
+ {
+  "text": " pays",
+  "startMs": 7050,
+  "endMs": 7500,
+  "timestampMs": 7050,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "and",
+  "startMs": 7500,
+  "endMs": 7690,
+  "timestampMs": 7500,
+  "confidence": null
+ },
+ {
+  "text": " he",
+  "startMs": 7690,
+  "endMs": 7800,
+  "timestampMs": 7690,
+  "confidence": null
+ },
+ {
+  "text": " knows",
+  "startMs": 7800,
+  "endMs": 8130,
+  "timestampMs": 7800,
+  "confidence": null
+ },
+ {
+  "text": " that",
+  "startMs": 8130,
+  "endMs": 8390,
+  "timestampMs": 8130,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "cage",
+  "startMs": 8390,
+  "endMs": 8630,
+  "timestampMs": 8390,
+  "confidence": null
+ },
+ {
+  "text": " firsthand",
+  "startMs": 8630,
+  "endMs": 9420,
+  "timestampMs": 8630,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "every",
+  "startMs": 9420,
+  "endMs": 9680,
+  "timestampMs": 9420,
+  "confidence": null
+ },
+ {
+  "text": " other",
+  "startMs": 9680,
+  "endMs": 10020,
+  "timestampMs": 9680,
+  "confidence": null
+ },
+ {
+  "text": " loophole",
+  "startMs": 10020,
+  "endMs": 10360,
+  "timestampMs": 10020,
+  "confidence": null
+ },
+ {
+  "text": " bleeds",
+  "startMs": 10360,
+  "endMs": 10860,
+  "timestampMs": 10360,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "denji",
+  "startMs": 10860,
+  "endMs": 11250,
+  "timestampMs": 10860,
+  "confidence": null
+ },
+ {
+  "text": " ate",
+  "startMs": 11250,
+  "endMs": 11490,
+  "timestampMs": 11250,
+  "confidence": null
+ },
+ {
+  "text": " makima",
+  "startMs": 11490,
+  "endMs": 12070,
+  "timestampMs": 11490,
+  "confidence": null
+ },
+ {
+  "text": " from",
+  "startMs": 12070,
+  "endMs": 12280,
+  "timestampMs": 12070,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "devotion",
+  "startMs": 12280,
+  "endMs": 13180,
+  "timestampMs": 12280,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "not",
+  "startMs": 13280,
+  "endMs": 13320,
+  "timestampMs": 13280,
+  "confidence": null
+ },
+ {
+  "text": " malice",
+  "startMs": 13320,
+  "endMs": 14060,
+  "timestampMs": 13320,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "gojo",
+  "startMs": 14060,
+  "endMs": 14360,
+  "timestampMs": 14060,
+  "confidence": null
+ },
+ {
+  "text": " could",
+  "startMs": 14360,
+  "endMs": 14740,
+  "timestampMs": 14360,
+  "confidence": null
+ },
+ {
+  "text": " copy",
+  "startMs": 14740,
+  "endMs": 15060,
+  "timestampMs": 14740,
+  "confidence": null
+ },
+ {
+  "text": " him",
+  "startMs": 15060,
+  "endMs": 15290,
+  "timestampMs": 15060,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "if",
+  "startMs": 15290,
+  "endMs": 15440,
+  "timestampMs": 15290,
+  "confidence": null
+ },
+ {
+  "text": " he",
+  "startMs": 15440,
+  "endMs": 15590,
+  "timestampMs": 15440,
+  "confidence": null
+ },
+ {
+  "text": " genuinely",
+  "startMs": 15590,
+  "endMs": 16300,
+  "timestampMs": 15590,
+  "confidence": null
+ },
+ {
+  "text": " loves",
+  "startMs": 16300,
+  "endMs": 16690,
+  "timestampMs": 16300,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "her",
+  "startMs": 16690,
+  "endMs": 17220,
+  "timestampMs": 16690,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "six",
+  "startMs": 17220,
+  "endMs": 17710,
+  "timestampMs": 17220,
+  "confidence": null
+ },
+ {
+  "text": " eyes",
+  "startMs": 17710,
+  "endMs": 18220,
+  "timestampMs": 17710,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "meet",
+  "startMs": 18220,
+  "endMs": 18660,
+  "timestampMs": 18220,
+  "confidence": null
+ },
+ {
+  "text": " romance",
+  "startMs": 18660,
+  "endMs": 19220,
+  "timestampMs": 18660,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "skip",
+  "startMs": 19220,
+  "endMs": 19580,
+  "timestampMs": 19220,
+  "confidence": null
+ },
+ {
+  "text": " romance",
+  "startMs": 19580,
+  "endMs": 20220,
+  "timestampMs": 19580,
+  "confidence": null
+ },
+ {
+  "text": " target",
+  "startMs": 20220,
+  "endMs": 20590,
+  "timestampMs": 20220,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 20590,
+  "endMs": 20770,
+  "timestampMs": 20590,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "soul",
+  "startMs": 20770,
+  "endMs": 21220,
+  "timestampMs": 20770,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "fans",
+  "startMs": 21220,
+  "endMs": 21460,
+  "timestampMs": 21220,
+  "confidence": null
+ },
+ {
+  "text": " say",
+  "startMs": 21460,
+  "endMs": 21670,
+  "timestampMs": 21460,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 21670,
+  "endMs": 21820,
+  "timestampMs": 21670,
+  "confidence": null
+ },
+ {
+  "text": " soul",
+  "startMs": 21820,
+  "endMs": 21960,
+  "timestampMs": 21820,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "split",
+  "startMs": 21960,
+  "endMs": 22220,
+  "timestampMs": 21960,
+  "confidence": null
+ },
+ {
+  "text": " katana",
+  "startMs": 22220,
+  "endMs": 22630,
+  "timestampMs": 22220,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "or",
+  "startMs": 22630,
+  "endMs": 22730,
+  "timestampMs": 22630,
+  "confidence": null
+ },
+ {
+  "text": " yuji's",
+  "startMs": 22730,
+  "endMs": 23030,
+  "timestampMs": 22730,
+  "confidence": null
+ },
+ {
+  "text": " soul-targeting",
+  "startMs": 23030,
+  "endMs": 23860,
+  "timestampMs": 23030,
+  "confidence": null
+ },
+ {
+  "text": " dismantle",
+  "startMs": 23860,
+  "endMs": 24640,
+  "timestampMs": 23860,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "bypasses",
+  "startMs": 24640,
+  "endMs": 25190,
+  "timestampMs": 24640,
+  "confidence": null
+ },
+ {
+  "text": " her",
+  "startMs": 25190,
+  "endMs": 25400,
+  "timestampMs": 25190,
+  "confidence": null
+ },
+ {
+  "text": " body",
+  "startMs": 25400,
+  "endMs": 25700,
+  "timestampMs": 25400,
+  "confidence": null
+ },
+ {
+  "text": " contract",
+  "startMs": 25700,
+  "endMs": 26600,
+  "timestampMs": 25700,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "plausible",
+  "startMs": 26700,
+  "endMs": 27600,
+  "timestampMs": 26700,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "never",
+  "startMs": 27700,
+  "endMs": 28030,
+  "timestampMs": 27700,
+  "confidence": null
+ },
+ {
+  "text": " proven",
+  "startMs": 28030,
+  "endMs": 28420,
+  "timestampMs": 28030,
+  "confidence": null
+ },
+ {
+  "text": " on",
+  "startMs": 28420,
+  "endMs": 28550,
+  "timestampMs": 28420,
+  "confidence": null
+ },
+ {
+  "text": " makima",
+  "startMs": 28550,
+  "endMs": 29275,
+  "timestampMs": 28550,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "then",
+  "startMs": 29275,
+  "endMs": 29333,
+  "timestampMs": 29275,
+  "confidence": null
+ },
+ {
+  "text": " shatter",
+  "startMs": 29333,
+  "endMs": 29790,
+  "timestampMs": 29333,
+  "confidence": null
+ },
+ {
+  "text": " her",
+  "startMs": 29790,
+  "endMs": 29950,
+  "timestampMs": 29790,
+  "confidence": null
+ },
+ {
+  "text": " mind",
+  "startMs": 29950,
+  "endMs": 30380,
+  "timestampMs": 29950,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "unlimited",
+  "startMs": 30380,
+  "endMs": 31060,
+  "timestampMs": 30380,
+  "confidence": null
+ },
+ {
+  "text": " void",
+  "startMs": 31060,
+  "endMs": 31520,
+  "timestampMs": 31060,
+  "confidence": null
+ },
+ {
+  "text": " floods",
+  "startMs": 31520,
+  "endMs": 31810,
+  "timestampMs": 31520,
+  "confidence": null
+ },
+ {
+  "text": " her",
+  "startMs": 31810,
+  "endMs": 32020,
+  "timestampMs": 31810,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "brain",
+  "startMs": 32020,
+  "endMs": 32660,
+  "timestampMs": 32020,
+  "confidence": null
+ },
+ {
+  "text": " but",
+  "startMs": 32660,
+  "endMs": 33080,
+  "timestampMs": 32660,
+  "confidence": null
+ },
+ {
+  "text": " fried",
+  "startMs": 33080,
+  "endMs": 33160,
+  "timestampMs": 33080,
+  "confidence": null
+ },
+ {
+  "text": " neurons",
+  "startMs": 33160,
+  "endMs": 33600,
+  "timestampMs": 33160,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "still",
+  "startMs": 33600,
+  "endMs": 33910,
+  "timestampMs": 33600,
+  "confidence": null
+ },
+ {
+  "text": " count",
+  "startMs": 33910,
+  "endMs": 34220,
+  "timestampMs": 33910,
+  "confidence": null
+ },
+ {
+  "text": " as",
+  "startMs": 34220,
+  "endMs": 34390,
+  "timestampMs": 34220,
+  "confidence": null
+ },
+ {
+  "text": " damage",
+  "startMs": 34390,
+  "endMs": 34940,
+  "timestampMs": 34390,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "a",
+  "startMs": 34940,
+  "endMs": 35030,
+  "timestampMs": 34940,
+  "confidence": null
+ },
+ {
+  "text": " citizen",
+  "startMs": 35030,
+  "endMs": 35730,
+  "timestampMs": 35030,
+  "confidence": null
+ },
+ {
+  "text": " may",
+  "startMs": 35730,
+  "endMs": 36220,
+  "timestampMs": 35730,
+  "confidence": null
+ },
+ {
+  "text": " pay",
+  "startMs": 36220,
+  "endMs": 36600,
+  "timestampMs": 36220,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "loophole",
+  "startMs": 36600,
+  "endMs": 37500,
+  "timestampMs": 36600,
+  "confidence": null
+ },
+ {
+  "text": " dead",
+  "startMs": 37600,
+  "endMs": 38500,
+  "timestampMs": 37600,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "worse",
+  "startMs": 38600,
+  "endMs": 39500,
+  "timestampMs": 38600,
+  "confidence": null
+ },
+ {
+  "text": " assassinate",
+  "startMs": 39600,
+  "endMs": 40100,
+  "timestampMs": 39600,
+  "confidence": null
+ },
+ {
+  "text": " japan's",
+  "startMs": 40100,
+  "endMs": 40200,
+  "timestampMs": 40100,
+  "confidence": null
+ },
+ {
+  "text": " prime",
+  "startMs": 40200,
+  "endMs": 40370,
+  "timestampMs": 40200,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "minister",
+  "startMs": 40370,
+  "endMs": 40700,
+  "timestampMs": 40370,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "her",
+  "startMs": 40700,
+  "endMs": 40850,
+  "timestampMs": 40700,
+  "confidence": null
+ },
+ {
+  "text": " contract",
+  "startMs": 40850,
+  "endMs": 41070,
+  "timestampMs": 40850,
+  "confidence": null
+ },
+ {
+  "text": " partner",
+  "startMs": 41070,
+  "endMs": 41460,
+  "timestampMs": 41070,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "the",
+  "startMs": 41460,
+  "endMs": 41670,
+  "timestampMs": 41460,
+  "confidence": null
+ },
+ {
+  "text": " pact",
+  "startMs": 41670,
+  "endMs": 41950,
+  "timestampMs": 41670,
+  "confidence": null
+ },
+ {
+  "text": " redirects",
+  "startMs": 41950,
+  "endMs": 42750,
+  "timestampMs": 41950,
+  "confidence": null
+ },
+ {
+  "text": " fatal",
+  "startMs": 42750,
+  "endMs": 42950,
+  "timestampMs": 42750,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "damage",
+  "startMs": 42950,
+  "endMs": 43410,
+  "timestampMs": 42950,
+  "confidence": null
+ },
+ {
+  "text": " to",
+  "startMs": 43410,
+  "endMs": 43520,
+  "timestampMs": 43410,
+  "confidence": null
+ },
+ {
+  "text": " citizens",
+  "startMs": 43520,
+  "endMs": 44340,
+  "timestampMs": 43520,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 44340,
+  "endMs": 44480,
+  "timestampMs": 44340,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "isn't",
+  "startMs": 44480,
+  "endMs": 44730,
+  "timestampMs": 44480,
+  "confidence": null
+ },
+ {
+  "text": " tied",
+  "startMs": 44730,
+  "endMs": 44970,
+  "timestampMs": 44730,
+  "confidence": null
+ },
+ {
+  "text": " to",
+  "startMs": 44970,
+  "endMs": 45070,
+  "timestampMs": 44970,
+  "confidence": null
+ },
+ {
+  "text": " his",
+  "startMs": 45070,
+  "endMs": 45230,
+  "timestampMs": 45070,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "heartbeat",
+  "startMs": 45230,
+  "endMs": 45980,
+  "timestampMs": 45230,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "killing",
+  "startMs": 45980,
+  "endMs": 46590,
+  "timestampMs": 45980,
+  "confidence": null
+ },
+ {
+  "text": " him",
+  "startMs": 46590,
+  "endMs": 46660,
+  "timestampMs": 46590,
+  "confidence": null
+ },
+ {
+  "text": " may",
+  "startMs": 46660,
+  "endMs": 46860,
+  "timestampMs": 46660,
+  "confidence": null
+ },
+ {
+  "text": " change",
+  "startMs": 46860,
+  "endMs": 47290,
+  "timestampMs": 46860,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "nothing",
+  "startMs": 47290,
+  "endMs": 47980,
+  "timestampMs": 47290,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "your",
+  "startMs": 47980,
+  "endMs": 48220,
+  "timestampMs": 47980,
+  "confidence": null
+ },
+ {
+  "text": " top",
+  "startMs": 48220,
+  "endMs": 48310,
+  "timestampMs": 48220,
+  "confidence": null
+ },
+ {
+  "text": " comment",
+  "startMs": 48310,
+  "endMs": 48650,
+  "timestampMs": 48310,
+  "confidence": null
+ },
+ {
+  "text": " screamed",
+  "startMs": 48650,
+  "endMs": 49130,
+  "timestampMs": 48650,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "it",
+  "startMs": 49130,
+  "endMs": 49300,
+  "timestampMs": 49130,
+  "confidence": null
+ },
+ {
+  "text": " hollow",
+  "startMs": 49300,
+  "endMs": 49730,
+  "timestampMs": 49300,
+  "confidence": null
+ },
+ {
+  "text": " purple",
+  "startMs": 49730,
+  "endMs": 50300,
+  "timestampMs": 49730,
+  "confidence": null
+ },
+ {
+  "text": " total",
+  "startMs": 50300,
+  "endMs": 50670,
+  "timestampMs": 50300,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "erasure",
+  "startMs": 50670,
+  "endMs": 51300,
+  "timestampMs": 50670,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "nothing",
+  "startMs": 51300,
+  "endMs": 51790,
+  "timestampMs": 51300,
+  "confidence": null
+ },
+ {
+  "text": " to",
+  "startMs": 51790,
+  "endMs": 51900,
+  "timestampMs": 51790,
+  "confidence": null
+ },
+ {
+  "text": " come",
+  "startMs": 51900,
+  "endMs": 52200,
+  "timestampMs": 51900,
+  "confidence": null
+ },
+ {
+  "text": " back",
+  "startMs": 52200,
+  "endMs": 52710,
+  "timestampMs": 52200,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "from",
+  "startMs": 52710,
+  "endMs": 52940,
+  "timestampMs": 52710,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "except",
+  "startMs": 52940,
+  "endMs": 53320,
+  "timestampMs": 52940,
+  "confidence": null
+ },
+ {
+  "text": " erasure",
+  "startMs": 53320,
+  "endMs": 53760,
+  "timestampMs": 53320,
+  "confidence": null
+ },
+ {
+  "text": " is",
+  "startMs": 53760,
+  "endMs": 53900,
+  "timestampMs": 53760,
+  "confidence": null
+ },
+ {
+  "text": " still",
+  "startMs": 53900,
+  "endMs": 54230,
+  "timestampMs": 53900,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "fatal",
+  "startMs": 54230,
+  "endMs": 54490,
+  "timestampMs": 54230,
+  "confidence": null
+ },
+ {
+  "text": " damage",
+  "startMs": 54490,
+  "endMs": 55100,
+  "timestampMs": 54490,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "the",
+  "startMs": 55100,
+  "endMs": 55310,
+  "timestampMs": 55100,
+  "confidence": null
+ },
+ {
+  "text": " contract",
+  "startMs": 55310,
+  "endMs": 55980,
+  "timestampMs": 55310,
+  "confidence": null
+ },
+ {
+  "text": " bills",
+  "startMs": 55980,
+  "endMs": 56250,
+  "timestampMs": 55980,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 56250,
+  "endMs": 56310,
+  "timestampMs": 56250,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "citizen",
+  "startMs": 56310,
+  "endMs": 56820,
+  "timestampMs": 56310,
+  "confidence": null
+ },
+ {
+  "text": " anyway",
+  "startMs": 56820,
+  "endMs": 57510,
+  "timestampMs": 56820,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "verdict",
+  "startMs": 57510,
+  "endMs": 58410,
+  "timestampMs": 57510,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 59500,
+  "endMs": 59640,
+  "timestampMs": 59500,
+  "confidence": null
+ },
+ {
+  "text": " prison",
+  "startMs": 59640,
+  "endMs": 59930,
+  "timestampMs": 59640,
+  "confidence": null
+ },
+ {
+  "text": " realm",
+  "startMs": 59930,
+  "endMs": 60210,
+  "timestampMs": 59930,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "is",
+  "startMs": 60210,
+  "endMs": 60260,
+  "timestampMs": 60210,
+  "confidence": null
+ },
+ {
+  "text": " gojo's",
+  "startMs": 60260,
+  "endMs": 60530,
+  "timestampMs": 60260,
+  "confidence": null
+ },
+ {
+  "text": " only",
+  "startMs": 60530,
+  "endMs": 60720,
+  "timestampMs": 60530,
+  "confidence": null
+ },
+ {
+  "text": " clean",
+  "startMs": 60720,
+  "endMs": 61040,
+  "timestampMs": 60720,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "win",
+  "startMs": 61040,
+  "endMs": 61340,
+  "timestampMs": 61040,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "every",
+  "startMs": 61340,
+  "endMs": 61860,
+  "timestampMs": 61340,
+  "confidence": null
+ },
+ {
+  "text": " other",
+  "startMs": 61860,
+  "endMs": 62180,
+  "timestampMs": 61860,
+  "confidence": null
+ },
+ {
+  "text": " plan",
+  "startMs": 62180,
+  "endMs": 62520,
+  "timestampMs": 62180,
+  "confidence": null
+ },
+ {
+  "text": " gambles",
+  "startMs": 62520,
+  "endMs": 63140,
+  "timestampMs": 62520,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "with",
+  "startMs": 63140,
+  "endMs": 63450,
+  "timestampMs": 63140,
+  "confidence": null
+ },
+ {
+  "text": " innocent",
+  "startMs": 63450,
+  "endMs": 64110,
+  "timestampMs": 63450,
+  "confidence": null
+ },
+ {
+  "text": " lives",
+  "startMs": 64110,
+  "endMs": 64840,
+  "timestampMs": 64110,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "still",
+  "startMs": 64840,
+  "endMs": 65350,
+  "timestampMs": 64840,
+  "confidence": null
+ },
+ {
+  "text": " is",
+  "startMs": 65350,
+  "endMs": 65550,
+  "timestampMs": 65350,
+  "confidence": null
+ },
+ {
+  "text": " sealing",
+  "startMs": 65550,
+  "endMs": 66230,
+  "timestampMs": 65550,
+  "confidence": null
+ },
+ {
+  "text": " victory",
+  "startMs": 66230,
+  "endMs": 67130,
+  "timestampMs": 66230,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "or",
+  "startMs": 67320,
+  "endMs": 67470,
+  "timestampMs": 67320,
+  "confidence": null
+ },
+ {
+  "text": " just",
+  "startMs": 67470,
+  "endMs": 67760,
+  "timestampMs": 67470,
+  "confidence": null
+ },
+ {
+  "text": " containment",
+  "startMs": 67760,
+  "endMs": 68660,
+  "timestampMs": 67760,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "vote",
+  "startMs": 68820,
+  "endMs": 69720,
+  "timestampMs": 68820,
+  "confidence": null
+ },
+ {
+  "text": " prison",
+  "startMs": 69820,
+  "endMs": 70220,
+  "timestampMs": 69820,
+  "confidence": null
+ },
+ {
+  "text": " realm",
+  "startMs": 70220,
+  "endMs": 70560,
+  "timestampMs": 70220,
+  "confidence": null
+ },
+ {
+  "text": " or",
+  "startMs": 70560,
+  "endMs": 70690,
+  "timestampMs": 70560,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "hollow",
+  "startMs": 70690,
+  "endMs": 71160,
+  "timestampMs": 70690,
+  "confidence": null
+ },
+ {
+  "text": " purple",
+  "startMs": 71160,
+  "endMs": 71520,
+  "timestampMs": 71160,
+  "confidence": null
+ }
+]

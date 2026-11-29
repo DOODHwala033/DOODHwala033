@@ -65,6 +65,8 @@ export type FaceState = {
   blank?: boolean;
   // brow stroke width (default 8)
   browW?: number;
+  // freckles across the cheeks/nose (Denji)
+  freckles?: boolean;
 };
 
 export const NEUTRAL: FaceState = {
@@ -398,6 +400,14 @@ export const paintFace = (skin: string, face: FaceState) => {
           paintEye(g, s, skin, { ...f, lashes: false, lid: 0.3 }, 40, 0.62);
     }
     if (face.marks) paintMarks(g, !!face.fourEyes);
+    if (face.freckles) {
+      g.fillStyle = "rgba(150,80,50,0.75)";
+      for (const s of [-1, 1])
+        for (let i = 0; i < 6; i++) {
+          ell(g, CX + s * (34 + (i % 3) * 14), EYE_Y + 40 + Math.floor(i / 3) * 10 + (i % 2) * 4, 2.6, 2.6);
+          g.fill();
+        }
+    }
     if (face.scar) {
       g.strokeStyle = "#B4574A";
       g.lineWidth = 5;
