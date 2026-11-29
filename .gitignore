@@ -8,3 +8,4 @@ out
 
 # Whisper.cpp binary + models (scripts/transcribe.mjs)
 whisper.cpp
+__pycache__/
