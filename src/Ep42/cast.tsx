@@ -96,9 +96,15 @@ export const Gojo: React.FC<{
   hair?: [number, number];
   handR?: React.ReactNode;
   handL?: React.ReactNode;
-}> = ({ pose, face, hair = [0, 0], handR, handL }) => (
+  // uniform colour override (EP43 sheet: navy)
+  uniform?: string;
+}> = ({ pose, face, hair = [0, 0], handR, handL, uniform }) => (
   <BaseCharacter
-    skin={GOJO_SKIN}
+    skin={
+      uniform
+        ? { ...GOJO_SKIN, jacket: uniform, pants: uniform, shirt: uniform, upper: uniform, forearm: uniform }
+        : GOJO_SKIN
+    }
     pose={pose}
     face={{ ...GOJO_FACE, ...face }}
     headSlot={

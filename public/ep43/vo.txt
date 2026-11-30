@@ -1,0 +1,27 @@
+{ex=0.5,cfg=0.45,pause=0.1,say=Go-jo can save everyone from Soo-koo-nah's domain —} Gojo can save everyone from Sukuna's domain —
+{ex=0.7,cfg=0.35,pause=0.35} but he has less than one second.
+{ex=0.45,cfg=0.4,pause=0.2} Malevolent Shrine has no closed barrier.
+{ex=0.5,cfg=0.4,pause=0.35} Its sure-hit spans a maximum radius of nearly two hundred meters.
+{ex=0.5,cfg=0.45,pause=0.1} Inside that zone, Dismantle shreds objects without cursed energy,
+{ex=0.55,cfg=0.45,pause=0.2} while Cleave slices everything with it.
+{ex=0.5,cfg=0.4,pause=0.45} Buildings, civilians —
+{ex=0.45,cfg=0.35,pause=0.4,seed=31,say=Nothing is spared.} nothing is spared.
+{ex=0.75,cfg=0.5,pause=0.15} Option one: win the domain clash immediately.
+{ex=0.5,cfg=0.4,pause=0.4,say=If Malevolent Shrine shatters Go-jo's barrier first, his protection vanishes.} If Malevolent Shrine shatters Gojo's barrier first, his protection vanishes.
+{ex=0.65,cfg=0.45,pause=0.15,say=Option two: repeat Shee-boo-yah.} Option two: repeat Shibuya.
+{ex=0.6,cfg=0.4,pause=0.12,say=Go-jo fired Unlimited Void for zero-point-two seconds} Gojo fired Unlimited Void for zero-point-two seconds
+{ex=0.55,cfg=0.4,pause=0.2} to freeze threats while limiting civilian harm —
+{ex=0.4,cfg=0.35,pause=0.45} zero casualties never guaranteed.
+{ex=0.75,cfg=0.5,pause=0.15} Option three: teleport everyone out.
+{ex=0.8,cfg=0.5,pause=0.1} Theory: trip by trip is too slow
+{ex=0.7,cfg=0.45,pause=0.1} against an instant sure-hit covering a two-hundred-meter radius —
+{ex=0.45,cfg=0.4,pause=0.25} roughly one hundred twenty-five thousand square meters, all at once.
+{ex=0.4,cfg=0.4,pause=0.45} No canon slash count exists.
+{ex=0.35,cfg=0.3,pause=0.2,say=Verdict: Go-jo wins —} Verdict: Gojo wins —
+{ex=0.35,cfg=0.3,pause=0.3} only if he takes the clash in under a second.
+{ex=0.4,cfg=0.3,pause=0.3} That first slash wave is his deadline.
+{ex=0.35,cfg=0.3,pause=0.7,seed=33,say=Miss it,} Miss it,
+{ex=0.3,cfg=0.3,pause=0.5} and civilians pay the price.
+{ex=0.55,cfg=0.5,pause=0.2,say=A — Go-jo saves everyone.} A — Gojo saves everyone.
+{ex=0.55,cfg=0.5,pause=0.2} B — The first wave hits too fast.
+{ex=0.6,cfg=0.5,pause=0.1} Vote A or B.

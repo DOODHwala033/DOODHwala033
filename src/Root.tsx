@@ -1,3 +1,4 @@
+import { Ep43, EP43_DURATION, EP43_FPS, ep43Schema } from "./Ep43/Episode";
 import { Ep42, EP42_DURATION, EP42_FPS, ep42Schema } from "./Ep42/Episode";
 import { Ep42Lab, ep42LabSchema } from "./Ep42/Lab";
 import {
@@ -244,6 +245,16 @@ export const RemotionRoot: React.FC = () => {
             voiceFile: "",
             captionsFile: "wbep3/placeholder_captions.json",
           }}
+        />
+        <Composition
+          id="Ep43GojoSaveEveryone"
+          component={Ep43}
+          durationInFrames={EP43_DURATION}
+          fps={EP43_FPS}
+          width={1080}
+          height={1920}
+          schema={ep43Schema}
+          defaultProps={{ audioFile: "ep43/mix.mp3" }}
         />
         <Composition
           id="Ep42GojoVsMakima"

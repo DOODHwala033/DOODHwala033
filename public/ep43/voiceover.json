@@ -1,0 +1,1221 @@
+[
+ {
+  "text": "gojo",
+  "startMs": 0,
+  "endMs": 670,
+  "timestampMs": 0,
+  "confidence": null
+ },
+ {
+  "text": " can",
+  "startMs": 670,
+  "endMs": 760,
+  "timestampMs": 670,
+  "confidence": null
+ },
+ {
+  "text": " save",
+  "startMs": 760,
+  "endMs": 1050,
+  "timestampMs": 760,
+  "confidence": null
+ },
+ {
+  "text": " everyone",
+  "startMs": 1050,
+  "endMs": 1810,
+  "timestampMs": 1050,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "from",
+  "startMs": 1810,
+  "endMs": 2200,
+  "timestampMs": 1810,
+  "confidence": null
+ },
+ {
+  "text": " sukuna's",
+  "startMs": 2200,
+  "endMs": 2970,
+  "timestampMs": 2200,
+  "confidence": null
+ },
+ {
+  "text": " domain",
+  "startMs": 2970,
+  "endMs": 3720,
+  "timestampMs": 2970,
+  "confidence": null
+ },
+ {
+  "text": " but",
+  "startMs": 3720,
+  "endMs": 3920,
+  "timestampMs": 3720,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "he",
+  "startMs": 3920,
+  "endMs": 4050,
+  "timestampMs": 3920,
+  "confidence": null
+ },
+ {
+  "text": " has",
+  "startMs": 4050,
+  "endMs": 4250,
+  "timestampMs": 4050,
+  "confidence": null
+ },
+ {
+  "text": " less",
+  "startMs": 4250,
+  "endMs": 4520,
+  "timestampMs": 4250,
+  "confidence": null
+ },
+ {
+  "text": " than",
+  "startMs": 4520,
+  "endMs": 4790,
+  "timestampMs": 4520,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "one",
+  "startMs": 4790,
+  "endMs": 4990,
+  "timestampMs": 4790,
+  "confidence": null
+ },
+ {
+  "text": " second",
+  "startMs": 4990,
+  "endMs": 5690,
+  "timestampMs": 4990,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "malevolent",
+  "startMs": 5690,
+  "endMs": 6200,
+  "timestampMs": 5690,
+  "confidence": null
+ },
+ {
+  "text": " shrine",
+  "startMs": 6200,
+  "endMs": 6710,
+  "timestampMs": 6200,
+  "confidence": null
+ },
+ {
+  "text": " has",
+  "startMs": 6710,
+  "endMs": 6890,
+  "timestampMs": 6710,
+  "confidence": null
+ },
+ {
+  "text": " no",
+  "startMs": 6890,
+  "endMs": 7040,
+  "timestampMs": 6890,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "closed",
+  "startMs": 7040,
+  "endMs": 7490,
+  "timestampMs": 7040,
+  "confidence": null
+ },
+ {
+  "text": " barrier",
+  "startMs": 7490,
+  "endMs": 8300,
+  "timestampMs": 7490,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "its",
+  "startMs": 8300,
+  "endMs": 8540,
+  "timestampMs": 8300,
+  "confidence": null
+ },
+ {
+  "text": " sure-hit",
+  "startMs": 8540,
+  "endMs": 9010,
+  "timestampMs": 8540,
+  "confidence": null
+ },
+ {
+  "text": " spans",
+  "startMs": 9010,
+  "endMs": 9340,
+  "timestampMs": 9010,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 9340,
+  "endMs": 9400,
+  "timestampMs": 9340,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "maximum",
+  "startMs": 9400,
+  "endMs": 9870,
+  "timestampMs": 9400,
+  "confidence": null
+ },
+ {
+  "text": " radius",
+  "startMs": 9870,
+  "endMs": 10310,
+  "timestampMs": 9870,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 10310,
+  "endMs": 10440,
+  "timestampMs": 10310,
+  "confidence": null
+ },
+ {
+  "text": " nearly",
+  "startMs": 10440,
+  "endMs": 10900,
+  "timestampMs": 10440,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "two",
+  "startMs": 10900,
+  "endMs": 11250,
+  "timestampMs": 10900,
+  "confidence": null
+ },
+ {
+  "text": " hundred",
+  "startMs": 11250,
+  "endMs": 11600,
+  "timestampMs": 11250,
+  "confidence": null
+ },
+ {
+  "text": " meters",
+  "startMs": 11600,
+  "endMs": 12500,
+  "timestampMs": 11600,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "inside",
+  "startMs": 12520,
+  "endMs": 12870,
+  "timestampMs": 12520,
+  "confidence": null
+ },
+ {
+  "text": " that",
+  "startMs": 12870,
+  "endMs": 13260,
+  "timestampMs": 12870,
+  "confidence": null
+ },
+ {
+  "text": " zone",
+  "startMs": 13260,
+  "endMs": 13440,
+  "timestampMs": 13260,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "dismantle",
+  "startMs": 13440,
+  "endMs": 13960,
+  "timestampMs": 13440,
+  "confidence": null
+ },
+ {
+  "text": " shreds",
+  "startMs": 13960,
+  "endMs": 14300,
+  "timestampMs": 13960,
+  "confidence": null
+ },
+ {
+  "text": " objects",
+  "startMs": 14300,
+  "endMs": 14700,
+  "timestampMs": 14300,
+  "confidence": null
+ },
+ {
+  "text": " without",
+  "startMs": 14700,
+  "endMs": 15150,
+  "timestampMs": 14700,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "cursed",
+  "startMs": 15150,
+  "endMs": 15480,
+  "timestampMs": 15150,
+  "confidence": null
+ },
+ {
+  "text": " energy",
+  "startMs": 15480,
+  "endMs": 16060,
+  "timestampMs": 15480,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "while",
+  "startMs": 16060,
+  "endMs": 16270,
+  "timestampMs": 16060,
+  "confidence": null
+ },
+ {
+  "text": " cleave",
+  "startMs": 16270,
+  "endMs": 16570,
+  "timestampMs": 16270,
+  "confidence": null
+ },
+ {
+  "text": " slices",
+  "startMs": 16570,
+  "endMs": 17040,
+  "timestampMs": 16570,
+  "confidence": null
+ },
+ {
+  "text": " everything",
+  "startMs": 17040,
+  "endMs": 17560,
+  "timestampMs": 17040,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "with",
+  "startMs": 17560,
+  "endMs": 17780,
+  "timestampMs": 17560,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 17780,
+  "endMs": 18040,
+  "timestampMs": 17780,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "buildings",
+  "startMs": 18040,
+  "endMs": 18940,
+  "timestampMs": 18040,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "civilians",
+  "startMs": 19020,
+  "endMs": 19920,
+  "timestampMs": 19020,
+  "confidence": null
+ },
+ {
+  "text": " nothing",
+  "startMs": 20020,
+  "endMs": 20650,
+  "timestampMs": 20020,
+  "confidence": null
+ },
+ {
+  "text": " is",
+  "startMs": 20650,
+  "endMs": 21020,
+  "timestampMs": 20650,
+  "confidence": null
+ },
+ {
+  "text": " spared",
+  "startMs": 21020,
+  "endMs": 21680,
+  "timestampMs": 21020,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "option",
+  "startMs": 21680,
+  "endMs": 22000,
+  "timestampMs": 21680,
+  "confidence": null
+ },
+ {
+  "text": " one",
+  "startMs": 22000,
+  "endMs": 22290,
+  "timestampMs": 22000,
+  "confidence": null
+ },
+ {
+  "text": " win",
+  "startMs": 22290,
+  "endMs": 22480,
+  "timestampMs": 22290,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 22480,
+  "endMs": 22590,
+  "timestampMs": 22480,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "domain",
+  "startMs": 22590,
+  "endMs": 22900,
+  "timestampMs": 22590,
+  "confidence": null
+ },
+ {
+  "text": " clash",
+  "startMs": 22900,
+  "endMs": 23160,
+  "timestampMs": 22900,
+  "confidence": null
+ },
+ {
+  "text": " immediately",
+  "startMs": 23160,
+  "endMs": 24060,
+  "timestampMs": 23160,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "if",
+  "startMs": 24090,
+  "endMs": 24130,
+  "timestampMs": 24090,
+  "confidence": null
+ },
+ {
+  "text": " malevolent",
+  "startMs": 24130,
+  "endMs": 24790,
+  "timestampMs": 24130,
+  "confidence": null
+ },
+ {
+  "text": " shrine",
+  "startMs": 24790,
+  "endMs": 25200,
+  "timestampMs": 24790,
+  "confidence": null
+ },
+ {
+  "text": " shatters",
+  "startMs": 25200,
+  "endMs": 25740,
+  "timestampMs": 25200,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "gojo's",
+  "startMs": 25740,
+  "endMs": 26130,
+  "timestampMs": 25740,
+  "confidence": null
+ },
+ {
+  "text": " barrier",
+  "startMs": 26130,
+  "endMs": 26680,
+  "timestampMs": 26130,
+  "confidence": null
+ },
+ {
+  "text": " first",
+  "startMs": 26680,
+  "endMs": 27130,
+  "timestampMs": 26680,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "his",
+  "startMs": 27130,
+  "endMs": 27350,
+  "timestampMs": 27130,
+  "confidence": null
+ },
+ {
+  "text": " protection",
+  "startMs": 27350,
+  "endMs": 27960,
+  "timestampMs": 27350,
+  "confidence": null
+ },
+ {
+  "text": " vanishes",
+  "startMs": 27960,
+  "endMs": 28670,
+  "timestampMs": 27960,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "option",
+  "startMs": 28670,
+  "endMs": 29060,
+  "timestampMs": 28670,
+  "confidence": null
+ },
+ {
+  "text": " two",
+  "startMs": 29060,
+  "endMs": 29450,
+  "timestampMs": 29060,
+  "confidence": null
+ },
+ {
+  "text": " repeat",
+  "startMs": 29450,
+  "endMs": 29830,
+  "timestampMs": 29450,
+  "confidence": null
+ },
+ {
+  "text": " shibuya",
+  "startMs": 29830,
+  "endMs": 30480,
+  "timestampMs": 29830,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "gojo",
+  "startMs": 30480,
+  "endMs": 30740,
+  "timestampMs": 30480,
+  "confidence": null
+ },
+ {
+  "text": " fired",
+  "startMs": 30740,
+  "endMs": 31080,
+  "timestampMs": 30740,
+  "confidence": null
+ },
+ {
+  "text": " unlimited",
+  "startMs": 31080,
+  "endMs": 31720,
+  "timestampMs": 31080,
+  "confidence": null
+ },
+ {
+  "text": " void",
+  "startMs": 31720,
+  "endMs": 32030,
+  "timestampMs": 31720,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "for",
+  "startMs": 32030,
+  "endMs": 32350,
+  "timestampMs": 32030,
+  "confidence": null
+ },
+ {
+  "text": " zero-point-two",
+  "startMs": 32350,
+  "endMs": 32960,
+  "timestampMs": 32350,
+  "confidence": null
+ },
+ {
+  "text": " seconds",
+  "startMs": 32960,
+  "endMs": 33760,
+  "timestampMs": 32960,
+  "confidence": null
+ },
+ {
+  "text": " to",
+  "startMs": 33760,
+  "endMs": 33930,
+  "timestampMs": 33760,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "freeze",
+  "startMs": 33930,
+  "endMs": 34140,
+  "timestampMs": 33930,
+  "confidence": null
+ },
+ {
+  "text": " threats",
+  "startMs": 34140,
+  "endMs": 34500,
+  "timestampMs": 34140,
+  "confidence": null
+ },
+ {
+  "text": " while",
+  "startMs": 34500,
+  "endMs": 34720,
+  "timestampMs": 34500,
+  "confidence": null
+ },
+ {
+  "text": " limiting",
+  "startMs": 34720,
+  "endMs": 35100,
+  "timestampMs": 34720,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "civilian",
+  "startMs": 35100,
+  "endMs": 35510,
+  "timestampMs": 35100,
+  "confidence": null
+ },
+ {
+  "text": " harm",
+  "startMs": 35510,
+  "endMs": 36240,
+  "timestampMs": 35510,
+  "confidence": null
+ },
+ {
+  "text": " zero",
+  "startMs": 36240,
+  "endMs": 36530,
+  "timestampMs": 36240,
+  "confidence": null
+ },
+ {
+  "text": " casualties",
+  "startMs": 36530,
+  "endMs": 37260,
+  "timestampMs": 36530,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "never",
+  "startMs": 37260,
+  "endMs": 37640,
+  "timestampMs": 37260,
+  "confidence": null
+ },
+ {
+  "text": " guaranteed",
+  "startMs": 37640,
+  "endMs": 38540,
+  "timestampMs": 37640,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "option",
+  "startMs": 38880,
+  "endMs": 39390,
+  "timestampMs": 38880,
+  "confidence": null
+ },
+ {
+  "text": " three",
+  "startMs": 39390,
+  "endMs": 39560,
+  "timestampMs": 39390,
+  "confidence": null
+ },
+ {
+  "text": " teleport",
+  "startMs": 39560,
+  "endMs": 40000,
+  "timestampMs": 39560,
+  "confidence": null
+ },
+ {
+  "text": " everyone",
+  "startMs": 40000,
+  "endMs": 40480,
+  "timestampMs": 40000,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "out",
+  "startMs": 40480,
+  "endMs": 40680,
+  "timestampMs": 40480,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "theory",
+  "startMs": 40680,
+  "endMs": 41280,
+  "timestampMs": 40680,
+  "confidence": null
+ },
+ {
+  "text": " trip",
+  "startMs": 41280,
+  "endMs": 41550,
+  "timestampMs": 41280,
+  "confidence": null
+ },
+ {
+  "text": " by",
+  "startMs": 41550,
+  "endMs": 41670,
+  "timestampMs": 41550,
+  "confidence": null
+ },
+ {
+  "text": " trip",
+  "startMs": 41670,
+  "endMs": 41950,
+  "timestampMs": 41670,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "is",
+  "startMs": 41950,
+  "endMs": 42080,
+  "timestampMs": 41950,
+  "confidence": null
+ },
+ {
+  "text": " too",
+  "startMs": 42080,
+  "endMs": 42280,
+  "timestampMs": 42080,
+  "confidence": null
+ },
+ {
+  "text": " slow",
+  "startMs": 42280,
+  "endMs": 42680,
+  "timestampMs": 42280,
+  "confidence": null
+ },
+ {
+  "text": " against",
+  "startMs": 42680,
+  "endMs": 43150,
+  "timestampMs": 42680,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "an",
+  "startMs": 43150,
+  "endMs": 43280,
+  "timestampMs": 43150,
+  "confidence": null
+ },
+ {
+  "text": " instant",
+  "startMs": 43280,
+  "endMs": 43840,
+  "timestampMs": 43280,
+  "confidence": null
+ },
+ {
+  "text": " sure-hit",
+  "startMs": 43840,
+  "endMs": 44180,
+  "timestampMs": 43840,
+  "confidence": null
+ },
+ {
+  "text": " covering",
+  "startMs": 44180,
+  "endMs": 44600,
+  "timestampMs": 44180,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "a",
+  "startMs": 44600,
+  "endMs": 44650,
+  "timestampMs": 44600,
+  "confidence": null
+ },
+ {
+  "text": " two-hundred-meter",
+  "startMs": 44650,
+  "endMs": 45400,
+  "timestampMs": 44650,
+  "confidence": null
+ },
+ {
+  "text": " radius",
+  "startMs": 45400,
+  "endMs": 46120,
+  "timestampMs": 45400,
+  "confidence": null
+ },
+ {
+  "text": " roughly",
+  "startMs": 46120,
+  "endMs": 46660,
+  "timestampMs": 46120,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "one",
+  "startMs": 46660,
+  "endMs": 46897,
+  "timestampMs": 46660,
+  "confidence": null
+ },
+ {
+  "text": " hundred",
+  "startMs": 46897,
+  "endMs": 47133,
+  "timestampMs": 46897,
+  "confidence": null
+ },
+ {
+  "text": " twenty-five",
+  "startMs": 47133,
+  "endMs": 48028,
+  "timestampMs": 47133,
+  "confidence": null
+ },
+ {
+  "text": " thousand",
+  "startMs": 48028,
+  "endMs": 48278,
+  "timestampMs": 48028,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "square",
+  "startMs": 48278,
+  "endMs": 48670,
+  "timestampMs": 48278,
+  "confidence": null
+ },
+ {
+  "text": " meters",
+  "startMs": 48670,
+  "endMs": 49430,
+  "timestampMs": 48670,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "all",
+  "startMs": 49430,
+  "endMs": 49510,
+  "timestampMs": 49430,
+  "confidence": null
+ },
+ {
+  "text": " at",
+  "startMs": 49510,
+  "endMs": 49660,
+  "timestampMs": 49510,
+  "confidence": null
+ },
+ {
+  "text": " once",
+  "startMs": 49660,
+  "endMs": 50200,
+  "timestampMs": 49660,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "no",
+  "startMs": 50200,
+  "endMs": 50390,
+  "timestampMs": 50200,
+  "confidence": null
+ },
+ {
+  "text": " canon",
+  "startMs": 50390,
+  "endMs": 50635,
+  "timestampMs": 50390,
+  "confidence": null
+ },
+ {
+  "text": " slash",
+  "startMs": 50635,
+  "endMs": 50880,
+  "timestampMs": 50635,
+  "confidence": null
+ },
+ {
+  "text": " count",
+  "startMs": 50880,
+  "endMs": 51260,
+  "timestampMs": 50880,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "exists",
+  "startMs": 51260,
+  "endMs": 52080,
+  "timestampMs": 51260,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "verdict",
+  "startMs": 52080,
+  "endMs": 52970,
+  "timestampMs": 52080,
+  "confidence": null
+ },
+ {
+  "text": " gojo",
+  "startMs": 52970,
+  "endMs": 53340,
+  "timestampMs": 52970,
+  "confidence": null
+ },
+ {
+  "text": " wins",
+  "startMs": 53340,
+  "endMs": 54240,
+  "timestampMs": 53340,
+  "confidence": null
+ },
+ {
+  "text": " only",
+  "startMs": 54320,
+  "endMs": 54360,
+  "timestampMs": 54320,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "if",
+  "startMs": 54360,
+  "endMs": 54550,
+  "timestampMs": 54360,
+  "confidence": null
+ },
+ {
+  "text": " he",
+  "startMs": 54550,
+  "endMs": 54740,
+  "timestampMs": 54550,
+  "confidence": null
+ },
+ {
+  "text": " takes",
+  "startMs": 54740,
+  "endMs": 55210,
+  "timestampMs": 54740,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 55210,
+  "endMs": 55490,
+  "timestampMs": 55210,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "clash",
+  "startMs": 55490,
+  "endMs": 55960,
+  "timestampMs": 55490,
+  "confidence": null
+ },
+ {
+  "text": " in",
+  "startMs": 55960,
+  "endMs": 56150,
+  "timestampMs": 55960,
+  "confidence": null
+ },
+ {
+  "text": " under",
+  "startMs": 56150,
+  "endMs": 56620,
+  "timestampMs": 56150,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 56620,
+  "endMs": 56700,
+  "timestampMs": 56620,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "second",
+  "startMs": 56700,
+  "endMs": 57600,
+  "timestampMs": 56700,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "that",
+  "startMs": 57640,
+  "endMs": 58040,
+  "timestampMs": 57640,
+  "confidence": null
+ },
+ {
+  "text": " first",
+  "startMs": 58040,
+  "endMs": 58520,
+  "timestampMs": 58040,
+  "confidence": null
+ },
+ {
+  "text": " slash",
+  "startMs": 58520,
+  "endMs": 59100,
+  "timestampMs": 58520,
+  "confidence": null
+ },
+ {
+  "text": " wave",
+  "startMs": 59100,
+  "endMs": 59400,
+  "timestampMs": 59100,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "is",
+  "startMs": 59400,
+  "endMs": 59590,
+  "timestampMs": 59400,
+  "confidence": null
+ },
+ {
+  "text": " his",
+  "startMs": 59590,
+  "endMs": 60260,
+  "timestampMs": 59590,
+  "confidence": null
+ },
+ {
+  "text": " deadline",
+  "startMs": 60260,
+  "endMs": 61160,
+  "timestampMs": 60260,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "miss",
+  "startMs": 61240,
+  "endMs": 61400,
+  "timestampMs": 61240,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 61400,
+  "endMs": 61620,
+  "timestampMs": 61400,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "and",
+  "startMs": 61620,
+  "endMs": 61830,
+  "timestampMs": 61620,
+  "confidence": null
+ },
+ {
+  "text": " civilians",
+  "startMs": 61830,
+  "endMs": 62590,
+  "timestampMs": 61830,
+  "confidence": null
+ },
+ {
+  "text": " pay",
+  "startMs": 62590,
+  "endMs": 62820,
+  "timestampMs": 62590,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 62820,
+  "endMs": 62950,
+  "timestampMs": 62820,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "price",
+  "startMs": 62950,
+  "endMs": 63760,
+  "timestampMs": 62950,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "a",
+  "startMs": 63760,
+  "endMs": 64350,
+  "timestampMs": 63760,
+  "confidence": null
+ },
+ {
+  "text": " gojo",
+  "startMs": 64350,
+  "endMs": 64630,
+  "timestampMs": 64350,
+  "confidence": null
+ },
+ {
+  "text": " saves",
+  "startMs": 64630,
+  "endMs": 65200,
+  "timestampMs": 64630,
+  "confidence": null
+ },
+ {
+  "text": " everyone",
+  "startMs": 65200,
+  "endMs": 66100,
+  "timestampMs": 65200,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "b",
+  "startMs": 66350,
+  "endMs": 66680,
+  "timestampMs": 66350,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 66680,
+  "endMs": 66870,
+  "timestampMs": 66680,
+  "confidence": null
+ },
+ {
+  "text": " first",
+  "startMs": 66870,
+  "endMs": 67190,
+  "timestampMs": 66870,
+  "confidence": null
+ },
+ {
+  "text": " wave",
+  "startMs": 67190,
+  "endMs": 67450,
+  "timestampMs": 67190,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "hits",
+  "startMs": 67450,
+  "endMs": 67690,
+  "timestampMs": 67450,
+  "confidence": null
+ },
+ {
+  "text": " too",
+  "startMs": 67690,
+  "endMs": 67880,
+  "timestampMs": 67690,
+  "confidence": null
+ },
+ {
+  "text": " fast",
+  "startMs": 67880,
+  "endMs": 68370,
+  "timestampMs": 67880,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "vote",
+  "startMs": 68370,
+  "endMs": 68800,
+  "timestampMs": 68370,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 68800,
+  "endMs": 68950,
+  "timestampMs": 68800,
+  "confidence": null
+ },
+ {
+  "text": " or",
+  "startMs": 68950,
+  "endMs": 69200,
+  "timestampMs": 68950,
+  "confidence": null
+ },
+ {
+  "text": " b",
+  "startMs": 69200,
+  "endMs": 69400,
+  "timestampMs": 69200,
+  "confidence": null
+ }
+]
