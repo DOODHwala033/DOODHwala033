@@ -480,25 +480,31 @@ export const BaseCharacter: React.FC<{
 export const idlePose = (t: number): Pose => {
   const breathe = (Math.sin(t * Math.PI * 2 * 0.28) + 1) / 2;
   const sway = Math.sin(t * Math.PI * 2 * 0.16);
+  // v4: noticeably more alive than v3 — a character standing "idle" should
+  // still read as performing, not posing. Bigger weight shift, more head
+  // turn, a visible shoulder roll. Scenes that need true stillness (a held
+  // breath, a freeze-frame) opt out by not calling alive()/idlePose at all,
+  // not by this being small.
   return {
     breathe,
-    hipShift: sway * 0.018,
-    hipRoll: sway * 0.025,
-    spineTwist: Math.sin(t * 0.9) * 0.03,
-    headYaw: Math.sin(t * 0.7 + 1) * 0.08,
-    headPitch: Math.sin(t * 1.1) * 0.03 - 0.02,
-    headRoll: Math.sin(t * 0.5 + 2) * 0.03,
+    hipShift: sway * 0.034,
+    hipRoll: sway * 0.045,
+    spineTwist: Math.sin(t * 0.9) * 0.065,
+    headYaw: Math.sin(t * 0.7 + 1) * 0.16,
+    headPitch: Math.sin(t * 1.1) * 0.05 - 0.02,
+    headRoll: Math.sin(t * 0.5 + 2) * 0.05,
+    shrug: breathe * 0.1 + Math.sin(t * 0.6 + 3) * 0.04,
     armL: {
-      z: 0.04 + breathe * 0.02 - sway * 0.02,
-      x: Math.sin(t * 0.8) * 0.04,
-      elbow: -0.14,
+      z: 0.07 + breathe * 0.035 - sway * 0.045,
+      x: Math.sin(t * 0.8) * 0.09,
+      elbow: -0.16 + Math.sin(t * 0.8 + 1) * 0.05,
     },
     armR: {
-      z: 0.04 + breathe * 0.02 + sway * 0.02,
-      x: Math.sin(t * 0.8 + 2) * 0.04,
-      elbow: -0.14,
+      z: 0.07 + breathe * 0.035 + sway * 0.045,
+      x: Math.sin(t * 0.8 + 2) * 0.09,
+      elbow: -0.16 + Math.sin(t * 0.8 + 3) * 0.05,
     },
-    kneeL: Math.max(0, sway) * 0.06,
-    kneeR: Math.max(0, -sway) * 0.06,
+    kneeL: Math.max(0, sway) * 0.1,
+    kneeR: Math.max(0, -sway) * 0.1,
   };
 };

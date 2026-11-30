@@ -1,3 +1,4 @@
+import { CombatLab, combatLabSchema } from "./InkMan/CombatLab";
 import { Ep43, EP43_DURATION, EP43_FPS, ep43Schema } from "./Ep43/Episode";
 import { Ep42, EP42_DURATION, EP42_FPS, ep42Schema } from "./Ep42/Episode";
 import { Ep42Lab, ep42LabSchema } from "./Ep42/Lab";
@@ -245,6 +246,16 @@ export const RemotionRoot: React.FC = () => {
             voiceFile: "",
             captionsFile: "wbep3/placeholder_captions.json",
           }}
+        />
+        <Composition
+          id="CombatLab"
+          component={CombatLab}
+          durationInFrames={90}
+          fps={30}
+          width={1080}
+          height={1920}
+          schema={combatLabSchema}
+          defaultProps={{}}
         />
         <Composition
           id="Ep43GojoSaveEveryone"
