@@ -1,0 +1,21 @@
+{ex=0.4,cfg=0.45,pause=0.25,say=Sigh-key Koo-soo-oh hears every thought within two hundred meters.} Saiki Kusuo hears every thought within two hundred meters.
+{ex=0.35,cfg=0.45,pause=0.2} He cannot switch it off.
+{ex=0.45,cfg=0.45,pause=0.3} Now sit him at a poker table.
+{ex=0.5,cfg=0.45,pause=0.3} Every player who peeks broadcasts everything — hole cards, bluffs, the raise they're about to fake.
+{ex=0.4,cfg=0.45,pause=0.15} The whole table thinks out loud.
+{ex=0.3,cfg=0.4,pause=0.3,say=Sigh-key just listens.} Saiki just listens.
+{ex=0.45,cfg=0.45,pause=0.15} Nine players. Eighteen hole cards.
+{ex=0.5,cfg=0.45,pause=0.35} Every single one known the moment its owner looks at it.
+{ex=0.45,cfg=0.35,pause=0.6} So what could possibly stop him?
+{ex=0.45,cfg=0.4,pause=0.2,say=One player. Nen-doh — the only mind Sigh-key can't read.} One player. Nendo — the only mind Saiki can't read.
+{ex=0.4,cfg=0.45,pause=0.35} Not because it's guarded. Because there's barely anything in it.
+{ex=0.35,cfg=0.4,pause=0.2} And the deck.
+{ex=0.4,cfg=0.45,pause=0.2} Nobody at the table is thinking the next card into existence.
+{ex=0.45,cfg=0.4,pause=0.35,say=The river is the one opponent Sigh-key can't hear.} The river is the one opponent Saiki can't hear.
+{ex=0.4,cfg=0.45,pause=0.15} But he doesn't need it.
+{ex=0.45,cfg=0.5,pause=0.3} He folds every loser for free and pays only when the math is already his.
+{ex=0.4,cfg=0.45,pause=0.15} His one forced loss is the blinds.
+{ex=0.35,cfg=0.45,pause=0.35} Everything else, he declines.
+{ex=0.6,cfg=0.4,pause=0.25} Verdict: Gamble King.
+{ex=0.45,cfg=0.45,pause=0.3} Not because he controls the deck. Because he knows when not to bet.
+{ex=0.5,cfg=0.45,pause=0.1,say=Unbeatable — or just the perfect player? Because Nen-doh just sat down.} Unbeatable — or just the perfect player? Because Nendo just sat down—

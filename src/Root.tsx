@@ -1,4 +1,6 @@
 import { CombatLab, combatLabSchema } from "./InkMan/CombatLab";
+import { Gk01Lab } from "./Gk01/Lab";
+import { Gk01, GK01_DURATION, GK01_FPS, gk01Schema } from "./Gk01/Episode";
 import { Ep43, EP43_DURATION, EP43_FPS, ep43Schema } from "./Ep43/Episode";
 import { Ep44, EP44_DURATION, EP44_FPS, ep44Schema } from "./Ep44/Episode";
 import { Ep45, EP45_DURATION, EP45_FPS, ep45Schema } from "./Ep45/Episode";
@@ -260,6 +262,17 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
           schema={combatLabSchema}
           defaultProps={{}}
+        />
+        <Composition id="Gk01Lab" component={Gk01Lab} durationInFrames={6} fps={30} width={1080} height={1920} />
+        <Composition
+          id="Gk01SaikiPoker"
+          component={Gk01}
+          durationInFrames={GK01_DURATION}
+          fps={GK01_FPS}
+          width={1080}
+          height={1920}
+          schema={gk01Schema}
+          defaultProps={{ audioFile: "gk01/mix.mp3" }}
         />
         <Composition
           id="Ep47ZenitsuHearing"
