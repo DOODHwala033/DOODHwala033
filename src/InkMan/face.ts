@@ -69,6 +69,8 @@ export type FaceState = {
   freckles?: boolean;
   // vertical scar through the left brow/eye (Todo)
   scarEye?: boolean;
+  // short stitched scar under the left eye (Luffy)
+  underScar?: boolean;
 };
 
 export const NEUTRAL: FaceState = {
@@ -417,6 +419,23 @@ export const paintFace = (skin: string, face: FaceState) => {
         g.beginPath();
         g.moveTo(sx - 12, y);
         g.lineTo(sx + 10, y + 4);
+        g.stroke();
+      }
+    }
+    if (face.underScar) {
+      g.strokeStyle = "#8E4A3E";
+      g.lineCap = "round";
+      g.lineWidth = 5;
+      const sx = CX + EYE_DX;
+      g.beginPath();
+      g.moveTo(sx - 22, EYE_Y + 34);
+      g.quadraticCurveTo(sx, EYE_Y + 40, sx + 22, EYE_Y + 32);
+      g.stroke();
+      g.lineWidth = 3;
+      for (const dx of [-10, 6]) {
+        g.beginPath();
+        g.moveTo(sx + dx, EYE_Y + 28);
+        g.lineTo(sx + dx + 2, EYE_Y + 46);
         g.stroke();
       }
     }

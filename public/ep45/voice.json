@@ -1,0 +1,947 @@
+[
+  {
+    "text": "Luffy",
+    "startMs": 140,
+    "endMs": 280,
+    "timestampMs": 420,
+    "confidence": 0.933878
+  },
+  {
+    "text": " sees",
+    "startMs": 280,
+    "endMs": 560,
+    "timestampMs": 680,
+    "confidence": 0.986579
+  },
+  {
+    "text": " Thunder",
+    "startMs": 560,
+    "endMs": 910,
+    "timestampMs": 1000,
+    "confidence": 0.824027
+  },
+  {
+    "text": "baugh",
+    "startMs": 910,
+    "endMs": 1190,
+    "timestampMs": 1200,
+    "confidence": 0.130158
+  },
+  {
+    "text": " Gu",
+    "startMs": 1190,
+    "endMs": 1300,
+    "timestampMs": 1380,
+    "confidence": 0.457409
+  },
+  {
+    "text": "a",
+    "startMs": 1300,
+    "endMs": 1350,
+    "timestampMs": 1480,
+    "confidence": 0.888411
+  },
+  {
+    "text": " coming",
+    "startMs": 1350,
+    "endMs": 1690,
+    "timestampMs": 1800,
+    "confidence": 0.985953
+  },
+  {
+    "text": ",",
+    "startMs": 1690,
+    "endMs": 1840,
+    "timestampMs": 1940,
+    "confidence": 0.611177
+  },
+  {
+    "text": " so",
+    "startMs": 1840,
+    "endMs": 2010,
+    "timestampMs": 2100,
+    "confidence": 0.968269
+  },
+  {
+    "text": " why",
+    "startMs": 2010,
+    "endMs": 2110,
+    "timestampMs": 2340,
+    "confidence": 0.99605
+  },
+  {
+    "text": " can",
+    "startMs": 2110,
+    "endMs": 2270,
+    "timestampMs": 2560,
+    "confidence": 0.996094
+  },
+  {
+    "text": "'t",
+    "startMs": 2270,
+    "endMs": 2480,
+    "timestampMs": 2680,
+    "confidence": 0.992279
+  },
+  {
+    "text": " knowing",
+    "startMs": 2480,
+    "endMs": 2770,
+    "timestampMs": 2840,
+    "confidence": 0.971482
+  },
+  {
+    "text": " the",
+    "startMs": 2770,
+    "endMs": 2950,
+    "timestampMs": 3060,
+    "confidence": 0.991442
+  },
+  {
+    "text": " future",
+    "startMs": 2950,
+    "endMs": 3690,
+    "timestampMs": 3380,
+    "confidence": 0.960198
+  },
+  {
+    "text": " save",
+    "startMs": 3690,
+    "endMs": 3820,
+    "timestampMs": 3920,
+    "confidence": 0.801719
+  },
+  {
+    "text": " him",
+    "startMs": 3820,
+    "endMs": 3970,
+    "timestampMs": 4180,
+    "confidence": 0.99553
+  },
+  {
+    "text": "?",
+    "startMs": 3970,
+    "endMs": 4160,
+    "timestampMs": 4380,
+    "confidence": 0.95723
+  },
+  {
+    "text": " Prediction",
+    "startMs": 4160,
+    "endMs": 4820,
+    "timestampMs": 4660,
+    "confidence": 0.909015
+  },
+  {
+    "text": " gives",
+    "startMs": 4820,
+    "endMs": 5150,
+    "timestampMs": 4980,
+    "confidence": 0.981036
+  },
+  {
+    "text": " warning",
+    "startMs": 5150,
+    "endMs": 5610,
+    "timestampMs": 5360,
+    "confidence": 0.982427
+  },
+  {
+    "text": ",",
+    "startMs": 5610,
+    "endMs": 5740,
+    "timestampMs": 5660,
+    "confidence": 0.826391
+  },
+  {
+    "text": " not",
+    "startMs": 5740,
+    "endMs": 5940,
+    "timestampMs": 5820,
+    "confidence": 0.981324
+  },
+  {
+    "text": " extra",
+    "startMs": 5940,
+    "endMs": 6300,
+    "timestampMs": 6180,
+    "confidence": 0.943245
+  },
+  {
+    "text": " speed",
+    "startMs": 6300,
+    "endMs": 6720,
+    "timestampMs": 6500,
+    "confidence": 0.988891
+  },
+  {
+    "text": ".",
+    "startMs": 6720,
+    "endMs": 6840,
+    "timestampMs": 7140,
+    "confidence": 0.938429
+  },
+  {
+    "text": " Future",
+    "startMs": 6840,
+    "endMs": 7110,
+    "timestampMs": 7140,
+    "confidence": 0.526513
+  },
+  {
+    "text": " Sight",
+    "startMs": 7110,
+    "endMs": 7430,
+    "timestampMs": 7440,
+    "confidence": 0.666792
+  },
+  {
+    "text": " Obs",
+    "startMs": 7430,
+    "endMs": 7620,
+    "timestampMs": 7700,
+    "confidence": 0.743408
+  },
+  {
+    "text": "ervation",
+    "startMs": 7620,
+    "endMs": 8160,
+    "timestampMs": 8280,
+    "confidence": 0.999264
+  },
+  {
+    "text": " H",
+    "startMs": 8160,
+    "endMs": 8240,
+    "timestampMs": 9160,
+    "confidence": 0.75765
+  },
+  {
+    "text": "aki",
+    "startMs": 8240,
+    "endMs": 8490,
+    "timestampMs": 9340,
+    "confidence": 0.817702
+  },
+  {
+    "text": " lets",
+    "startMs": 8490,
+    "endMs": 9060,
+    "timestampMs": 9740,
+    "confidence": 0.930225
+  },
+  {
+    "text": " Luffy",
+    "startMs": 9060,
+    "endMs": 9330,
+    "timestampMs": 10080,
+    "confidence": 0.999452
+  },
+  {
+    "text": " glimpse",
+    "startMs": 9330,
+    "endMs": 9900,
+    "timestampMs": 10400,
+    "confidence": 0.99504
+  },
+  {
+    "text": " a",
+    "startMs": 9900,
+    "endMs": 10030,
+    "timestampMs": 10600,
+    "confidence": 0.997862
+  },
+  {
+    "text": " few",
+    "startMs": 10030,
+    "endMs": 10240,
+    "timestampMs": 10800,
+    "confidence": 0.999626
+  },
+  {
+    "text": " seconds",
+    "startMs": 10240,
+    "endMs": 10860,
+    "timestampMs": 11100,
+    "confidence": 0.998214
+  },
+  {
+    "text": " ahead",
+    "startMs": 10860,
+    "endMs": 11290,
+    "timestampMs": 11400,
+    "confidence": 0.998136
+  },
+  {
+    "text": ",",
+    "startMs": 11290,
+    "endMs": 11600,
+    "timestampMs": 11620,
+    "confidence": 0.955509
+  },
+  {
+    "text": " reading",
+    "startMs": 11600,
+    "endMs": 11950,
+    "timestampMs": 11840,
+    "confidence": 0.917888
+  },
+  {
+    "text": " the",
+    "startMs": 11950,
+    "endMs": 12130,
+    "timestampMs": 12080,
+    "confidence": 0.992362
+  },
+  {
+    "text": " move",
+    "startMs": 12130,
+    "endMs": 12400,
+    "timestampMs": 12380,
+    "confidence": 0.99739
+  },
+  {
+    "text": " before",
+    "startMs": 12400,
+    "endMs": 12750,
+    "timestampMs": 12760,
+    "confidence": 0.967731
+  },
+  {
+    "text": " it",
+    "startMs": 12750,
+    "endMs": 12910,
+    "timestampMs": 12940,
+    "confidence": 0.992636
+  },
+  {
+    "text": " starts",
+    "startMs": 12910,
+    "endMs": 13500,
+    "timestampMs": 13200,
+    "confidence": 0.987703
+  },
+  {
+    "text": ".",
+    "startMs": 13500,
+    "endMs": 13600,
+    "timestampMs": 13580,
+    "confidence": 0.829809
+  },
+  {
+    "text": " Like",
+    "startMs": 13600,
+    "endMs": 13610,
+    "timestampMs": 13700,
+    "confidence": 0.545781
+  },
+  {
+    "text": " a",
+    "startMs": 13610,
+    "endMs": 13680,
+    "timestampMs": 13840,
+    "confidence": 0.92582
+  },
+  {
+    "text": " goalkeeper",
+    "startMs": 13680,
+    "endMs": 14260,
+    "timestampMs": 14140,
+    "confidence": 0.968689
+  },
+  {
+    "text": " reading",
+    "startMs": 14260,
+    "endMs": 14680,
+    "timestampMs": 14500,
+    "confidence": 0.998384
+  },
+  {
+    "text": " a",
+    "startMs": 14680,
+    "endMs": 14720,
+    "timestampMs": 14680,
+    "confidence": 0.99886
+  },
+  {
+    "text": " penalty",
+    "startMs": 14720,
+    "endMs": 15240,
+    "timestampMs": 14940,
+    "confidence": 0.998723
+  },
+  {
+    "text": ",",
+    "startMs": 15240,
+    "endMs": 15300,
+    "timestampMs": 15220,
+    "confidence": 0.948306
+  },
+  {
+    "text": " he",
+    "startMs": 15300,
+    "endMs": 15350,
+    "timestampMs": 15380,
+    "confidence": 0.99394
+  },
+  {
+    "text": " knows",
+    "startMs": 15350,
+    "endMs": 15640,
+    "timestampMs": 15620,
+    "confidence": 0.995044
+  },
+  {
+    "text": " the",
+    "startMs": 15640,
+    "endMs": 15850,
+    "timestampMs": 15840,
+    "confidence": 0.997348
+  },
+  {
+    "text": " corner",
+    "startMs": 15850,
+    "endMs": 16150,
+    "timestampMs": 16120,
+    "confidence": 0.998538
+  },
+  {
+    "text": ",",
+    "startMs": 16150,
+    "endMs": 16320,
+    "timestampMs": 16340,
+    "confidence": 0.643809
+  },
+  {
+    "text": " but",
+    "startMs": 16320,
+    "endMs": 16450,
+    "timestampMs": 16520,
+    "confidence": 0.997177
+  },
+  {
+    "text": " the",
+    "startMs": 16450,
+    "endMs": 16610,
+    "timestampMs": 16680,
+    "confidence": 0.994078
+  },
+  {
+    "text": " dive",
+    "startMs": 16610,
+    "endMs": 16840,
+    "timestampMs": 16960,
+    "confidence": 0.995261
+  },
+  {
+    "text": " still",
+    "startMs": 16840,
+    "endMs": 17130,
+    "timestampMs": 17320,
+    "confidence": 0.995682
+  },
+  {
+    "text": " has",
+    "startMs": 17130,
+    "endMs": 17300,
+    "timestampMs": 17580,
+    "confidence": 0.997699
+  },
+  {
+    "text": " to",
+    "startMs": 17300,
+    "endMs": 17400,
+    "timestampMs": 17780,
+    "confidence": 0.995139
+  },
+  {
+    "text": " reach",
+    "startMs": 17400,
+    "endMs": 17700,
+    "timestampMs": 17920,
+    "confidence": 0.997436
+  },
+  {
+    "text": " it",
+    "startMs": 17700,
+    "endMs": 17810,
+    "timestampMs": 18080,
+    "confidence": 0.991066
+  },
+  {
+    "text": ".",
+    "startMs": 17810,
+    "endMs": 18080,
+    "timestampMs": 18380,
+    "confidence": 0.961397
+  },
+  {
+    "text": " Kai",
+    "startMs": 18080,
+    "endMs": 18310,
+    "timestampMs": 18480,
+    "confidence": 0.584358
+  },
+  {
+    "text": " Do",
+    "startMs": 18310,
+    "endMs": 18410,
+    "timestampMs": 18760,
+    "confidence": 0.328844
+  },
+  {
+    "text": " launches",
+    "startMs": 18410,
+    "endMs": 18940,
+    "timestampMs": 19140,
+    "confidence": 0.999051
+  },
+  {
+    "text": " Thunder",
+    "startMs": 18940,
+    "endMs": 19400,
+    "timestampMs": 19500,
+    "confidence": 0.87674
+  },
+  {
+    "text": "baugh",
+    "startMs": 19400,
+    "endMs": 19720,
+    "timestampMs": 19700,
+    "confidence": 0.985635
+  },
+  {
+    "text": " Gu",
+    "startMs": 19720,
+    "endMs": 19920,
+    "timestampMs": 20080,
+    "confidence": 0.576384
+  },
+  {
+    "text": "a",
+    "startMs": 19920,
+    "endMs": 19970,
+    "timestampMs": 20200,
+    "confidence": 0.977849
+  },
+  {
+    "text": ".",
+    "startMs": 19970,
+    "endMs": 20310,
+    "timestampMs": 20380,
+    "confidence": 0.654922
+  },
+  {
+    "text": " Luffy",
+    "startMs": 20310,
+    "endMs": 20590,
+    "timestampMs": 20580,
+    "confidence": 0.938749
+  },
+  {
+    "text": " sees",
+    "startMs": 20590,
+    "endMs": 20930,
+    "timestampMs": 20820,
+    "confidence": 0.994801
+  },
+  {
+    "text": " it",
+    "startMs": 20930,
+    "endMs": 21220,
+    "timestampMs": 21060,
+    "confidence": 0.998251
+  },
+  {
+    "text": ",",
+    "startMs": 21220,
+    "endMs": 21320,
+    "timestampMs": 21260,
+    "confidence": 0.547148
+  },
+  {
+    "text": " and",
+    "startMs": 21320,
+    "endMs": 21380,
+    "timestampMs": 21420,
+    "confidence": 0.958003
+  },
+  {
+    "text": " still",
+    "startMs": 21380,
+    "endMs": 21640,
+    "timestampMs": 21740,
+    "confidence": 0.971436
+  },
+  {
+    "text": " can",
+    "startMs": 21640,
+    "endMs": 21910,
+    "timestampMs": 22000,
+    "confidence": 0.991966
+  },
+  {
+    "text": "'t",
+    "startMs": 21910,
+    "endMs": 21920,
+    "timestampMs": 22160,
+    "confidence": 0.9991
+  },
+  {
+    "text": " fully",
+    "startMs": 21920,
+    "endMs": 22240,
+    "timestampMs": 22380,
+    "confidence": 0.96777
+  },
+  {
+    "text": " dodge",
+    "startMs": 22240,
+    "endMs": 22560,
+    "timestampMs": 22600,
+    "confidence": 0.974097
+  },
+  {
+    "text": " the",
+    "startMs": 22560,
+    "endMs": 22630,
+    "timestampMs": 22780,
+    "confidence": 0.97669
+  },
+  {
+    "text": " speed",
+    "startMs": 22630,
+    "endMs": 22980,
+    "timestampMs": 23040,
+    "confidence": 0.96999
+  },
+  {
+    "text": ".",
+    "startMs": 22980,
+    "endMs": 23200,
+    "timestampMs": 23360,
+    "confidence": 0.978024
+  },
+  {
+    "text": " Future",
+    "startMs": 23200,
+    "endMs": 23540,
+    "timestampMs": 23620,
+    "confidence": 0.995982
+  },
+  {
+    "text": " Sight",
+    "startMs": 23540,
+    "endMs": 23820,
+    "timestampMs": 23900,
+    "confidence": 0.899093
+  },
+  {
+    "text": " reveals",
+    "startMs": 23820,
+    "endMs": 24210,
+    "timestampMs": 24260,
+    "confidence": 0.991372
+  },
+  {
+    "text": " the",
+    "startMs": 24210,
+    "endMs": 24420,
+    "timestampMs": 24520,
+    "confidence": 0.998346
+  },
+  {
+    "text": " danger",
+    "startMs": 24420,
+    "endMs": 24720,
+    "timestampMs": 24780,
+    "confidence": 0.995032
+  },
+  {
+    "text": ".",
+    "startMs": 24720,
+    "endMs": 24890,
+    "timestampMs": 25100,
+    "confidence": 0.904368
+  },
+  {
+    "text": " Luffy",
+    "startMs": 24890,
+    "endMs": 25170,
+    "timestampMs": 25280,
+    "confidence": 0.985622
+  },
+  {
+    "text": " still",
+    "startMs": 25170,
+    "endMs": 25450,
+    "timestampMs": 25600,
+    "confidence": 0.997999
+  },
+  {
+    "text": " needs",
+    "startMs": 25450,
+    "endMs": 25760,
+    "timestampMs": 25820,
+    "confidence": 0.991654
+  },
+  {
+    "text": " the",
+    "startMs": 25760,
+    "endMs": 25940,
+    "timestampMs": 26020,
+    "confidence": 0.987338
+  },
+  {
+    "text": " reaction",
+    "startMs": 25940,
+    "endMs": 26770,
+    "timestampMs": 26400,
+    "confidence": 0.956446
+  },
+  {
+    "text": " and",
+    "startMs": 26770,
+    "endMs": 26800,
+    "timestampMs": 26940,
+    "confidence": 0.36496
+  },
+  {
+    "text": " the",
+    "startMs": 26800,
+    "endMs": 26960,
+    "timestampMs": 27060,
+    "confidence": 0.98296
+  },
+  {
+    "text": " position",
+    "startMs": 26960,
+    "endMs": 27520,
+    "timestampMs": 27480,
+    "confidence": 0.940069
+  },
+  {
+    "text": " to",
+    "startMs": 27520,
+    "endMs": 27680,
+    "timestampMs": 27780,
+    "confidence": 0.978707
+  },
+  {
+    "text": " escape",
+    "startMs": 27680,
+    "endMs": 28150,
+    "timestampMs": 28120,
+    "confidence": 0.997369
+  },
+  {
+    "text": ".",
+    "startMs": 28150,
+    "endMs": 28400,
+    "timestampMs": 28380,
+    "confidence": 0.989749
+  },
+  {
+    "text": " Ver",
+    "startMs": 28460,
+    "endMs": 28600,
+    "timestampMs": 28680,
+    "confidence": 0.851082
+  },
+  {
+    "text": "dict",
+    "startMs": 28600,
+    "endMs": 28900,
+    "timestampMs": 28900,
+    "confidence": 0.998854
+  },
+  {
+    "text": ",",
+    "startMs": 28900,
+    "endMs": 29200,
+    "timestampMs": 29220,
+    "confidence": 0.303162
+  },
+  {
+    "text": " Future",
+    "startMs": 29200,
+    "endMs": 29390,
+    "timestampMs": 29460,
+    "confidence": 0.942005
+  },
+  {
+    "text": " Sight",
+    "startMs": 29390,
+    "endMs": 29720,
+    "timestampMs": 29760,
+    "confidence": 0.991992
+  },
+  {
+    "text": " makes",
+    "startMs": 29720,
+    "endMs": 30090,
+    "timestampMs": 30100,
+    "confidence": 0.992479
+  },
+  {
+    "text": " Luffy",
+    "startMs": 30090,
+    "endMs": 30390,
+    "timestampMs": 30380,
+    "confidence": 0.999587
+  },
+  {
+    "text": " harder",
+    "startMs": 30390,
+    "endMs": 30780,
+    "timestampMs": 30720,
+    "confidence": 0.998936
+  },
+  {
+    "text": " to",
+    "startMs": 30780,
+    "endMs": 30910,
+    "timestampMs": 30960,
+    "confidence": 0.999458
+  },
+  {
+    "text": " surprise",
+    "startMs": 30910,
+    "endMs": 31440,
+    "timestampMs": 31280,
+    "confidence": 0.995744
+  },
+  {
+    "text": ".",
+    "startMs": 31440,
+    "endMs": 31710,
+    "timestampMs": 31780,
+    "confidence": 0.564212
+  },
+  {
+    "text": " Not",
+    "startMs": 31710,
+    "endMs": 32060,
+    "timestampMs": 31980,
+    "confidence": 0.803057
+  },
+  {
+    "text": " impossible",
+    "startMs": 32060,
+    "endMs": 32920,
+    "timestampMs": 32540,
+    "confidence": 0.966234
+  },
+  {
+    "text": " to",
+    "startMs": 32920,
+    "endMs": 33150,
+    "timestampMs": 32860,
+    "confidence": 0.998868
+  },
+  {
+    "text": " hit",
+    "startMs": 33150,
+    "endMs": 33360,
+    "timestampMs": 33120,
+    "confidence": 0.995865
+  },
+  {
+    "text": ".",
+    "startMs": 33360,
+    "endMs": 33360,
+    "timestampMs": 33620,
+    "confidence": 0.956229
+  },
+  {
+    "text": " A",
+    "startMs": 33360,
+    "endMs": 33460,
+    "timestampMs": 33700,
+    "confidence": 0.932193
+  },
+  {
+    "text": ",",
+    "startMs": 33460,
+    "endMs": 33610,
+    "timestampMs": 33960,
+    "confidence": 0.450567
+  },
+  {
+    "text": " seeing",
+    "startMs": 33610,
+    "endMs": 34130,
+    "timestampMs": 34160,
+    "confidence": 0.845825
+  },
+  {
+    "text": " ahead",
+    "startMs": 34130,
+    "endMs": 34550,
+    "timestampMs": 34480,
+    "confidence": 0.979787
+  },
+  {
+    "text": " is",
+    "startMs": 34550,
+    "endMs": 34730,
+    "timestampMs": 34780,
+    "confidence": 0.928585
+  },
+  {
+    "text": " enough",
+    "startMs": 34730,
+    "endMs": 35340,
+    "timestampMs": 35060,
+    "confidence": 0.999125
+  },
+  {
+    "text": ".",
+    "startMs": 35340,
+    "endMs": 35490,
+    "timestampMs": 35300,
+    "confidence": 0.823656
+  },
+  {
+    "text": " B",
+    "startMs": 35490,
+    "endMs": 35550,
+    "timestampMs": 35560,
+    "confidence": 0.954208
+  },
+  {
+    "text": ",",
+    "startMs": 35550,
+    "endMs": 35830,
+    "timestampMs": 35980,
+    "confidence": 0.994319
+  },
+  {
+    "text": " speed",
+    "startMs": 35830,
+    "endMs": 36060,
+    "timestampMs": 36080,
+    "confidence": 0.606713
+  },
+  {
+    "text": " still",
+    "startMs": 36060,
+    "endMs": 36420,
+    "timestampMs": 36360,
+    "confidence": 0.963151
+  },
+  {
+    "text": " wins",
+    "startMs": 36420,
+    "endMs": 36680,
+    "timestampMs": 36640,
+    "confidence": 0.995511
+  },
+  {
+    "text": ".",
+    "startMs": 36680,
+    "endMs": 36800,
+    "timestampMs": 36780,
+    "confidence": 0.957094
+  }
+]

@@ -1,0 +1,16 @@
+{ex=0.6,cfg=0.5,pause=0.1,say=Luffy sees Thunder Bah-gwah coming.} Luffy sees Thunder Bagua coming.
+{ex=0.6,cfg=0.5,pause=0.3} So why can't knowing the future save him?
+{ex=0.4,cfg=0.4,pause=0.1} Prediction gives warning —
+{ex=0.35,cfg=0.4,pause=0.3} not extra speed.
+{ex=0.45,cfg=0.5,pause=0.1,say=Future-sight Observation Hah-kee lets Luffy glimpse a few seconds ahead —} Future-sight Observation Haki lets Luffy glimpse a few seconds ahead —
+{ex=0.45,cfg=0.5,pause=0.3} reading the move before it starts.
+{ex=0.5,cfg=0.5,pause=0.1} Like a goalkeeper reading a penalty.
+{ex=0.5,cfg=0.5,pause=0.3} He knows the corner — but the dive still has to reach it.
+{ex=0.65,cfg=0.5,pause=0.1,say=Kye-doe launches Thunder Bah-gwah.} Kaido launches Thunder Bagua.
+{ex=0.6,cfg=0.5,pause=0.3} Luffy sees it — and still can't fully dodge the speed.
+{ex=0.4,cfg=0.4,pause=0.1} Future sight reveals the danger.
+{ex=0.35,cfg=0.4,pause=0.3} Luffy still needs the reaction — and the position — to escape.
+{ex=0.45,cfg=0.45,pause=0.3} Verdict: future sight makes Luffy harder to surprise.
+{ex=0.35,cfg=0.4,pause=0.35} Not impossible to hit.
+{ex=0.45,cfg=0.5,pause=0.15} A — Seeing ahead is enough.
+{ex=0.45,cfg=0.5,pause=0.1} B — Speed still wins.

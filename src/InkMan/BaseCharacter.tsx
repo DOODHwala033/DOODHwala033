@@ -18,6 +18,10 @@ export type Skin = {
   upper?: string;
   forearm?: string;
   cuff?: string;
+  // optional bare/stocking shin colour (shorts)
+  shin?: string;
+  // optional left upper-arm override (a sleeve tattoo)
+  upperL?: string;
 };
 
 export const BASE_SKIN: Skin = {
@@ -154,7 +158,7 @@ const Leg: React.FC<{
   <group position={[side * 0.092, D.hipY, 0]} rotation={[thigh, 0, 0]}>
     <Seg len={D.thigh} r0={0.068} r1={0.054} color={s.pants} />
     <group position={[0, -D.thigh, 0]} rotation={[knee, 0, 0]}>
-      <Seg len={D.shin} r0={0.052} r1={0.042} color={s.pants} />
+      <Seg len={D.shin} r0={0.052} r1={0.042} color={s.shin ?? s.pants} />
       {/* foot pivots at the ankle */}
       <group position={[0, -D.shin, 0]} rotation={[-foot, 0, 0]}>
         <Block
@@ -265,7 +269,7 @@ export const ArmRig: React.FC<{
     }
     rotation={[a.x ?? 0, a.twist ?? 0, side * (0.1 + (a.z ?? 0))]}
   >
-    <Seg len={D.upperArm} r0={0.046} r1={0.038} color={s.upper ?? s.jacket} />
+    <Seg len={D.upperArm} r0={0.046} r1={0.038} color={(side === 1 ? s.upperL : undefined) ?? s.upper ?? s.jacket} />
     <group position={[0, -D.upperArm, 0]} rotation={[a.elbow ?? -0.12, 0, 0]}>
       <Seg
         len={D.forearm}

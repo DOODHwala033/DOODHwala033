@@ -1,0 +1,752 @@
+[
+ {
+  "text": "luffy",
+  "startMs": 140,
+  "endMs": 280,
+  "timestampMs": 140,
+  "confidence": null
+ },
+ {
+  "text": " sees",
+  "startMs": 280,
+  "endMs": 560,
+  "timestampMs": 280,
+  "confidence": null
+ },
+ {
+  "text": " thunder",
+  "startMs": 560,
+  "endMs": 910,
+  "timestampMs": 560,
+  "confidence": null
+ },
+ {
+  "text": " bagua",
+  "startMs": 910,
+  "endMs": 1350,
+  "timestampMs": 910,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "coming",
+  "startMs": 1350,
+  "endMs": 1840,
+  "timestampMs": 1350,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "so",
+  "startMs": 1840,
+  "endMs": 2010,
+  "timestampMs": 1840,
+  "confidence": null
+ },
+ {
+  "text": " why",
+  "startMs": 2010,
+  "endMs": 2110,
+  "timestampMs": 2010,
+  "confidence": null
+ },
+ {
+  "text": " can't",
+  "startMs": 2110,
+  "endMs": 2480,
+  "timestampMs": 2110,
+  "confidence": null
+ },
+ {
+  "text": " knowing",
+  "startMs": 2480,
+  "endMs": 2770,
+  "timestampMs": 2480,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "the",
+  "startMs": 2770,
+  "endMs": 2950,
+  "timestampMs": 2770,
+  "confidence": null
+ },
+ {
+  "text": " future",
+  "startMs": 2950,
+  "endMs": 3690,
+  "timestampMs": 2950,
+  "confidence": null
+ },
+ {
+  "text": " save",
+  "startMs": 3690,
+  "endMs": 3820,
+  "timestampMs": 3690,
+  "confidence": null
+ },
+ {
+  "text": " him",
+  "startMs": 3820,
+  "endMs": 4160,
+  "timestampMs": 3820,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "prediction",
+  "startMs": 4160,
+  "endMs": 4820,
+  "timestampMs": 4160,
+  "confidence": null
+ },
+ {
+  "text": " gives",
+  "startMs": 4820,
+  "endMs": 5150,
+  "timestampMs": 4820,
+  "confidence": null
+ },
+ {
+  "text": " warning",
+  "startMs": 5150,
+  "endMs": 5740,
+  "timestampMs": 5150,
+  "confidence": null
+ },
+ {
+  "text": " not",
+  "startMs": 5740,
+  "endMs": 5940,
+  "timestampMs": 5740,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "extra",
+  "startMs": 5940,
+  "endMs": 6300,
+  "timestampMs": 5940,
+  "confidence": null
+ },
+ {
+  "text": " speed",
+  "startMs": 6300,
+  "endMs": 6840,
+  "timestampMs": 6300,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "future-sight",
+  "startMs": 6840,
+  "endMs": 7430,
+  "timestampMs": 6840,
+  "confidence": null
+ },
+ {
+  "text": " observation",
+  "startMs": 7430,
+  "endMs": 8160,
+  "timestampMs": 7430,
+  "confidence": null
+ },
+ {
+  "text": " haki",
+  "startMs": 8160,
+  "endMs": 8490,
+  "timestampMs": 8160,
+  "confidence": null
+ },
+ {
+  "text": " lets",
+  "startMs": 8490,
+  "endMs": 9060,
+  "timestampMs": 8490,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "luffy",
+  "startMs": 9060,
+  "endMs": 9330,
+  "timestampMs": 9060,
+  "confidence": null
+ },
+ {
+  "text": " glimpse",
+  "startMs": 9330,
+  "endMs": 9900,
+  "timestampMs": 9330,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 9900,
+  "endMs": 10030,
+  "timestampMs": 9900,
+  "confidence": null
+ },
+ {
+  "text": " few",
+  "startMs": 10030,
+  "endMs": 10240,
+  "timestampMs": 10030,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "seconds",
+  "startMs": 10240,
+  "endMs": 10860,
+  "timestampMs": 10240,
+  "confidence": null
+ },
+ {
+  "text": " ahead",
+  "startMs": 10860,
+  "endMs": 11600,
+  "timestampMs": 10860,
+  "confidence": null
+ },
+ {
+  "text": " reading",
+  "startMs": 11600,
+  "endMs": 11950,
+  "timestampMs": 11600,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 11950,
+  "endMs": 12130,
+  "timestampMs": 11950,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "move",
+  "startMs": 12130,
+  "endMs": 12400,
+  "timestampMs": 12130,
+  "confidence": null
+ },
+ {
+  "text": " before",
+  "startMs": 12400,
+  "endMs": 12750,
+  "timestampMs": 12400,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 12750,
+  "endMs": 12910,
+  "timestampMs": 12750,
+  "confidence": null
+ },
+ {
+  "text": " starts",
+  "startMs": 12910,
+  "endMs": 13600,
+  "timestampMs": 12910,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "like",
+  "startMs": 13600,
+  "endMs": 13640,
+  "timestampMs": 13600,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 13640,
+  "endMs": 13680,
+  "timestampMs": 13640,
+  "confidence": null
+ },
+ {
+  "text": " goalkeeper",
+  "startMs": 13680,
+  "endMs": 14260,
+  "timestampMs": 13680,
+  "confidence": null
+ },
+ {
+  "text": " reading",
+  "startMs": 14260,
+  "endMs": 14680,
+  "timestampMs": 14260,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "a",
+  "startMs": 14680,
+  "endMs": 14720,
+  "timestampMs": 14680,
+  "confidence": null
+ },
+ {
+  "text": " penalty",
+  "startMs": 14720,
+  "endMs": 15300,
+  "timestampMs": 14720,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "he",
+  "startMs": 15300,
+  "endMs": 15350,
+  "timestampMs": 15300,
+  "confidence": null
+ },
+ {
+  "text": " knows",
+  "startMs": 15350,
+  "endMs": 15640,
+  "timestampMs": 15350,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 15640,
+  "endMs": 15850,
+  "timestampMs": 15640,
+  "confidence": null
+ },
+ {
+  "text": " corner",
+  "startMs": 15850,
+  "endMs": 16320,
+  "timestampMs": 15850,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "but",
+  "startMs": 16320,
+  "endMs": 16450,
+  "timestampMs": 16320,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 16450,
+  "endMs": 16610,
+  "timestampMs": 16450,
+  "confidence": null
+ },
+ {
+  "text": " dive",
+  "startMs": 16610,
+  "endMs": 16840,
+  "timestampMs": 16610,
+  "confidence": null
+ },
+ {
+  "text": " still",
+  "startMs": 16840,
+  "endMs": 17130,
+  "timestampMs": 16840,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "has",
+  "startMs": 17130,
+  "endMs": 17300,
+  "timestampMs": 17130,
+  "confidence": null
+ },
+ {
+  "text": " to",
+  "startMs": 17300,
+  "endMs": 17400,
+  "timestampMs": 17300,
+  "confidence": null
+ },
+ {
+  "text": " reach",
+  "startMs": 17400,
+  "endMs": 17700,
+  "timestampMs": 17400,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 17700,
+  "endMs": 18080,
+  "timestampMs": 17700,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "kaido",
+  "startMs": 18080,
+  "endMs": 18410,
+  "timestampMs": 18080,
+  "confidence": null
+ },
+ {
+  "text": " launches",
+  "startMs": 18410,
+  "endMs": 18940,
+  "timestampMs": 18410,
+  "confidence": null
+ },
+ {
+  "text": " thunder",
+  "startMs": 18940,
+  "endMs": 19400,
+  "timestampMs": 18940,
+  "confidence": null
+ },
+ {
+  "text": " bagua",
+  "startMs": 19400,
+  "endMs": 20300,
+  "timestampMs": 19400,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "luffy",
+  "startMs": 20310,
+  "endMs": 20590,
+  "timestampMs": 20310,
+  "confidence": null
+ },
+ {
+  "text": " sees",
+  "startMs": 20590,
+  "endMs": 20930,
+  "timestampMs": 20590,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 20930,
+  "endMs": 21320,
+  "timestampMs": 20930,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 21320,
+  "endMs": 21380,
+  "timestampMs": 21320,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "still",
+  "startMs": 21380,
+  "endMs": 21640,
+  "timestampMs": 21380,
+  "confidence": null
+ },
+ {
+  "text": " can't",
+  "startMs": 21640,
+  "endMs": 21920,
+  "timestampMs": 21640,
+  "confidence": null
+ },
+ {
+  "text": " fully",
+  "startMs": 21920,
+  "endMs": 22240,
+  "timestampMs": 21920,
+  "confidence": null
+ },
+ {
+  "text": " dodge",
+  "startMs": 22240,
+  "endMs": 22560,
+  "timestampMs": 22240,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "the",
+  "startMs": 22560,
+  "endMs": 22630,
+  "timestampMs": 22560,
+  "confidence": null
+ },
+ {
+  "text": " speed",
+  "startMs": 22630,
+  "endMs": 23200,
+  "timestampMs": 22630,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "future",
+  "startMs": 23200,
+  "endMs": 23540,
+  "timestampMs": 23200,
+  "confidence": null
+ },
+ {
+  "text": " sight",
+  "startMs": 23540,
+  "endMs": 23820,
+  "timestampMs": 23540,
+  "confidence": null
+ },
+ {
+  "text": " reveals",
+  "startMs": 23820,
+  "endMs": 24210,
+  "timestampMs": 23820,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 24210,
+  "endMs": 24420,
+  "timestampMs": 24210,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "danger",
+  "startMs": 24420,
+  "endMs": 24890,
+  "timestampMs": 24420,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "luffy",
+  "startMs": 24890,
+  "endMs": 25170,
+  "timestampMs": 24890,
+  "confidence": null
+ },
+ {
+  "text": " still",
+  "startMs": 25170,
+  "endMs": 25450,
+  "timestampMs": 25170,
+  "confidence": null
+ },
+ {
+  "text": " needs",
+  "startMs": 25450,
+  "endMs": 25760,
+  "timestampMs": 25450,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 25760,
+  "endMs": 25940,
+  "timestampMs": 25760,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "reaction",
+  "startMs": 25940,
+  "endMs": 26770,
+  "timestampMs": 25940,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 26770,
+  "endMs": 26810,
+  "timestampMs": 26770,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 26810,
+  "endMs": 26960,
+  "timestampMs": 26810,
+  "confidence": null
+ },
+ {
+  "text": " position",
+  "startMs": 26960,
+  "endMs": 27520,
+  "timestampMs": 26960,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "to",
+  "startMs": 27520,
+  "endMs": 27680,
+  "timestampMs": 27520,
+  "confidence": null
+ },
+ {
+  "text": " escape",
+  "startMs": 27680,
+  "endMs": 28460,
+  "timestampMs": 27680,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "verdict",
+  "startMs": 28460,
+  "endMs": 29200,
+  "timestampMs": 28460,
+  "confidence": null
+ },
+ {
+  "text": " future",
+  "startMs": 29200,
+  "endMs": 29390,
+  "timestampMs": 29200,
+  "confidence": null
+ },
+ {
+  "text": " sight",
+  "startMs": 29390,
+  "endMs": 29720,
+  "timestampMs": 29390,
+  "confidence": null
+ },
+ {
+  "text": " makes",
+  "startMs": 29720,
+  "endMs": 30090,
+  "timestampMs": 29720,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "luffy",
+  "startMs": 30090,
+  "endMs": 30390,
+  "timestampMs": 30090,
+  "confidence": null
+ },
+ {
+  "text": " harder",
+  "startMs": 30390,
+  "endMs": 30780,
+  "timestampMs": 30390,
+  "confidence": null
+ },
+ {
+  "text": " to",
+  "startMs": 30780,
+  "endMs": 30910,
+  "timestampMs": 30780,
+  "confidence": null
+ },
+ {
+  "text": " surprise",
+  "startMs": 30910,
+  "endMs": 31710,
+  "timestampMs": 30910,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "not",
+  "startMs": 31710,
+  "endMs": 32060,
+  "timestampMs": 31710,
+  "confidence": null
+ },
+ {
+  "text": " impossible",
+  "startMs": 32060,
+  "endMs": 32920,
+  "timestampMs": 32060,
+  "confidence": null
+ },
+ {
+  "text": " to",
+  "startMs": 32920,
+  "endMs": 33150,
+  "timestampMs": 32920,
+  "confidence": null
+ },
+ {
+  "text": " hit",
+  "startMs": 33150,
+  "endMs": 33360,
+  "timestampMs": 33150,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "a",
+  "startMs": 33360,
+  "endMs": 33610,
+  "timestampMs": 33360,
+  "confidence": null
+ },
+ {
+  "text": " seeing",
+  "startMs": 33610,
+  "endMs": 34130,
+  "timestampMs": 33610,
+  "confidence": null
+ },
+ {
+  "text": " ahead",
+  "startMs": 34130,
+  "endMs": 34550,
+  "timestampMs": 34130,
+  "confidence": null
+ },
+ {
+  "text": " is",
+  "startMs": 34550,
+  "endMs": 34730,
+  "timestampMs": 34550,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "enough",
+  "startMs": 34730,
+  "endMs": 35490,
+  "timestampMs": 34730,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "b",
+  "startMs": 35490,
+  "endMs": 35830,
+  "timestampMs": 35490,
+  "confidence": null
+ },
+ {
+  "text": " speed",
+  "startMs": 35830,
+  "endMs": 36060,
+  "timestampMs": 35830,
+  "confidence": null
+ },
+ {
+  "text": " still",
+  "startMs": 36060,
+  "endMs": 36420,
+  "timestampMs": 36060,
+  "confidence": null
+ },
+ {
+  "text": " wins",
+  "startMs": 36420,
+  "endMs": 36800,
+  "timestampMs": 36420,
+  "confidence": null
+ }
+]
