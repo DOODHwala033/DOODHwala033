@@ -112,7 +112,8 @@ export const Sukuna: React.FC<{
   face?: FaceState;
   cloth?: [number, number];
   sash?: [number, number];
-}> = ({ pose, face, cloth = [0, 0], sash = [0, 0] }) => (
+  handFx?: React.ReactNode;
+}> = ({ pose, face, cloth = [0, 0], sash = [0, 0], handFx }) => (
   <BaseCharacter
     skin={SUKUNA_SKIN}
     pose={pose}
@@ -123,7 +124,12 @@ export const Sukuna: React.FC<{
       </group>
     }
     handLSlot={<WristInk />}
-    handRSlot={<WristInk />}
+    handRSlot={
+      <>
+        <WristInk />
+        {handFx}
+      </>
+    }
     backSlot={<Kimono cloth={cloth} sash={sash} />}
   />
 );

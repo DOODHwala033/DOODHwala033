@@ -53,3 +53,13 @@ Call `exchange()` for every trade of blows the storyboard scripts, and
 beam struggle). Keep the idle v4 amplitude as the floor for any character
 standing "idle" on screen — if a shot needs more stillness than that, say so
 explicitly in the pose rather than falling back to the old small numbers.
+
+## EP44: one continuous arena (`src/Ep44/fight.ts`)
+For a single locked stage, every beat is simulated in ONE arena driven by
+the global frame: an event list (swaps, walks, slashes, punches, blocks)
+built from the VO word hits, a `stateAt(f)` that replays it (so positions
+persist across beats), and per-joint springs integrated over a 60-frame
+sliding window (cheap, deterministic, settled). `simFrame(f)` remaps time
+for the verdict freeze and the loop ending (the last frames run back into
+frame 0's poses). SFX are exported from the same schedule
+(`out/ep44_events.json`), so every snap/slash/block sounds on its frame.

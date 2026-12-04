@@ -67,6 +67,8 @@ export type FaceState = {
   browW?: number;
   // freckles across the cheeks/nose (Denji)
   freckles?: boolean;
+  // vertical scar through the left brow/eye (Todo)
+  scarEye?: boolean;
 };
 
 export const NEUTRAL: FaceState = {
@@ -400,6 +402,24 @@ export const paintFace = (skin: string, face: FaceState) => {
           paintEye(g, s, skin, { ...f, lashes: false, lid: 0.3 }, 40, 0.62);
     }
     if (face.marks) paintMarks(g, !!face.fourEyes);
+    if (face.scarEye) {
+      g.strokeStyle = "#8E4A3E";
+      g.lineWidth = 6;
+      g.lineCap = "round";
+      const sx = CX + EYE_DX + 6;
+      g.beginPath();
+      g.moveTo(sx - 6, EYE_Y - 78);
+      g.lineTo(sx + 4, EYE_Y + 46);
+      g.stroke();
+      g.lineWidth = 3;
+      for (let i = 0; i < 4; i++) {
+        const y = EYE_Y - 60 + i * 30;
+        g.beginPath();
+        g.moveTo(sx - 12, y);
+        g.lineTo(sx + 10, y + 4);
+        g.stroke();
+      }
+    }
     if (face.freckles) {
       g.fillStyle = "rgba(150,80,50,0.75)";
       for (const s of [-1, 1])

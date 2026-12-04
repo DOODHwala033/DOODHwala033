@@ -1,5 +1,6 @@
 import { CombatLab, combatLabSchema } from "./InkMan/CombatLab";
 import { Ep43, EP43_DURATION, EP43_FPS, ep43Schema } from "./Ep43/Episode";
+import { Ep44, EP44_DURATION, EP44_FPS, ep44Schema } from "./Ep44/Episode";
 import { Ep42, EP42_DURATION, EP42_FPS, ep42Schema } from "./Ep42/Episode";
 import { Ep42Lab, ep42LabSchema } from "./Ep42/Lab";
 import {
@@ -256,6 +257,16 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
           schema={combatLabSchema}
           defaultProps={{}}
+        />
+        <Composition
+          id="Ep44TodoVsSukuna"
+          component={Ep44}
+          durationInFrames={EP44_DURATION}
+          fps={EP44_FPS}
+          width={1080}
+          height={1920}
+          schema={ep44Schema}
+          defaultProps={{ audioFile: "ep44/mix.mp3" }}
         />
         <Composition
           id="Ep43GojoSaveEveryone"

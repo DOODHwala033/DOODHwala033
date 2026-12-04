@@ -1,0 +1,17 @@
+{ex=0.55,cfg=0.5,pause=0.12} Fifty swaps a second.
+{ex=0.5,cfg=0.5,pause=0.3,say=Can Toe-doe actually break Soo-koo-nah's read — or just delay the end?} Can Todo actually break Sukuna's read — or just delay the end?
+{ex=0.4,cfg=0.4,pause=0.25,say=Knowing where Toe-doe goes...} Knowing where Todo goes...
+{ex=0.35,cfg=0.4,pause=0.3} isn't knowing where he'll be.
+{ex=0.45,cfg=0.5,pause=0.12} Boogie Woogie swaps anything carrying cursed energy.
+{ex=0.45,cfg=0.5,pause=0.3,say=With the vye-bruh-slap, Toe-doe peaks at roughly fifty swaps per second.} With the vibraslap, Todo peaks at roughly fifty swaps per second.
+{ex=0.5,cfg=0.5,pause=0.12} It's a shell game — cups switching places.
+{ex=0.5,cfg=0.5,pause=0.3} But here, the targets actually teleport.
+{ex=0.6,cfg=0.5,pause=0.1,say=Soo-koo-nah swings.} Sukuna swings.
+{ex=0.6,cfg=0.5,pause=0.3,say=Toe-doe swaps — turning every read into another setup.} Todo swaps — turning every read into another setup.
+{ex=0.4,cfg=0.4,pause=0.12} But swaps aren't damage.
+{ex=0.4,cfg=0.4,pause=0.12,say=Soo-koo-nah needs one clean hit between activations.} Sukuna needs one clean hit between activations.
+{ex=0.35,cfg=0.4,pause=0.35} Fifty is the peak — not a guaranteed rhythm.
+{ex=0.45,cfg=0.45,pause=0.15,say=Verdict: Toe-doe can scramble Soo-koo-nah's aim.} Verdict: Todo can scramble Sukuna's aim.
+{ex=0.4,cfg=0.4,pause=0.35} But can confusion count as a win?
+{ex=0.45,cfg=0.5,pause=0.15,say=A — Toe-doe creates the opening.} A — Todo creates the opening.
+{ex=0.45,cfg=0.5,pause=0.1,say=B — Soo-koo-nah catches the rhythm.} B — Sukuna catches the rhythm.

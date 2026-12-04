@@ -1,0 +1,782 @@
+[
+ {
+  "text": "fifty",
+  "startMs": 170,
+  "endMs": 370,
+  "timestampMs": 170,
+  "confidence": null
+ },
+ {
+  "text": " swaps",
+  "startMs": 370,
+  "endMs": 680,
+  "timestampMs": 370,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 680,
+  "endMs": 740,
+  "timestampMs": 680,
+  "confidence": null
+ },
+ {
+  "text": " second",
+  "startMs": 740,
+  "endMs": 1440,
+  "timestampMs": 740,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "can",
+  "startMs": 1440,
+  "endMs": 1680,
+  "timestampMs": 1440,
+  "confidence": null
+ },
+ {
+  "text": " todo",
+  "startMs": 1680,
+  "endMs": 1990,
+  "timestampMs": 1680,
+  "confidence": null
+ },
+ {
+  "text": " actually",
+  "startMs": 1990,
+  "endMs": 2620,
+  "timestampMs": 1990,
+  "confidence": null
+ },
+ {
+  "text": " break",
+  "startMs": 2620,
+  "endMs": 3030,
+  "timestampMs": 2620,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "sukuna's",
+  "startMs": 3030,
+  "endMs": 3640,
+  "timestampMs": 3030,
+  "confidence": null
+ },
+ {
+  "text": " read",
+  "startMs": 3640,
+  "endMs": 4220,
+  "timestampMs": 3640,
+  "confidence": null
+ },
+ {
+  "text": " or",
+  "startMs": 4220,
+  "endMs": 4260,
+  "timestampMs": 4220,
+  "confidence": null
+ },
+ {
+  "text": " just",
+  "startMs": 4260,
+  "endMs": 4610,
+  "timestampMs": 4260,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "delay",
+  "startMs": 4610,
+  "endMs": 4770,
+  "timestampMs": 4610,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 4770,
+  "endMs": 4960,
+  "timestampMs": 4770,
+  "confidence": null
+ },
+ {
+  "text": " end",
+  "startMs": 4960,
+  "endMs": 5510,
+  "timestampMs": 4960,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "knowing",
+  "startMs": 5510,
+  "endMs": 5760,
+  "timestampMs": 5510,
+  "confidence": null
+ },
+ {
+  "text": " where",
+  "startMs": 5760,
+  "endMs": 6100,
+  "timestampMs": 5760,
+  "confidence": null
+ },
+ {
+  "text": " todo",
+  "startMs": 6100,
+  "endMs": 6360,
+  "timestampMs": 6100,
+  "confidence": null
+ },
+ {
+  "text": " goes",
+  "startMs": 6360,
+  "endMs": 6630,
+  "timestampMs": 6360,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "isn't",
+  "startMs": 6630,
+  "endMs": 7180,
+  "timestampMs": 6630,
+  "confidence": null
+ },
+ {
+  "text": " knowing",
+  "startMs": 7180,
+  "endMs": 7440,
+  "timestampMs": 7180,
+  "confidence": null
+ },
+ {
+  "text": " where",
+  "startMs": 7440,
+  "endMs": 7780,
+  "timestampMs": 7440,
+  "confidence": null
+ },
+ {
+  "text": " he'll",
+  "startMs": 7780,
+  "endMs": 8110,
+  "timestampMs": 7780,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "be",
+  "startMs": 8110,
+  "endMs": 8520,
+  "timestampMs": 8110,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "boogie",
+  "startMs": 8520,
+  "endMs": 8850,
+  "timestampMs": 8520,
+  "confidence": null
+ },
+ {
+  "text": " woogie",
+  "startMs": 8850,
+  "endMs": 9180,
+  "timestampMs": 8850,
+  "confidence": null
+ },
+ {
+  "text": " swaps",
+  "startMs": 9180,
+  "endMs": 9470,
+  "timestampMs": 9180,
+  "confidence": null
+ },
+ {
+  "text": " anything",
+  "startMs": 9470,
+  "endMs": 9920,
+  "timestampMs": 9470,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "carrying",
+  "startMs": 9920,
+  "endMs": 10400,
+  "timestampMs": 9920,
+  "confidence": null
+ },
+ {
+  "text": " cursed",
+  "startMs": 10400,
+  "endMs": 10800,
+  "timestampMs": 10400,
+  "confidence": null
+ },
+ {
+  "text": " energy",
+  "startMs": 10800,
+  "endMs": 11420,
+  "timestampMs": 10800,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "with",
+  "startMs": 11420,
+  "endMs": 11690,
+  "timestampMs": 11420,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 11690,
+  "endMs": 11890,
+  "timestampMs": 11690,
+  "confidence": null
+ },
+ {
+  "text": " vibraslap",
+  "startMs": 11890,
+  "endMs": 12600,
+  "timestampMs": 11890,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "todo",
+  "startMs": 12600,
+  "endMs": 12870,
+  "timestampMs": 12600,
+  "confidence": null
+ },
+ {
+  "text": " peaks",
+  "startMs": 12870,
+  "endMs": 13190,
+  "timestampMs": 12870,
+  "confidence": null
+ },
+ {
+  "text": " at",
+  "startMs": 13190,
+  "endMs": 13330,
+  "timestampMs": 13190,
+  "confidence": null
+ },
+ {
+  "text": " roughly",
+  "startMs": 13330,
+  "endMs": 13920,
+  "timestampMs": 13330,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "fifty",
+  "startMs": 13920,
+  "endMs": 14250,
+  "timestampMs": 13920,
+  "confidence": null
+ },
+ {
+  "text": " swaps",
+  "startMs": 14250,
+  "endMs": 14520,
+  "timestampMs": 14250,
+  "confidence": null
+ },
+ {
+  "text": " per",
+  "startMs": 14520,
+  "endMs": 14730,
+  "timestampMs": 14520,
+  "confidence": null
+ },
+ {
+  "text": " second",
+  "startMs": 14730,
+  "endMs": 15320,
+  "timestampMs": 14730,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "it's",
+  "startMs": 15320,
+  "endMs": 15440,
+  "timestampMs": 15320,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 15440,
+  "endMs": 15600,
+  "timestampMs": 15440,
+  "confidence": null
+ },
+ {
+  "text": " shell",
+  "startMs": 15600,
+  "endMs": 15840,
+  "timestampMs": 15600,
+  "confidence": null
+ },
+ {
+  "text": " game",
+  "startMs": 15840,
+  "endMs": 16240,
+  "timestampMs": 15840,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "cups",
+  "startMs": 16240,
+  "endMs": 16450,
+  "timestampMs": 16240,
+  "confidence": null
+ },
+ {
+  "text": " switching",
+  "startMs": 16450,
+  "endMs": 16930,
+  "timestampMs": 16450,
+  "confidence": null
+ },
+ {
+  "text": " places",
+  "startMs": 16930,
+  "endMs": 17570,
+  "timestampMs": 16930,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "but",
+  "startMs": 17570,
+  "endMs": 17610,
+  "timestampMs": 17570,
+  "confidence": null
+ },
+ {
+  "text": " here",
+  "startMs": 17610,
+  "endMs": 17890,
+  "timestampMs": 17610,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "the",
+  "startMs": 17890,
+  "endMs": 18050,
+  "timestampMs": 17890,
+  "confidence": null
+ },
+ {
+  "text": " targets",
+  "startMs": 18050,
+  "endMs": 18430,
+  "timestampMs": 18050,
+  "confidence": null
+ },
+ {
+  "text": " actually",
+  "startMs": 18430,
+  "endMs": 18860,
+  "timestampMs": 18430,
+  "confidence": null
+ },
+ {
+  "text": " teleport",
+  "startMs": 18860,
+  "endMs": 19620,
+  "timestampMs": 18860,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "sukuna",
+  "startMs": 19620,
+  "endMs": 20150,
+  "timestampMs": 19620,
+  "confidence": null
+ },
+ {
+  "text": " swings",
+  "startMs": 20150,
+  "endMs": 21050,
+  "timestampMs": 20150,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "todo",
+  "startMs": 21110,
+  "endMs": 21520,
+  "timestampMs": 21110,
+  "confidence": null
+ },
+ {
+  "text": " swaps",
+  "startMs": 21520,
+  "endMs": 22160,
+  "timestampMs": 21520,
+  "confidence": null
+ },
+ {
+  "text": " turning",
+  "startMs": 22160,
+  "endMs": 22600,
+  "timestampMs": 22160,
+  "confidence": null
+ },
+ {
+  "text": " every",
+  "startMs": 22600,
+  "endMs": 22810,
+  "timestampMs": 22600,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "read",
+  "startMs": 22810,
+  "endMs": 23030,
+  "timestampMs": 22810,
+  "confidence": null
+ },
+ {
+  "text": " into",
+  "startMs": 23030,
+  "endMs": 23250,
+  "timestampMs": 23030,
+  "confidence": null
+ },
+ {
+  "text": " another",
+  "startMs": 23250,
+  "endMs": 23630,
+  "timestampMs": 23250,
+  "confidence": null
+ },
+ {
+  "text": " setup",
+  "startMs": 23630,
+  "endMs": 24220,
+  "timestampMs": 23630,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "but",
+  "startMs": 24220,
+  "endMs": 24260,
+  "timestampMs": 24220,
+  "confidence": null
+ },
+ {
+  "text": " swaps",
+  "startMs": 24260,
+  "endMs": 24490,
+  "timestampMs": 24260,
+  "confidence": null
+ },
+ {
+  "text": " aren't",
+  "startMs": 24490,
+  "endMs": 24820,
+  "timestampMs": 24490,
+  "confidence": null
+ },
+ {
+  "text": " damage",
+  "startMs": 24820,
+  "endMs": 25470,
+  "timestampMs": 24820,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "sukuna",
+  "startMs": 25470,
+  "endMs": 25830,
+  "timestampMs": 25470,
+  "confidence": null
+ },
+ {
+  "text": " needs",
+  "startMs": 25830,
+  "endMs": 26260,
+  "timestampMs": 25830,
+  "confidence": null
+ },
+ {
+  "text": " one",
+  "startMs": 26260,
+  "endMs": 26480,
+  "timestampMs": 26260,
+  "confidence": null
+ },
+ {
+  "text": " clean",
+  "startMs": 26480,
+  "endMs": 26800,
+  "timestampMs": 26480,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "hit",
+  "startMs": 26800,
+  "endMs": 26960,
+  "timestampMs": 26800,
+  "confidence": null
+ },
+ {
+  "text": " between",
+  "startMs": 26960,
+  "endMs": 27360,
+  "timestampMs": 26960,
+  "confidence": null
+ },
+ {
+  "text": " activations",
+  "startMs": 27360,
+  "endMs": 28260,
+  "timestampMs": 27360,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "fifty",
+  "startMs": 28280,
+  "endMs": 28780,
+  "timestampMs": 28280,
+  "confidence": null
+ },
+ {
+  "text": " is",
+  "startMs": 28780,
+  "endMs": 28820,
+  "timestampMs": 28780,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 28820,
+  "endMs": 28970,
+  "timestampMs": 28820,
+  "confidence": null
+ },
+ {
+  "text": " peak",
+  "startMs": 28970,
+  "endMs": 29530,
+  "timestampMs": 28970,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "not",
+  "startMs": 29530,
+  "endMs": 29670,
+  "timestampMs": 29530,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 29670,
+  "endMs": 29720,
+  "timestampMs": 29670,
+  "confidence": null
+ },
+ {
+  "text": " guaranteed",
+  "startMs": 29720,
+  "endMs": 30320,
+  "timestampMs": 29720,
+  "confidence": null
+ },
+ {
+  "text": " rhythm",
+  "startMs": 30320,
+  "endMs": 31160,
+  "timestampMs": 30320,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "verdict",
+  "startMs": 31160,
+  "endMs": 31740,
+  "timestampMs": 31160,
+  "confidence": null
+ },
+ {
+  "text": " todo",
+  "startMs": 31740,
+  "endMs": 31950,
+  "timestampMs": 31740,
+  "confidence": null
+ },
+ {
+  "text": " can",
+  "startMs": 31950,
+  "endMs": 32250,
+  "timestampMs": 31950,
+  "confidence": null
+ },
+ {
+  "text": " scramble",
+  "startMs": 32250,
+  "endMs": 32740,
+  "timestampMs": 32250,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "sukuna's",
+  "startMs": 32740,
+  "endMs": 33350,
+  "timestampMs": 32740,
+  "confidence": null
+ },
+ {
+  "text": " aim",
+  "startMs": 33350,
+  "endMs": 33760,
+  "timestampMs": 33350,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "but",
+  "startMs": 33760,
+  "endMs": 33950,
+  "timestampMs": 33760,
+  "confidence": null
+ },
+ {
+  "text": " can",
+  "startMs": 33950,
+  "endMs": 34140,
+  "timestampMs": 33950,
+  "confidence": null
+ },
+ {
+  "text": " confusion",
+  "startMs": 34140,
+  "endMs": 34710,
+  "timestampMs": 34140,
+  "confidence": null
+ },
+ {
+  "text": " count",
+  "startMs": 34710,
+  "endMs": 35060,
+  "timestampMs": 34710,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "as",
+  "startMs": 35060,
+  "endMs": 35140,
+  "timestampMs": 35060,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 35140,
+  "endMs": 35200,
+  "timestampMs": 35140,
+  "confidence": null
+ },
+ {
+  "text": " win",
+  "startMs": 35200,
+  "endMs": 35670,
+  "timestampMs": 35200,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "a",
+  "startMs": 35670,
+  "endMs": 35880,
+  "timestampMs": 35670,
+  "confidence": null
+ },
+ {
+  "text": " todo",
+  "startMs": 35880,
+  "endMs": 36210,
+  "timestampMs": 35880,
+  "confidence": null
+ },
+ {
+  "text": " creates",
+  "startMs": 36210,
+  "endMs": 36650,
+  "timestampMs": 36210,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 36650,
+  "endMs": 36860,
+  "timestampMs": 36650,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "opening",
+  "startMs": 36860,
+  "endMs": 37660,
+  "timestampMs": 36860,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "b",
+  "startMs": 37660,
+  "endMs": 37850,
+  "timestampMs": 37660,
+  "confidence": null
+ },
+ {
+  "text": " sukuna",
+  "startMs": 37850,
+  "endMs": 38230,
+  "timestampMs": 37850,
+  "confidence": null
+ },
+ {
+  "text": " catches",
+  "startMs": 38230,
+  "endMs": 38690,
+  "timestampMs": 38230,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 38690,
+  "endMs": 38910,
+  "timestampMs": 38690,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "rhythm",
+  "startMs": 38910,
+  "endMs": 39520,
+  "timestampMs": 38910,
+  "confidence": null
+ }
+]
