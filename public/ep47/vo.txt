@@ -1,0 +1,20 @@
+{ex=0.35,cfg=0.45,pause=0.3,say=What if you woke up with Zen-it-soo's hearing?} What if you woke up with Zenitsu's hearing?
+{ex=0.3,cfg=0.4,pause=0.45} Congratulations. Silence is dead.
+{ex=0.4,cfg=0.45,pause=0.2} You hear heartbeats across a room, tiny shifts in breathing, whispers buried under conversations.
+{ex=0.4,cfg=0.45,pause=0.2} Your brain used to delete those sounds. Now they never stop.
+{ex=0.5,cfg=0.4,pause=0.4} Sleep, crowds, and traffic become noise you can't switch off.
+{ex=0.4,cfg=0.45,pause=0.15} Someone attacks.
+{ex=0.4,cfg=0.5,pause=0.25} You hear their sharp inhale, fabric tightening across their shoulder, and the heel pivot before the punch even leaves their hip.
+{ex=0.3,cfg=0.45,pause=0.25} A simple human reaction takes about two hundred milliseconds — one-fifth of a second.
+{ex=0.25,cfg=0.4,pause=0.45} Your clock isn't faster. Your starting gun fires earlier.
+{ex=0.3,cfg=0.4,pause=0.2} Poker table. Your opponent says, "I'm all in."
+{ex=0.3,cfg=0.4,pause=0.2} You catch a micro-tremor in their throat.
+{ex=0.3,cfg=0.4,pause=0.4} Not proof they're lying — just leverage. Nobody bluffs you the same way again.
+{ex=0.3,cfg=0.45,pause=0.2} An echo returns in fifty-eight milliseconds.
+{ex=0.3,cfg=0.45,pause=0.4} At three hundred forty-three metres per second, halved for the round trip, that wall is nine point nine five metres away.
+{ex=0.35,cfg=0.45,pause=0.2} You can train this.
+{ex=0.35,cfg=0.45,pause=0.45} Musicians regularly learn to detect pitch differences under five cents — one-twentieth of a semitone — just by drilling interval comparisons.
+{ex=0.3,cfg=0.4,pause=0.4,say=Zen-it-soo's real edge isn't hearing everything.} Zenitsu's real edge isn't hearing everything.
+{ex=0.3,cfg=0.4,pause=0.4} It's filtering what matters.
+{ex=0.3,cfg=0.4,pause=0.5} More signal doesn't mean more truth.
+{ex=0.35,cfg=0.45,pause=0.2} Would you take the hearing — if you could never turn it off?
