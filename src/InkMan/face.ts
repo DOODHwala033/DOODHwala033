@@ -71,6 +71,8 @@ export type FaceState = {
   scarEye?: boolean;
   // short stitched scar under the left eye (Luffy)
   underScar?: boolean;
+  // calm closed eyes: soft downward arcs with a few lashes (Zenitsu listening)
+  closed?: boolean;
 };
 
 export const NEUTRAL: FaceState = {
@@ -124,6 +126,24 @@ const paintEye = (
     g.beginPath();
     g.ellipse(ex, ey + 10 * k, 19 * KX * k, 16 * k, 0, Math.PI * 1.08, Math.PI * 1.92);
     g.stroke();
+    return;
+  }
+  if (f.closed) {
+    g.strokeStyle = INK;
+    g.lineWidth = 7;
+    g.lineCap = "round";
+    g.beginPath();
+    g.ellipse(ex, ey - 6 * k, 19 * KX * k, 13 * k, 0, Math.PI * 0.1, Math.PI * 0.9);
+    g.stroke();
+    g.lineWidth = 4;
+    for (const a of [0.78, 0.9]) {
+      const px = ex + Math.cos(Math.PI * a) * 19 * KX * k * (s === 1 ? -1 : 1) * -1;
+      const py = ey - 6 * k + Math.sin(Math.PI * a) * 13 * k;
+      g.beginPath();
+      g.moveTo(px, py);
+      g.lineTo(px + s * 7 * k, py + 6 * k);
+      g.stroke();
+    }
     return;
   }
   if (f.spiral) {

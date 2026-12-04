@@ -1,0 +1,18 @@
+{ex=0.4,cfg=0.5,pause=0.15} Point at the ear that catches the snap.
+{ex=0.45,cfg=0.5,pause=0.1} Zero hesitation. NOW.
+{ex=0.3,cfg=0.4,pause=0.35} You just calculated a vector in space without lifting a single muscle.
+{ex=0.35,cfg=0.45,pause=0.1,say=Zen-it-soo hears what your brain automatically throws away:} Zenitsu hears what your brain automatically throws away:
+{ex=0.4,cfg=0.45,pause=0.2} racing pulses, internal body rhythms, and the exact pitch of a lie.
+{ex=0.55,cfg=0.45,pause=0.4} And you call that hearing?
+{ex=0.3,cfg=0.45,pause=0.2} Yet the hardware is identical.
+{ex=0.3,cfg=0.45,pause=0.2} Two ears receive one wave at slight micro-delays.
+{ex=0.3,cfg=0.45,pause=0.4} Your brain compares them instantly — a biological direction-finder that never shuts off.
+{ex=0.3,cfg=0.3,pause=0.35,say=The maximum gap? Roughly eight hundred microseconds.} The maximum gap? Roughly 800 microseconds.
+{ex=0.3,cfg=0.3,pause=0.3} That is less than one-thousandth of a second.
+{ex=0.3,cfg=0.3,pause=0.3} Your nervous system maps the threat before you consciously register the noise.
+{ex=0.3,cfg=0.3,pause=0.45} Eight hundred microseconds to decide where danger lives.
+{ex=0.35,cfg=0.45,pause=0.2,say=Zen-it-soo didn't evolve a different set of ears.} Zenitsu didn't evolve a different set of ears.
+{ex=0.4,cfg=0.45,pause=0.3} He got a brain that refuses to ignore what yours discards.
+{ex=0.35,cfg=0.4,pause=0.3} Same hardware. Different filter.
+{ex=0.25,cfg=0.35,pause=0.45} You're not deaf — you're just lazy.
+{ex=0.4,cfg=0.45,pause=0.2,say=So who's actually hearing more — Zen-it-soo, or you pretending you can't?} So who's actually hearing more — Zenitsu, or you pretending you can't?
