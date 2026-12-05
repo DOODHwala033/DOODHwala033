@@ -162,3 +162,77 @@ export const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.06 }) => {
     </AbsoluteFill>
   );
 };
+
+// Big soft light source glow (sun top-right in day shots, lamp at night).
+// The reference adds this on top of everything, which washes the area near
+// the light toward white: that "bloom" is a large part of its soft look.
+export const Bloom: React.FC<{ x: number; y: number; radius?: number; color?: string; strength?: number }> = ({
+  x,
+  y,
+  radius = 700,
+  color = "#fffbe8",
+  strength = 0.75,
+}) => (
+  <AbsoluteFill
+    style={{
+      pointerEvents: "none",
+      mixBlendMode: "screen",
+      opacity: strength,
+      background: `radial-gradient(circle at ${x}px ${y}px, ${color} 0%, ${color}88 ${radius * 0.12}px, transparent ${radius}px)`,
+    }}
+  />
+);
+
+// Diagonal beams from a window (Kratos baby room, prison cells, churches)
+export const LightShafts: React.FC<{
+  x: number; // top-left of the window opening
+  y: number;
+  width: number;
+  angle?: number; // degrees, direction the light travels
+  length?: number;
+  color?: string;
+  strength?: number;
+  beams?: number;
+}> = ({ x, y, width, angle = 35, length = 1500, color = "#fff1c9", strength = 0.22, beams = 4 }) => {
+  const frame = useCurrentFrame();
+  return (
+    <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, pointerEvents: "none", mixBlendMode: "screen" }}>
+      <defs>
+        <linearGradient id="shaftFade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={color} stopOpacity="1" />
+          <stop offset="1" stopColor={color} stopOpacity="0" />
+        </linearGradient>
+        <filter id="shaftBlur">
+          <feGaussianBlur stdDeviation="18" />
+        </filter>
+      </defs>
+      <g transform={`translate(${x} ${y}) rotate(${angle - 45})`} filter="url(#shaftBlur)">
+        {new Array(beams).fill(0).map((_, i) => {
+          const bx = (i / beams) * width;
+          const bw = (width / beams) * (0.5 + 0.3 * Math.sin(i * 2.1));
+          const flick = strength * (0.75 + 0.25 * Math.sin(frame / 25 + i));
+          return (
+            <polygon
+              key={i}
+              points={`${bx},0 ${bx + bw},0 ${bx + bw + length * 0.7},${length * 0.7} ${bx + length * 0.7},${length * 0.7}`}
+              fill="url(#shaftFade)"
+              opacity={flick}
+            />
+          );
+        })}
+      </g>
+    </svg>
+  );
+};
+
+// Out-of-focus prop in front of the camera (the clay pot bottom-right in the
+// Kratos nursery). Cheap depth cue: dark, heavily blurred, partly off-frame.
+export const ForegroundBlur: React.FC<{
+  children: React.ReactNode;
+  blur?: number;
+  style?: React.CSSProperties;
+}> = ({ children, blur = 10, style }) => (
+  <div style={{ position: "absolute", filter: `blur(${blur}px) brightness(0.8)`, pointerEvents: "none", ...style }}>
+    {children}
+  </div>
+);

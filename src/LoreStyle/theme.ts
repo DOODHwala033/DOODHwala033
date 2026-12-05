@@ -7,6 +7,7 @@ import "@fontsource/alegreya/700.css";
 import "@fontsource/alegreya/800.css";
 import "@fontsource/alegreya/700-italic.css";
 import "@fontsource/permanent-marker/400.css";
+import "@fontsource/grenze-gotisch/700.css";
 
 export const FONTS = {
   // Labels, age tags, thumbnail words: heavy rounded sans
@@ -15,6 +16,8 @@ export const FONTS = {
   serif: "Alegreya, Georgia, serif",
   // Polaroid captions, red-marker circles and notes
   marker: "'Permanent Marker', cursive",
+  // Chapter titles use an ornate, slightly gothic display serif
+  chapter: "'Grenze Gotisch', Alegreya, serif",
 };
 
 // Outlines: never pure black. Warm near-black, slightly tinted by the scene.
@@ -22,8 +25,10 @@ export const INK = "#1f1612";
 
 // Measured run widths: 3-4 px at 720p on characters, 1-2 px on background
 // props. Converted to 1080p:
+// v2: chibis measured separately: 4.5 px @720p (thicker than adults).
 export const LINE = {
-  character: 5.5, // main character silhouette
+  chibi: 7, // chibi silhouette (babies, kids)
+  character: 5, // adult silhouette
   inner: 3, // inner details: folds, eyebrows, pockets
   prop: 3.5, // props held / foreground objects
   background: 2, // background buildings (also blurred)
@@ -134,6 +139,12 @@ export const UI = {
 // Pacing measured from the five videos
 export const PACING = {
   wordsPerMinute: 154, // 149-160 across all five
-  avgShotSeconds: 3.5, // >87% of frames 5 s apart are a different shot
+  // v2 measurement (ORB feature matching between storyboard frames 4.95 s
+  // apart): only 3-6 % of pairs are the same shot -> average shot ≈ 2-3 s.
+  avgShotSeconds: 2.6,
+  // Camera: ~30-60 % of shots are locked off; moving shots push in about
+  // 2.3-3.2 % per 5 s (≈0.5-0.65 %/s) or pan ≈ 30 px/s at 1080p.
+  pushInPerSecond: 0.006,
+  panPxPerSecond: 30,
   chapterCount: 10, // prologue + I..IX, every video
 };

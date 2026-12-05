@@ -56,6 +56,7 @@ Every video is the *same machine* with a different character plugged in:
    heavier tone once the character is an adult.
 
 Fill-in script template: [`script-template.md`](script-template.md).
+Side-by-side review of the kit against the reference, with problems and fixes: [`review.md`](review.md).
 
 ---
 
@@ -66,7 +67,7 @@ Fill-in script template: [`script-template.md`](script-template.md).
 | Stage | Design | Proportions (measured) | Where |
 |------|--------|------------------------|-------|
 | Baby | Chibi: round head, dot eyes with 2 highlights, pink blush, cowlick | Head ≈ **50 %** of height (2 heads tall) | Prologue opening, thumbnails |
-| Kid | Same chibi, taller body, short legs | Head ≈ **33–38 %** (≈2.8–3 heads) | Rest of prologue |
+| Kid | Same chibi, slightly taller body, very short legs, big white oval shoes; hair is a separate outlined shape outside the skull | Head ≈ **45 %**, torso ≈30 %, legs ≈12 % | Rest of prologue |
 | Adult | Semi-realistic flat vector, angular jaw, small almond eyes, heavy brows | ≈ **7 heads** full body (Arthur: crown 55 px → feet 700 px, head ≈ 93 px at 720p) | Chapters I–IX |
 | Thumbnail | Chibi baby on the left, adult (bigger, rim-lit) on the right, split by a slanted white line | — | Every thumbnail |
 
@@ -80,7 +81,8 @@ Kratos on the throne).
 - Outline colour is **never pure black**: warm near-black, measured mean RGB ≈ (15–50,
   10–25, 7–30), e.g. `#1f1612`. Night scenes lean blue (`#0f0d18`), fire scenes lean brown.
 - Width (dark-pixel run lengths at 720p, ×1.5 for 1080p):
-  - character silhouette: **3–4 px @720p → 5–6 px @1080p**
+  - chibi silhouette: **4.5 px @720p → 7 px @1080p** (chibis are drawn thicker)
+  - adult silhouette: **3–4 px @720p → 5 px @1080p**
   - inner details (folds, pockets, eyebrows): **2 px → 3 px**
   - background buildings/props: **1–2 px → 2–3 px**, and usually blurred
   - sky, far mountains, skyline: **no outline at all**
@@ -149,8 +151,10 @@ The style is **puppet/cut-out animation**, not frame-by-frame drawing:
   routes **draw on** over 10–15 frames.
 - Big actions are often **implied**: cut to the result, a silhouette, a flash, a sound effect, or a
   newspaper, rather than animating a full fight. That keeps production cost low.
-- **Shot length**: 87–98 % of frames sampled 5 s apart belong to a different shot, so the average
-  shot is **≈3–4 s** (one sentence of narration per shot). Cuts land on sentence boundaries.
+- **Shot length**: feature matching shows only 3–6 % of frames are still the same shot 5 s later,
+  so the average shot is **≈2–3 s** (≈20–30 cuts/min, about one shot per sentence). Each scene
+  is 2–4 shots (wide → medium → close/insert). Camera: slow push-in ≈0.5–0.65 %/s, 30–60 % of
+  shots locked off. Full data in [`review.md`](review.md) and [`camera_cuts.json`](camera_cuts.json).
 - Transitions: mostly hard cuts; fades to black into chapter cards; occasional whip/slide.
 
 ### 2.7 Sound
@@ -255,7 +259,8 @@ pip install yt-dlp opencv-python numpy pillow scenedetect faster-whisper
 | `characters/Chibi.tsx` | Baby/kid puppet: expressions, blink, breathe, wave, cel-shade crescent, rim light |
 | `characters/AdultBust.tsx` | Adult bust puppet: cel-shade plane, rim light, stubble/beard, beret, blink, talking jaw |
 | `scenes/Sets.tsx` | Layered sets: `NightBedroom` + `CribFront`, `DayHill`, `DuskDesert` |
-| `LoreStyleDemo.tsx` | 21 s sampler: chapter card → baby → kid → adult → map → corkboard |
+| `kit/Physics.tsx` | Spring follow-through, overlap, squash and stretch, ballistic tumbles, motion lines, idle loop |
+| `LoreStyleDemo.tsx` | 25 s sampler, 9 shots at the measured cutting rhythm: chapter card → baby (wide, close) → kids (wide, action) → adult (medium, close) → map → evidence board |
 
 Run `npm run dev` and open **LoreStyleDemo**, or render:
 
@@ -273,7 +278,7 @@ versions and add a similar disclaimer.
 
 1. Write the script from the template (≈1,500 words = 10 min at 154 wpm).
 2. Record the voiceover, then run Whisper to get word timestamps.
-3. Split it into shots: one sentence ≈ one shot ≈ 3–4 s → ~170 shots for 10 min.
+3. Split it into shots: one sentence ≈ one shot ≈ 2–3 s → ~230 shots for 10 min.
 4. Build a small set library per episode (6–10 sets) and 2–3 character designs (chibi, adult,
    plus 3–5 side characters). Reuse sets with different camera moves and overlays.
 5. In Remotion, one `<Sequence>` per shot: set + characters + 1 overlay + atmosphere.
