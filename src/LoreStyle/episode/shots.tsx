@@ -581,7 +581,7 @@ export const renderShot = (shot: Shot, ctx: ShotCtx): Rendered => {
       const pos = shot.pos ?? "center";
       const X = framing === "close" ? { left: 820, center: 960, right: 1100 }[pos] : { left: 700, center: 960, right: 1220 }[pos];
       const officeWide = framing === "wide" && shot.set === "office";
-      const F = framing === "close" ? { y: 820, s: 2.0 } : framing === "medium" ? { y: 440, s: 1.15 } : officeWide ? { y: 470, s: 0.75 } : { y: 570, s: 0.8 };
+      const F = framing === "close" ? { y: 820, s: 2.0 } : framing === "medium" ? { y: 490, s: 1.15 } : officeWide ? { y: 470, s: 0.75 } : { y: 570, s: 0.8 };
       const setup = adultSet(shot.set, framing, X, shot.spill);
       const c = cam(setup.preset);
       const a = adultSpec(ctx, shot.who);
@@ -626,7 +626,8 @@ export const renderShot = (shot: Shot, ctx: ShotCtx): Rendered => {
             <Vignette strength={setup.vignette} />
           </>
         ),
-        subject: { x: X, y: F.y - 170 * F.s },
+        // labels aim at the side of the head that faces the open frame, not the nose
+        subject: { x: X + (X > 960 ? -1 : 1) * 105 * F.s, y: F.y - 200 * F.s },
       };
     }
 
