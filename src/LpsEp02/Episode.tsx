@@ -171,10 +171,16 @@ const CHUNKS: Chunk[] = (() => {
   return out;
 })();
 const Caption: React.FC<{ f: number; h: number }> = ({ f, h }) => {
-  const c = CHUNKS.find((x) => f >= x.from && f < x.to);
-  if (!c) return null;
+  const ci = CHUNKS.findIndex((x) => f >= x.from && f < x.to);
+  if (ci < 0) return null;
   const t = f / FPS;
-  const shown = c.words.filter((w) => w.s <= t + 0.02);
+  let c = CHUNKS[ci];
+  let shown = c.words.filter((w) => w.s <= t + 0.02);
+  // no blank frame between chunks: hold the previous chunk until the next word lands
+  if (!shown.length && ci > 0) {
+    c = CHUNKS[ci - 1];
+    shown = c.words;
+  }
   if (!shown.length) return null;
   const pop = Math.min(1, (f - Math.round(shown[shown.length - 1].s * FPS) + 1) / 4);
   return (
