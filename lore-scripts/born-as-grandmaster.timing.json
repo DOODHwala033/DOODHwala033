@@ -1,0 +1,509 @@
+{
+ "total": 172.04,
+ "shots": [
+  {
+   "i": 1,
+   "line": "If you were born as a chess grandmaster,",
+   "start": 0.0,
+   "seconds": 3.27,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "adult hero shot, stage, lowAngle"
+  },
+  {
+   "i": 2,
+   "line": "you'd beat a champion at the age of twelve.",
+   "start": 3.27,
+   "seconds": 3.66,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  },
+  {
+   "i": 3,
+   "line": "Then play forty boards at once, blindfolded.",
+   "start": 6.93,
+   "seconds": 2.88,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "stage wide, rows of boards, audience"
+  },
+  {
+   "i": 4,
+   "line": "Then lose everything in a single move, on live TV.",
+   "start": 9.81,
+   "seconds": 4.05,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "screen glitch, flash"
+  },
+  {
+   "i": 5,
+   "line": "And the one who beats you?",
+   "start": 13.86,
+   "seconds": 2.49,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  },
+  {
+   "i": 6,
+   "line": "You taught them how to play.",
+   "start": 16.35,
+   "seconds": 2.49,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "title card"
+  },
+  {
+   "i": 7,
+   "line": "But right now, you're a baby.",
+   "start": 21.04,
+   "seconds": 2.49,
+   "chapter": "Prologue · The Kid in the Park",
+   "chapter_seconds": 2.2,
+   "note": null
+  },
+  {
+   "i": 8,
+   "line": "No board, no clock, not even a single tooth.",
+   "start": 23.53,
+   "seconds": 3.66,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "baby close, AGE 0, anger mark"
+  },
+  {
+   "i": 9,
+   "line": "Your grandpa Ozan plays chess in the park every morning.",
+   "start": 27.19,
+   "seconds": 4.05,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "kids wide on the hill, label OZAN / your grandpa"
+  },
+  {
+   "i": 10,
+   "line": "He has one black knight with a chipped ear.",
+   "start": 31.24,
+   "seconds": 3.66,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  },
+  {
+   "i": 11,
+   "line": "Remember that. Your best friend is Nell.",
+   "start": 34.9,
+   "seconds": 2.88,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "insert, bubble \"Remember that.\""
+  },
+  {
+   "i": 12,
+   "line": "She lives next door and never sits still.",
+   "start": 37.78,
+   "seconds": 3.27,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "label NELL / your best friend"
+  },
+  {
+   "i": 13,
+   "line": "At age six, you beat Grandpa for the first time.",
+   "start": 41.05,
+   "seconds": 4.05,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "AGE 6, impact star"
+  },
+  {
+   "i": 14,
+   "line": "He pretends to be angry.",
+   "start": 45.1,
+   "seconds": 2.1,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  },
+  {
+   "i": 15,
+   "line": "He is not angry.",
+   "start": 47.2,
+   "seconds": 1.71,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "locked camera, deadpan"
+  },
+  {
+   "i": 16,
+   "line": "Then a stranger in a grey coat watches you play.",
+   "start": 48.91,
+   "seconds": 4.05,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "dusk, bust, label"
+  },
+  {
+   "i": 17,
+   "line": "\"This kid,\" she says, \"needs a real teacher.\"",
+   "start": 52.96,
+   "seconds": 3.27,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "bubble"
+  },
+  {
+   "i": 18,
+   "line": "Not this year, kid.",
+   "start": 56.23,
+   "seconds": 1.71,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  },
+  {
+   "i": 19,
+   "line": "Your mom says homework first.",
+   "start": 57.94,
+   "seconds": 2.1,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "anger mark, comedy beat"
+  },
+  {
+   "i": 20,
+   "line": "Years pass, and the kid with the chipped knight?",
+   "start": 62.24,
+   "seconds": 3.66,
+   "chapter": "Chapter I · The Academy",
+   "chapter_seconds": 2.2,
+   "note": null
+  },
+  {
+   "i": 21,
+   "line": "Gone.",
+   "start": 65.9,
+   "seconds": 1.2,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "age skip, music swell, AGE 17"
+  },
+  {
+   "i": 22,
+   "line": "Now you live at a chess academy in the city.",
+   "start": 67.1,
+   "seconds": 4.05,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "city craneDown, location stamp"
+  },
+  {
+   "i": 23,
+   "line": "You study openings until the sun comes up.",
+   "start": 71.15,
+   "seconds": 3.27,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "office night, screen spill"
+  },
+  {
+   "i": 24,
+   "line": "Your coach is Mira Volk,",
+   "start": 74.42,
+   "seconds": 2.1,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "label MIRA VOLK / your coach"
+  },
+  {
+   "i": 25,
+   "line": "the woman in the grey coat.",
+   "start": 76.52,
+   "seconds": 2.49,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  },
+  {
+   "i": 26,
+   "line": "She never smiles. Not once.",
+   "start": 79.01,
+   "seconds": 2.1,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "close, locked"
+  },
+  {
+   "i": 27,
+   "line": "In one year, you climb from rank nine hundred...",
+   "start": 81.11,
+   "seconds": 3.66,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "bigNumber 900, scifi"
+  },
+  {
+   "i": 28,
+   "line": "To rank forty.",
+   "start": 84.77,
+   "seconds": 1.32,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "bigNumber 40, pushFast"
+  },
+  {
+   "i": 29,
+   "line": "And every Sunday, you teach the little kids for free.",
+   "start": 86.09,
+   "seconds": 4.05,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "interior, warm"
+  },
+  {
+   "i": 30,
+   "line": "One of them is quiet.",
+   "start": 90.14,
+   "seconds": 2.1,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  },
+  {
+   "i": 31,
+   "line": "Her name is Juno.",
+   "start": 92.24,
+   "seconds": 1.71,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "label JUNO / your student"
+  },
+  {
+   "i": 32,
+   "line": "She asks a lot of questions.",
+   "start": 93.95,
+   "seconds": 2.49,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  },
+  {
+   "i": 33,
+   "line": "Hold that thought.",
+   "start": 96.44,
+   "seconds": 1.32,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  },
+  {
+   "i": 34,
+   "line": "At twenty-two, you sit across from the world champion.",
+   "start": 99.96,
+   "seconds": 3.66,
+   "chapter": "Chapter II · The Title",
+   "chapter_seconds": 2.2,
+   "note": "stage wide, iris"
+  },
+  {
+   "i": 35,
+   "line": "Six hours. Sixty moves. Nobody breathes.",
+   "start": 103.62,
+   "seconds": 2.49,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "handheld, audience"
+  },
+  {
+   "i": 36,
+   "line": "And then he tips his king over.",
+   "start": 106.11,
+   "seconds": 2.88,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "flash, impact"
+  },
+  {
+   "i": 37,
+   "line": "The hall stands up. Grandmaster.",
+   "start": 108.99,
+   "seconds": 2.1,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "audience, clap"
+  },
+  {
+   "i": 38,
+   "line": "Your phone does not stop buzzing for a week.",
+   "start": 111.09,
+   "seconds": 3.66,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "phone, notifications"
+  },
+  {
+   "i": 39,
+   "line": "Grandpa sends one message.",
+   "start": 114.75,
+   "seconds": 1.71,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  },
+  {
+   "i": 40,
+   "line": "Just a photo of the board in the park.",
+   "start": 116.46,
+   "seconds": 3.66,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "desk, photo, push into memory"
+  },
+  {
+   "i": 41,
+   "line": "Five years later, you defend your title on live TV.",
+   "start": 122.32,
+   "seconds": 4.05,
+   "chapter": "Chapter III · The Blunder",
+   "chapter_seconds": 2.2,
+   "note": "stage, LED wall"
+  },
+  {
+   "i": 42,
+   "line": "Your opponent is twenty, calm, and very, very fast.",
+   "start": 126.37,
+   "seconds": 3.66,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "label"
+  },
+  {
+   "i": 43,
+   "line": "It's Juno.",
+   "start": 130.03,
+   "seconds": 1.2,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "flash, pushFast, surprised"
+  },
+  {
+   "i": 44,
+   "line": "In move thirty-one, you see it too late.",
+   "start": 131.23,
+   "seconds": 3.27,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "close, focused → surprised"
+  },
+  {
+   "i": 45,
+   "line": "One move. That's all it takes.",
+   "start": 134.5,
+   "seconds": 2.49,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "title card"
+  },
+  {
+   "i": 46,
+   "line": "The headlines are not kind.",
+   "start": 136.99,
+   "seconds": 2.1,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "board of newspapers, crossed out"
+  },
+  {
+   "i": 47,
+   "line": "You stop playing. You stop answering calls.",
+   "start": 139.09,
+   "seconds": 2.88,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "fire mood, away gaze"
+  },
+  {
+   "i": 48,
+   "line": "Then a small box arrives in the mail.",
+   "start": 144.17,
+   "seconds": 3.27,
+   "chapter": "Chapter IV · The Park",
+   "chapter_seconds": 2.2,
+   "note": "desk, insert"
+  },
+  {
+   "i": 49,
+   "line": "Inside is one black knight with a chipped ear.",
+   "start": 147.44,
+   "seconds": 3.66,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "close, light sweep"
+  },
+  {
+   "i": 50,
+   "line": "Grandpa's note says: \"Every game starts again.\"",
+   "start": 151.1,
+   "seconds": 2.88,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "bubble, dusk"
+  },
+  {
+   "i": 51,
+   "line": "So you go back to the park.",
+   "start": 153.98,
+   "seconds": 2.88,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "dusk wide, kids playing"
+  },
+  {
+   "i": 52,
+   "line": "And you start teaching again.",
+   "start": 156.86,
+   "seconds": 2.1,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "interior, warm"
+  },
+  {
+   "i": 53,
+   "line": "Not bad for a baby with no teeth.",
+   "start": 158.96,
+   "seconds": 3.27,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "adult iconic pose, craneUp"
+  },
+  {
+   "i": 54,
+   "line": "You lost your title, your name,",
+   "start": 162.23,
+   "seconds": 2.49,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": "endCard"
+  },
+  {
+   "i": 55,
+   "line": "and your student to your own lessons.",
+   "start": 164.72,
+   "seconds": 2.88,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  },
+  {
+   "i": 56,
+   "line": "So, tell me… would you still teach Juno how to win?",
+   "start": 167.6,
+   "seconds": 4.44,
+   "chapter": null,
+   "chapter_seconds": null,
+   "note": null
+  }
+ ]
+}
