@@ -9,3 +9,4 @@ out
 # Whisper.cpp binary + models (scripts/transcribe.mjs)
 whisper.cpp
 __pycache__/
+public/lps02/voice.wav

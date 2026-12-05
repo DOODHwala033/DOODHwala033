@@ -45,8 +45,34 @@ const Ring: React.FC<{ r: number; t: number; c: string; p?: V3; rot?: V3; s?: V3
   </mesh>
 );
 
+// phone screen: the followers' tell, a tiny red smiley wallpaper (one shared texture)
+let PHONE_TEX: CanvasTexture | null = null;
+const phoneTex = () => {
+  if (PHONE_TEX) return PHONE_TEX;
+  const c = document.createElement("canvas");
+  c.width = 64;
+  c.height = 128;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#1B2030";
+  g.fillRect(0, 0, 64, 128);
+  g.strokeStyle = "#E0283A";
+  g.fillStyle = "#E0283A";
+  g.lineWidth = 4;
+  g.beginPath();
+  g.arc(32, 62, 18, 0, Math.PI * 2);
+  g.stroke();
+  g.fillRect(24, 52, 4, 7);
+  g.fillRect(36, 52, 4, 7);
+  g.beginPath();
+  g.arc(32, 64, 10, 0.2 * Math.PI, 0.8 * Math.PI);
+  g.stroke();
+  PHONE_TEX = new CanvasTexture(c);
+  PHONE_TEX.colorSpace = SRGBColorSpace;
+  return PHONE_TEX;
+};
+
 // ---------------------------------------------------------------- hands
-type Prop = "bucket" | "brush" | "knife" | undefined;
+export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | undefined;
 const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ sx, arm, skin, prop }) => {
   const curl = arm.curl;
   const fingers = [0.03, 0.01, -0.01, -0.029];
@@ -80,6 +106,27 @@ const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ s
         <group position={[-sx * 0.005, -0.09, 0.0]} rotation={[0.25, 0, 0]}>
           <Cyl r={0.008} h={0.26} c="#C8A06A" p={[0, -0.02, 0]} />
           <Box s={[0.022, 0.05, 0.014]} c="#B3171F" p={[0, -0.17, 0]} />
+        </group>
+      ) : null}
+      {prop === "phone" ? (
+        <group position={[-sx * 0.022, -0.075, 0.012]} rotation={[0.2, 0, 0]}>
+          <Box s={[0.012, 0.13, 0.068]} c="#15171C" rough={0.3} />
+          <mesh position={[-sx * 0.0068, 0, 0]} rotation={[0, -sx * Math.PI / 2, 0]}>
+            <planeGeometry args={[0.06, 0.118]} />
+            <meshStandardMaterial color="#FFFFFF" emissive="#FFF4E0" emissiveIntensity={0.9} map={phoneTex()} />
+          </mesh>
+        </group>
+      ) : null}
+      {prop === "cake" ? (
+        <group position={[-sx * 0.03, -0.07, 0.03]} rotation={[0, 0, -sx * 0.3]} scale={1.6}>
+          <mesh rotation={[0, Math.PI / 6, 0]} castShadow>
+            <cylinderGeometry args={[0.06, 0.06, 0.05, 3, 1, false, 0, Math.PI / 2.2]} />
+            <meshStandardMaterial color="#F6EDE3" roughness={0.6} />
+          </mesh>
+          <mesh position={[0, 0.03, 0.02]} castShadow>
+            <sphereGeometry args={[0.014, 10, 8]} />
+            <meshStandardMaterial color="#D8243A" roughness={0.4} />
+          </mesh>
         </group>
       ) : null}
       {prop === "knife" ? (

@@ -1,0 +1,1556 @@
+[
+{
+"text": "could",
+"startMs": 250,
+"endMs": 375,
+"timestampMs": 250,
+"confidence": null
+},
+{
+"text": " l",
+"startMs": 375,
+"endMs": 575,
+"timestampMs": 375,
+"confidence": null
+},
+{
+"text": " from",
+"startMs": 575,
+"endMs": 750,
+"timestampMs": 575,
+"confidence": null
+},
+{
+"text": " death",
+"startMs": 750,
+"endMs": 1000,
+"timestampMs": 750,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "note",
+"startMs": 1000,
+"endMs": 1200,
+"timestampMs": 1000,
+"confidence": null
+},
+{
+"text": " catch",
+"startMs": 1200,
+"endMs": 1450,
+"timestampMs": 1200,
+"confidence": null
+},
+{
+"text": " red",
+"startMs": 1450,
+"endMs": 1675,
+"timestampMs": 1450,
+"confidence": null
+},
+{
+"text": " john",
+"startMs": 1675,
+"endMs": 2225,
+"timestampMs": 1675,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "red",
+"startMs": 2505,
+"endMs": 2743,
+"timestampMs": 2505,
+"confidence": null
+},
+{
+"text": " john",
+"startMs": 2743,
+"endMs": 3155,
+"timestampMs": 2743,
+"confidence": null
+},
+{
+"text": " from",
+"startMs": 3205,
+"endMs": 3343,
+"timestampMs": 3205,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 3343,
+"endMs": 3430,
+"timestampMs": 3343,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "mentalist",
+"startMs": 3430,
+"endMs": 4105,
+"timestampMs": 3430,
+"confidence": null
+},
+{
+"text": " has",
+"startMs": 4168,
+"endMs": 4343,
+"timestampMs": 4168,
+"confidence": null
+},
+{
+"text": " killed",
+"startMs": 4343,
+"endMs": 4655,
+"timestampMs": 4343,
+"confidence": null
+},
+{
+"text": " for",
+"startMs": 4655,
+"endMs": 4767,
+"timestampMs": 4655,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "over",
+"startMs": 4767,
+"endMs": 5005,
+"timestampMs": 4767,
+"confidence": null
+},
+{
+"text": " ten",
+"startMs": 5005,
+"endMs": 5255,
+"timestampMs": 5005,
+"confidence": null
+},
+{
+"text": " years",
+"startMs": 5255,
+"endMs": 5543,
+"timestampMs": 5255,
+"confidence": null
+},
+{
+"text": " without",
+"startMs": 5543,
+"endMs": 5780,
+"timestampMs": 5543,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "getting",
+"startMs": 5780,
+"endMs": 6055,
+"timestampMs": 5780,
+"confidence": null
+},
+{
+"text": " caught",
+"startMs": 6055,
+"endMs": 6630,
+"timestampMs": 6055,
+"confidence": null
+},
+{
+"text": " because",
+"startMs": 6730,
+"endMs": 6993,
+"timestampMs": 6730,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 6993,
+"endMs": 7155,
+"timestampMs": 6993,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "followers",
+"startMs": 7155,
+"endMs": 7580,
+"timestampMs": 7155,
+"confidence": null
+},
+{
+"text": " hide",
+"startMs": 7580,
+"endMs": 7855,
+"timestampMs": 7580,
+"confidence": null
+},
+{
+"text": " inside",
+"startMs": 7855,
+"endMs": 8393,
+"timestampMs": 7855,
+"confidence": null
+},
+{
+"text": " every",
+"startMs": 8393,
+"endMs": 8730,
+"timestampMs": 8393,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "police",
+"startMs": 8730,
+"endMs": 9068,
+"timestampMs": 8730,
+"confidence": null
+},
+{
+"text": " force",
+"startMs": 9068,
+"endMs": 9355,
+"timestampMs": 9068,
+"confidence": null
+},
+{
+"text": " that",
+"startMs": 9355,
+"endMs": 9505,
+"timestampMs": 9355,
+"confidence": null
+},
+{
+"text": " hunts",
+"startMs": 9505,
+"endMs": 9793,
+"timestampMs": 9505,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "him",
+"startMs": 9793,
+"endMs": 10255,
+"timestampMs": 9793,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "l",
+"startMs": 10535,
+"endMs": 10723,
+"timestampMs": 10535,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 10723,
+"endMs": 10823,
+"timestampMs": 10723,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 10823,
+"endMs": 10910,
+"timestampMs": 10823,
+"confidence": null
+},
+{
+"text": " world's",
+"startMs": 10910,
+"endMs": 11260,
+"timestampMs": 10910,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "greatest",
+"startMs": 11260,
+"endMs": 11623,
+"timestampMs": 11260,
+"confidence": null
+},
+{
+"text": " detective",
+"startMs": 11623,
+"endMs": 12335,
+"timestampMs": 11623,
+"confidence": null
+},
+{
+"text": " solving",
+"startMs": 12447,
+"endMs": 12860,
+"timestampMs": 12447,
+"confidence": null
+},
+{
+"text": " cases",
+"startMs": 12860,
+"endMs": 13285,
+"timestampMs": 12860,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "crouched",
+"startMs": 13285,
+"endMs": 13573,
+"timestampMs": 13285,
+"confidence": null
+},
+{
+"text": " on",
+"startMs": 13573,
+"endMs": 13673,
+"timestampMs": 13573,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 13673,
+"endMs": 13747,
+"timestampMs": 13673,
+"confidence": null
+},
+{
+"text": " chair",
+"startMs": 13747,
+"endMs": 14023,
+"timestampMs": 13747,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "with",
+"startMs": 14023,
+"endMs": 14185,
+"timestampMs": 14023,
+"confidence": null
+},
+{
+"text": " cake",
+"startMs": 14185,
+"endMs": 14397,
+"timestampMs": 14185,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 14397,
+"endMs": 14485,
+"timestampMs": 14397,
+"confidence": null
+},
+{
+"text": " both",
+"startMs": 14485,
+"endMs": 14710,
+"timestampMs": 14485,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "hands",
+"startMs": 14710,
+"endMs": 15285,
+"timestampMs": 14710,
+"confidence": null
+},
+{
+"text": " like",
+"startMs": 15385,
+"endMs": 15585,
+"timestampMs": 15385,
+"confidence": null
+},
+{
+"text": " you",
+"startMs": 15585,
+"endMs": 15710,
+"timestampMs": 15585,
+"confidence": null
+},
+{
+"text": " at",
+"startMs": 15710,
+"endMs": 15810,
+"timestampMs": 15710,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "two",
+"startMs": 15810,
+"endMs": 16010,
+"timestampMs": 15810,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 16010,
+"endMs": 16123,
+"timestampMs": 16010,
+"confidence": null
+},
+{
+"text": " m.",
+"startMs": 16123,
+"endMs": 16685,
+"timestampMs": 16123,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 16965,
+"endMs": 17065,
+"timestampMs": 16965,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 17065,
+"endMs": 17352,
+"timestampMs": 17065,
+"confidence": null
+},
+{
+"text": " shows",
+"startMs": 17352,
+"endMs": 17628,
+"timestampMs": 17352,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 17628,
+"endMs": 17790,
+"timestampMs": 17628,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "face",
+"startMs": 17790,
+"endMs": 18315,
+"timestampMs": 17790,
+"confidence": null
+},
+{
+"text": " so",
+"startMs": 18415,
+"endMs": 18528,
+"timestampMs": 18415,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 18528,
+"endMs": 18628,
+"timestampMs": 18528,
+"confidence": null
+},
+{
+"text": " followers",
+"startMs": 18628,
+"endMs": 19090,
+"timestampMs": 18628,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "can",
+"startMs": 19090,
+"endMs": 19215,
+"timestampMs": 19090,
+"confidence": null
+},
+{
+"text": " leak",
+"startMs": 19215,
+"endMs": 19402,
+"timestampMs": 19215,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 19402,
+"endMs": 19565,
+"timestampMs": 19402,
+"confidence": null
+},
+{
+"text": " plans",
+"startMs": 19565,
+"endMs": 19990,
+"timestampMs": 19565,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 20028,
+"endMs": 20165,
+"timestampMs": 20028,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 20165,
+"endMs": 20415,
+"timestampMs": 20165,
+"confidence": null
+},
+{
+"text": " find",
+"startMs": 20415,
+"endMs": 20702,
+"timestampMs": 20415,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 20702,
+"endMs": 21165,
+"timestampMs": 20702,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "so",
+"startMs": 21445,
+"endMs": 21608,
+"timestampMs": 21445,
+"confidence": null
+},
+{
+"text": " l",
+"startMs": 21608,
+"endMs": 21820,
+"timestampMs": 21608,
+"confidence": null
+},
+{
+"text": " leaks",
+"startMs": 21820,
+"endMs": 22095,
+"timestampMs": 21820,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 22095,
+"endMs": 22258,
+"timestampMs": 22095,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "on",
+"startMs": 22258,
+"endMs": 22445,
+"timestampMs": 22258,
+"confidence": null
+},
+{
+"text": " purpose",
+"startMs": 22445,
+"endMs": 23145,
+"timestampMs": 22445,
+"confidence": null
+},
+{
+"text": " an",
+"startMs": 23245,
+"endMs": 23358,
+"timestampMs": 23245,
+"confidence": null
+},
+{
+"text": " old",
+"startMs": 23358,
+"endMs": 23645,
+"timestampMs": 23358,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "crime",
+"startMs": 23645,
+"endMs": 23958,
+"timestampMs": 23645,
+"confidence": null
+},
+{
+"text": " scene",
+"startMs": 23958,
+"endMs": 24245,
+"timestampMs": 23958,
+"confidence": null
+},
+{
+"text": " just",
+"startMs": 24245,
+"endMs": 24420,
+"timestampMs": 24245,
+"confidence": null
+},
+{
+"text": " gave",
+"startMs": 24420,
+"endMs": 24608,
+"timestampMs": 24420,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "up",
+"startMs": 24608,
+"endMs": 24732,
+"timestampMs": 24608,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 24732,
+"endMs": 24808,
+"timestampMs": 24732,
+"confidence": null
+},
+{
+"text": " fingerprint",
+"startMs": 24808,
+"endMs": 25470,
+"timestampMs": 24808,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 25545,
+"endMs": 25658,
+"timestampMs": 25545,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 25658,
+"endMs": 25745,
+"timestampMs": 25658,
+"confidence": null
+},
+{
+"text": " match",
+"startMs": 25745,
+"endMs": 26095,
+"timestampMs": 25745,
+"confidence": null
+},
+{
+"text": " runs",
+"startMs": 26095,
+"endMs": 26332,
+"timestampMs": 26095,
+"confidence": null
+},
+{
+"text": " at",
+"startMs": 26332,
+"endMs": 26420,
+"timestampMs": 26332,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "midnight",
+"startMs": 26420,
+"endMs": 27045,
+"timestampMs": 26420,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 27325,
+"endMs": 27400,
+"timestampMs": 27325,
+"confidence": null
+},
+{
+"text": " cop",
+"startMs": 27400,
+"endMs": 27675,
+"timestampMs": 27400,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 27712,
+"endMs": 27800,
+"timestampMs": 27712,
+"confidence": null
+},
+{
+"text": " lab",
+"startMs": 27800,
+"endMs": 28100,
+"timestampMs": 27800,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "tech",
+"startMs": 28100,
+"endMs": 28500,
+"timestampMs": 28100,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 28538,
+"endMs": 28637,
+"timestampMs": 28538,
+"confidence": null
+},
+{
+"text": " an",
+"startMs": 28637,
+"endMs": 28762,
+"timestampMs": 28637,
+"confidence": null
+},
+{
+"text": " fbi",
+"startMs": 28762,
+"endMs": 29338,
+"timestampMs": 28762,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "agent",
+"startMs": 29338,
+"endMs": 29625,
+"timestampMs": 29338,
+"confidence": null
+},
+{
+"text": " warn",
+"startMs": 29625,
+"endMs": 29925,
+"timestampMs": 29625,
+"confidence": null
+},
+{
+"text": " red",
+"startMs": 29925,
+"endMs": 30150,
+"timestampMs": 29925,
+"confidence": null
+},
+{
+"text": " john",
+"startMs": 30150,
+"endMs": 30412,
+"timestampMs": 30150,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "within",
+"startMs": 30412,
+"endMs": 30613,
+"timestampMs": 30412,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 30613,
+"endMs": 30750,
+"timestampMs": 30613,
+"confidence": null
+},
+{
+"text": " hour",
+"startMs": 30750,
+"endMs": 31275,
+"timestampMs": 30750,
+"confidence": null
+},
+{
+"text": " but",
+"startMs": 31350,
+"endMs": 31500,
+"timestampMs": 31350,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "none",
+"startMs": 31500,
+"endMs": 31725,
+"timestampMs": 31500,
+"confidence": null
+},
+{
+"text": " can",
+"startMs": 31725,
+"endMs": 31850,
+"timestampMs": 31725,
+"confidence": null
+},
+{
+"text": " help",
+"startMs": 31850,
+"endMs": 32350,
+"timestampMs": 31850,
+"confidence": null
+},
+{
+"text": " because",
+"startMs": 32450,
+"endMs": 32725,
+"timestampMs": 32450,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "none",
+"startMs": 32725,
+"endMs": 32888,
+"timestampMs": 32725,
+"confidence": null
+},
+{
+"text": " of",
+"startMs": 32888,
+"endMs": 32962,
+"timestampMs": 32888,
+"confidence": null
+},
+{
+"text": " them",
+"startMs": 32962,
+"endMs": 33150,
+"timestampMs": 32962,
+"confidence": null
+},
+{
+"text": " knows",
+"startMs": 33150,
+"endMs": 33462,
+"timestampMs": 33150,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "which",
+"startMs": 33462,
+"endMs": 33650,
+"timestampMs": 33462,
+"confidence": null
+},
+{
+"text": " print",
+"startMs": 33650,
+"endMs": 33925,
+"timestampMs": 33650,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 33925,
+"endMs": 34075,
+"timestampMs": 33925,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 34075,
+"endMs": 34675,
+"timestampMs": 34075,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 34955,
+"endMs": 35055,
+"timestampMs": 34955,
+"confidence": null
+},
+{
+"text": " can't",
+"startMs": 35055,
+"endMs": 35267,
+"timestampMs": 35055,
+"confidence": null
+},
+{
+"text": " be",
+"startMs": 35267,
+"endMs": 35392,
+"timestampMs": 35267,
+"confidence": null
+},
+{
+"text": " sure",
+"startMs": 35392,
+"endMs": 35593,
+"timestampMs": 35392,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "it",
+"startMs": 35593,
+"endMs": 35680,
+"timestampMs": 35593,
+"confidence": null
+},
+{
+"text": " isn't",
+"startMs": 35680,
+"endMs": 35930,
+"timestampMs": 35680,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 35930,
+"endMs": 36480,
+"timestampMs": 35930,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 36580,
+"endMs": 36717,
+"timestampMs": 36580,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "asking",
+"startMs": 36717,
+"endMs": 37067,
+"timestampMs": 36717,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 37067,
+"endMs": 37142,
+"timestampMs": 37067,
+"confidence": null
+},
+{
+"text": " follower",
+"startMs": 37142,
+"endMs": 37505,
+"timestampMs": 37142,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 37505,
+"endMs": 37605,
+"timestampMs": 37505,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "delete",
+"startMs": 37605,
+"endMs": 37955,
+"timestampMs": 37605,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 37955,
+"endMs": 38130,
+"timestampMs": 37955,
+"confidence": null
+},
+{
+"text": " would",
+"startMs": 38130,
+"endMs": 38280,
+"timestampMs": 38130,
+"confidence": null
+},
+{
+"text": " mean",
+"startMs": 38280,
+"endMs": 38530,
+"timestampMs": 38280,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "revealing",
+"startMs": 38530,
+"endMs": 38980,
+"timestampMs": 38530,
+"confidence": null
+},
+{
+"text": " who",
+"startMs": 38980,
+"endMs": 39155,
+"timestampMs": 38980,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 39155,
+"endMs": 39317,
+"timestampMs": 39155,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 39317,
+"endMs": 39855,
+"timestampMs": 39317,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "so",
+"startMs": 40135,
+"endMs": 40310,
+"timestampMs": 40135,
+"confidence": null
+},
+{
+"text": " at",
+"startMs": 40310,
+"endMs": 40397,
+"timestampMs": 40310,
+"confidence": null
+},
+{
+"text": " eleven",
+"startMs": 40397,
+"endMs": 40785,
+"timestampMs": 40397,
+"confidence": null
+},
+{
+"text": " fifty-eight",
+"startMs": 40785,
+"endMs": 41360,
+"timestampMs": 40785,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 41435,
+"endMs": 41560,
+"timestampMs": 41435,
+"confidence": null
+},
+{
+"text": " logs",
+"startMs": 41560,
+"endMs": 41897,
+"timestampMs": 41560,
+"confidence": null
+},
+{
+"text": " into",
+"startMs": 41897,
+"endMs": 42072,
+"timestampMs": 41897,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 42072,
+"endMs": 42185,
+"timestampMs": 42072,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "evidence",
+"startMs": 42185,
+"endMs": 42560,
+"timestampMs": 42185,
+"confidence": null
+},
+{
+"text": " system",
+"startMs": 42560,
+"endMs": 42872,
+"timestampMs": 42560,
+"confidence": null
+},
+{
+"text": " himself",
+"startMs": 42872,
+"endMs": 43585,
+"timestampMs": 42872,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 43685,
+"endMs": 43797,
+"timestampMs": 43685,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "deletes",
+"startMs": 43797,
+"endMs": 44135,
+"timestampMs": 43797,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 44135,
+"endMs": 44372,
+"timestampMs": 44135,
+"confidence": null
+},
+{
+"text": " file",
+"startMs": 44372,
+"endMs": 45010,
+"timestampMs": 44372,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 45430,
+"endMs": 45542,
+"timestampMs": 45430,
+"confidence": null
+},
+{
+"text": " there",
+"startMs": 45542,
+"endMs": 45692,
+"timestampMs": 45542,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 45692,
+"endMs": 46030,
+"timestampMs": 45692,
+"confidence": null
+},
+{
+"text": " was",
+"startMs": 46030,
+"endMs": 46167,
+"timestampMs": 46030,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 46167,
+"endMs": 46242,
+"timestampMs": 46167,
+"confidence": null
+},
+{
+"text": " fingerprint",
+"startMs": 46242,
+"endMs": 47030,
+"timestampMs": 46242,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 47130,
+"endMs": 47242,
+"timestampMs": 47130,
+"confidence": null
+},
+{
+"text": " file",
+"startMs": 47242,
+"endMs": 47605,
+"timestampMs": 47242,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "was",
+"startMs": 47605,
+"endMs": 47792,
+"timestampMs": 47605,
+"confidence": null
+},
+{
+"text": " empty",
+"startMs": 47792,
+"endMs": 48330,
+"timestampMs": 47792,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 48405,
+"endMs": 48517,
+"timestampMs": 48405,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 48517,
+"endMs": 48592,
+"timestampMs": 48517,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "could",
+"startMs": 48592,
+"endMs": 48705,
+"timestampMs": 48592,
+"confidence": null
+},
+{
+"text": " only",
+"startMs": 48705,
+"endMs": 49005,
+"timestampMs": 48705,
+"confidence": null
+},
+{
+"text": " catch",
+"startMs": 49005,
+"endMs": 49280,
+"timestampMs": 49005,
+"confidence": null
+},
+{
+"text": " whoever",
+"startMs": 49280,
+"endMs": 49605,
+"timestampMs": 49280,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "wanted",
+"startMs": 49605,
+"endMs": 49842,
+"timestampMs": 49605,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 49842,
+"endMs": 49930,
+"timestampMs": 49842,
+"confidence": null
+},
+{
+"text": " gone",
+"startMs": 49930,
+"endMs": 50530,
+"timestampMs": 49930,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 50810,
+"endMs": 50910,
+"timestampMs": 50810,
+"confidence": null
+},
+{
+"text": " account",
+"startMs": 50910,
+"endMs": 51210,
+"timestampMs": 50910,
+"confidence": null
+},
+{
+"text": " belongs",
+"startMs": 51210,
+"endMs": 51585,
+"timestampMs": 51210,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 51585,
+"endMs": 51672,
+"timestampMs": 51585,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 51672,
+"endMs": 51747,
+"timestampMs": 51672,
+"confidence": null
+},
+{
+"text": " sheriff",
+"startMs": 51747,
+"endMs": 52097,
+"timestampMs": 51747,
+"confidence": null
+},
+{
+"text": " on",
+"startMs": 52097,
+"endMs": 52260,
+"timestampMs": 52097,
+"confidence": null
+},
+{
+"text": " red",
+"startMs": 52260,
+"endMs": 52485,
+"timestampMs": 52260,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "john's",
+"startMs": 52485,
+"endMs": 52835,
+"timestampMs": 52485,
+"confidence": null
+},
+{
+"text": " own",
+"startMs": 52835,
+"endMs": 53035,
+"timestampMs": 52835,
+"confidence": null
+},
+{
+"text": " task",
+"startMs": 53035,
+"endMs": 53360,
+"timestampMs": 53035,
+"confidence": null
+},
+{
+"text": " force",
+"startMs": 53360,
+"endMs": 53910,
+"timestampMs": 53360,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 54010,
+"endMs": 54135,
+"timestampMs": 54010,
+"confidence": null
+},
+{
+"text": " l",
+"startMs": 54135,
+"endMs": 54347,
+"timestampMs": 54135,
+"confidence": null
+},
+{
+"text": " finally",
+"startMs": 54347,
+"endMs": 54735,
+"timestampMs": 54347,
+"confidence": null
+},
+{
+"text": " puts",
+"startMs": 54735,
+"endMs": 54985,
+"timestampMs": 54735,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "down",
+"startMs": 54985,
+"endMs": 55197,
+"timestampMs": 54985,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 55197,
+"endMs": 55360,
+"timestampMs": 55197,
+"confidence": null
+},
+{
+"text": " cake",
+"startMs": 55360,
+"endMs": 55910,
+"timestampMs": 55360,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "red",
+"startMs": 56190,
+"endMs": 56390,
+"timestampMs": 56190,
+"confidence": null
+},
+{
+"text": " john",
+"startMs": 56390,
+"endMs": 56690,
+"timestampMs": 56390,
+"confidence": null
+},
+{
+"text": " couldn't",
+"startMs": 56690,
+"endMs": 56915,
+"timestampMs": 56690,
+"confidence": null
+},
+{
+"text": " trust",
+"startMs": 56915,
+"endMs": 57240,
+"timestampMs": 56915,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 57240,
+"endMs": 57352,
+"timestampMs": 57240,
+"confidence": null
+},
+{
+"text": " single",
+"startMs": 57352,
+"endMs": 57702,
+"timestampMs": 57352,
+"confidence": null
+},
+{
+"text": " follower",
+"startMs": 57702,
+"endMs": 58340,
+"timestampMs": 57702,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 58440,
+"endMs": 58552,
+"timestampMs": 58440,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "that's",
+"startMs": 58552,
+"endMs": 58752,
+"timestampMs": 58552,
+"confidence": null
+},
+{
+"text": " how",
+"startMs": 58752,
+"endMs": 58877,
+"timestampMs": 58752,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 58877,
+"endMs": 58940,
+"timestampMs": 58877,
+"confidence": null
+},
+{
+"text": " detective",
+"startMs": 58940,
+"endMs": 59402,
+"timestampMs": 58940,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "who",
+"startMs": 59402,
+"endMs": 59540,
+"timestampMs": 59402,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 59540,
+"endMs": 59815,
+"timestampMs": 59540,
+"confidence": null
+},
+{
+"text": " left",
+"startMs": 59815,
+"endMs": 60052,
+"timestampMs": 59815,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 60052,
+"endMs": 60227,
+"timestampMs": 60052,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "chair",
+"startMs": 60227,
+"endMs": 60740,
+"timestampMs": 60227,
+"confidence": null
+},
+{
+"text": " answered",
+"startMs": 60740,
+"endMs": 61077,
+"timestampMs": 60740,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 61077,
+"endMs": 61165,
+"timestampMs": 61077,
+"confidence": null
+},
+{
+"text": " question",
+"startMs": 61165,
+"endMs": 61890,
+"timestampMs": 61165,
+"confidence": null,
+"pageBreakAfter": true
+}
+]

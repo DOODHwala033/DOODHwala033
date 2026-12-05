@@ -3,6 +3,7 @@ import { Gk01Lab } from "./Gk01/Lab";
 import { LpsSheet, SHEET_W as LPS_SHEET_W, SHEET_H as LPS_SHEET_H } from "./Lps/Sheet";
 import { LpsTurntable, LPS_TT_FRAMES } from "./Lps/Turntable";
 import { LpsSheetEp02, SHEET2_W, SHEET2_H } from "./Lps/SheetEp02";
+import { LpsEp02, LPS02_DURATION, LPS02_FPS, lps02Schema } from "./LpsEp02/Episode";
 import { Gk01, GK01_DURATION, GK01_FPS, gk01Schema } from "./Gk01/Episode";
 import { Ep43, EP43_DURATION, EP43_FPS, ep43Schema } from "./Ep43/Episode";
 import { Ep44, EP44_DURATION, EP44_FPS, ep44Schema } from "./Ep44/Episode";
@@ -268,6 +269,7 @@ export const RemotionRoot: React.FC = () => {
         />
         <Composition id="LpsTurntable" component={LpsTurntable} durationInFrames={LPS_TT_FRAMES} fps={30} width={1080} height={1920} />
         <Still id="LpsSheet" component={LpsSheet} width={LPS_SHEET_W} height={LPS_SHEET_H} />
+        <Composition id="LpsEp02" component={LpsEp02} durationInFrames={LPS02_DURATION} fps={LPS02_FPS} width={1080} height={1920} schema={lps02Schema} defaultProps={{ audioFile: "lps02/mix.mp3" }} />
         <Still id="LpsSheetEp02" component={LpsSheetEp02} width={SHEET2_W} height={SHEET2_H} />
         <Composition id="Gk01Lab" component={Gk01Lab} durationInFrames={6} fps={30} width={1080} height={1920} />
         <Composition
