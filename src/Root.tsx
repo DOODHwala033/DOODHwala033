@@ -4,6 +4,7 @@ import { aiTakeoverDefaults, aiTakeoverSchema } from "./AiTakeover/schema";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
+import { LORE_DEMO_DURATION, LoreStyleDemo } from "./LoreStyle/LoreStyleDemo";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -61,6 +62,15 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         schema={aiTakeoverSchema}
         defaultProps={aiTakeoverDefaults}
+      />
+      <Composition
+        id="LoreStyleDemo"
+        component={LoreStyleDemo}
+        durationInFrames={LORE_DEMO_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ handle: "@yourchannel" }}
       />
     </>
   );
