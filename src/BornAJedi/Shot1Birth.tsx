@@ -39,6 +39,13 @@ export const Shot1Birth: React.FC = () => {
   const breathe = Math.sin((f / 24) * Math.PI * 2 * 0.55);
   const blink = f >= 30 && f < 34 ? Math.sin(((f - 30) / 4) * Math.PI) : 0;
   const glint = interpolate(f, [56, 64, 72], [0, 1.1, 0.9], clamp);
+  // v4 action: the newborn reaches, and the wooden sphere lifts off the floor, hovers, then drops and bounces
+  const reach = interpolate(f, [4, 14, 34, 42], [0, 1, 1, 0.35], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const lift = interpolate(f, [12, 24, 31, 36], [0, 1, 1, 0], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const bounce = f >= 36 && f < 46 ? Math.abs(Math.sin(((f - 36) / 10) * Math.PI * 2)) * 18 * (1 - (f - 36) / 10) : 0;
+  const sphereY = -lift * 190 - bounce + Math.sin(f / 2.2) * 4 * lift;
+  const sphereX = -70 * lift;
+  const sphereSpin = f * 4 * lift + (f > 36 ? (f - 36) * 9 : 0);
   const sunPulse = 1 + 0.02 * snoise(f / 30, 3);
 
   return (
@@ -118,7 +125,7 @@ export const Shot1Birth: React.FC = () => {
           {/* baby lies in the linen, tilted */}
           <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
             <g transform={`translate(${CRADLE.x - 10} ${CRADLE.y - 120}) rotate(-62) scale(0.95)`}>
-              <Baby breathe={breathe} blink={blink} glint={0} look={interpolate(f, [10, 22, 50, 58], [-0.5, 0.2, 0.2, 0.7], clamp)} mouth={interpolate(f, [12, 18, 26, 32], [0, 1, 1, 0], clamp)} wiggle={Math.sin(f / 3.2) * interpolate(f, [8, 14, 34, 40], [0, 1, 1, 0], clamp)} />
+              <Baby breathe={breathe} blink={blink} glint={0} look={interpolate(f, [4, 12, 46, 58], [-0.5, 0.8, 0.8, 0.7], clamp)} mouth={interpolate(f, [16, 20, 30, 34], [0, 1, 1, 0], clamp)} smile={interpolate(f, [34, 38], [0, 1], clamp)} reach={reach} wiggle={Math.sin(f / 2.6) * interpolate(f, [16, 20, 30, 34], [0, 1, 1, 0], clamp)} />
             </g>
           </svg>
           <Svg>
@@ -133,7 +140,13 @@ export const Shot1Birth: React.FC = () => {
             ))}
             <path d={`M ${CRADLE.x - 410} ${CRADLE.y - 60} Q ${CRADLE.x} ${CRADLE.y + 40} ${CRADLE.x + 410} ${CRADLE.y - 60}`} fill="none" stroke="#e7b77d" strokeWidth={4} opacity={0.7} />
             {/* P02 wooden training sphere */}
-            <g transform={`translate(${CRADLE.x + 470} ${CRADLE.y + 110})`}>
+            <ellipse cx={CRADLE.x + 470} cy={CRADLE.y + 152} rx={46 - 14 * lift} ry={9 - 3 * lift} fill="#2a1408" opacity={0.5 - 0.25 * lift} style={{ filter: "blur(3px)" }} />
+            {lift > 0.02 && <circle cx={CRADLE.x + 470 + sphereX} cy={CRADLE.y + 110 + sphereY} r={80} fill="#ffe2a0" opacity={0.35 * lift} style={{ filter: "blur(14px)" }} />}
+            {lift > 0.02 && [0, 1, 2].map((k) => {
+              const a = (f * 7 + k * 120) * (Math.PI / 180);
+              return <circle key={k} cx={CRADLE.x + 470 + sphereX + Math.cos(a) * 70} cy={CRADLE.y + 110 + sphereY + Math.sin(a) * 18} r={4} fill="#fff1c8" opacity={lift} />;
+            })}
+            <g transform={`translate(${CRADLE.x + 470 + sphereX} ${CRADLE.y + 110 + sphereY}) rotate(${sphereSpin}) scale(${1 + (f >= 36 && f < 39 ? 0.12 : 0)} ${1 - (f >= 36 && f < 39 ? 0.12 : 0)})`}>
               <circle r={46} fill="#b0703c" {...ink} strokeWidth={5} />
               <path d="M -44 -8 Q 0 10 44 -8 M 0 -46 Q -14 0 0 46 M -30 -34 Q 10 -14 36 -30" fill="none" stroke="#6b3e1c" strokeWidth={3.5} />
               <path d="M -30 -20 Q -20 -36 0 -40" fill="none" stroke="#f0c08a" strokeWidth={5} strokeLinecap="round" />

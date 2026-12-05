@@ -240,6 +240,8 @@ const Arm: React.FC<{
   g: Rig; a: ReturnType<typeof arm>; sx: number; sy: number; sleeve: string; sleeveShade: string; wrap: string; id: string;
   hand: HandPose; flip?: boolean; underHand?: React.ReactNode;
 }> = ({ g, a, sx, sy, sleeve, sleeveShade, wrap, id, hand, flip, underHand }) => {
+  // adults: hard two-tone cel (newer reference); kids: mottled painterly patches
+  const shadeFilter = g.knight ? undefined : `url(#${id}mot)`;
   const L = g.line;
   // perpendicular (shade side = below the bone)
   const nx = (x1: number, y1: number, x2: number, y2: number) => {
@@ -259,7 +261,7 @@ const Arm: React.FC<{
       <Seg x1={a.ex} y1={a.ey} x2={a.hx} y2={a.hy} w={g.w2} c={sleeve} line={L} outline />
       <Seg x1={sx} y1={sy} x2={a.ex} y2={a.ey} w={g.w1} c={sleeve} line={L} />
       <Seg x1={a.ex} y1={a.ey} x2={cx} y2={cy} w={g.w2} c={sleeve} line={L} />
-      <g filter={`url(#${id}mot)`}>
+      <g filter={shadeFilter}>
         <line x1={sx + n1.x * o1} y1={sy + n1.y * o1} x2={a.ex + n1.x * o1} y2={a.ey + n1.y * o1} stroke={sleeveShade} strokeWidth={g.w1 * 0.42} strokeLinecap="round" />
         <line x1={a.ex + n2.x * o2} y1={a.ey + n2.y * o2} x2={cx + n2.x * o2} y2={cy + n2.y * o2} stroke={sleeveShade} strokeWidth={g.w2 * 0.42} strokeLinecap="round" />
       </g>
@@ -532,7 +534,8 @@ export const Humanoid: React.FC<HumanoidProps> = (p) => {
   const P = pose(variant, H, { armL, armR });
   const up = `translate(${shift} ${crouch}) rotate(${lean} 0 ${g.waist})`;
   const shadeSide = -light; // shade falls on the side away from the key
-  const mot = `url(#${id}mot)`;
+  // v4: adults get hard-edged two-tone cel shade (newer reference); kids keep the mottled patches
+  const mot = knight ? undefined : `url(#${id}mot)`;
 
   const waistW = knight ? 0.11 * H : 0.115 * H;
   const hemW = knight ? 0.15 * H : 0.15 * H;
@@ -588,6 +591,10 @@ export const Humanoid: React.FC<HumanoidProps> = (p) => {
           {/* tunic skirt, flares with the wind, pleat lines + mottled shade */}
           <path d={skirtD} fill={outer} stroke={INK} strokeWidth={L} strokeLinejoin="round" />
           <path d={`M ${shadeSide * waistW} ${g.waist} L ${shadeSide * (hemW) + sway} ${g.hem} L ${shadeSide * hemW * 0.35 + sway} ${g.hem + 0.006 * H} L ${shadeSide * waistW * 0.3} ${g.waist} Z`} fill={outerShade} filter={mot} />
+          {knight &&
+            [0.15, 0.6].map((t, i) => (
+              <path key={`hf${i}`} d={`M ${waistW * t} ${g.waist} L ${hemW * t * 1.25 + sway + 0.02 * H} ${g.hem + 0.004 * H} L ${hemW * t * 1.1 + sway - 0.012 * H} ${g.hem + 0.004 * H} Z`} fill={outerShade} />
+            ))}
           {[-0.4, 0.1, 0.55].map((t, i) => (
             <path key={i} d={`M ${waistW * t} ${g.waist} Q ${hemW * t * 1.1 + sway * 0.5} ${(g.waist + g.hem) / 2} ${hemW * t * 1.2 + sway} ${g.hem + 0.006 * H}`} fill="none" stroke={INK} strokeWidth={L * 0.5} opacity={0.65} />
           ))}
@@ -671,8 +678,8 @@ export const Humanoid: React.FC<HumanoidProps> = (p) => {
 // hands gripping the blanket edge.
 export const BABY_EYE = { x: 30, y: -2 }; // viewer-right eye centre (baby-local)
 
-export const Baby: React.FC<{ breathe: number; blink: number; glint: number; look?: number; mouth?: number; wiggle?: number; light?: number }> = ({
-  breathe, blink, glint, look = 0, mouth = 0, wiggle = 0, light = 1,
+export const Baby: React.FC<{ breathe: number; blink: number; glint: number; look?: number; mouth?: number; wiggle?: number; light?: number; reach?: number; smile?: number }> = ({
+  breathe, blink, glint, look = 0, mouth = 0, wiggle = 0, light = 1, reach = 0, smile = 0,
 }) => {
   const id = useSafeId();
   const s = 1 + breathe * 0.018;
@@ -692,8 +699,15 @@ export const Baby: React.FC<{ breathe: number; blink: number; glint: number; loo
         <path d="M -40 230 Q 10 205 50 222" fill="none" stroke={INK} strokeWidth={3} strokeLinecap="round" opacity={0.5} />
         <path d="M 30 60 q 14 10 8 26" fill="none" stroke={INK} strokeWidth={3} strokeLinecap="round" opacity={0.55} />
         {/* mitten hands grip the blanket edge */}
+        {/* v4: the right arm can reach out of the swaddle (Force foreshadowing) */}
+        {reach > 0.02 && (
+          <g>
+            <line x1={30} y1={70} x2={38 + reach * 92} y2={56 + reach * 30} stroke={INK} strokeWidth={34 + 9} strokeLinecap="round" />
+            <line x1={30} y1={70} x2={38 + reach * 92} y2={56 + reach * 30} stroke="#ede3d2" strokeWidth={34} strokeLinecap="round" />
+          </g>
+        )}
         {[-1, 1].map((k) => (
-          <g key={k} transform={`translate(${k * 38} ${62 + k * -6 + (k > 0 ? wiggle * 6 : 0)}) rotate(${k * 10 + (k > 0 ? wiggle * 14 : 0)})`}>
+          <g key={k} transform={`translate(${k * 38 + (k > 0 ? reach * 92 : 0)} ${62 + k * -6 + (k > 0 ? wiggle * 6 + reach * 30 : 0)}) rotate(${k * 10 + (k > 0 ? wiggle * 14 - reach * 40 : 0)})`}>
             <ellipse rx={20} ry={17} fill={PAL.skin} stroke={INK} strokeWidth={4.5} />
             <path d="M -8 -12 q 4 8 0 18 M 3 -14 q 4 9 0 20" fill="none" stroke={INK} strokeWidth={2.5} strokeLinecap="round" opacity={0.75} />
             <path d="M -14 8 q 12 8 24 0" fill="none" stroke={PAL.skinShade} strokeWidth={5} strokeLinecap="round" opacity={0.6} />
@@ -736,7 +750,7 @@ export const Baby: React.FC<{ breathe: number; blink: number; glint: number; loo
         {mouth > 0.05 ? (
           <ellipse cx={0} cy={cy + 44} rx={6 + mouth * 3} ry={4 + mouth * 6} fill="#6e2422" stroke={INK} strokeWidth={3} />
         ) : (
-          <path d={`M -9 ${cy + 42} Q 0 ${cy + 50} 9 ${cy + 42}`} fill="none" stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
+          <path d={`M ${-9 - smile * 6} ${cy + 42 - smile * 2} Q 0 ${cy + 50 + smile * 8} ${9 + smile * 6} ${cy + 42 - smile * 2}`} fill={smile > 0.3 ? "#6e2422" : "none"} stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
         )}
         {glint > 0 && (
           <g transform={`translate(${BABY_EYE.x} ${BABY_EYE.y}) scale(${glint})`} opacity={Math.min(1, glint)}>

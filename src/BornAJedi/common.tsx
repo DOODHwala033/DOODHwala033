@@ -342,3 +342,32 @@ export const WindLines: React.FC<{ count?: number; y0?: number; y1?: number; col
     </Svg>
   );
 };
+
+// ============================================================================
+// v4: DIAGONAL SPLIT-SCREEN (newer reference: two parallel scenes divided by a
+// slanted white line, used in story beats and the thumbnail). The panel's left
+// edge runs from (top, 0) to (bottom, H). `t` 0..1 slides it in from the right.
+export const SplitPanel: React.FC<{
+  t: number;
+  top: number; // x of the divider at the top of the frame, fully in
+  bottom: number; // x at the bottom
+  children: React.ReactNode;
+  line?: string;
+  /** slide the panel's content (px) so its subject sits inside the panel */
+  shift?: number;
+}> = ({ t, top, bottom, children, line = "#fbf6ee", shift = 0 }) => {
+  const off = (1 - t) * (W + 200);
+  const xt = top + off;
+  const xb = bottom + off;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <AbsoluteFill style={{ clipPath: `polygon(${xt}px 0px, ${W + 400}px 0px, ${W + 400}px ${H}px, ${xb}px ${H}px)` }}>
+        <AbsoluteFill style={{ transform: `translateX(${off * 0.35 + shift}px) scale(1.06)` }}>{children}</AbsoluteFill>
+      </AbsoluteFill>
+      <Svg>
+        <line x1={xt} y1={-20} x2={xb} y2={H + 20} stroke={INK} strokeWidth={18} />
+        <line x1={xt} y1={-20} x2={xb} y2={H + 20} stroke={line} strokeWidth={9} />
+      </Svg>
+    </AbsoluteFill>
+  );
+};

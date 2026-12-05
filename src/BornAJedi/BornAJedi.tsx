@@ -1,9 +1,9 @@
 import React from "react";
-import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, Freeze, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Shot1Birth } from "./Shot1Birth";
 import { Shot2Trial } from "./Shot2Trial";
 import { Shot3Jedi } from "./Shot3Jedi";
-import { H, PAL, SHOT1, SHOT2, SHOT3, Svg, W, WhipStreaks, clamp } from "./common";
+import { H, PAL, SHOT1, SHOT2, SHOT3, SplitPanel, Svg, W, WhipStreaks, clamp } from "./common";
 
 // "Born a Jedi": 10.0 s / 240 f @ 24 fps, three beats.
 // Unofficial fan work. Original protagonist and designs; no logos.
@@ -44,6 +44,22 @@ const RobeSweep: React.FC = () => {
   );
 };
 
+// v4: diagonal split-screen (newer reference): 0.75 s before the cut the knight's
+// world slides in on a slanted panel beside the teen: age 14 and age 25 share
+// the frame for a beat, then the robe sweep wipes the teen away.
+const SPLIT_IN = 18;
+const SplitIn: React.FC = () => {
+  const f = useCurrentFrame();
+  const t = interpolate(f, [0, 9], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.2)) });
+  return (
+    <SplitPanel t={t} top={1240} bottom={980} shift={470}>
+      <Freeze frame={6}>
+        <Shot3Jedi />
+      </Freeze>
+    </SplitPanel>
+  );
+};
+
 export type BornAJediProps = { withAudio: boolean };
 
 export const BornAJedi: React.FC<BornAJediProps> = ({ withAudio }) => {
@@ -64,6 +80,9 @@ export const BornAJedi: React.FC<BornAJediProps> = ({ withAudio }) => {
       </Sequence>
       <Sequence from={SHOT1.dur - WHIP_OUT} durationInFrames={WHIP_OUT + WHIP_IN} name="whip streaks">
         <WhipLayer />
+      </Sequence>
+      <Sequence from={SHOT3.from - SPLIT_IN} durationInFrames={SPLIT_IN} name="split-screen">
+        <SplitIn />
       </Sequence>
       <Sequence from={SHOT3.from - 8} durationInFrames={16} name="robe sweep">
         <RobeSweep />

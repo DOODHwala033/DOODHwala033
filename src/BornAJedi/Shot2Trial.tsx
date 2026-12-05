@@ -1,10 +1,10 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { Bloom, Grain, Particles, Vignette } from "../LoreStyle/kit/Atmosphere";
-import { AgeTag, LocationStamp } from "../LoreStyle/kit/Overlays";
+import { AgeTag, PlaceBadge } from "../LoreStyle/kit/Overlays";
 import { snoise } from "../LoreStyle/kit/Wind";
 import { Humanoid, pose, Expr } from "./characters";
-import { Cam, DepthDust, FloorShadow, KeyFalloff, Layer, MistBands, Spark, Svg, WindLines, clamp, handheld, ink, shake } from "./common";
+import { Cam, Rolled, DepthDust, FloorShadow, KeyFalloff, Layer, MistBands, Spark, Svg, WindLines, clamp, handheld, ink, shake } from "./common";
 
 // SHOT 02 · Trial (0:03-0:07, 96 f). Cliffside temple courtyard.
 // 35 mm anamorphic, eye level; curved-track orbit around the Padawan that
@@ -39,6 +39,10 @@ export const Shot2Trial: React.FC = () => {
     easing: Easing.inOut(Easing.quad),
   });
   const hcam = handheld(f, 3, 2);
+  // v4: dutch roll ("rotation off frame"): the wide tilts against the orbit, the medium counter-rolls into the hit
+  const roll = f < CUT
+    ? interpolate(f, [0, CUT], [-4, 1.5], { ...clamp, easing: Easing.inOut(Easing.sin) })
+    : interpolate(f, [CUT, ACCENT, 96], [3, 1.2, -1.5], { ...clamp, easing: Easing.inOut(Easing.sin) });
   const sk = shake(f, ACCENT, 16, 10); // impact on the deflection
   const cam: Cam = close
     ? { x: 170 + ox * 0.3 + hcam.x + sk.x, y: -90 + hcam.y + sk.y, zoom: 1.4 + 0.07 * ease2(f, CUT, 96), fx: FIG.x, fy: 600 }
@@ -54,8 +58,11 @@ export const Shot2Trial: React.FC = () => {
     easing: Easing.out(Easing.back(1.6)),
   });
   // the blade swings OUT toward the remote to meet the bolt (not straight up)
-  const armR: [number, number] = [-24 + 6 * swing, -34 + 14 * swing];
-  const saberAngle = -52 + 22 * swing;
+  // v4 opening action: a full saber twirl in the hand (skill read), arm lifts through it
+  const twirl = interpolate(f, [0, 16], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const twirlPrev = interpolate(f - 2, [0, 16], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const armR: [number, number] = [-24 + 6 * swing - 14 * Math.sin(Math.PI * twirl), -34 + 14 * swing + 10 * Math.sin(Math.PI * twirl)];
+  const saberAngle = -52 + 22 * swing - 360 * (1 - twirl);
   const armL: [number, number] = [118 - 10 * swing, -22];
   // anticipation (crouch + coil away) → pivot (lean into the blade) → follow-through
   const coil = interpolate(f, [ACCENT - 9, ACCENT - 3, ACCENT, ACCENT + 6, ACCENT + 16], [0, 1, 0.2, -0.35, 0], clamp);
@@ -73,7 +80,7 @@ export const Shot2Trial: React.FC = () => {
   const mouthOpen = interpolate(f, [ACCENT - 2, ACCENT + 1, ACCENT + 9], [0.2, 1, 0.5], clamp);
   const look = interpolate(f, [ACCENT - 18, ACCENT - 12], [0.2, 0.9], clamp);
   const swingPrev = interpolate(f - 2, [ACCENT - 8, ACCENT, ACCENT + 10], [0, 1, 0.7], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
-  const smear = f > ACCENT - 7 && f < ACCENT + 4 ? -52 + 22 * swingPrev : null;
+  const smear = f > ACCENT - 7 && f < ACCENT + 4 ? -52 + 22 * swingPrev : f > 0 && f < 17 ? -52 - 360 * (1 - twirlPrev) : null;
 
   // locate the blade so the bolt lands on it (same maths as the rig)
   const P = pose("padawan", FIG.H, { armL, armR, lean, shift: weight, crouch });
@@ -99,8 +106,9 @@ export const Shot2Trial: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: "#cfd8dc" }}>
+      <Rolled roll={roll + hcam.roll}>
       {/* BG: pale-gold sky, misty drop, temple spires */}
-      <Layer cam={cam} depth={6} blur={8}>
+      <Layer cam={cam} depth={6} blur={5}>
         <Svg>
           <defs>
             <linearGradient id="s2sky" x1="0" y1="0" x2="0" y2="1">
@@ -113,7 +121,7 @@ export const Shot2Trial: React.FC = () => {
           <circle cx={1500} cy={330} r={90} fill="#fff6dc" opacity={0.9} />
         </Svg>
       </Layer>
-      <Layer cam={cam} depth={4} blur={5}>
+      <Layer cam={cam} depth={4} blur={3}>
         <Svg>
           <path d="M -400 640 L -100 420 L 120 560 L 380 360 L 640 560 L 900 400 L 1160 580 L 1420 380 L 1700 560 L 1980 420 L 2300 600 L 2300 900 L -400 900 Z" fill="#91a7b8" />
           <path d="M 380 360 L 330 410 L 360 400 L 400 420 L 430 395 Z M 1420 380 L 1370 430 L 1410 420 L 1440 438 L 1470 420 Z M 900 400 L 860 440 L 900 432 L 940 445 Z" fill="#eef3f5" />
@@ -123,7 +131,7 @@ export const Shot2Trial: React.FC = () => {
           ))}
         </Svg>
       </Layer>
-      <Layer cam={cam} depth={3.2} blur={4}>
+      <Layer cam={cam} depth={3.2} blur={3}>
         <Svg>
           <path d="M -400 700 L 0 520 L 260 640 L 560 500 L 860 650 L 1240 520 L 1560 660 L 1900 540 L 2300 680 L 2300 900 L -400 900 Z" fill="#7f95a6" />
         </Svg>
@@ -147,6 +155,17 @@ export const Shot2Trial: React.FC = () => {
           })}
           <ellipse cx={960} cy={960} rx={430} ry={70} fill="none" stroke="#e2cf9c" strokeWidth={5} />
           <ellipse cx={960} cy={960} rx={300} ry={46} fill="none" stroke="#e2cf9c" strokeWidth={2.5} opacity={0.7} />
+          {/* v4: extras in depth (newer reference stages background characters behind the lead):
+              two apprentices spar on the far terrace, blades clashing on their own rhythm */}
+          {[{ x: 1330, s: 1, ph: 0 }, { x: 1470, s: -1, ph: Math.PI }].map((e, i) => {
+            const sw = Math.sin(f / 4.5 + e.ph);
+            return (
+              <g key={i} transform={`translate(${e.x} 880) scale(${e.s} 1)`}>
+                <ellipse cx={0} cy={4} rx={34} ry={6} fill="#3a3528" opacity={0.35} />
+                <Humanoid variant="padawan" H={190} blink={0} breathe={0} wind={wind} armL={[100, -10]} armR={[-30 + 22 * sw, -20 + 10 * sw]} saber={{ ignite: 1, angle: -40 + 30 * sw, length: 260 }} rim="#fff2c4" lean={3 * sw} crouch={4 + 3 * Math.abs(sw)} expr="focus" turn={0.6} light={e.s} />
+              </g>
+            );
+          })}
         </Svg>
       </Layer>
       {/* character plane */}
@@ -249,6 +268,7 @@ export const Shot2Trial: React.FC = () => {
           <Column x={1790} top={-60} w={130} h={1100} />
         </Svg>
       </Layer>
+      </Rolled>
       <Particles color="#ffffff" count={22} seed="court" rise={6} />
       {/* air: wind streaks + near, out-of-focus motes on a faster plane */}
       <WindLines count={close ? 7 : 10} y0={180} y1={880} color="#ffffff" seed="s2wind" speed={close ? 50 : 36} />
@@ -259,7 +279,20 @@ export const Shot2Trial: React.FC = () => {
       <Vignette strength={0.32} />
       <Grain opacity={0.05} />
       <AgeTag text="AGE 14" x={1600} y={190} delay={close ? CUT + 3 : 8} />
-      <LocationStamp parts={["Cliffside temple", "Training"]} delay={12} />
+      {!close && <PlaceBadge
+        title="SKYREACH"
+        subtitle="CLIFFSIDE TEMPLE · TRAINING"
+        delay={10}
+        accent="#f2cf7a"
+        icon={
+          <g stroke="#f2cf7a" strokeWidth={2.5} fill="none" strokeLinejoin="round">
+            <path d="M -18 20 L -14 -6 L -10 -14 L -6 -6 L -2 20 Z" />
+            <path d="M -2 20 L 2 -16 L 7 -24 L 12 -16 L 16 20 Z" fill="#f2cf7a33" />
+            <path d="M -26 20 L 26 20" />
+            <circle cx={18} cy={-18} r={5} fill="#f2cf7a" />
+          </g>
+        }
+      />}
     </AbsoluteFill>
   );
 };

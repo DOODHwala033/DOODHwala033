@@ -4,7 +4,7 @@ import { Bloom, Grain, Vignette } from "../LoreStyle/kit/Atmosphere";
 import { AgeTag, LabelArrow } from "../LoreStyle/kit/Overlays";
 import { snoise } from "../LoreStyle/kit/Wind";
 import { Humanoid, pose, Expr } from "./characters";
-import { Cam, DepthDust, FloorShadow, KeyFalloff, Layer, MistBands, PAL, Rain, Svg, clamp, handheld, ink, settle as settleCam, shake } from "./common";
+import { Cam, Rolled, DepthDust, FloorShadow, KeyFalloff, Layer, MistBands, PAL, Rain, Svg, clamp, handheld, ink, settle as settleCam, shake } from "./common";
 
 // SHOT 03 · Jedi (0:07-0:10, 72 f). Twilight sanctuary overlook.
 // 28 mm, low angle tilted up 20°; aggressive push-in (60 cm) + crane rise
@@ -53,7 +53,9 @@ export const Shot3Jedi: React.FC = () => {
   const lean = -3 * dip + 1.5 * lit;
   // gusts settle into the final hold
   const settle = interpolate(f, [LOCK, 72], [1, 0.45], clamp);
-  const wind = (0.55 + 0.45 * snoise(f / 16, 21)) * settle;
+  // v4: the ignition throws a gust through the cloak (the blade "pushes" the air)
+  const gust = interpolate(f, [IGNITE, IGNITE + 3, IGNITE + 18], [0, 1, 0], clamp);
+  const wind = (0.55 + 0.45 * snoise(f / 16, 21)) * settle + 0.9 * gust;
   const blink = f >= 40 && f < 44 ? Math.sin(((f - 40) / 4) * Math.PI) : 0;
   const breathe = Math.sin((f / 24) * Math.PI * 2 * 0.35);
   const part = interpolate(f, [4, 72], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
@@ -68,11 +70,17 @@ export const Shot3Jedi: React.FC = () => {
   const smear = f > 2 && f < IGNITE ? interpolate(raisePrev, [0, 1], [70, -62]) : null;
   // the head follows the hand 3 f late; a tiny settle on the lock
   const headLag = interpolate(f - 3, [0, IGNITE, IGNITE + 10], [3, -4, 0], clamp) + 1.2 * Math.sin(f / 14);
+  // v4: dutch roll: the wide leans with the push, the insert rights itself and settles on the lock
+  const roll = !close
+    ? interpolate(f, [0, CUT], [-3, -1.2], { ...clamp, easing: Easing.inOut(Easing.sin) })
+    : interpolate(f, [CUT, LOCK], [1.6, 0], { ...clamp, easing: Easing.out(Easing.cubic) }) + st * 0.6;
+  const turn = interpolate(f, [IGNITE - 2, IGNITE + 8], [-0.3, 0.4], { ...clamp, easing: Easing.inOut(Easing.sin) });
   const flash = interpolate(f, [IGNITE, IGNITE + 2, IGNITE + 8], [0, 1, 0], clamp);
   const hum = 0.9 + 0.1 * snoise(f / 1.5, 4);
 
   return (
     <AbsoluteFill style={{ background: "#141a2c" }}>
+      <Rolled roll={roll + hcam.roll}>
       {/* BG: indigo storm sky with a silver-amber break */}
       <Layer cam={cam} depth={6} blur={6}>
         <Svg>
@@ -172,10 +180,19 @@ export const Shot3Jedi: React.FC = () => {
               crouch={crouch}
               lean={lean}
               headTilt={headLag}
+              turn={turn}
             />
           </g>
+          {/* v4: rain splash rings at the feet, cyan once the blade is lit */}
+          {[0, 1, 2, 3, 4, 5].map((k) => {
+            const life = ((f + k * 7) % 18) / 18;
+            const sx = FIG.x - 230 + ((k * 97) % 460);
+            const sy = FIG.y + 6 + ((k * 31) % 30);
+            return <ellipse key={k} cx={sx} cy={sy} rx={8 + life * 34} ry={2 + life * 7} fill="none" stroke={lit > 0.2 ? "#9fe6ff" : "#a9b8d6"} strokeWidth={2.5} opacity={0.55 * (1 - life)} />;
+          })}
         </Svg>
       </Layer>
+      </Rolled>
       {/* cyan key: blade lights the face and robe (screen blend) */}
       <Bloom x={bladeMid.x} y={bladeMid.y} radius={620} color={PAL.blade} strength={0.42 * lit * hum} />
       <Bloom x={1200} y={560} radius={900} color="#f2d8a4" strength={0.18 + 0.2 * part} />

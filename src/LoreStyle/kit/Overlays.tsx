@@ -596,3 +596,50 @@ export const RedString: React.FC<{ points: [number, number][]; delay?: number }>
     </svg>
   );
 };
+
+// v7: PLACE BADGE, learned from the newer reference: a framed sign in the lower-left corner with an
+// icon tile, a big spaced title and a smaller subtitle. It slides in, then "flickers on" like a
+// lit sign (two dark frames), and holds. Accent = the scene's light colour.
+export const PlaceBadge: React.FC<{
+  title: string;
+  subtitle: string;
+  delay?: number;
+  accent?: string;
+  icon?: React.ReactNode; // SVG content drawn in a -30..30 box
+  x?: number;
+  y?: number;
+}> = ({ title, subtitle, delay = 0, accent = "#f2cf7a", icon, x = 44, y = 870 }) => {
+  const frame = useCurrentFrame();
+  const t = frame - delay;
+  const slide = interpolate(t, [0, 9], [-1, 0], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
+  const flick = t === 4 || t === 6 ? 0.25 : 1;
+  if (t < 0) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x + slide * 420,
+        top: y,
+        opacity: interpolate(t, [0, 3], [0, 1], clamp) * flick,
+        display: "flex",
+        alignItems: "center",
+        gap: 16,
+        padding: "12px 22px 12px 12px",
+        background: "rgba(18,14,22,0.82)",
+        border: `3px solid ${accent}`,
+        outline: `2px solid rgba(18,14,22,0.82)`,
+        borderRadius: 10,
+        boxShadow: `0 0 18px ${accent}88, inset 0 0 12px ${accent}44`,
+      }}
+    >
+      <svg width={84} height={84} viewBox="-30 -30 60 60" style={{ borderRadius: 6, background: "rgba(255,255,255,0.06)", border: `2px solid ${accent}aa` }}>
+        {icon}
+      </svg>
+      <div>
+        <div style={{ fontFamily: FONTS.label, fontWeight: 900, fontSize: 46, letterSpacing: 6, color: "#fff7e8", textShadow: `0 0 10px ${accent}`, lineHeight: 1 }}>{title}</div>
+        <div style={{ height: 2, background: accent, margin: "8px 0 6px", opacity: 0.8 }} />
+        <div style={{ fontFamily: FONTS.label, fontWeight: 800, fontSize: 22, letterSpacing: 5, color: accent }}>{subtitle}</div>
+      </div>
+    </div>
+  );
+};
