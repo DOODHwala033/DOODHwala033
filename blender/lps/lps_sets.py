@@ -12,7 +12,8 @@ from mathutils import Vector
 from lps_kit import bm_box, bm_cyl, bm_disc, bm_sphere, collection, mat, mesh_obj
 
 R = math.radians
-OFFSET = {"rooftop": 0, "cbi": 40, "studio": 80, "darkroom": 120, "motel_ext": 160, "motel_room": 200, "student": 240}
+OFFSET = {"rooftop": 0, "cbi": 40, "studio": 80, "darkroom": 120, "motel_ext": 160, "motel_room": 200, "student": 240,
+          "l_room": 280, "lab": 320, "car": 360, "office": 400}
 
 # anchor -> (set, local xyz, yaw deg). Yaw 0 = facing -Y.
 ANCHORS = {
@@ -46,6 +47,29 @@ ANCHORS = {
     "room.door_handle": ("motel_room", (0.38, 2.42, 1.0), 0),
     "room.floor_mid": ("motel_room", (-0.5, 0.3, 0), 0),
     "student.chair": ("student", (0, 0, 0), 0),
+    # ---- EP02
+    "lroom.chair": ("l_room", (0, 0, 0.5), 0),          # character origin ON the seat top (crouch poses)
+    "lroom.laptop": ("l_room", (0, -0.55, 0.78), 0),
+    "lroom.plate": ("l_room", (0.35, -0.5, 0.74), 0),
+    "cbi.archive": ("cbi", (3.9, 2.0, 1.4), -90),
+    "cbi.briefing": ("cbi", (2.4, -3.2, 0.9), 0),
+    "cbi.briefing_screen": ("cbi", (2.4, -4.4, 1.6), 0),
+    "cbi.brief1": ("cbi", (2.0, -2.6, 0), 180),
+    "cbi.brief2": ("cbi", (2.8, -2.6, 0), 180),
+    "cbi.clock": ("cbi", (-4.36, -1.5, 2.3), 90),
+    "darkroom.wall": ("darkroom", (0, 2.6, 1.5), 180),
+    "darkroom.wall_front": ("darkroom", (0, 1.8, 0), 180),
+    "darkroom.table": ("darkroom", (-0.6, 0.1, 0.6), 180),
+    "darkroom.pace": ("darkroom", (0.8, -0.6, 0), 90),
+    "lab.bench": ("lab", (0, 0, 0), 0),
+    "car.driver": ("car", (0, 0, 0.35), 0),
+    "office.desk": ("office", (0, 0, 0), 0),
+    "office.clock": ("office", (0.5, -0.5, 0.8), 0),
+    "office.screen": ("office", (0, -0.6, 1.0), 0),
+    "office.door": ("office", (0, 2.4, 1.0), 180),
+    "office.door_in": ("office", (0, 1.8, 0), 180),
+    "office.lot": ("office", (6.0, 0, 0), 180),
+    "office.lot_b": ("office", (6.8, 0.4, 0), 180),
 }
 
 
@@ -202,4 +226,36 @@ def build_sets():
     box(c, o, "st_wall", (0, -1.6, 1.4), (5, 0.1, 2.8), "#E7DCC8")
     _area("st_lamp", c, o + Vector((0.6, -0.8, 1.6)), (40, 0, 30), 200, _rgb("#FFE2B0"), 0.5)
     _area("st_rim", c, o + Vector((-1.5, 1.5, 2.0)), (-50, 0, 210), 200, _rgb("#8EC5FF"), 2)
+    # ---------------- EP02: L's room (dark, laptop glow, monitor wall, sugar towers)
+    c, o = S("l_room")
+    box(c, o, "lr_floor", (0, 0, -0.05), (6, 6, 0.1), "#26282E", 0.8)
+    box(c, o, "lr_wall", (0, -2.5, 1.5), (6, 0.1, 3), "#1E2026")
+    for i in range(6):
+        mesh_obj(f"lr_monitor{i}", bm_box(o + Vector((-1.5 + (i % 3) * 1.5, -2.4, 1.2 + (i // 3) * 0.9)), (1.2, 0.05, 0.7)), mat("#9FC4FF", 0.3, emit=1.5), c)
+    box(c, o, "lr_seat", (0, 0, 0.47), (0.52, 0.52, 0.06), "#3B3F4A", 0.5)
+    box(c, o, "lr_table", (0, -0.6, 0.72), (1.0, 0.6, 0.04), "#3A2E26", 0.6)
+    mesh_obj("lr_laptop", bm_box(o + Vector((0, -0.62, 0.86)), (0.34, 0.02, 0.22)), mat("#EEF2F8", 0.3, emit=2.0), c)
+    for i in range(4):
+        box(c, o, f"sugar{i}", (0.6 + 0.12 * i, -0.65, 0.74 + 0.05 * (i + 1)), (0.08, 0.08, 0.1 * (i + 1)), "#F4F1EA", 0.6)
+    _area("lr_laptop_glow", c, o + Vector((0, -0.5, 0.95)), (-70, 0, 0), 60, _rgb("#DDE8FF"), 0.4)
+    _area("lr_rim", c, o + Vector((1.5, 1.5, 2.0)), (-50, 0, 140), 250, _rgb("#6E9CFF"), 2)
+    # ---------------- EP02: lab
+    c, o = S("lab")
+    box(c, o, "lab_floor", (0, 0, -0.05), (6, 6, 0.1), "#D7DEE2", 0.4)
+    box(c, o, "lab_bench", (0, -0.6, 0.9), (2.0, 0.7, 0.06), "#E8EEF0", 0.3)
+    mesh_obj("lab_microscope", bm_cyl(o + Vector((0.4, -0.6, 0.93)), o + Vector((0.4, -0.6, 1.25)), 0.05, 0.03, 10), mat("#2B2F38", 0.3), c)
+    _area("lab_key", c, o + Vector((0, 0, 3)), (0, 0, 0), 700, _rgb("#E6F4F4"), 3)
+    # ---------------- EP02: car interior at night
+    c, o = S("car")
+    box(c, o, "car_seat", (0, 0.1, 0.3), (0.6, 0.6, 0.12), "#1E1E22")
+    box(c, o, "car_dash", (0, -0.8, 0.8), (1.6, 0.4, 0.3), "#121214")
+    _point("car_streetlight", c, o + Vector((1.5, 0, 2)), 200, _rgb("#FFB45A"), 0.2)
+    # ---------------- EP02: the sheriff's office
+    c, o = S("office")
+    box(c, o, "of_floor", (0, 0, -0.05), (8, 6, 0.1), "#4A3E34", 0.8)
+    box(c, o, "of_desk", (0, -0.55, 0.72), (1.4, 0.7, 0.05), "#5A3E2A", 0.6)
+    mesh_obj("of_monitor", bm_box(o + Vector((0, -0.75, 1.0)), (0.55, 0.04, 0.35)), mat("#BFD4FF", 0.3, emit=2.0), c)
+    box(c, o, "of_blinds", (0, -2.0, 1.5), (3, 0.05, 1.6), "#8C8270", 0.7)
+    _point("of_police_red", c, o + Vector((-1, -2.5, 1.5)), 300, _rgb("#FF3040"), 0.3)
+    _point("of_police_blue", c, o + Vector((1, -2.5, 1.5)), 300, _rgb("#3060FF"), 0.3)
     return built

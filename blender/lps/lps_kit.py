@@ -152,6 +152,17 @@ SPECS = {
                    sleeve="#6E1F2E", pants="#2A2A2A", shoes="#2A2A2A", lid=0.2),
     "student": dict(height=1.72, skin="#F2D3B3", hair="#3B2A20", hair_style="short", top="#8FB3D9",
                     hood=True, sleeve="#8FB3D9", pants="#33405A", shoes="#EDEDED", phone=True, lid=0.55),
+    # ---- EP02
+    "lawl": dict(height=1.79, skin="#F3E7DC", hair="#121216", hair_style="messy", top="#F2F2EE", sleeve="#F2F2EE",
+                 pants="#4C6A99", shoes="#F3E7DC", barefoot=True, lid=0.06),
+    "cop": dict(height=1.80, skin="#D9B08C", hair="#1E1E1E", hair_style="short", top="#1E2A44", sleeve="#1E2A44",
+                pants="#1E2A44", shoes="#111111", hat="police", phone=True, lid=0.3),
+    "labtech": dict(height=1.72, skin="#F0CDB0", hair="#7A4A2A", hair_style="short", top="#3E8A8A", sleeve="#F2F4F6",
+                    pants="#3A4050", shoes="#EDEDED", phone=True, lid=0.3),
+    "fbi": dict(height=1.83, skin="#C99A78", hair="#141414", hair_style="short", top="#16181D", tie="#2A3A6A",
+                sleeve="#16181D", pants="#16181D", shoes="#0E0E0E", phone=True, lid=0.35),
+    "sheriff": dict(height=1.86, silhouette=True, skin="#0B0B0D", hair="#0B0B0D", hair_style="short", top="#0B0B0D",
+                    coat=True, sleeve="#0B0B0D", pants="#0B0B0D", shoes="#0B0B0D", hat="flatcap", lid=0.35),
     "police1": dict(height=1.80, skin="#D9B08C", hair="#1E1E1E", hair_style="short", top="#1E2A44",
                     sleeve="#1E2A44", pants="#1E2A44", shoes="#111111", hat="police", lid=0.25),
 }
@@ -395,6 +406,12 @@ def build_character(cid, spec=None, coll_name="LPS_cast"):
         part("pony_tie", bm_cyl(base - Vector((0, 0.01, 0.01)), base + Vector((0, 0.02, 0.02)), hw * 0.12, hw * 0.12, 8), mat("#2A2A2A"), "head")
         for s, sx in (("L", 1), ("R", -1)):
             part(f"bang.{s}", bm_cone(hc + Vector((hw * 0.55 * sx, -hw * 0.75, hh * 0.25)), hc + Vector((hw * 0.85 * sx, -hw * 0.7, -hh * 0.15)), hw * 0.12), hair, "head")
+    elif hs == "messy":  # L: shaggy mop, tufts falling down and out
+        for i, (bx, by, bz, dx, dy, dz) in enumerate(((0, .72, -.7, 0, -.55, -.45), (.6, .62, -.48, .55, -.6, -.3), (-.6, .62, -.48, -.55, -.6, -.3),
+                                                       (.88, .4, 0, .75, -.65, 0), (-.88, .4, 0, -.75, -.65, 0), (0, .35, .94, 0, -.55, .85),
+                                                       (.2, .97, 0, .35, .85, -.3), (-.25, .95, .2, -.45, .8, .3))):
+            b = hc + Vector((bx * hw, bz * hw, by * hh * 0.55))
+            part(f"tuft{i}", bm_cone(b, b + Vector((dx, dz, dy)).normalized() * hh * 0.36, hw * 0.3), hair, "head")
     elif hs == "bob":
         part("bob", bm_sphere(hc + Vector((0, hw * 0.1, -hh * 0.05)), (hw * 1.12, hw * 1.08, hh * 0.5), 14, 8), hair, "head", True)
     if sp.get("earrings"):
@@ -453,6 +470,8 @@ def build_character(cid, spec=None, coll_name="LPS_cast"):
         part(f"shin.{s}", bm_cyl(J[f"knee.{s}"], J[f"ankle.{s}"], 0.029 * H, 0.022 * H), pants, f"shin.{s}")
         if sp.get("wraps"):
             part(f"wrap.{s}", bm_cyl(J[f"ankle.{s}"] + Vector((0, 0, 0.01 * H)), J[f"ankle.{s}"] + Vector((0, 0, 0.11 * H)), 0.025 * H, 0.027 * H), mat("#E8E6DF", 0.7), f"shin.{s}")
+        if sp.get("barefoot"):
+            shoes = skin
         part(f"foot.{s}", bm_box((J[f"ankle.{s}"] + J[f"ball.{s}"]) / 2 + Vector((0, 0, -0.008 * H)), (0.05 * H, 0.09 * H, 0.04 * H), 0.006), shoes, f"foot.{s}")
         part(f"toe.{s}", bm_box((J[f"ball.{s}"] + J[f"toe.{s}"]) / 2 + Vector((0, 0, 0.004 * H)), (0.048 * H, 0.04 * H, 0.022 * H), 0.006), shoes, f"toe.{s}")
     if sp.get("arm_plate"):
@@ -562,6 +581,17 @@ POSES = {
     "paint_brush_b": {"upper_arm.R": (75, 0, -45), "forearm.R": (55, 0, 0), "hand.R": (-12, 0, 0), "spine": (4, 6, 0), **{k + ".R": v for k, v in curl(65, 70, 40).items()}},
     "phone_type": sym(dict(upper_arm=(28, 0, 8), forearm=(105, 0, -18), hand=(12, 0, 0), **curl(40))) | {"head": (22, 0, 0)},
     "car_seat": {**SIT, "head": (10, 0, 0), **sym(dict(upper_arm=(-20, 0, 6), forearm=(40, 0, 20)))},
+    # EP02: L's crouch, feet on the seat (seat top 0.5 m); hips drop so the feet land on it
+    "crouch_chair": {"hips_loc": (0, -0.21, 0), "spine": (24, 0, 0), "head": (-18, 0, 0),
+                     **sym(dict(thigh=(132, 0, 9), shin=(-146, 0, 0), foot=(14, 0, 0), upper_arm=(54, 0, 3), forearm=(43, 0, 0), **curl(30)))},
+    "crouch_type": {"hips_loc": (0, -0.21, 0), "spine": (28, 0, 0), "head": (-16, 0, 0),
+                    **sym(dict(thigh=(132, 0, 9), shin=(-146, 0, 0), foot=(14, 0, 0), upper_arm=(69, 0, 0), forearm=(32, 0, 0), **curl(15)))},
+    "crouch_eat": {"hips_loc": (0, -0.21, 0), "spine": (23, 0, 0), "head": (-17, 0, 0),
+                   **sym(dict(thigh=(132, 0, 9), shin=(-146, 0, 0), foot=(14, 0, 0), upper_arm=(54, 0, 3), forearm=(43, 0, 0), **curl(35))),
+                   "upper_arm.R": (72, 0, 6), "forearm.R": (117, 0, 0)},
+    "crouch_think": {"hips_loc": (0, -0.21, 0), "spine": (23, 0, 0), "head": (-14, 0, 5),
+                     **sym(dict(thigh=(132, 0, 9), shin=(-146, 0, 0), foot=(14, 0, 0), upper_arm=(54, 0, 3), forearm=(43, 0, 0), **curl(30))),
+                     "upper_arm.R": (60, 0, 7), "forearm.R": (135, 0, 0), "thumb1.R": (-10, 0, 0)},
     "pigeon_hop": {}, "pigeon_frozen": {},
 }
 
@@ -602,6 +632,12 @@ EXPRESSIONS = {
     "seat_stare": dict(lid=(0.3, 0.3), mouth={}, pupil=0.9, brow=0.0),
     "nervous": dict(lid=(0.1, 0.1), mouth={"frown": 0.7}, pupil=0.6, brow=0.005),
     "masked": dict(lid=(0.1, 0.1), mouth={}, pupil=0.7, brow=0.0, mask=True),
+    "l_stare": dict(lid=(0.06, 0.06), mouth={}, pupil=0.62, brow=0.0),
+    "l_think": dict(lid=(0.12, 0.12), mouth={}, pupil=0.62, brow=0.004),
+    "l_eat": dict(lid=(0.06, 0.06), mouth={"o": 1.0}, pupil=0.62, brow=0.0),
+    "l_smile": dict(lid=(0.2, 0.2), mouth={"smirk": 0.6}, pupil=0.62, brow=0.002),
+    "l_alert": dict(lid=(0.0, 0.0), mouth={}, pupil=0.45, brow=0.008),
+    "phone_smile": dict(lid=(0.4, 0.4), mouth={"smile": 0.8}, pupil=1.0, brow=0.0),
     "hidden_face": dict(lid=(0.35, 0.35), mouth={"smile": 0.2}, pupil=1.0, brow=0.0, no_face=True),
 }
 
@@ -644,7 +680,7 @@ def set_expression(arm, name, frame):
     for k in ("sclera.L", "sclera.R", "ring.L", "ring.R", "pupil.L", "pupil.R", "glint.L", "glint.R",
               "lid.L", "lid.R", "brow.L", "brow.R", "mouth"):
         m = O.get(k)
-        if m and arm.get("lps_id") == "redjohn":
+        if m and arm.get("lps_id") in ("redjohn", "sheriff"):
             hide = e.get("no_face", False)
             m.hide_render = m.hide_viewport = hide
             if frame is not None:

@@ -1,20 +1,25 @@
-"""Render the LPS-EP01 storyboard to HTML (then PDF via Playwright).
+"""Render an LPS storyboard to HTML (then PDF via Playwright).
 
-    python3 blender/lps/storyboard_pdf.py            # writes out/lps_ep01_storyboard.html
+    python3 blender/lps/storyboard_pdf.py                                   # EP01 -> out/lps_ep01_storyboard.html
+    python3 blender/lps/storyboard_pdf.py ep02_storyboard.json ep02_storyboard_src.py lps_ep02_storyboard  # EP02
     node scripts/html2pdf.cjs out/lps_ep01_storyboard.html out/lps_ep01_storyboard.pdf
 """
-import html, json, math, os, re
+import html, json, math, os, re, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, "..", ".."))
-sb = json.load(open(os.path.join(ROOT, "storyboard.json")))
-src = open(os.path.join(ROOT, "storyboard_src.py")).read()
+ARGS = sys.argv[1:] + [None] * 3
+SB_FILE, SRC_FILE, OUT_NAME = ARGS[0] or "storyboard.json", ARGS[1] or "storyboard_src.py", ARGS[2] or "lps_ep01_storyboard"
+sb = json.load(open(os.path.join(ROOT, SB_FILE)))
+src = open(os.path.join(ROOT, SRC_FILE)).read()
 LINES = dict((int(k), v) for k, v in re.findall(r'^ (\d+): "(.*)",$', src, re.M))
 kit = open(os.path.join(ROOT, "lps_kit.py")).read()
 SET_COL = {"rooftop": "#8EC5FF", "cbi": "#DDE7F2", "studio": "#FF4FA3", "darkroom": "#B3171F",
-           "motel_ext": "#FF9A4D", "motel_room": "#FFC07A", "student": "#F2C14E"}
+           "motel_ext": "#FF9A4D", "motel_room": "#FFC07A", "student": "#F2C14E",
+           "l_room": "#6E9CFF", "lab": "#3E8A8A", "car": "#FFB45A", "office": "#C9A44A"}
 CHAR_COL = {"shika": "#5F7A3A", "redjohn": "#2E2B2A", "follower": "#23252B", "agentA": "#EDEFF2",
-            "agentB": "#6A6F78", "anchor": "#6E1F2E", "student": "#8FB3D9", "police1": "#1E2A44", "pigeon": "#8C8F99"}
+            "agentB": "#6A6F78", "anchor": "#6E1F2E", "student": "#8FB3D9", "police1": "#1E2A44", "pigeon": "#8C8F99",
+            "lawl": "#F2F2EE", "cop": "#1E2A44", "labtech": "#3E8A8A", "fbi": "#16181D", "sheriff": "#0B0B0D"}
 e = html.escape
 
 
@@ -110,8 +115,8 @@ table {{ border-collapse: collapse; width: 100%; }} td {{ padding: 4px 6px; bord
 .legend span {{ display: inline-block; margin-right: 12px; }}
 .pb {{ break-after: page; }}
 </style></head><body>
-<h1>Could Shikamaru Catch Red John?</h1>
-<div class="sub">LPS-EP01 · Low Poly Stick-style Short · 9:16 · {sb['shots'][-1]['t'][1]:.0f} s · {len(sb['shots'])} shots · {sb['fps']} fps ·
+<h1>{e(sb["title"])}</h1>
+<div class="sub">{OUT_NAME.replace("lps_", "").replace("_storyboard", "").upper()} · Low Poly Stick-style Short · 9:16 · {sb['shots'][-1]['t'][1]:.0f} s · {len(sb['shots'])} shots · {sb['fps']} fps ·
 average shot {sb['shots'][-1]['t'][1] / len(sb['shots']):.2f} s · Blender build: <code>blender/lps/</code></div>
 <h2>Narration</h2><table>{script_rows}</table>
 <h2>Cast palette (from lps_kit.SPECS)</h2>{swatches()}
@@ -124,6 +129,6 @@ the keys are what <code>lps_shots.build_all()</code> places automatically.</p>
 {''.join(cards)}
 </body></html>"""
 os.makedirs(os.path.join(REPO, "out"), exist_ok=True)
-p = os.path.join(REPO, "out", "lps_ep01_storyboard.html")
+p = os.path.join(REPO, "out", f"{OUT_NAME}.html")
 open(p, "w").write(doc)
 print(p)

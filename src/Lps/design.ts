@@ -4,7 +4,7 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -36,20 +36,53 @@ export type Look = {
   nose: string;
   silhouette?: boolean;
   mask?: boolean;
+  hairStyle?: "ponytail" | "messy" | "short" | "none";
+  eyeBags?: boolean; // L's insomnia rings
+  barefoot?: boolean;
+  tie?: string;
+  cap?: "flat" | "police";
+  coat?: string; // knee-length coat colour
+  badge?: boolean; // gold star on the chest (the sheriff)
+  glasses?: boolean;
 };
 
 export const LOOKS: Record<CharId, Look> = {
   shika: {
     id: "shika", height: 1.8, skin: "#F2D3B3", hair: "#1C1C22", brow: "#1C1C22", top: "#5F7A3A", top2: "#4E6630",
-    sleeve: "#2A3142", pants: "#2A3142", shoes: "#2C4A7A", nose: "#E9A99A",
+    sleeve: "#2A3142", pants: "#2A3142", shoes: "#2C4A7A", nose: "#E9A99A", hairStyle: "ponytail",
   },
   redjohn: {
     id: "redjohn", height: 1.86, skin: "#0B0B0D", hair: "#0B0B0D", brow: "#0B0B0D", top: "#0B0B0D", top2: "#17171A",
-    sleeve: "#0B0B0D", pants: "#0B0B0D", shoes: "#0B0B0D", nose: "#0B0B0D", silhouette: true,
+    sleeve: "#0B0B0D", pants: "#0B0B0D", shoes: "#0B0B0D", nose: "#0B0B0D", silhouette: true, cap: "flat", coat: "#0B0B0D", hairStyle: "none",
   },
   follower: {
     id: "follower", height: 1.76, skin: "#EBC7A3", hair: "#3A2E26", brow: "#3A2E26", top: "#23252B", top2: "#30333B",
-    sleeve: "#23252B", pants: "#3D4E6E", shoes: "#EDEDED", nose: "#E2A48F", mask: true,
+    sleeve: "#23252B", pants: "#3D4E6E", shoes: "#EDEDED", nose: "#E2A48F", mask: true, hairStyle: "none",
+  },
+  // ---- EP02 "Could L Catch Red John?"
+  lawl: {
+    id: "lawl", height: 1.79, skin: "#F3E7DC", hair: "#121216", brow: "#121216", top: "#F2F2EE", top2: "#E2E2DC",
+    sleeve: "#F2F2EE", pants: "#4C6A99", shoes: "#F3E7DC", nose: "#E6B3A6", hairStyle: "messy", eyeBags: true, barefoot: true,
+  },
+  cop: {
+    id: "cop", height: 1.8, skin: "#D9B08C", hair: "#1E1E1E", brow: "#1E1E1E", top: "#1E2A44", top2: "#2A3A5C",
+    sleeve: "#1E2A44", pants: "#1E2A44", shoes: "#111111", nose: "#C98E78", hairStyle: "short", cap: "police", badge: true,
+  },
+  labtech: {
+    id: "labtech", height: 1.72, skin: "#F0CDB0", hair: "#7A4A2A", brow: "#5A3A22", top: "#3E8A8A", top2: "#357676",
+    sleeve: "#F2F4F6", pants: "#3A4050", shoes: "#EDEDED", nose: "#E2A48F", hairStyle: "short", coat: "#F2F4F6", glasses: true,
+  },
+  fbi: {
+    id: "fbi", height: 1.83, skin: "#C99A78", hair: "#141414", brow: "#141414", top: "#16181D", top2: "#F2F2EE",
+    sleeve: "#16181D", pants: "#16181D", shoes: "#0E0E0E", nose: "#B9826A", hairStyle: "short", tie: "#2A3A6A",
+  },
+  student: {
+    id: "student", height: 1.72, skin: "#F2D3B3", hair: "#3B2A20", brow: "#3B2A20", top: "#8FB3D9", top2: "#7AA0C8",
+    sleeve: "#8FB3D9", pants: "#33405A", shoes: "#EDEDED", nose: "#E9A99A", hairStyle: "messy",
+  },
+  sheriff: {
+    id: "sheriff", height: 1.86, skin: "#0B0B0D", hair: "#0B0B0D", brow: "#0B0B0D", top: "#0B0B0D", top2: "#17171A",
+    sleeve: "#0B0B0D", pants: "#0B0B0D", shoes: "#0B0B0D", nose: "#0B0B0D", silhouette: true, cap: "flat", badge: true, hairStyle: "none",
   },
 };
 
@@ -81,6 +114,13 @@ export const EXPRESSIONS: Record<string, Expr> = {
   frozen_shock: { lidL: 0, lidR: 0, mouth: "none", pupil: 0.45, glow: true },
   calm_smile: { lidL: 0.35, lidR: 0.35, mouth: "smile" },
   laugh: { closedArc: true, mouth: "grin", blush: 0.8, browY: 0.008 },
+  // L: wide unblinking stare, tiny pupils; the rest are small shifts of it
+  l_stare: { lidL: 0.06, lidR: 0.06, pupil: 0.62, mouth: "flat", browY: 0.0 },
+  l_think: { lidL: 0.12, lidR: 0.12, pupil: 0.62, gaze: [0.4, -0.6], mouth: "flat", browY: 0.004 },
+  l_eat: { lidL: 0.06, lidR: 0.06, pupil: 0.62, mouth: "o", browY: 0.0 },
+  l_smile: { lidL: 0.2, lidR: 0.2, pupil: 0.62, mouth: "smirk", browY: 0.002 },
+  l_alert: { lidL: 0, lidR: 0, pupil: 0.45, mouth: "flat", browY: 0.008, browAng: -0.15 },
+  phone_smile: { lidL: 0.4, lidR: 0.4, gaze: [0, 0.6], mouth: "smile" },
 };
 
 // ---------------------------------------------------------------- poses (radians)
@@ -103,7 +143,25 @@ export type Pose = {
 const relaxedArm: Arm = { lift: 0.06, out: 0.1, elbow: 0.16, curl: 0.35, thumb: 0.2 };
 const straightLeg: Leg = { lift: 0, out: 0.02, knee: 0.02 };
 
+// L's crouch: feet ON the seat (seat top 0.5 m), knees up to the chest.
+const crouchLegs = { legL: { lift: 2.3, out: 0.16, knee: 2.55, foot: 0.25 }, legR: { lift: 2.3, out: 0.16, knee: 2.55, foot: 0.25 } };
 export const POSES: Record<string, Pose> = {
+  crouch_chair: {
+    ...crouchLegs, armL: { lift: 0.95, out: 0.05, elbow: 0.75, curl: 0.5 }, armR: { lift: 0.95, out: 0.05, elbow: 0.75, curl: 0.5 },
+    spine: 0.42, headPitch: -0.32, hipDrop: 0.21,
+  },
+  crouch_type: {
+    ...crouchLegs, armL: { lift: 1.2, out: 0.0, elbow: 0.55, curl: 0.25 }, armR: { lift: 1.2, out: 0.0, elbow: 0.55, curl: 0.25 },
+    spine: 0.48, headPitch: -0.28, hipDrop: 0.21,
+  },
+  crouch_eat: {
+    ...crouchLegs, armL: { lift: 0.95, out: 0.05, elbow: 0.75, curl: 0.6 }, armR: { lift: 1.25, out: -0.1, elbow: 2.05, curl: 0.7, thumb: 0.8 },
+    spine: 0.4, headPitch: -0.3, hipDrop: 0.21,
+  },
+  crouch_think: {
+    ...crouchLegs, armL: { lift: 0.95, out: 0.05, elbow: 0.75, curl: 0.5 }, armR: { lift: 1.05, out: -0.12, elbow: 2.35, curl: 0.85, thumb: 0.2, twist: -0.4 },
+    spine: 0.4, headPitch: -0.24, headRoll: 0.08, hipDrop: 0.21,
+  },
   stand_idle: { armL: relaxedArm, armR: relaxedArm, legL: straightLeg, legR: straightLeg, spine: 0.02 },
   slouch: {
     armL: { lift: -0.18, out: 0.14, elbow: 0.5, curl: 0.9, thumb: 0.4 },

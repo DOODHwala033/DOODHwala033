@@ -127,6 +127,14 @@ const LegChain: React.FC<{ sx: number; leg: Leg; look: Look }> = ({ sx, leg, loo
             <Ball r={0.03} c={look.skin} p={[0, -0.055, 0.115]} s={[1.2, 0.6, 0.9]} />
             <Cyl r={0.042} h={0.06} c={look.skin} p={[0, -0.04, 0]} />
           </>
+        ) : look.barefoot ? (
+          <>
+            <Cyl r={0.042} h={0.06} c={look.skin} p={[0, -0.03, 0]} />
+            <Ball r={0.05} c={look.skin} p={[0, -0.058, 0.04]} s={[0.95, 0.5, 1.7]} />
+            {[-0.022, 0, 0.022].map((x) => (
+              <Ball key={x} r={0.013} c={look.skin} p={[x, -0.066, 0.118]} />
+            ))}
+          </>
         ) : (
           <mesh position={[0, -0.03, 0.04]} scale={[0.85, 0.65, 1.6]} castShadow>
             <sphereGeometry args={[0.06, 20, 14]} />
@@ -148,6 +156,17 @@ const useCanvasTex = () =>
     t.anisotropy = 8;
     return { g: c.getContext("2d")!, t };
   }, []);
+
+// L's shaggy mop: [base direction on the head (x,y,z), tuft direction (x,y,z), length, radius].
+// Bangs fall over the forehead to the brow line, side and back tufts fall down and out,
+// a few short crown tufts stick up: messy, not spiky.
+const MESSY: [number, number, number, number, number, number, number, number][] = [
+  [0, 0.72, 0.7, 0, -0.55, 0.45, 0.1, 0.042], [0.32, 0.7, 0.64, 0.25, -0.6, 0.4, 0.095, 0.04], [-0.32, 0.7, 0.64, -0.25, -0.6, 0.4, 0.095, 0.04],
+  [0.6, 0.62, 0.48, 0.55, -0.6, 0.3, 0.09, 0.04], [-0.6, 0.62, 0.48, -0.55, -0.6, 0.3, 0.09, 0.04],
+  [0.88, 0.4, 0.05, 0.75, -0.65, 0.0, 0.09, 0.04], [-0.88, 0.4, 0.05, -0.75, -0.65, 0.0, 0.09, 0.04],
+  [0.72, 0.35, -0.6, 0.6, -0.6, -0.5, 0.09, 0.042], [-0.72, 0.35, -0.6, -0.6, -0.6, -0.5, 0.09, 0.042], [0, 0.35, -0.94, 0, -0.55, -0.85, 0.1, 0.045],
+  [0.2, 0.97, 0.1, 0.35, 0.85, 0.3, 0.06, 0.03], [-0.25, 0.95, -0.2, -0.45, 0.8, -0.3, 0.06, 0.03], [0.15, 0.85, -0.5, 0.2, 0.6, -0.8, 0.065, 0.032],
+];
 
 // convert a point on the unit-scaled sphere to the egg head
 const egg = (p: V3): V3 => [p[0], p[1] * EGG_Y, p[2] * 0.96];
@@ -261,7 +280,56 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
           ))}
         </>
       ) : null}
-      {look.id === "redjohn" ? (
+      {look.hairStyle === "messy" ? (
+        <>
+          <group scale={[1, EGG_Y, 0.96]}>
+            <mesh rotation={[0.05, 0, 0]}>
+              <sphereGeometry args={[R * 1.07, 40, 24, 0, Math.PI * 2, 0, 1.22]} />
+              <M c={hairDark} r={0.7} />
+            </mesh>
+          </group>
+          <group scale={[1, EGG_Y, 0.96]}>
+            <mesh>
+              <sphereGeometry args={[R * 1.06, 40, 24, Math.PI * 1.0, Math.PI * 1.0, 0.2, 1.9]} />
+              <M c={hairDark} r={0.7} />
+            </mesh>
+          </group>
+          {MESSY.map(([bx, by, bz, dx, dy, dz, l, r], i) => {
+            const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(dx, dy, dz).normalize());
+            const b = new Vector3(bx, by, bz).normalize();
+            return (
+              <group key={i} position={[b.x * R * 0.98, b.y * R * EGG_Y * 0.98, b.z * R * 0.95]} quaternion={q}>
+                <mesh position={[0, l / 2, 0]} castShadow>
+                  <coneGeometry args={[r, l, 7]} />
+                  <M c={hairDark} r={0.7} />
+                </mesh>
+              </group>
+            );
+          })}
+        </>
+      ) : null}
+      {look.hairStyle === "short" ? (
+        <group scale={[1, EGG_Y, 0.96]}>
+          <mesh rotation={[-0.3, 0, 0]}>
+            <sphereGeometry args={[R * 1.04, 40, 24, 0, Math.PI * 2, 0, 1.25]} />
+            <M c={hairDark} r={0.7} />
+          </mesh>
+        </group>
+      ) : null}
+      {look.cap === "police" ? (
+        <>
+          <Cyl r={R * 1.02} r2={R * 1.1} h={0.07} c={look.top} p={[0, R * EGG_Y * 0.7, 0]} />
+          <Box s={[R * 1.3, 0.012, R * 0.55]} c="#111111" p={[0, R * EGG_Y * 0.55, R * 0.85]} rot={[0.2, 0, 0]} rough={0.3} />
+          <Ball r={0.016} c="#D9B54A" p={[0, R * EGG_Y * 0.72, R * 1.08]} s={[1, 1, 0.4]} />
+        </>
+      ) : null}
+      {look.glasses
+        ? [-1, 1].map((s) => {
+            const p = egg(sph(0.5 + s * EYE_DU, EYE_V, R * 1.06));
+            return <Ring key={s} r={0.03} t={0.004} c="#2A2A2E" p={p} rot={[0, s * 0.4, 0]} />;
+          })
+        : null}
+      {look.cap === "flat" ? (
         <>
           <Cyl r={R * 0.98} r2={R * 1.04} h={0.05} c="#0E0E10" p={[0, R * EGG_Y * 0.6, 0]} rough={0.85} />
           <Box s={[R * 1.5, 0.012, R * 0.65]} c="#0E0E10" p={[0, R * EGG_Y * 0.5, R * 0.8]} rot={[0.12, 0, 0]} rough={0.85} />
@@ -291,9 +359,9 @@ export const LpsCharacter: React.FC<{
         <Ball r={0.12} c={look.pants} p={[0, 0.02, 0]} s={[1.4, 0.85, 0.95]} />
         <LegChain sx={1} leg={pose.legL} look={look} />
         <LegChain sx={-1} leg={pose.legR} look={look} />
-        {look.id === "redjohn" ? (
-          // long coat skirt to the knee, split at the back
-          <Cyl r={0.15} r2={0.22} h={0.5} c={look.top} p={[0, -0.18, 0]} s={[1, 1, 0.78]} open rough={0.85} />
+        {look.coat ? (
+          // knee-length coat skirt
+          <Cyl r={0.15} r2={0.22} h={0.5} c={look.coat} p={[0, -0.18, 0]} s={[1, 1, 0.78]} open rough={look.silhouette ? 0.85 : 0.6} />
         ) : null}
         <group rotation={[pose.spine ?? 0, pose.twist ?? 0, 0]}>
           {/* waist + chest: rounded blocks; high, boxy shoulders */}
@@ -315,9 +383,21 @@ export const LpsCharacter: React.FC<{
               <Ring r={0.036} t={0.007} c="#B3171F" p={[0, 0.33, -0.1]} rot={[0, 0, 0]} />
             </>
           ) : null}
-          {look.id === "redjohn"
-            ? [-1, 1].map((s) => <Box key={s} s={[0.05, 0.16, 0.01]} c={look.top2} p={[s * 0.05, 0.33, 0.086]} rot={[0, 0, s * 0.25]} rough={0.85} />)
+          {look.coat
+            ? [-1, 1].map((s) => <Box key={s} s={[0.06, 0.2, 0.012]} c={look.silhouette ? look.top2 : (look.coat ?? look.top)} p={[s * 0.07, 0.31, 0.09]} rot={[0, 0, s * 0.22]} rough={0.7} />)
             : null}
+          {look.tie ? (
+            <>
+              <Box s={[0.06, 0.13, 0.01]} c={look.top2} p={[0, 0.39, 0.093]} rot={[0, 0, 0]} />
+              <Box s={[0.028, 0.15, 0.012]} c={look.tie} p={[0, 0.34, 0.1]} />
+            </>
+          ) : null}
+          {look.badge ? (
+            <mesh position={[0.075, 0.38, 0.098]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.022, 0.022, 0.006, 5]} />
+              <meshStandardMaterial color="#E1B84A" roughness={0.25} metalness={0.6} emissive="#5A4410" emissiveIntensity={look.silhouette ? 0.6 : 0} />
+            </mesh>
+          ) : null}
           {look.id === "follower" ? <Box s={[0.16, 0.08, 0.012]} c={look.top2} p={[0, 0.17, 0.075]} /> : null}
           {/* long thin tube neck */}
           <Cyl r={0.036} r2={0.04} h={0.26} c={look.skin} p={[0, NECK_BASE - HIP_Y + 0.11, 0]} rough={look.silhouette ? 0.85 : 0.6} />

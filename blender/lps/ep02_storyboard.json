@@ -1,0 +1,1914 @@
+{
+ "fps": 30,
+ "title": "Could L Catch Red John Without Leaving His Chair?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "E01",
+   "t": [
+    0.0,
+    1.1
+   ],
+   "line": 1,
+   "caption": "could L",
+   "set": "l_room",
+   "size": "ECU",
+   "cam": {
+    "target": "lawl.eyes",
+    "az": 0,
+    "el": 2,
+    "dist": 0.5,
+    "lens": 85,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "lawl",
+     "at": "lroom.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_type",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "Darkness; only a laptop glow lights L's wide, unblinking eyes with grey insomnia rings. His pupils flick up to the lens.",
+   "mech": "Totally still for 18 frames, then the pupils snap up in 3 frames. No blink (L never blinks on screen).",
+   "fx": [
+    "laptop screen reflection (white rectangle) in both eyes",
+    "caption at mid-screen"
+   ],
+   "sfx": [
+    "fan hum",
+    "single low synth note"
+   ],
+   "f0": 0,
+   "f1": 33
+  },
+  {
+   "id": "E02",
+   "t": [
+    1.1,
+    2.3
+   ],
+   "line": 1,
+   "caption": "catch red john?",
+   "set": "darkroom",
+   "size": "WIDE-LOW",
+   "cam": {
+    "target": "darkroom.wall",
+    "az": 0,
+    "el": -8,
+    "dist": 3.6,
+    "lens": 28,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "darkroom.wall_front",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "stand_coat",
+       "hidden_face"
+      ]
+     ]
+    }
+   ],
+   "action": "A giant red smiley painted on the wall drips. Red John's faceless black silhouette stands before it with a paint bucket and brush, and turns his head 10 degrees.",
+   "mech": "Only the head turns (frames 8-30, ease-in-out). Stillness = menace.",
+   "fx": [
+    "ゴゴゴ text right edge",
+    "smiley drips grow"
+   ],
+   "sfx": [
+    "low rumble",
+    "drip"
+   ],
+   "f0": 33,
+   "f1": 69
+  },
+  {
+   "id": "E03",
+   "t": [
+    2.3,
+    3.7
+   ],
+   "line": 2,
+   "caption": "red john / from the mentalist",
+   "set": "cbi",
+   "size": "WIDE-HIGH",
+   "cam": {
+    "target": "cbi.center",
+    "az": 35,
+    "el": 50,
+    "dist": 9.0,
+    "lens": 24,
+    "move": {
+     "crane": -1.2,
+     "orbit": 8
+    }
+   },
+   "cast": [
+    {
+     "c": "agentA",
+     "at": "cbi.desk2",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_desk_type",
+       "neutral"
+      ]
+     ]
+    },
+    {
+     "c": "agentB",
+     "at": "cbi.desk5",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_desk_type",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "action": "CBI bullpen from above; a case board reads RED JOHN with ten years of photos.",
+   "mech": "Agents type on 12-frame loops; one stands and walks out of frame (16-frame steps).",
+   "fx": [
+    "case board decal 'RED JOHN · 10 YEARS'"
+   ],
+   "sfx": [
+    "office murmur"
+   ],
+   "f0": 69,
+   "f1": 111
+  },
+  {
+   "id": "E04",
+   "t": [
+    3.7,
+    5.1
+   ],
+   "line": 2,
+   "caption": "ten years",
+   "set": "cbi",
+   "size": "TILT-UP",
+   "cam": {
+    "target": "cbi.archive",
+    "az": 0,
+    "el": -20,
+    "dist": 2.2,
+    "lens": 28,
+    "move": {
+     "crane": 1.6
+    }
+   },
+   "cast": [],
+   "action": "Tilt up a wall of unsolved case boxes stacked to the ceiling, every box stamped with a red smiley.",
+   "mech": "Camera tilt-up over the whole shot, ease-in; dust motes drift.",
+   "fx": [
+    "smiley stamps on every box",
+    "dust motes"
+   ],
+   "sfx": [
+    "paper rustle",
+    "room tone"
+   ],
+   "f0": 111,
+   "f1": 153
+  },
+  {
+   "id": "E05",
+   "t": [
+    5.1,
+    6.5
+   ],
+   "line": 2,
+   "caption": "without getting caught",
+   "set": "cbi",
+   "size": "MS",
+   "cam": {
+    "target": "cbi.evidence_wall",
+    "az": -20,
+    "el": 0,
+    "dist": 2.4,
+    "lens": 40,
+    "move": {
+     "orbit": 12
+    }
+   },
+   "cast": [],
+   "action": "Evidence wall: red strings from every photo converge on one black silhouette with a '?'.",
+   "mech": "Strings tighten one after another (each 4 frames), then the '?' pops.",
+   "fx": [
+    "'?' sticker pop with overshoot"
+   ],
+   "sfx": [
+    "string twangs",
+    "pop"
+   ],
+   "f0": 153,
+   "f1": 195
+  },
+  {
+   "id": "E06",
+   "t": [
+    6.5,
+    7.8
+   ],
+   "line": 2,
+   "caption": "his followers hide",
+   "set": "cbi",
+   "size": "MCU",
+   "cam": {
+    "target": "agentA.head",
+    "az": 30,
+    "el": 5,
+    "dist": 1.6,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "agentA",
+     "at": "cbi.desk2",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_desk_phone",
+       "neutral"
+      ],
+      [
+       14,
+       "sit_desk_phone",
+       "phone_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "A detective glances at his phone; the wallpaper is a tiny red smiley. He smiles.",
+   "mech": "Smile spreads over 12 frames; eyes flick left-right to check nobody saw.",
+   "fx": [
+    "phone glow on face"
+   ],
+   "sfx": [
+    "phone buzz"
+   ],
+   "f0": 195,
+   "f1": 234
+  },
+  {
+   "id": "E07",
+   "t": [
+    7.8,
+    9.0
+   ],
+   "line": 2,
+   "caption": "inside every police force",
+   "set": "lab",
+   "size": "MS",
+   "cam": {
+    "target": "labtech.head",
+    "az": -25,
+    "el": 5,
+    "dist": 1.8,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "labtech",
+     "at": "lab.bench",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "phone_type",
+       "phone_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "A lab tech at a microscope does the same: phone, smiley wallpaper, same smile.",
+   "mech": "Mirror the E06 timing exactly (same smile beat) so the audience reads 'they're all the same'.",
+   "fx": [
+    "cool lab light"
+   ],
+   "sfx": [
+    "phone buzz (same sound)"
+   ],
+   "f0": 234,
+   "f1": 270
+  },
+  {
+   "id": "E08",
+   "t": [
+    9.0,
+    9.8
+   ],
+   "line": 2,
+   "caption": "that hunts him",
+   "set": "cbi",
+   "size": "TOP-DOWN",
+   "cam": {
+    "target": "cbi.center",
+    "az": 0,
+    "el": 89,
+    "dist": 10.0,
+    "lens": 30,
+    "move": {
+     "orbit": -12
+    }
+   },
+   "cast": [
+    {
+     "c": "agentA",
+     "at": "cbi.desk2",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_desk_type",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "action": "Top-down: red reticles snap onto desks across the bullpen, too many to count.",
+   "mech": "Reticles pop every 3 frames.",
+   "fx": [
+    "red reticles x6"
+   ],
+   "sfx": [
+    "rising blips"
+   ],
+   "f0": 270,
+   "f1": 294
+  },
+  {
+   "id": "E09",
+   "t": [
+    9.8,
+    11.4
+   ],
+   "line": 3,
+   "caption": "L",
+   "set": "l_room",
+   "size": "WIDE",
+   "cam": {
+    "target": "lroom.chair",
+    "az": 25,
+    "el": 12,
+    "dist": 4.2,
+    "lens": 28,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "lawl",
+     "at": "lroom.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_type",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "L's room: dark, a wall of monitors, towers of sugar cubes; L crouched on his chair with his feet on the seat, in front of a laptop.",
+   "mech": "L types with two index fingers only (6-frame taps); the rest of his body never moves.",
+   "fx": [
+    "monitor glow, blue rim",
+    "sugar-cube towers"
+   ],
+   "sfx": [
+    "typing taps",
+    "fan hum"
+   ],
+   "f0": 294,
+   "f1": 342
+  },
+  {
+   "id": "E10",
+   "t": [
+    11.4,
+    12.8
+   ],
+   "line": 3,
+   "caption": "the world's greatest detective",
+   "set": "l_room",
+   "size": "MCU",
+   "cam": {
+    "target": "lawl.head",
+    "az": 20,
+    "el": 5,
+    "dist": 1.2,
+    "lens": 50,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "lawl",
+     "at": "lroom.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_think",
+       "l_think"
+      ]
+     ]
+    }
+   ],
+   "action": "Medium close: L presses his thumb to his lip, eyes up and to the side. Yellow sparkles.",
+   "mech": "Thumb rises in 8 frames; head tilts 5 degrees after it (overlap).",
+   "fx": [
+    "4-point sparkles x3"
+   ],
+   "sfx": [
+    "sparkle"
+   ],
+   "f0": 342,
+   "f1": 384
+  },
+  {
+   "id": "E11",
+   "t": [
+    12.8,
+    14.4
+   ],
+   "line": 3,
+   "caption": "cake in both hands",
+   "set": "l_room",
+   "size": "CU",
+   "cam": {
+    "target": "lawl.hand_r",
+    "az": 10,
+    "el": 15,
+    "dist": 0.9,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "lawl",
+     "at": "lroom.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_eat",
+       "l_eat"
+      ]
+     ]
+    }
+   ],
+   "action": "Close: a strawberry cake slice in each hand; he takes one bite without looking away from the screen.",
+   "mech": "Bite: hand rises 6 frames, mouth 'o', hold 4, down 8. Eyes stay locked on the laptop (the joke).",
+   "fx": [
+    "crumbs"
+   ],
+   "sfx": [
+    "soft bite"
+   ],
+   "f0": 384,
+   "f1": 432
+  },
+  {
+   "id": "E12",
+   "t": [
+    14.4,
+    16.1
+   ],
+   "line": 3,
+   "caption": "like you at 2 a.m.",
+   "set": "student",
+   "size": "MS",
+   "cam": {
+    "target": "student.head",
+    "az": 15,
+    "el": 10,
+    "dist": 1.7,
+    "lens": 40,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "student",
+     "at": "student.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_eat",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "A student in a dark bedroom at 2 a.m., crouched on a chair exactly like L, cookie in hand, phone glow on his face.",
+   "mech": "Same pose and same bite timing as E11, one beat later: the mirror is the joke.",
+   "fx": [
+    "clock on the wall shows 2:00",
+    "phone glow"
+   ],
+   "sfx": [
+    "cookie crunch"
+   ],
+   "f0": 432,
+   "f1": 483
+  },
+  {
+   "id": "E13",
+   "t": [
+    16.1,
+    17.6
+   ],
+   "line": 4,
+   "caption": "he never shows his face",
+   "set": "cbi",
+   "size": "MS",
+   "cam": {
+    "target": "cbi.briefing",
+    "az": 20,
+    "el": 8,
+    "dist": 3.0,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "agentA",
+     "at": "cbi.brief1",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "anchor_sit",
+       "neutral"
+      ]
+     ]
+    },
+    {
+     "c": "agentB",
+     "at": "cbi.brief2",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "anchor_sit",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "action": "Briefing room: a laptop on the table shows only a white screen with a gothic black 'L'. Officers lean in to it.",
+   "mech": "Officers lean 10 degrees toward the laptop over 12 frames, in sync.",
+   "fx": [
+    "laptop screen: white with gothic 'L'"
+   ],
+   "sfx": [
+    "distorted voice blip"
+   ],
+   "f0": 483,
+   "f1": 528
+  },
+  {
+   "id": "E14",
+   "t": [
+    17.6,
+    19.2
+   ],
+   "line": 4,
+   "caption": "so the followers",
+   "set": "cbi",
+   "size": "CU",
+   "cam": {
+    "target": "agentB.head",
+    "az": -30,
+    "el": 0,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "agentB",
+     "at": "cbi.brief2",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "anchor_sit",
+       "neutral"
+      ],
+      [
+       10,
+       "anchor_sit",
+       "phone_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "One officer in the briefing secretly texts under the table; the smiley wallpaper flashes.",
+   "mech": "Eyes down then up, phone slides into pocket (8 frames).",
+   "fx": [],
+   "sfx": [
+    "tiny tap"
+   ],
+   "f0": 528,
+   "f1": 576
+  },
+  {
+   "id": "E15",
+   "t": [
+    19.2,
+    20.9
+   ],
+   "line": 4,
+   "caption": "can leak his plans / but never find him",
+   "set": "cbi",
+   "size": "OTS",
+   "cam": {
+    "target": "cbi.briefing",
+    "az": 160,
+    "el": 10,
+    "dist": 1.6,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Over-the-shoulder onto the laptop: the gothic L, and nothing else. A follower's reflection squints at it.",
+   "mech": "Slow push on the 'L'.",
+   "fx": [
+    "screen reflection of the follower"
+   ],
+   "sfx": [
+    "room tone"
+   ],
+   "f0": 576,
+   "f1": 627
+  },
+  {
+   "id": "E16",
+   "t": [
+    20.9,
+    22.4
+   ],
+   "line": 5,
+   "caption": "so L leaks one / on purpose",
+   "set": "l_room",
+   "size": "CU",
+   "cam": {
+    "target": "lawl.hand_r",
+    "az": -20,
+    "el": 25,
+    "dist": 0.8,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "lawl",
+     "at": "lroom.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_type",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "Close on L's two index fingers typing; the screen fills with a memo.",
+   "mech": "6-frame taps, alternating hands.",
+   "fx": [
+    "typed text with cursor"
+   ],
+   "sfx": [
+    "typing"
+   ],
+   "f0": 627,
+   "f1": 672
+  },
+  {
+   "id": "E17",
+   "t": [
+    22.4,
+    24.0
+   ],
+   "line": 5,
+   "caption": "a fingerprint",
+   "set": "cbi",
+   "size": "INSERT",
+   "cam": {
+    "target": "cbi.briefing_screen",
+    "az": 0,
+    "el": 0,
+    "dist": 1.2,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [],
+   "action": "Briefing screen: 'PARTIAL PRINT RECOVERED · RED JOHN CASE #1 · MATCH 00:00'. A fingerprint graphic scans line by line.",
+   "mech": "Scan line sweeps top to bottom over 30 frames.",
+   "fx": [
+    "fingerprint scan graphic",
+    "red text"
+   ],
+   "sfx": [
+    "scanner beeps"
+   ],
+   "f0": 672,
+   "f1": 720
+  },
+  {
+   "id": "E18",
+   "t": [
+    24.0,
+    25.4
+   ],
+   "line": 5,
+   "caption": "",
+   "set": "cbi",
+   "size": "MS",
+   "cam": {
+    "target": "cbi.briefing",
+    "az": -20,
+    "el": 5,
+    "dist": 2.6,
+    "lens": 40,
+    "move": {
+     "orbit": -10
+    }
+   },
+   "cast": [
+    {
+     "c": "agentA",
+     "at": "cbi.brief1",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "anchor_sit",
+       "neutral"
+      ],
+      [
+       8,
+       "anchor_sit",
+       "nervous"
+      ]
+     ]
+    }
+   ],
+   "action": "Officers react: one goes pale, eyes tiny. Sweat drop.",
+   "mech": "Pupils shrink in 4 frames; one swallow (head bob 1 cm).",
+   "fx": [
+    "blue sweat drop"
+   ],
+   "sfx": [
+    "gulp"
+   ],
+   "f0": 720,
+   "f1": 762
+  },
+  {
+   "id": "E19",
+   "t": [
+    25.4,
+    26.9
+   ],
+   "line": 5,
+   "caption": "at midnight",
+   "set": "cbi",
+   "size": "CU",
+   "cam": {
+    "target": "cbi.clock",
+    "az": 0,
+    "el": 0,
+    "dist": 0.8,
+    "lens": 50,
+    "move": {
+     "push": 0.1
+    }
+   },
+   "cast": [],
+   "action": "Wall clock at 6 p.m.; a 'MIDNIGHT' countdown overlay starts.",
+   "mech": "Second hand ticks every 30 frames.",
+   "fx": [
+    "countdown overlay 06:00:00"
+   ],
+   "sfx": [
+    "clock tick"
+   ],
+   "f0": 762,
+   "f1": 807
+  },
+  {
+   "id": "E20",
+   "t": [
+    26.9,
+    28.3
+   ],
+   "line": 6,
+   "caption": "a cop",
+   "set": "cbi",
+   "size": "MS",
+   "cam": {
+    "target": "cop.head",
+    "az": 25,
+    "el": 5,
+    "dist": 1.8,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "cop",
+     "at": "cbi.desk5",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_desk_phone",
+       "phone_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "A uniformed cop texts under his desk.",
+   "mech": "Thumb taps every 3 frames; looks around once.",
+   "fx": [
+    "message bubble flies out of frame"
+   ],
+   "sfx": [
+    "send whoosh"
+   ],
+   "f0": 807,
+   "f1": 849
+  },
+  {
+   "id": "E21",
+   "t": [
+    28.3,
+    29.7
+   ],
+   "line": 6,
+   "caption": "a lab tech",
+   "set": "lab",
+   "size": "MS",
+   "cam": {
+    "target": "labtech.head",
+    "az": -20,
+    "el": 5,
+    "dist": 1.8,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "labtech",
+     "at": "lab.bench",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "phone_type",
+       "phone_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "The lab tech texts behind a centrifuge.",
+   "mech": "Same tap rhythm as E20 (rhythm = rule of three).",
+   "fx": [
+    "message bubble flies out"
+   ],
+   "sfx": [
+    "send whoosh"
+   ],
+   "f0": 849,
+   "f1": 891
+  },
+  {
+   "id": "E22",
+   "t": [
+    29.7,
+    31.1
+   ],
+   "line": 6,
+   "caption": "and an FBI agent",
+   "set": "car",
+   "size": "MS",
+   "cam": {
+    "target": "fbi.head",
+    "az": 40,
+    "el": 5,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "fbi",
+     "at": "car.driver",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "car_seat",
+       "default_bored"
+      ]
+     ]
+    }
+   ],
+   "action": "An FBI agent texts in a parked car at night.",
+   "mech": "Same rhythm, third beat: the send lands on the downbeat.",
+   "fx": [
+    "street light sweeping through the car",
+    "message bubble flies out"
+   ],
+   "sfx": [
+    "send whoosh"
+   ],
+   "f0": 891,
+   "f1": 933
+  },
+  {
+   "id": "E23",
+   "t": [
+    31.1,
+    32.7
+   ],
+   "line": 6,
+   "caption": "warn red john",
+   "set": "darkroom",
+   "size": "INSERT",
+   "cam": {
+    "target": "darkroom.table",
+    "az": 0,
+    "el": 60,
+    "dist": 0.8,
+    "lens": 50,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [],
+   "action": "Three message bubbles fly in from three directions and land on one black phone on a table. Screen lights: 'PRINT FOUND. MIDNIGHT.'",
+   "mech": "Bubbles arrive 6 frames apart, each with a squash on impact.",
+   "fx": [
+    "3 message bubbles",
+    "phone lights up"
+   ],
+   "sfx": [
+    "3 pings"
+   ],
+   "f0": 933,
+   "f1": 981
+  },
+  {
+   "id": "E24",
+   "t": [
+    32.7,
+    34.0
+   ],
+   "line": 6,
+   "caption": "but none can help",
+   "set": "darkroom",
+   "size": "MS",
+   "cam": {
+    "target": "redjohn.chest",
+    "az": 20,
+    "el": 5,
+    "dist": 2.2,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "darkroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_armchair_grip",
+       "hidden_face"
+      ],
+      [
+       12,
+       "sit_phone_look",
+       "hidden_face"
+      ]
+     ]
+    }
+   ],
+   "action": "Red John's silhouette picks up the phone in his armchair.",
+   "mech": "Wrist-only reach; head tilts toward the screen.",
+   "fx": [
+    "phone light on the silhouette"
+   ],
+   "sfx": [
+    "chair creak"
+   ],
+   "f0": 981,
+   "f1": 1020
+  },
+  {
+   "id": "E25",
+   "t": [
+    34.0,
+    35.3
+   ],
+   "line": 6,
+   "caption": "which print is his",
+   "set": "darkroom",
+   "size": "MCU",
+   "cam": {
+    "target": "redjohn.head",
+    "az": 0,
+    "el": 0,
+    "dist": 1.4,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "darkroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_phone_look",
+       "hidden_face"
+      ]
+     ]
+    }
+   ],
+   "action": "A thought bubble over him: the three followers, each shrugging with a '?'.",
+   "mech": "Each follower in the bubble shrugs 6 frames apart.",
+   "fx": [
+    "thought bubble",
+    "'?' x3"
+   ],
+   "sfx": [
+    "comic plunk x3"
+   ],
+   "f0": 1020,
+   "f1": 1059
+  },
+  {
+   "id": "E26",
+   "t": [
+    35.3,
+    36.9
+   ],
+   "line": 7,
+   "caption": "he can't be sure",
+   "set": "darkroom",
+   "size": "WIDE",
+   "cam": {
+    "target": "darkroom.chair",
+    "az": -30,
+    "el": 10,
+    "dist": 3.6,
+    "lens": 28,
+    "move": {
+     "orbit": 10
+    }
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "darkroom.pace",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "hidden_face"
+      ],
+      [
+       16,
+       "walk_b",
+       "hidden_face"
+      ],
+      [
+       32,
+       "walk_a",
+       "hidden_face"
+      ]
+     ]
+    }
+   ],
+   "action": "Red John paces the dark room; for the first time the silhouette looks uneasy.",
+   "mech": "Short steps (0.45 m, 16 frames); the coat lags the hips by 3 frames.",
+   "fx": [
+    "ゴゴゴ"
+   ],
+   "sfx": [
+    "footsteps",
+    "rumble"
+   ],
+   "f0": 1059,
+   "f1": 1107
+  },
+  {
+   "id": "E27",
+   "t": [
+    36.9,
+    38.4
+   ],
+   "line": 7,
+   "caption": "it isn't his",
+   "set": "darkroom",
+   "size": "MCU",
+   "cam": {
+    "target": "redjohn.head",
+    "az": 30,
+    "el": 5,
+    "dist": 1.4,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "darkroom.pace",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "stand_coat",
+       "hidden_face"
+      ]
+     ]
+    }
+   ],
+   "action": "Thought bubble: a flash montage of old crime scenes, each with a glowing '?' fingerprint.",
+   "mech": "Montage cards flip every 6 frames.",
+   "fx": [
+    "sepia flash cards",
+    "glowing fingerprint '?'"
+   ],
+   "sfx": [
+    "flash ticks"
+   ],
+   "f0": 1107,
+   "f1": 1152
+  },
+  {
+   "id": "E28",
+   "t": [
+    38.4,
+    40.0
+   ],
+   "line": 7,
+   "caption": "asking a follower",
+   "set": "darkroom",
+   "size": "MCU",
+   "cam": {
+    "target": "redjohn.head",
+    "az": -30,
+    "el": 5,
+    "dist": 1.4,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "darkroom.pace",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "stand_coat",
+       "hidden_face"
+      ]
+     ]
+    }
+   ],
+   "action": "Thought bubble: the three followers' faces; a red X slashes across each one.",
+   "mech": "X strokes draw in 4 frames each.",
+   "fx": [
+    "red X marks"
+   ],
+   "sfx": [
+    "marker slashes"
+   ],
+   "f0": 1152,
+   "f1": 1200
+  },
+  {
+   "id": "E29",
+   "t": [
+    40.0,
+    41.6
+   ],
+   "line": 7,
+   "caption": "means revealing / who he is",
+   "set": "darkroom",
+   "size": "CU",
+   "cam": {
+    "target": "redjohn.hand_r",
+    "az": 20,
+    "el": 10,
+    "dist": 0.8,
+    "lens": 85,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "darkroom.pace",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "stand_coat",
+       "hidden_face"
+      ]
+     ]
+    }
+   ],
+   "action": "Close: the black glove slowly closes into a fist.",
+   "mech": "Fingers curl one after another (2 frames apart).",
+   "fx": [],
+   "sfx": [
+    "leather creak"
+   ],
+   "f0": 1200,
+   "f1": 1248
+  },
+  {
+   "id": "E30",
+   "t": [
+    41.6,
+    42.8
+   ],
+   "line": 8,
+   "caption": "11:58",
+   "set": "office",
+   "size": "ECU",
+   "cam": {
+    "target": "office.clock",
+    "az": 0,
+    "el": 0,
+    "dist": 0.5,
+    "lens": 85,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Extreme close: a digital clock flips to 11:58.",
+   "mech": "Digit flip: 4 frames.",
+   "fx": [],
+   "sfx": [
+    "digit flip",
+    "silence"
+   ],
+   "f0": 1248,
+   "f1": 1284
+  },
+  {
+   "id": "E31",
+   "t": [
+    42.8,
+    44.2
+   ],
+   "line": 8,
+   "caption": "he logs in himself",
+   "set": "office",
+   "size": "OTS",
+   "cam": {
+    "target": "sheriff.chest",
+    "az": 150,
+    "el": 15,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "sheriff",
+     "at": "office.desk",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_desk_type",
+       "hidden_face"
+      ]
+     ]
+    }
+   ],
+   "action": "Over his shoulder in a dark office: the silhouette types a password; the screen shows '********' and 'EVIDENCE SYSTEM'.",
+   "mech": "Gloved fingers type 8 keys, 3 frames apart.",
+   "fx": [
+    "monitor glow on the silhouette's edge"
+   ],
+   "sfx": [
+    "keyboard clicks"
+   ],
+   "f0": 1284,
+   "f1": 1326
+  },
+  {
+   "id": "E32",
+   "t": [
+    44.2,
+    45.8
+   ],
+   "line": 8,
+   "caption": "and deletes one file",
+   "set": "office",
+   "size": "INSERT",
+   "cam": {
+    "target": "office.screen",
+    "az": 0,
+    "el": 0,
+    "dist": 0.7,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [],
+   "action": "The screen: 'CASE #1 / partial_print.dat' → 'DELETE?' → click → gone.",
+   "mech": "Cursor glides on an arc, click on frame 30.",
+   "fx": [
+    "delete dialog"
+   ],
+   "sfx": [
+    "mouse click",
+    "trash whoosh"
+   ],
+   "f0": 1326,
+   "f1": 1374
+  },
+  {
+   "id": "E33",
+   "t": [
+    45.8,
+    47.2
+   ],
+   "line": 9,
+   "caption": "but",
+   "set": "l_room",
+   "size": "CU",
+   "cam": {
+    "target": "lawl.head",
+    "az": 0,
+    "el": 0,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.1
+    }
+   },
+   "cast": [
+    {
+     "c": "lawl",
+     "at": "lroom.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_type",
+       "l_stare"
+      ],
+      [
+       6,
+       "crouch_type",
+       "l_alert"
+      ]
+     ]
+    }
+   ],
+   "action": "L's laptop pings red. His eyes, already wide, go wider.",
+   "mech": "Pupils shrink in 3 frames; nothing else moves.",
+   "fx": [
+    "red alert ping on the screen"
+   ],
+   "sfx": [
+    "alert ping"
+   ],
+   "f0": 1374,
+   "f1": 1416
+  },
+  {
+   "id": "E34",
+   "t": [
+    47.2,
+    48.8
+   ],
+   "line": 9,
+   "caption": "there never was / a fingerprint",
+   "set": "l_room",
+   "size": "INSERT",
+   "cam": {
+    "target": "lroom.laptop",
+    "az": 0,
+    "el": 10,
+    "dist": 0.6,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [],
+   "action": "L's screen opens the 'file': a blank white page, one line: 'nothing here'.",
+   "mech": "Page fades in over 6 frames.",
+   "fx": [
+    "blank page UI"
+   ],
+   "sfx": [
+    "soft whoosh"
+   ],
+   "f0": 1416,
+   "f1": 1464
+  },
+  {
+   "id": "E35",
+   "t": [
+    48.8,
+    50.2
+   ],
+   "line": 9,
+   "caption": "the file was empty",
+   "set": "l_room",
+   "size": "MS",
+   "cam": {
+    "target": "lawl.chest",
+    "az": -30,
+    "el": 10,
+    "dist": 2.0,
+    "lens": 40,
+    "move": {
+     "orbit": -12
+    }
+   },
+   "cast": [
+    {
+     "c": "lawl",
+     "at": "lroom.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_think",
+       "l_think"
+      ]
+     ]
+    }
+   ],
+   "action": "Diagram over L: a file icon with a fishing hook inside it; the line runs to a silhouette.",
+   "mech": "Hook drops 8 frames, line tightens.",
+   "fx": [
+    "animated hook diagram"
+   ],
+   "sfx": [
+    "reel click"
+   ],
+   "f0": 1464,
+   "f1": 1506
+  },
+  {
+   "id": "E36",
+   "t": [
+    50.2,
+    51.5
+   ],
+   "line": 9,
+   "caption": "whoever wanted it gone",
+   "set": "l_room",
+   "size": "ECU",
+   "cam": {
+    "target": "lawl.eyes",
+    "az": 0,
+    "el": 2,
+    "dist": 0.6,
+    "lens": 85,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "lawl",
+     "at": "lroom.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_think",
+       "l_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "L's eyes; the reflection shows an account login log scrolling.",
+   "mech": "One slow blink allowed here (the only one).",
+   "fx": [
+    "log reflection in the eyes"
+   ],
+   "sfx": [
+    "log ticks"
+   ],
+   "f0": 1506,
+   "f1": 1545
+  },
+  {
+   "id": "E37",
+   "t": [
+    51.5,
+    53.0
+   ],
+   "line": 10,
+   "caption": "the account belongs to",
+   "set": "l_room",
+   "size": "INSERT",
+   "cam": {
+    "target": "lroom.laptop",
+    "az": 0,
+    "el": 10,
+    "dist": 0.6,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [],
+   "action": "An account card slides in: a sheriff's star badge, the name blacked out, 'RED JOHN TASK FORCE'.",
+   "mech": "Card slides in 6 frames with a 2-frame overshoot.",
+   "fx": [
+    "account card UI",
+    "gold badge"
+   ],
+   "sfx": [
+    "card slide"
+   ],
+   "f0": 1545,
+   "f1": 1590
+  },
+  {
+   "id": "E38",
+   "t": [
+    53.0,
+    54.4
+   ],
+   "line": 10,
+   "caption": "a sheriff / on his own task force",
+   "set": "office",
+   "size": "MS",
+   "cam": {
+    "target": "sheriff.chest",
+    "az": 20,
+    "el": 5,
+    "dist": 2.4,
+    "lens": 40,
+    "move": {
+     "orbit": 12
+    }
+   },
+   "cast": [
+    {
+     "c": "sheriff",
+     "at": "office.desk",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_desk_type",
+       "hidden_face"
+      ],
+      [
+       8,
+       "frozen_coat",
+       "frozen_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "The sheriff's silhouette freezes at his desk as red and blue police lights sweep through the blinds. Two white eyes pop open on the black.",
+   "mech": "Freeze; eyes pop in 3 frames; blinds' light bars sweep.",
+   "fx": [
+    "red/blue light sweeps",
+    "white eyes reveal",
+    "badge glints"
+   ],
+   "sfx": [
+    "siren chirp"
+   ],
+   "f0": 1590,
+   "f1": 1632
+  },
+  {
+   "id": "E39",
+   "t": [
+    54.4,
+    55.8
+   ],
+   "line": 10,
+   "caption": "and L finally",
+   "set": "l_room",
+   "size": "MACRO",
+   "cam": {
+    "target": "lroom.plate",
+    "az": 10,
+    "el": 30,
+    "dist": 0.5,
+    "lens": 85,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Macro: L's hand sets the half-eaten cake down on a plate. The only time it leaves his hand.",
+   "mech": "Hand lowers 10 frames, ease-in; fork rattles once.",
+   "fx": [],
+   "sfx": [
+    "plate clink",
+    "music drops out"
+   ],
+   "f0": 1632,
+   "f1": 1674
+  },
+  {
+   "id": "E40",
+   "t": [
+    55.8,
+    57.2
+   ],
+   "line": 10,
+   "caption": "puts down his cake",
+   "set": "office",
+   "size": "WIDE",
+   "cam": {
+    "target": "office.door",
+    "az": 0,
+    "el": 5,
+    "dist": 4.5,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "cop",
+     "at": "office.door_in",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "neutral"
+      ],
+      [
+       16,
+       "walk_b",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "action": "Officers burst into the office; the sheriff is cuffed at his desk.",
+   "mech": "Door kick: 3-frame snap; officers' walk 16 frames per step.",
+   "fx": [
+    "door flash"
+   ],
+   "sfx": [
+    "door bang",
+    "shouts"
+   ],
+   "f0": 1674,
+   "f1": 1716
+  },
+  {
+   "id": "E41",
+   "t": [
+    57.2,
+    58.8
+   ],
+   "line": 11,
+   "caption": "couldn't trust / a single follower",
+   "set": "office",
+   "size": "WIDE-HIGH",
+   "cam": {
+    "target": "office.door",
+    "az": 30,
+    "el": 30,
+    "dist": 7.0,
+    "lens": 28,
+    "move": {
+     "crane": -1.0
+    }
+   },
+   "cast": [
+    {
+     "c": "sheriff",
+     "at": "office.lot",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "cuffed_walk_a",
+       "seat_stare"
+      ],
+      [
+       16,
+       "cuffed_walk_b",
+       "seat_stare"
+      ]
+     ]
+    },
+    {
+     "c": "cop",
+     "at": "office.lot_b",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "cuffed_walk_a",
+       "nervous"
+      ],
+      [
+       16,
+       "cuffed_walk_b",
+       "nervous"
+      ]
+     ]
+    }
+   ],
+   "action": "Outside at dawn: the sheriff and his followers are walked out in cuffs, one by one.",
+   "mech": "Cuffed walk, shoulders rolled forward, 0.45 m strides.",
+   "fx": [
+    "police lights"
+   ],
+   "sfx": [
+    "radio chatter"
+   ],
+   "f0": 1716,
+   "f1": 1764
+  },
+  {
+   "id": "E42",
+   "t": [
+    58.8,
+    60.2
+   ],
+   "line": 11,
+   "caption": "a detective / who never left his chair",
+   "set": "l_room",
+   "size": "MS",
+   "cam": {
+    "target": "lroom.chair",
+    "az": 30,
+    "el": 10,
+    "dist": 2.4,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "lawl",
+     "at": "lroom.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_eat",
+       "l_eat"
+      ]
+     ]
+    }
+   ],
+   "action": "L, still crouched on the same chair, picks the cake back up and takes a bite.",
+   "mech": "Same bite timing as E11 (bookend).",
+   "fx": [
+    "monitor glow"
+   ],
+   "sfx": [
+    "soft bite"
+   ],
+   "f0": 1764,
+   "f1": 1806
+  },
+  {
+   "id": "E43",
+   "t": [
+    60.2,
+    61.6
+   ],
+   "line": 11,
+   "caption": "answered the question",
+   "set": "l_room",
+   "size": "WIDE",
+   "cam": {
+    "target": "lroom.chair",
+    "az": 0,
+    "el": 15,
+    "dist": 5.0,
+    "lens": 24,
+    "move": {
+     "push": -0.1
+    }
+   },
+   "cast": [
+    {
+     "c": "lawl",
+     "at": "lroom.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_type",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "Pull back: the whole dark room, the chair, the laptop glow. He never left.",
+   "mech": "Slow pull-back (negative push).",
+   "fx": [
+    "vignette"
+   ],
+   "sfx": [
+    "fan hum"
+   ],
+   "f0": 1806,
+   "f1": 1848
+  },
+  {
+   "id": "E44",
+   "t": [
+    61.6,
+    63.0
+   ],
+   "line": 11,
+   "caption": "",
+   "set": "l_room",
+   "size": "ECU",
+   "cam": {
+    "target": "lawl.eyes",
+    "az": 0,
+    "el": 2,
+    "dist": 0.5,
+    "lens": 85,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "lawl",
+     "at": "lroom.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "crouch_type",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "Loop shot: the same ECU as E01 (eyes in laptop glow), cutting straight back into 'Could L…'.",
+   "mech": "Match E01's camera and pose exactly.",
+   "fx": [],
+   "sfx": [
+    "synth note (crossfades into E01)"
+   ],
+   "f0": 1848,
+   "f1": 1890
+  }
+ ]
+}

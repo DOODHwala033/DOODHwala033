@@ -123,8 +123,8 @@ def build_all(json_path, rebuild=True):
         rigs[cid].keyframe_insert("location", frame=0)
 
     cams = K.collection("LPS_cams")
-    dawn_from = next(s["f0"] for s in shots if s["id"] == "S34")
-    lamp_off = next(s["f0"] for s in shots if s["id"] == "S19") + 4
+    dawn_from = next((s["f0"] for s in shots if s["id"] == "S34"), 10 ** 9)  # EP01 only
+    lamp_off = next((s["f0"] for s in shots if s["id"] == "S19"), -10) + 4
     prev_set = None
     for i, s in enumerate(shots):
         f0, f1 = s["f0"], s["f1"]

@@ -202,6 +202,19 @@ export const drawFace = (g: CanvasRenderingContext2D, look: Look, e: Expr) => {
       g.fill();
     }
   }
+  if (look.eyeBags) {
+    // L's insomnia: two soft grey arcs under each eye
+    g.strokeStyle = "rgba(70,60,80,0.55)";
+    g.lineCap = "round";
+    for (const s of [-1, 1]) {
+      for (const [dy, w] of [[74, 9], [88, 6]] as const) {
+        g.lineWidth = w;
+        g.beginPath();
+        g.arc(FW / 2 + s * ex, ey + dy - 60, 52, Math.PI * 0.18, Math.PI * 0.82);
+        g.stroke();
+      }
+    }
+  }
   eye(g, FW / 2 - ex, ey, e.lidR ?? 0, e, look, -1);
   eye(g, FW / 2 + ex, ey, e.lidL ?? 0, e, look, 1);
   if (e.tears) {
