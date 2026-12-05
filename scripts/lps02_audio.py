@@ -99,61 +99,61 @@ for sid, (a, b) in SH.items():
             put(amb[ch], hp(noise(d), 0.2) * 0.05 * env(d, 0.02, 0.03), sec(a))
     elif st == "car":
         for ch in (0, 1):
-            put(amb[ch], lp(noise(d), 0.01) * 2.2 * env(d, 0.02, 0.03), sec(a))
+            put(amb[ch], lp(noise(d), 0.01) * 1.2 * env(d, 0.02, 0.03), sec(a))
 
 # ---------------------------------------------------------------- cues (storyboard sound lines)
-c(sfx, drone(110, 1.6, 0.5), s0("E01"))
-c(sfx, rumble(1.4, 0.7), s0("E02")); c(sfx, ping(0.25, 600), at("E02", 0.6))
+c(sfx, drone(110, 1.6, 0.35), s0("E01"))
+c(sfx, rumble(1.4, 0.14), s0("E02")); c(sfx, ping(0.25, 600), at("E02", 0.6))
 for i in range(5):
-    pan(sfx, pizz(midi(52 + i * 3), 0.2, 0.6), at("E05", 0.1 + i * 0.1), -0.5 + i * 0.25)
-c(sfx, pop(0.9), at("E05", 0.62))
+    pan(sfx, pizz(midi(52 + i * 3), 0.2, 0.38), at("E05", 0.1 + i * 0.1), -0.5 + i * 0.25)
+c(sfx, pop(0.6), at("E05", 0.62))
 for sid in ("E06", "E07", "E14"):
-    c(sfx, buzz(1.0), at(sid, 0.35))  # the same phone buzz each time
+    c(sfx, buzz(0.38), at(sid, 0.35))  # the same phone buzz each time
 for i in range(6):
-    c(sfx, tick(0.6, 1600 + i * 220), s0("E08") + (2 + i * 3) / FPS)
+    c(sfx, tick(0.28, 1600 + i * 220), s0("E08") + (2 + i * 3) / FPS)
 for sid in ("E09", "E16", "E31"):
     t = s0(sid)
     while t < s0(sid) + ln(sid) - 0.05:
         pan(sfx, click(0.55), t, rng.uniform(-0.2, 0.2)); t += 6 / FPS if sid != "E31" else 3 / FPS
 c(sfx, shing(0.5), at("E10", 0.2))
 for sid, k in (("E11", 0.25), ("E12", 0.35), ("E42", 0.25)):
-    c(sfx, crunch(1.0), at(sid, k) + 6 / FPS)
+    c(sfx, crunch(0.4), at(sid, k) + 6 / FPS)
 for i in range(4):
     c(sfx, tick(0.5, 2400), at("E17", 0.1 + i * 0.2))
-c(sfx, thud(0.4, 120), at("E18", 0.4))
+c(sfx, thud(0.22, 120), at("E18", 0.4))
 for i in range(2):
     c(sfx, tick(0.7, 2000), s0("E19") + i)
 for sid in ("E20", "E21", "E22"):
     for i in range(4):
         c(sfx, tick(0.25, 3600), at(sid, 0.1 + i * 0.08))
-    pan(sfx, whoosh_up(0.9), at(sid, 0.45), 0.6)
+    pan(sfx, whoosh_up(0.5), at(sid, 0.45), 0.6)
 for i in range(3):
-    pan(sfx, ping(0.7, 1568 + i * 200), s0("E23") + (14 + i * 6) / FPS, (-0.6, 0.0, 0.6)[i])
+    pan(sfx, ping(0.32, 1568 + i * 200), s0("E23") + (14 + i * 6) / FPS, (-0.6, 0.0, 0.6)[i])
 c(sfx, creak(0.6, 0.6), at("E24", 0.3))
 for i in range(3):
-    c(sfx, boing(0.25, 0.3), s0("E25") + (4 + i * 6) / FPS)
+    c(sfx, boing(0.14, 0.3), s0("E25") + (4 + i * 6) / FPS)
 t = s0("E26")
 while t < s0("E26") + ln("E26"):
-    c(sfx, footstep(0.8), t); t += 16 / FPS
-c(sfx, rumble(1.2, 0.5), s0("E26"))
+    c(sfx, footstep(0.5), t); t += 16 / FPS
+c(sfx, rumble(1.2, 0.12), s0("E26"))
 for i in range(4):
     c(sfx, tick(0.4, 1800), s0("E27") + i * 6 / FPS)
 for i in range(3):
-    c(sfx, paper(0.6, 0.15), s0("E28") + (6 + i * 8) / FPS)
+    c(sfx, paper(0.38, 0.15), s0("E28") + (6 + i * 8) / FPS)
 c(sfx, creak(0.4, 0.5), s0("E29"))
 c(sfx, clunk(0.6), at("E30", 0.45))
-c(sfx, click(1.0), at("E32", 0.62)); c(sfx, whoosh(0.3, 0.6), at("E32", 0.65))
+c(sfx, click(0.7), at("E32", 0.62)); c(sfx, whoosh(0.3, 0.32), at("E32", 0.65))
 c(sfx, ping(1.0, 2093), s0("E33")); c(sfx, ping(0.8, 2093), s0("E33") + 0.27)
 c(sfx, whoosh(0.3, 0.4), s0("E34"))
 c(sfx, click(0.7), at("E35", 0.3))
-c(sfx, whoosh_up(0.6, 0.25), s0("E37"))
-c(sfx, heartbeat(1.0), s0("E38")); pan(sfx, ring(0.35), at("E38", 0.2), -0.5)
+c(sfx, whoosh_up(0.32, 0.25), s0("E37"))
+c(sfx, heartbeat(0.32), s0("E38")); pan(sfx, ring(0.35), at("E38", 0.2), -0.5)
 c(sfx, clink(1.4, 2600), at("E39", 0.55))
-c(sfx, thud(1.3, 60), s0("E40")); c(sfx, boom(0.5, 0.8), s0("E40"))
+c(sfx, thud(0.4, 60), s0("E40")); c(sfx, boom(0.1, 0.8), s0("E40"))
 for ch in (0, 1):
     put(amb[ch], static(ln("E41"), 0.6), s0("E41"))
-c(sfx, crunch(0.8), at("E42", 0.25))
-c(sfx, drone(110, 1.4, 0.45), s0("E44"))
+c(sfx, crunch(0.35), at("E42", 0.25))
+c(sfx, drone(110, 1.4, 0.3), s0("E44"))
 
 # ---------------------------------------------------------------- bed: dark, minimal (detective pulse), 96 bpm
 BPM = 96
@@ -185,14 +185,39 @@ def rd(path):
     return out
 
 
-voice = rd(sys.argv[1])
+# Voice chain (ffmpeg): rumble/fizz filters, light spectral denoise, de-ess, de-mud, presence,
+# gentle compression, then a fixed level. Kokoro is synthetic, so the "noise" is mostly a faint
+# HF fizz and buzzy 6-9 kHz edge; afftdn + deesser + a 13 kHz roll-off take it out.
+VOICE_CHAIN = ("highpass=f=85,lowpass=f=13000,afftdn=nr=12:nf=-62:tn=1,"
+               "equalizer=f=280:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.0:g=2.5,equalizer=f=7500:t=q:w=1.5:g=-2,"
+               "acompressor=threshold=0.08:ratio=3:attack=5:release=90:makeup=1.6,deesser=i=0.3:m=0.5:f=0.5,"
+               # gate after the make-up gain: pauses back to silence, soft 120 ms release keeps word tails
+               "agate=threshold=0.012:ratio=4:attack=3:release=120:range=0.06,alimiter=limit=0.9")
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", sys.argv[1], "-af", VOICE_CHAIN, "-ar", str(SR), "out/lps02_voice_clean.wav"], check=True)
+voice = rd("out/lps02_voice_clean.wav")
 envv = np.convolve(np.abs(voice), np.ones(int(0.05 * SR)) / int(0.05 * SR), mode="same")
-duck = 1 - 0.45 * np.clip(envv / 0.08, 0, 1)
-bed = music / max(1e-6, np.abs(music).max()) * 0.2 * duck
+act = np.clip(envv / 0.06, 0, 1)  # 0 = silence, 1 = speaking
+# smooth the duck (40 ms attack / 250 ms release feel) so the bed doesn't pump
+k_ = int(0.12 * SR)
+act = np.convolve(act, np.ones(k_) / k_, mode="same")
+duck = 1 - 0.62 * act
+bed = music / max(1e-6, np.abs(music).max()) * 0.11 * duck
 vo = voice / max(1e-6, np.abs(voice).max()) * 0.62
 amax = max(1e-6, np.abs(amb[0]).max(), np.abs(amb[1]).max())
-am = [a / amax * 0.12 * (1 - 0.35 * np.clip(envv / 0.08, 0, 1)) for a in amb]
+am = [a / amax * 0.055 * (1 - 0.55 * act) for a in amb]
+# SFX: duck 7 dB under speech, then cap every peak 4 dB below the voice's own peak level
+sfx = [x * (1 - 0.55 * act) for x in sfx]
+cap = np.abs(vo).max() * 0.707 * 10 ** (-4 / 20) / 0.5
+for x in sfx:
+    pk_ = np.abs(x)
+    over = pk_ > cap
+    if over.any():
+        g_ = np.where(over, cap / np.maximum(pk_, 1e-9), 1.0)
+        g_ = np.minimum(g_, np.convolve(g_, np.ones(256) / 256, mode="same"))  # smoothed gain, never above the hard cap
+        x *= np.minimum(1.0, g_)
 st = np.stack([vo * 0.707 + bed * 0.707 + am[0] + sfx[0] * 0.5, vo * 0.707 + bed * 0.707 + am[1] + sfx[1] * 0.5], 1)
+# stems for analysis (same gains as the mix)
+np.savez_compressed("out/lps02_stems.npz", vo=vo * 0.707, bed=bed * 0.707, amb=(am[0] + am[1]) / 2, sfx=(sfx[0] + sfx[1]) / 2 * 0.5)
 
 
 def write(path, x):
