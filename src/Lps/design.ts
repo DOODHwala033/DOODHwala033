@@ -1,0 +1,154 @@
+// LPS-EP01 visual design: palettes, proportions, poses and expressions.
+// Mirrors blender/lps/lps_kit.py (SPECS / POSES / EXPRESSIONS) so the Three.js
+// previews and the Blender build share one design. Proportions come from the
+// frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
+// neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
+
+export type CharId = "shika" | "redjohn" | "follower";
+
+export const H = 1.8; // reference height (m); each character scales from it
+export const HEADS = 6.6;
+export const HEAD_H = H / HEADS; // 0.273
+export const HEAD_R = 0.132; // egg: x = r, y = r * EGG_Y
+export const EGG_Y = 1.16;
+export const HEAD_CY = H - HEAD_R * EGG_Y; // head centre height
+export const NECK_BASE = 0.745 * H;
+export const SHOULDER_Y = 0.735 * H;
+export const SHOULDER_X = 0.105 * H;
+export const HIP_Y = 0.5 * H;
+export const HIP_X = 0.053 * H;
+export const UPPER_ARM = 0.3;
+export const FOREARM = 0.27;
+export const THIGH = 0.4;
+export const SHIN = 0.4;
+
+export type Look = {
+  id: CharId;
+  height: number;
+  skin: string;
+  hair: string;
+  brow: string;
+  top: string;
+  top2: string; // trim / pockets
+  sleeve: string;
+  pants: string;
+  shoes: string;
+  nose: string;
+  silhouette?: boolean;
+  mask?: boolean;
+};
+
+export const LOOKS: Record<CharId, Look> = {
+  shika: {
+    id: "shika", height: 1.8, skin: "#F2D3B3", hair: "#1C1C22", brow: "#1C1C22", top: "#5F7A3A", top2: "#4E6630",
+    sleeve: "#2A3142", pants: "#2A3142", shoes: "#2C4A7A", nose: "#E9A99A",
+  },
+  redjohn: {
+    id: "redjohn", height: 1.86, skin: "#0B0B0D", hair: "#0B0B0D", brow: "#0B0B0D", top: "#0B0B0D", top2: "#17171A",
+    sleeve: "#0B0B0D", pants: "#0B0B0D", shoes: "#0B0B0D", nose: "#0B0B0D", silhouette: true,
+  },
+  follower: {
+    id: "follower", height: 1.76, skin: "#EBC7A3", hair: "#3A2E26", brow: "#3A2E26", top: "#23252B", top2: "#30333B",
+    sleeve: "#23252B", pants: "#3D4E6E", shoes: "#EDEDED", nose: "#E2A48F", mask: true,
+  },
+};
+
+// ---------------------------------------------------------------- expressions
+export type Mouth = "flat" | "smile" | "smirk" | "tch" | "open" | "grin" | "yawn" | "o" | "frown" | "none";
+export type Expr = {
+  lidL?: number; // 0 open .. 1 shut
+  lidR?: number;
+  gaze?: [number, number]; // -1..1
+  pupil?: number; // pupil scale
+  mouth?: Mouth;
+  browY?: number; // raise (m)
+  browAng?: number; // + = angry (inner ends down)
+  blush?: number;
+  tears?: number;
+  glow?: boolean; // eyes only (Red John reveal on the black silhouette)
+  closedArc?: boolean; // happy "^ ^" eyes
+};
+
+export const EXPRESSIONS: Record<string, Expr> = {
+  default_bored: { lidL: 0.55, lidR: 0.55, mouth: "flat", browY: -0.002, browAng: 0.05 },
+  smirk: { lidL: 0.45, lidR: 0.45, mouth: "smirk", browY: 0.0, browAng: 0.0 },
+  tch: { lidL: 0.62, lidR: 0.45, mouth: "tch", browY: -0.004, browAng: 0.25, gaze: [-0.5, 0] },
+  yawn: { lidL: 0.92, lidR: 0.92, mouth: "yawn", browY: 0.006, browAng: -0.15, tears: 1 },
+  eyes_open_rare: { lidL: 0.0, lidR: 0.0, mouth: "flat", pupil: 0.85, browY: 0.002, browAng: 0.2 },
+  sleepy_one_eye: { lidL: 1.0, lidR: 0.4, mouth: "flat", browY: -0.002 },
+  eyes_closed: { lidL: 1, lidR: 1, mouth: "flat" },
+  nervous: { lidL: 0.05, lidR: 0.05, mouth: "frown", pupil: 0.55, browY: 0.008, browAng: -0.35, blush: 0.3 },
+  frozen_shock: { lidL: 0, lidR: 0, mouth: "none", pupil: 0.45, glow: true },
+  calm_smile: { lidL: 0.35, lidR: 0.35, mouth: "smile" },
+  laugh: { closedArc: true, mouth: "grin", blush: 0.8, browY: 0.008 },
+};
+
+// ---------------------------------------------------------------- poses (radians)
+export type Arm = { lift: number; out: number; elbow: number; twist?: number; curl: number; thumb?: number; wrist?: number };
+export type Leg = { lift: number; out: number; knee: number; foot?: number };
+export type Pose = {
+  armL: Arm;
+  armR: Arm;
+  legL: Leg;
+  legR: Leg;
+  spine?: number; // + = forward bend
+  twist?: number; // torso yaw
+  headYaw?: number;
+  headPitch?: number; // + = look down
+  headRoll?: number;
+  hipDrop?: number; // m
+  breathe?: number; // 0..1
+};
+
+const relaxedArm: Arm = { lift: 0.06, out: 0.1, elbow: 0.16, curl: 0.35, thumb: 0.2 };
+const straightLeg: Leg = { lift: 0, out: 0.02, knee: 0.02 };
+
+export const POSES: Record<string, Pose> = {
+  stand_idle: { armL: relaxedArm, armR: relaxedArm, legL: straightLeg, legR: straightLeg, spine: 0.02 },
+  slouch: {
+    armL: { lift: -0.18, out: 0.14, elbow: 0.5, curl: 0.9, thumb: 0.4 },
+    armR: { lift: -0.18, out: 0.14, elbow: 0.5, curl: 0.9, thumb: 0.4 },
+    legL: { lift: 0.04, out: 0.05, knee: 0.08 }, legR: { lift: -0.02, out: 0.03, knee: 0.02 },
+    spine: 0.12, headPitch: -0.08, hipDrop: 0.01,
+  },
+  seal_anticip: {
+    armL: { lift: 0.25, out: 0.18, elbow: 0.7, curl: 0.5 }, armR: { lift: 0.25, out: 0.18, elbow: 0.7, curl: 0.5 },
+    legL: straightLeg, legR: { lift: -0.06, out: 0.06, knee: 0.1 }, spine: -0.04, headPitch: -0.05,
+  },
+  seal_rat: {
+    armL: { lift: 1.02, out: -0.05, elbow: 1.35, curl: 0.85, thumb: 0.9, twist: -0.68, wrist: 0.25 },
+    armR: { lift: 1.02, out: -0.05, elbow: 1.35, curl: 0.85, thumb: 0.9, twist: -0.68, wrist: 0.25 },
+    legL: { lift: 0.0, out: 0.08, knee: 0.06 }, legR: { lift: -0.04, out: 0.1, knee: 0.1 }, spine: 0.06, headPitch: 0.06,
+  },
+  rj_props: {
+    armL: { lift: 0.02, out: 0.12, elbow: 0.08, curl: 0.95, thumb: 0.9 },
+    armR: { lift: 0.18, out: 0.08, elbow: 0.45, curl: 0.85, thumb: 0.8 },
+    legL: straightLeg, legR: { lift: 0.0, out: 0.03, knee: 0.03 }, spine: 0.05, headPitch: 0.05,
+  },
+  follower_knife: {
+    armL: { lift: 0.2, out: 0.2, elbow: 0.5, curl: 0.6 },
+    armR: { lift: 0.35, out: 0.12, elbow: 0.75, curl: 0.95, thumb: 0.9 },
+    legL: { lift: 0.18, out: 0.04, knee: 0.3 }, legR: { lift: -0.12, out: 0.04, knee: 0.25 }, spine: 0.22, headPitch: -0.12, hipDrop: 0.05,
+  },
+};
+
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const mixArm = (a: Arm, b: Arm, k: number): Arm => ({
+  lift: lerp(a.lift, b.lift, k), out: lerp(a.out, b.out, k), elbow: lerp(a.elbow, b.elbow, k),
+  twist: lerp(a.twist ?? 0, b.twist ?? 0, k), curl: lerp(a.curl, b.curl, k), thumb: lerp(a.thumb ?? 0, b.thumb ?? 0, k),
+  wrist: lerp(a.wrist ?? 0, b.wrist ?? 0, k),
+});
+const mixLeg = (a: Leg, b: Leg, k: number): Leg => ({
+  lift: lerp(a.lift, b.lift, k), out: lerp(a.out, b.out, k), knee: lerp(a.knee, b.knee, k), foot: lerp(a.foot ?? 0, b.foot ?? 0, k),
+});
+export const mixPose = (a: Pose, b: Pose, k: number): Pose => ({
+  armL: mixArm(a.armL, b.armL, k), armR: mixArm(a.armR, b.armR, k), legL: mixLeg(a.legL, b.legL, k), legR: mixLeg(a.legR, b.legR, k),
+  spine: lerp(a.spine ?? 0, b.spine ?? 0, k), twist: lerp(a.twist ?? 0, b.twist ?? 0, k),
+  headYaw: lerp(a.headYaw ?? 0, b.headYaw ?? 0, k), headPitch: lerp(a.headPitch ?? 0, b.headPitch ?? 0, k),
+  headRoll: lerp(a.headRoll ?? 0, b.headRoll ?? 0, k), hipDrop: lerp(a.hipDrop ?? 0, b.hipDrop ?? 0, k),
+  breathe: lerp(a.breathe ?? 0, b.breathe ?? 0, k),
+});
+
+// Measured from the 23 reference frames (docs/lps/07-camera-lighting.md).
+export const LIGHT_TARGET = { meanL: 41, p5: 12, p95: 82, sat: 0.31 };
+export const CAPTION_YELLOW = "#FFE45C";

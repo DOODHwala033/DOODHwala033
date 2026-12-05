@@ -1,0 +1,335 @@
+// LPS-EP01 characters in Three.js (React Three Fiber, inside <ThreeCanvas>).
+// Low-poly SILHOUETTE + smooth shading (frame study): egg head, long thin tube
+// neck, high narrow shoulders, long tube arms, mitten hands with 4 sausage
+// fingers + thumb. FK groups: a limb points down (-Y); character faces +Z.
+import { useMemo } from "react";
+import { CanvasTexture, Quaternion, SRGBColorSpace, Vector3 } from "three";
+import {
+  EGG_Y, FOREARM, HEAD_CY, HEAD_R, HIP_X, HIP_Y, NECK_BASE, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM,
+  type Arm, type Expr, type Leg, type Look, type Pose,
+} from "./design";
+import { drawFace, drawMask, EYE_DU, EYE_V, FACE_PATCH, FW, NOSE_V, sph } from "./face";
+
+type V3 = [number, number, number];
+const M: React.FC<{ c: string; r?: number; e?: string; ei?: number }> = ({ c, r = 0.62, e, ei = 0 }) => (
+  <meshStandardMaterial color={c} roughness={r} metalness={0} emissive={e ?? "#000000"} emissiveIntensity={ei} />
+);
+const Cap: React.FC<{ r: number; len: number; c: string; p?: V3; rot?: V3; s?: V3; rough?: number }> = ({ r, len, c, p = [0, 0, 0], rot = [0, 0, 0], s = [1, 1, 1], rough }) => (
+  <mesh position={p} rotation={rot} scale={s} castShadow receiveShadow>
+    <capsuleGeometry args={[r, len, 8, 16]} />
+    <M c={c} r={rough} />
+  </mesh>
+);
+const Ball: React.FC<{ r: number; c: string; p?: V3; s?: V3; rough?: number }> = ({ r, c, p = [0, 0, 0], s = [1, 1, 1], rough }) => (
+  <mesh position={p} scale={s} castShadow receiveShadow>
+    <sphereGeometry args={[r, 24, 16]} />
+    <M c={c} r={rough} />
+  </mesh>
+);
+const Box: React.FC<{ s: V3; c: string; p?: V3; rot?: V3; rough?: number }> = ({ s, c, p = [0, 0, 0], rot = [0, 0, 0], rough }) => (
+  <mesh position={p} rotation={rot} castShadow receiveShadow>
+    <boxGeometry args={s} />
+    <M c={c} r={rough} />
+  </mesh>
+);
+const Cyl: React.FC<{ r: number; r2?: number; h: number; c: string; p?: V3; rot?: V3; s?: V3; open?: boolean; rough?: number }> = ({ r, r2, h, c, p = [0, 0, 0], rot = [0, 0, 0], s = [1, 1, 1], open, rough }) => (
+  <mesh position={p} rotation={rot} scale={s} castShadow receiveShadow>
+    <cylinderGeometry args={[r, r2 ?? r, h, 24, 1, open]} />
+    <M c={c} r={rough} />
+  </mesh>
+);
+const Ring: React.FC<{ r: number; t: number; c: string; p?: V3; rot?: V3; s?: V3 }> = ({ r, t, c, p = [0, 0, 0], rot = [Math.PI / 2, 0, 0], s = [1, 1, 1] }) => (
+  <mesh position={p} rotation={rot} scale={s} castShadow>
+    <torusGeometry args={[r, t, 10, 28]} />
+    <M c={c} r={0.5} />
+  </mesh>
+);
+
+// ---------------------------------------------------------------- hands
+type Prop = "bucket" | "brush" | "knife" | undefined;
+const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ sx, arm, skin, prop }) => {
+  const curl = arm.curl;
+  const fingers = [0.03, 0.01, -0.01, -0.029];
+  return (
+    <group rotation={[arm.wrist ?? 0, 0, 0]}>
+      {/* palm: mitten block, palm faces the body (-sx X) */}
+      <mesh position={[0, -0.045, 0]} scale={[0.6, 1, 1]} castShadow>
+        <capsuleGeometry args={[0.03, 0.035, 6, 12]} />
+        <M c={skin} />
+      </mesh>
+      {fingers.map((z, i) => (
+        <group key={i} position={[0, -0.085, z]} rotation={[0, 0, -sx * curl * 1.35]}>
+          <Cap r={0.0105} len={0.03 - (i === 3 ? 0.006 : 0)} c={skin} p={[0, -0.02, 0]} />
+          <group position={[0, -0.04, 0]} rotation={[0, 0, -sx * curl * 1.2]}>
+            <Cap r={0.0098} len={0.022} c={skin} p={[0, -0.016, 0]} />
+          </group>
+        </group>
+      ))}
+      {/* thumb */}
+      <group position={[-sx * 0.012, -0.03, 0.03]} rotation={[0.5 + (arm.thumb ?? 0) * 0.5, 0, -sx * (0.4 + (arm.thumb ?? 0) * 0.6)]}>
+        <Cap r={0.0115} len={0.03} c={skin} p={[0, -0.022, 0]} />
+      </group>
+      {prop === "bucket" ? (
+        <group position={[0, -0.2, 0]}>
+          <Ring r={0.055} t={0.004} c="#C9CED6" p={[0, 0.09, 0]} rot={[0, 0, 0]} s={[1, 0.9, 1]} />
+          <Cyl r={0.06} r2={0.052} h={0.11} c="#EDEAE2" rough={0.4} />
+          <Cyl r={0.061} h={0.03} c="#B3171F" p={[0, 0.045, 0]} rough={0.4} />
+        </group>
+      ) : null}
+      {prop === "brush" ? (
+        <group position={[-sx * 0.005, -0.09, 0.0]} rotation={[0.25, 0, 0]}>
+          <Cyl r={0.008} h={0.26} c="#C8A06A" p={[0, -0.02, 0]} />
+          <Box s={[0.022, 0.05, 0.014]} c="#B3171F" p={[0, -0.17, 0]} />
+        </group>
+      ) : null}
+      {prop === "knife" ? (
+        <group position={[0, -0.09, 0.0]} rotation={[-1.2, 0, 0]}>
+          <Cyl r={0.012} h={0.09} c="#2B2B2B" />
+          <Box s={[0.006, 0.15, 0.03]} c="#D0D5DC" p={[0, -0.12, 0]} rough={0.2} />
+        </group>
+      ) : null}
+    </group>
+  );
+};
+
+// ---------------------------------------------------------------- limbs
+const ArmChain: React.FC<{ sx: number; arm: Arm; look: Look; prop?: Prop; plate?: boolean }> = ({ sx, arm, look, prop, plate }) => (
+  <group position={[sx * SHOULDER_X, SHOULDER_Y - HIP_Y, 0]} rotation={[-arm.lift, sx * (arm.twist ?? 0), sx * arm.out]} rotation-order="XZY">
+    <Cap r={0.046} len={UPPER_ARM - 0.06} c={look.sleeve} p={[0, -UPPER_ARM / 2, 0]} />
+    {plate ? <Box s={[0.012, 0.07, 0.07]} c="#B8BEC7" p={[sx * 0.036, -0.09, 0]} rough={0.3} /> : null}
+    <group position={[0, -UPPER_ARM, 0]} rotation={[-arm.elbow, 0, 0]}>
+      <Ball r={0.043} c={look.sleeve} />
+      <Cap r={0.041} len={FOREARM - 0.06} c={look.sleeve} p={[0, -FOREARM / 2, 0]} />
+      {look.id === "shika" ? <Cyl r={0.044} h={0.035} c="#3A4258" p={[0, -FOREARM + 0.03, 0]} /> : null}
+      <group position={[0, -FOREARM, 0]} scale={[1.15, 1.15, 1.15]}>
+        <Hand sx={sx} arm={arm} skin={look.skin} prop={prop} />
+      </group>
+    </group>
+  </group>
+);
+
+const LegChain: React.FC<{ sx: number; leg: Leg; look: Look }> = ({ sx, leg, look }) => (
+  <group position={[sx * HIP_X, 0, 0]} rotation={[-leg.lift, 0, sx * leg.out]}>
+    <Cap r={0.066} len={THIGH - 0.08} c={look.pants} p={[0, -THIGH / 2, 0]} />
+    <group position={[0, -THIGH, 0]} rotation={[leg.knee, 0, 0]}>
+      <Ball r={0.058} c={look.pants} />
+      <Cap r={0.056} len={SHIN - 0.1} c={look.pants} p={[0, -SHIN / 2, 0]} />
+      {look.id === "shika" ? (
+        <group position={[0, -SHIN + 0.1, 0]}>
+          <Cyl r={0.066} r2={0.061} h={0.14} c="#E8E6DF" />
+        </group>
+      ) : null}
+      <group position={[0, -SHIN, 0]} rotation={[leg.foot ?? 0, 0, 0]}>
+        {look.id === "shika" ? (
+          <>
+            <Box s={[0.085, 0.022, 0.2]} c={look.shoes} p={[0, -0.075, 0.045]} />
+            <Box s={[0.08, 0.035, 0.02]} c={look.shoes} p={[0, -0.05, 0.08]} />
+            <Ball r={0.03} c={look.skin} p={[0, -0.055, 0.115]} s={[1.2, 0.6, 0.9]} />
+            <Cyl r={0.042} h={0.06} c={look.skin} p={[0, -0.04, 0]} />
+          </>
+        ) : (
+          <mesh position={[0, -0.03, 0.04]} scale={[0.85, 0.65, 1.6]} castShadow>
+            <sphereGeometry args={[0.06, 20, 14]} />
+            <M c={look.shoes} r={0.5} />
+          </mesh>
+        )}
+      </group>
+    </group>
+  </group>
+);
+
+// ---------------------------------------------------------------- head
+const useCanvasTex = () =>
+  useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = FW;
+    const t = new CanvasTexture(c);
+    t.colorSpace = SRGBColorSpace;
+    t.anisotropy = 8;
+    return { g: c.getContext("2d")!, t };
+  }, []);
+
+// convert a point on the unit-scaled sphere to the egg head
+const egg = (p: V3): V3 => [p[0], p[1] * EGG_Y, p[2] * 0.96];
+
+export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = ({ look, expr, masked }) => {
+  const face = useCanvasTex();
+  const mask = useCanvasTex();
+  drawFace(face.g, look, expr);
+  face.t.needsUpdate = true;
+  if (masked) {
+    drawMask(mask.g);
+    mask.t.needsUpdate = true;
+  }
+  const R = HEAD_R;
+  const showFace = !look.silhouette || expr.glow;
+  const browY = expr.browY ?? 0;
+  const browAng = expr.browAng ?? 0;
+  const hairDark = look.hair;
+  return (
+    <group>
+      <group scale={[1, EGG_Y, 0.96]}>
+        <mesh castShadow receiveShadow>
+          <sphereGeometry args={[R, 48, 32]} />
+          <M c={look.skin} r={look.silhouette ? 0.85 : 0.6} />
+        </mesh>
+        {showFace || masked ? (
+          <mesh>
+            <sphereGeometry args={[R * (masked ? 1.03 : 1.003), 48, 32, FACE_PATCH.phi0, FACE_PATCH.phiL, FACE_PATCH.th0, FACE_PATCH.thL]} />
+            <meshStandardMaterial map={masked ? mask.t : face.t} roughness={masked ? 0.45 : 0.6} />
+          </mesh>
+        ) : null}
+        {look.id === "shika" ? (
+          <>
+            {/* hair: crown cap (hairline high, pulled back) + back shell */}
+            <mesh rotation={[-0.22, 0, 0]}>
+              <sphereGeometry args={[R * 1.05, 40, 24, 0, Math.PI * 2, 0, 1.18]} />
+              <M c={hairDark} r={0.7} />
+            </mesh>
+            <mesh>
+              <sphereGeometry args={[R * 1.04, 40, 24, Math.PI * 1.02, Math.PI * 0.96, 0.25, 1.85]} />
+              <M c={hairDark} r={0.7} />
+            </mesh>
+          </>
+        ) : null}
+        {look.id === "follower" ? (
+          <>
+            <mesh>
+              <sphereGeometry args={[R * 1.22, 40, 24, Math.PI * 0.86, Math.PI * 1.28, 0.05, 2.5]} />
+              <M c={look.top} r={0.75} />
+            </mesh>
+            <Ring r={R * 1.0} t={R * 0.16} c={look.top2} p={[0, -0.005, R * 0.55]} rot={[0, 0, 0]} s={[1, 1.06, 1]} />
+          </>
+        ) : null}
+      </group>
+      {/* ears */}
+      {[-1, 1].map((s) => (
+        <Ball key={s} r={0.034} c={look.skin} p={[s * R * 0.99, -0.012, -0.004]} s={[0.4, 1, 0.75]} />
+      ))}
+      {showFace && !masked ? (
+        <>
+          {/* nose bump + pink tip */}
+          {(() => {
+            const n = egg(sph(0.5, NOSE_V, R));
+            return (
+              <>
+                <Ball r={0.017} c={look.skin} p={[n[0], n[1], n[2] + 0.004]} s={[0.9, 1.1, 1.2]} />
+                {!look.silhouette ? <Ball r={0.0125} c={look.nose} p={[n[0], n[1] - 0.008, n[2] + 0.017]} /> : null}
+              </>
+            );
+          })()}
+          {/* raised 3D sausage brows */}
+          {!look.silhouette
+            ? [-1, 1].map((s) => {
+                const p = egg(sph(0.5 + s * EYE_DU, EYE_V - 0.165, R * 1.025));
+                return (
+                  <mesh key={s} position={[p[0], p[1] + browY, p[2]]} rotation={[-0.25, s * 0.35, Math.PI / 2 + s * (0.06 + browAng)]} castShadow>
+                    <capsuleGeometry args={[0.0085, 0.036, 6, 12]} />
+                    <M c={look.brow} r={0.6} />
+                  </mesh>
+                );
+              })
+            : null}
+        </>
+      ) : null}
+      {look.id === "shika" ? (
+        <>
+          {/* spiky high ponytail: five cones fanned up and back + tie */}
+          {(
+            [
+              [0, 1.0, -0.35, 0.13],
+              [0.5, 0.85, -0.45, 0.11],
+              [-0.5, 0.85, -0.45, 0.11],
+              [0.28, 0.6, -0.8, 0.1],
+              [-0.28, 0.6, -0.8, 0.1],
+            ] as const
+          ).map(([x, y, z, l], i) => {
+            const base: V3 = [0, R * EGG_Y * 0.82, -R * 0.62];
+            const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(x, y, z).normalize());
+            return (
+              <group key={i} position={base} quaternion={q}>
+                <mesh position={[0, l / 2, 0]} castShadow>
+                  <coneGeometry args={[0.024, l, 7]} />
+                  <M c={hairDark} r={0.7} />
+                </mesh>
+              </group>
+            );
+          })}
+          <Cyl r={0.022} h={0.03} c="#2A2A2A" p={[0, R * EGG_Y * 0.8, -R * 0.62]} rot={[-0.6, 0, 0]} />
+          {[-1, 1].map((s) => (
+            <Ring key={s} r={0.008} t={0.0028} c="#C9CED6" p={[s * R * 1.02, -0.05, 0.0]} rot={[0, Math.PI / 2, 0]} />
+          ))}
+        </>
+      ) : null}
+      {look.id === "redjohn" ? (
+        <>
+          <Cyl r={R * 0.98} r2={R * 1.04} h={0.05} c="#0E0E10" p={[0, R * EGG_Y * 0.6, 0]} rough={0.85} />
+          <Box s={[R * 1.5, 0.012, R * 0.65]} c="#0E0E10" p={[0, R * EGG_Y * 0.5, R * 0.8]} rot={[0.12, 0, 0]} rough={0.85} />
+        </>
+      ) : null}
+    </group>
+  );
+};
+
+// ---------------------------------------------------------------- full body
+export const LpsCharacter: React.FC<{
+  look: Look;
+  pose: Pose;
+  expr: Expr;
+  masked?: boolean;
+  props?: { L?: Prop; R?: Prop };
+}> = ({ look, pose, expr, masked, props = {} }) => {
+  const k = look.height / 1.8;
+  const br = 1 + 0.018 * (pose.breathe ?? 0);
+  const headPivot = NECK_BASE + 0.14 - HIP_Y; // top of the neck, relative to the hips
+  const headC = HEAD_CY - (NECK_BASE + 0.14);
+  const shika = look.id === "shika";
+  return (
+    <group scale={[k, k, k]}>
+      <group position={[0, HIP_Y - (pose.hipDrop ?? 0), 0]}>
+        {/* pelvis */}
+        <Ball r={0.12} c={look.pants} p={[0, 0.02, 0]} s={[1.4, 0.85, 0.95]} />
+        <LegChain sx={1} leg={pose.legL} look={look} />
+        <LegChain sx={-1} leg={pose.legR} look={look} />
+        {look.id === "redjohn" ? (
+          // long coat skirt to the knee, split at the back
+          <Cyl r={0.15} r2={0.22} h={0.5} c={look.top} p={[0, -0.18, 0]} s={[1, 1, 0.78]} open rough={0.85} />
+        ) : null}
+        <group rotation={[pose.spine ?? 0, pose.twist ?? 0, 0]}>
+          {/* waist + chest: rounded blocks; high, boxy shoulders */}
+          <Cap r={0.11} len={0.1} c={look.top} p={[0, 0.14, 0]} s={[1.18, 1, 0.78]} rough={look.silhouette ? 0.85 : 0.65} />
+          <group scale={[br, br, br]} position={[0, 0.31, 0]}>
+            <Cap r={0.135} len={0.14} c={look.top} s={[1.45, 1, 0.74]} rough={look.silhouette ? 0.85 : 0.65} />
+          </group>
+          {[-1, 1].map((s) => (
+            <Ball key={s} r={0.064} c={look.top} p={[s * SHOULDER_X, SHOULDER_Y - HIP_Y + 0.012, 0]} s={[1.05, 0.9, 1]} />
+          ))}
+          {shika ? (
+            <>
+              <Ring r={0.062} t={0.026} c={look.top} p={[0, NECK_BASE - HIP_Y + 0.005, 0]} s={[1, 1, 0.9]} />
+              {[
+                [-0.065, 0.24], [0.065, 0.24], [-0.065, 0.36], [0.065, 0.36],
+              ].map(([x, y], i) => (
+                <Box key={i} s={[0.065, 0.075, 0.022]} c={look.top2} p={[x, y, 0.1]} />
+              ))}
+              <Ring r={0.036} t={0.007} c="#B3171F" p={[0, 0.33, -0.1]} rot={[0, 0, 0]} />
+            </>
+          ) : null}
+          {look.id === "redjohn"
+            ? [-1, 1].map((s) => <Box key={s} s={[0.05, 0.16, 0.01]} c={look.top2} p={[s * 0.05, 0.33, 0.086]} rot={[0, 0, s * 0.25]} rough={0.85} />)
+            : null}
+          {look.id === "follower" ? <Box s={[0.16, 0.08, 0.012]} c={look.top2} p={[0, 0.17, 0.075]} /> : null}
+          {/* long thin tube neck */}
+          <Cyl r={0.036} r2={0.04} h={0.26} c={look.skin} p={[0, NECK_BASE - HIP_Y + 0.11, 0]} rough={look.silhouette ? 0.85 : 0.6} />
+          <ArmChain sx={1} arm={pose.armL} look={look} prop={props.L} plate={shika} />
+          <ArmChain sx={-1} arm={pose.armR} look={look} prop={props.R} />
+          <group position={[0, headPivot, 0]} rotation={[pose.headPitch ?? 0, pose.headYaw ?? 0, pose.headRoll ?? 0]} rotation-order="YXZ">
+            <group position={[0, headC, 0]}>
+              <LpsHead look={look} expr={expr} masked={masked} />
+            </group>
+          </group>
+        </group>
+      </group>
+    </group>
+  );
+};

@@ -1,0 +1,253 @@
+// Face painting for the LPS egg head: tall oval eyes with a thick black rim,
+// a thick straight lid line (skin above it), a dot pupil with a glint, and a
+// thick ink mouth. Painted on a canvas mapped to a front patch of the head
+// sphere (see FACE_PATCH); the 3D brows and nose are meshes placed with sph().
+import type { Expr, Look } from "./design";
+
+export const FW = 512;
+// sphereGeometry patch: phi (around Y) and theta (from the top), centred on +Z
+export const FACE_PATCH = { phi0: Math.PI / 2 - 0.95, phiL: 1.9, th0: Math.PI / 2 - 0.95, thL: 1.8 };
+export const EYE_V = 0.5;
+export const EYE_DU = 0.19; // eye centre offset (fraction of canvas width)
+export const MOUTH_V = 0.735;
+export const NOSE_V = 0.6;
+const RX = 52;
+const RY = 64;
+
+/** Point on the (unscaled) head sphere for canvas coords (u, v in 0..1). */
+export const sph = (u: number, v: number, r: number): [number, number, number] => {
+  const phi = FACE_PATCH.phi0 + u * FACE_PATCH.phiL;
+  const th = FACE_PATCH.th0 + v * FACE_PATCH.thL;
+  return [-r * Math.cos(phi) * Math.sin(th), r * Math.cos(th), r * Math.sin(phi) * Math.sin(th)];
+};
+
+const eye = (g: CanvasRenderingContext2D, cx: number, cy: number, lid: number, e: Expr, look: Look, side: number) => {
+  const ink = "#121214";
+  if (e.closedArc) {
+    g.strokeStyle = ink;
+    g.lineWidth = 11;
+    g.lineCap = "round";
+    g.beginPath();
+    g.arc(cx, cy + 14, RX * 0.7, Math.PI * 1.1, Math.PI * 1.9);
+    g.stroke();
+    return;
+  }
+  if (lid >= 0.98) {
+    g.strokeStyle = ink;
+    g.lineWidth = 11;
+    g.lineCap = "round";
+    g.beginPath();
+    g.moveTo(cx - RX * 0.85, cy + 6);
+    g.quadraticCurveTo(cx, cy + 20, cx + RX * 0.85, cy + 6);
+    g.stroke();
+    return;
+  }
+  g.save();
+  g.beginPath();
+  g.ellipse(cx, cy, RX, RY, 0, 0, Math.PI * 2);
+  g.fillStyle = "#FFFFFF";
+  g.fill();
+  g.clip();
+  const [gx, gy] = e.gaze ?? [0, 0];
+  const pr = 15 * (e.pupil ?? 1);
+  const px = cx + gx * RX * 0.45;
+  const py = cy + 6 + gy * RY * 0.35;
+  if (e.glow) {
+    g.fillStyle = "#121214";
+    g.beginPath();
+    g.arc(px, py, pr * 0.9, 0, Math.PI * 2);
+    g.fill();
+  } else {
+    g.fillStyle = "#151517";
+    g.beginPath();
+    g.arc(px, py, pr, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = "#FFFFFF";
+    g.beginPath();
+    g.arc(px + pr * 0.35, py - pr * 0.4, pr * 0.32, 0, Math.PI * 2);
+    g.fill();
+  }
+  // upper lid: skin above a thick straight lid line (slight outward tilt)
+  if (lid > 0.01) {
+    const ly = cy - RY + lid * 2 * RY;
+    const tilt = side * 5;
+    g.fillStyle = look.skin;
+    g.beginPath();
+    g.moveTo(cx - RX - 4, cy - RY - 6);
+    g.lineTo(cx + RX + 4, cy - RY - 6);
+    g.lineTo(cx + RX + 4, ly + tilt);
+    g.lineTo(cx - RX - 4, ly - tilt);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = "#121214";
+    g.lineWidth = 12;
+    g.beginPath();
+    g.moveTo(cx - RX - 4, ly - tilt);
+    g.lineTo(cx + RX + 4, ly + tilt);
+    g.stroke();
+  }
+  g.restore();
+  // thick rim
+  g.strokeStyle = "#121214";
+  g.lineWidth = 12;
+  g.beginPath();
+  g.ellipse(cx, cy, RX, RY, 0, 0, Math.PI * 2);
+  g.stroke();
+};
+
+const mouth = (g: CanvasRenderingContext2D, e: Expr) => {
+  const cx = FW / 2;
+  const cy = MOUTH_V * FW;
+  const w = 64;
+  g.strokeStyle = "#121214";
+  g.lineCap = "round";
+  g.lineJoin = "round";
+  g.lineWidth = 10;
+  const m = e.mouth ?? "flat";
+  if (m === "none") return;
+  if (m === "flat") {
+    g.beginPath();
+    g.moveTo(cx - w * 0.55, cy);
+    g.quadraticCurveTo(cx, cy + 4, cx + w * 0.55, cy);
+    g.stroke();
+  } else if (m === "smile") {
+    g.beginPath();
+    g.moveTo(cx - w * 0.75, cy - 8);
+    g.quadraticCurveTo(cx, cy + 24, cx + w * 0.75, cy - 8);
+    g.stroke();
+  } else if (m === "smirk") {
+    g.beginPath();
+    g.moveTo(cx - w * 0.6, cy + 4);
+    g.quadraticCurveTo(cx + w * 0.2, cy + 10, cx + w * 0.75, cy - 12);
+    g.stroke();
+  } else if (m === "tch") {
+    g.beginPath();
+    g.moveTo(cx - w * 0.65, cy + 10);
+    g.quadraticCurveTo(cx - w * 0.2, cy - 2, cx + w * 0.2, cy + 2);
+    g.lineTo(cx + w * 0.55, cy - 1);
+    g.stroke();
+  } else if (m === "frown") {
+    g.beginPath();
+    g.moveTo(cx - w * 0.55, cy + 10);
+    g.quadraticCurveTo(cx, cy - 10, cx + w * 0.55, cy + 10);
+    g.stroke();
+  } else if (m === "o") {
+    g.fillStyle = "#3A1A1C";
+    g.beginPath();
+    g.ellipse(cx, cy + 4, 16, 20, 0, 0, Math.PI * 2);
+    g.fill();
+    g.stroke();
+  } else if (m === "open" || m === "grin" || m === "yawn") {
+    const rw = m === "yawn" ? 40 : m === "grin" ? 70 : 46;
+    const rh = m === "yawn" ? 54 : m === "grin" ? 40 : 30;
+    g.fillStyle = "#3A1A1C";
+    g.beginPath();
+    if (m === "grin") {
+      g.moveTo(cx - rw, cy - 12);
+      g.quadraticCurveTo(cx, cy - 4, cx + rw, cy - 12);
+      g.quadraticCurveTo(cx, cy + rh * 1.6, cx - rw, cy - 12);
+    } else {
+      g.ellipse(cx, cy + rh * 0.35, rw, rh, 0, 0, Math.PI * 2);
+    }
+    g.fill();
+    if (m === "grin") {
+      // teeth grid
+      g.save();
+      g.clip();
+      g.fillStyle = "#FFFFFF";
+      g.fillRect(cx - rw, cy - 14, rw * 2, 22);
+      g.strokeStyle = "#121214";
+      g.lineWidth = 3;
+      for (let i = -3; i <= 3; i++) {
+        g.beginPath();
+        g.moveTo(cx + i * 16, cy - 14);
+        g.lineTo(cx + i * 16, cy + 8);
+        g.stroke();
+      }
+      g.restore();
+      g.lineWidth = 10;
+      g.strokeStyle = "#121214";
+      g.beginPath();
+      g.moveTo(cx - rw, cy - 12);
+      g.quadraticCurveTo(cx, cy - 4, cx + rw, cy - 12);
+      g.quadraticCurveTo(cx, cy + rh * 1.6, cx - rw, cy - 12);
+      g.stroke();
+    } else {
+      if (m === "yawn") {
+        g.fillStyle = "#E07A86";
+        g.beginPath();
+        g.ellipse(cx, cy + rh * 0.95, rw * 0.6, rh * 0.32, 0, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.strokeStyle = "#121214";
+      g.lineWidth = 10;
+      g.beginPath();
+      g.ellipse(cx, cy + rh * 0.35, rw, rh, 0, 0, Math.PI * 2);
+      g.stroke();
+    }
+  }
+};
+
+export const drawFace = (g: CanvasRenderingContext2D, look: Look, e: Expr) => {
+  g.fillStyle = look.skin;
+  g.fillRect(0, 0, FW, FW);
+  if (look.silhouette && !e.glow) return; // faceless black silhouette
+  const ex = EYE_DU * FW;
+  const ey = EYE_V * FW;
+  if (e.blush && !look.silhouette) {
+    g.fillStyle = `rgba(240,120,130,${0.45 * e.blush})`;
+    for (const s of [-1, 1]) {
+      g.beginPath();
+      g.ellipse(FW / 2 + s * (ex + 26), ey + 82, 34, 18, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  eye(g, FW / 2 - ex, ey, e.lidR ?? 0, e, look, -1);
+  eye(g, FW / 2 + ex, ey, e.lidL ?? 0, e, look, 1);
+  if (e.tears) {
+    g.fillStyle = `rgba(120,190,255,${0.9 * e.tears})`;
+    for (const s of [-1, 1]) {
+      g.beginPath();
+      g.ellipse(FW / 2 + s * (ex + RX * 0.9), ey + 22, 9, 13, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  if (!look.silhouette) mouth(g, e);
+};
+
+/** The follower's white mask with a painted red smiley (drips included). */
+export const drawMask = (g: CanvasRenderingContext2D) => {
+  g.fillStyle = "#F4F1EA";
+  g.fillRect(0, 0, FW, FW);
+  g.fillStyle = "#B3171F";
+  g.strokeStyle = "#B3171F";
+  g.lineCap = "round";
+  for (const s of [-1, 1]) {
+    g.beginPath();
+    g.ellipse(FW / 2 + s * 80, 250, 18, 34, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.lineWidth = 18;
+  g.beginPath();
+  g.arc(FW / 2, 300, 110, Math.PI * 0.15, Math.PI * 0.85);
+  g.stroke();
+  // drips
+  g.lineWidth = 9;
+  for (const [x, l] of [[FW / 2 - 70, 40], [FW / 2 + 30, 58], [FW / 2 + 95, 30]] as const) {
+    const y = 300 + Math.sqrt(Math.max(0, 110 * 110 - (x - FW / 2) ** 2));
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x, y + l);
+    g.stroke();
+    g.beginPath();
+    g.arc(x, y + l, 7, 0, Math.PI * 2);
+    g.fill();
+  }
+  // eye holes
+  g.fillStyle = "#1A1A1C";
+  for (const s of [-1, 1]) {
+    g.beginPath();
+    g.ellipse(FW / 2 + s * 92, 195, 26, 14, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+};
