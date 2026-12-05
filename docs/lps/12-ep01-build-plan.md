@@ -99,3 +99,30 @@ Every clip starts from the exact state the previous one ended in. A **handoff** 
 | Shadow mechanic unclear | Stylised ink shadows (high contrast, animated length) plus a contact flash and a sticker at each lock |
 | Too many new sets | Simple-primitive dressing with strong practical lights; reuse the four EP02 sets |
 | Render time (~11 min per full render) | Mid-frame QA and handoff stills before any full render; at most one corrective re-render |
+
+## 6. Results (`out/lps_ep01_final.mp4`)
+
+| Gate | Result |
+|---|---|
+| 1 · VO | 62.3 s; all 195 words present (Whisper check) ✅ |
+| 2 · Storyboard | 41 shots / 6 clips; every clip has a handoff; 5 punch cuts, 3 long holds ✅ |
+| 3 · Timing | Clip boundaries on L3/L5/L7/L9/L11: C1 0–11.8 s · C2 –24.2 · C3 –34.0 · C4 –45.5 · C5 –56.5 · C6 –62.4 ✅ |
+| 4–5 · Sets, poses, mid-frame QA | Two QA rounds. Fixed: the follower's mask not rendering, three cameras inside walls or below the floor, the street shot walking direction, the student's bangs over his face, three framings, the dark car shot, the pigeon model ✅ |
+| 6 · Handoffs | All six verified side by side: match cut (reticle → sparkle), slouch → yawn, handle → door, SENT → phone, COMPLETE → police, eyes closed → eyes closed (loop) ✅ |
+| 7 · Sound | Cleaned voice chain; voice median 23 dB clear of everything in the speech band; the only low readings are word tails with no speech under them; −14.9 LUFS ✅ |
+| 8 · Frame-by-frame motion QA (1871 frames) | 0 dead holds. 4 flags, all intended: lamp click (S20), contact flash (S25), the arms dropping the sign (S15), the sunrise flooding in (S34) ✅ |
+
+**Against the reference** (`scripts/lps01_compare.py`):
+
+| Measure | Reference | EP01 v2 |
+|---|---|---|
+| Mean shot length | 1.43 s | 1.52 s |
+| Punch cuts under 1 s | 7 | 5 (EP02 had 1) |
+| Shadows (5th percentile L*) | 12.0 | 12.6 (EP02 was 9.2) |
+| Saturation | 0.31 | 0.36 |
+| Frame brightness (median L*) | 41 | 55 |
+| Warmth (R−B) | +0.04 | +0.13 |
+
+- **Rhythm** is closer to the reference than EP02 was.
+- **Shadows** now match the reference.
+- **Brightness and warmth** run high because this story spends a lot of time on a sunlit roof and in warm motel light. That's a deliberate daylight mood, but it's the next thing to tune if you want the exact channel grade.
