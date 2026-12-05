@@ -2,6 +2,8 @@ import { Composition, Folder } from "remotion";
 import { AiTakeover, AI_TAKEOVER_DURATION } from "./AiTakeover/AiTakeover";
 import { aiTakeoverDefaults, aiTakeoverSchema } from "./AiTakeover/schema";
 import { BORN_A_JEDI, BornAJedi } from "./BornAJedi/BornAJedi";
+import { CastSheet } from "./BornAJedi/full/cast";
+import { BORN_A_JEDI_FULL, BornAJediFull } from "./BornAJedi/full/Full";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
@@ -72,6 +74,8 @@ export const RemotionRoot: React.FC = () => {
         schema={aiTakeoverSchema}
         defaultProps={aiTakeoverDefaults}
       />
+      <Composition id="BornAJediFull" component={BornAJediFull} {...BORN_A_JEDI_FULL} />
+      <Composition id="CastSheet" component={CastSheet} durationInFrames={1} fps={24} width={1920} height={1080} />
     </>
   );
 };

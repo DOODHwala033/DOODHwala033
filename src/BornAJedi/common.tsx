@@ -69,6 +69,15 @@ export const Layer: React.FC<{
   );
 };
 
+/** Where a point on a layer of the given depth lands on screen (same maths as Layer). */
+export const toScreen = (cam: Cam, x: number, y: number, depth = 1) => {
+  const k = 1 / depth;
+  const zoom = 1 + (cam.zoom - 1) * Math.min(1.6, k);
+  const fx = cam.fx ?? W / 2;
+  const fy = cam.fy ?? H / 2;
+  return { x: fx + (x - fx) * zoom - cam.x * k, y: fy + (y - fy) * zoom - cam.y * k };
+};
+
 export const Rolled: React.FC<{ roll: number; children: React.ReactNode }> = ({ roll, children }) => (
   <AbsoluteFill style={{ transform: `rotate(${roll}deg) scale(${1 + Math.abs(roll) * 0.02})` }}>{children}</AbsoluteFill>
 );

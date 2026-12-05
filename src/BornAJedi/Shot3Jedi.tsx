@@ -27,8 +27,14 @@ const Monolith: React.FC<{ x: number; base: number; w: number; h: number; lit?: 
   </g>
 );
 
-export const Shot3Jedi: React.FC = () => {
-  const f = useCurrentFrame();
+// v9 (full video): `offset` lets the full cut keep running this shot past its 72 f (shot 2A):
+// the camera tilts up along the raised blade to the clearing sky, and a starship's engine
+// streak crosses it (T1: match on light). Nothing changes for f < 72, so the clip stays identical.
+export const EXT_END = 132;
+export const Shot3Jedi: React.FC<{ offset?: number }> = ({ offset = 0 }) => {
+  const f = useCurrentFrame() + offset;
+  const ext = f > 72;
+  const tilt = interpolate(f, [74, 120], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
   const close = f >= CUT;
   const hcam = handheld(f, f < LOCK ? 3 : 1.2, 3);
   const sk = shake(f, IGNITE, 9, 8);
@@ -38,7 +44,7 @@ export const Shot3Jedi: React.FC = () => {
   const pw = interpolate(f, [0, CUT], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
   const pc = interpolate(f, [CUT, LOCK], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const cam: Cam = close
-    ? { x: 150 + hcam.x, y: -150 - 40 * pc + hcam.y + st * 10, zoom: 2.0 + 0.22 * pc + st * 0.02, fx: FIG.x, fy: 420 }
+    ? { x: 150 + hcam.x, y: -150 - 40 * pc + hcam.y + st * 10 - (ext ? 420 * tilt : 0), zoom: 2.0 + 0.22 * pc + st * 0.02 - (ext ? 0.45 * tilt : 0), fx: FIG.x, fy: 420 }
     : { x: hcam.x + sk.x, y: 40 - 90 * pw + hcam.y + sk.y, zoom: 1 + 0.16 * pw, fx: FIG.x, fy: 360 };
 
   const raise = interpolate(f, [0, IGNITE - 1], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -58,7 +64,9 @@ export const Shot3Jedi: React.FC = () => {
   const wind = (0.55 + 0.45 * snoise(f / 16, 21)) * settle + 0.9 * gust;
   const blink = f >= 40 && f < 44 ? Math.sin(((f - 40) / 4) * Math.PI) : 0;
   const breathe = Math.sin((f / 24) * Math.PI * 2 * 0.35);
-  const part = interpolate(f, [4, 72], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const part = interpolate(f, [4, 72], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) }) + (ext ? 0.7 * interpolate(f, [72, EXT_END], [0, 1], clamp) : 0);
+  // 2A: the ship's engine streak (screen space), crossing left → right
+  const shipT = interpolate(f, [98, EXT_END + 2], [0, 1], clamp);
 
   // where the blade is, for glow + reflection
   const P = pose("knight", FIG.H, { armL, armR, lean, crouch });
@@ -176,12 +184,12 @@ export const Shot3Jedi: React.FC = () => {
               saber={{ ignite, angle: saberAngle, flicker: snoise(f / 1.7, 2), length: 400, smear }}
               expr={expr}
               light={1}
-              look={interpolate(f, [IGNITE - 2, IGNITE + 6], [0, 0.55], clamp)}
-              lookY={interpolate(f, [IGNITE - 2, IGNITE + 6], [0.2, -0.5], clamp)}
+              look={ext ? interpolate(f, [74, 84], [0.55, 0.15], clamp) : interpolate(f, [IGNITE - 2, IGNITE + 6], [0, 0.55], clamp)}
+              lookY={ext ? interpolate(f, [74, 84], [-0.5, -1], clamp) : interpolate(f, [IGNITE - 2, IGNITE + 6], [0.2, -0.5], clamp)}
               rim={lit > 0.1 ? "#5ee1ff" : "#9fb0d0"}
               crouch={crouch}
               lean={lean}
-              headTilt={headLag}
+              headTilt={headLag - (ext ? 5 * interpolate(f, [76, 90], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) }) : 0)}
               turn={turn}
             />
           </g>
@@ -216,7 +224,31 @@ export const Shot3Jedi: React.FC = () => {
       <Vignette strength={0.5} />
       <Grain opacity={0.06} />
       {!close && <AgeTag text="AGE 25" x={1590} y={200} delay={IGNITE + 4} />}
-      {close && <LabelArrow title="YOU" subtitle="Jedi Knight" x={150} y={420} targets={[{ x: 640, y: 380 }]} delay={CUT + 4} size={72} />}
+      {close && (
+        <AbsoluteFill style={{ opacity: ext ? interpolate(f, [72, 78], [1, 0], clamp) : 1 }}>
+          <LabelArrow title="YOU" subtitle="Jedi Knight" x={150} y={420} targets={[{ x: 640, y: 380 }]} delay={CUT + 4} size={72} />
+        </AbsoluteFill>
+      )}
+      {shipT > 0 && <ShipStreak t={shipT} />}
     </AbsoluteFill>
+  );
+};
+
+/** 2A: a small courier ship crossing the clearing sky, engine streak trailing (screen space). */
+export const ShipStreak: React.FC<{ t: number; y0?: number; y1?: number }> = ({ t, y0 = 300, y1 = 210 }) => {
+  const x = interpolate(t, [0, 1], [-260, 2200], { easing: Easing.in(Easing.sin) });
+  const y = interpolate(t, [0, 1], [y0, y1]);
+  const len = 520 + 700 * t;
+  return (
+    <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+      <line x1={x - len} y1={y + len * 0.04} x2={x - 40} y2={y} stroke="#7fd8ff" strokeWidth={26} strokeLinecap="round" opacity={0.25} style={{ filter: "blur(10px)" }} />
+      <line x1={x - len * 0.7} y1={y + len * 0.028} x2={x - 40} y2={y} stroke="#dff6ff" strokeWidth={6} strokeLinecap="round" opacity={0.9} />
+      <g transform={`translate(${x} ${y}) rotate(-2) scale(1.7)`}>
+        <path d="M -60 -10 L 30 -16 L 70 0 L 30 14 L -60 10 Z" fill="#2a3246" {...ink} strokeWidth={4} />
+        <path d="M -30 -14 L -10 -38 L 10 -14 Z M -30 12 L -10 34 L 10 12 Z" fill="#3a4560" {...ink} strokeWidth={3.5} />
+        <path d="M 20 -8 L 46 -4 L 46 2 L 20 4 Z" fill="#9fe6ff" opacity={0.85} />
+        <circle cx={-62} cy={0} r={12} fill="#bff0ff" style={{ filter: "drop-shadow(0 0 10px #7fd8ff)" }} />
+      </g>
+    </svg>
   );
 };
