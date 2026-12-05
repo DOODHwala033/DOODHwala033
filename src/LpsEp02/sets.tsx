@@ -136,10 +136,10 @@ const LRoom: React.FC<SetProps> = ({ screens, shot, lf, len }) => {
   const cakeOnPlate = (shot === "E39" && lf > len * 0.55) || shot === "E40";
   return (
   <group>
-    <Bx p={[0, -0.05, 0]} s={[8, 0.1, 8]} c="#23252C" r={0.85} />
-    <Bx p={[0, 1.6, -2.4]} s={[8, 3.2, 0.1]} c="#1C1E25" />
-    <Bx p={[-3.2, 1.6, 0]} s={[0.1, 3.2, 8]} c="#1E2028" />
-    <Bx p={[3.2, 1.6, 0]} s={[0.1, 3.2, 8]} c="#1E2028" />
+    <Bx p={[0, -0.05, 0]} s={[8, 0.1, 8]} c="#343A4A" r={0.85} />
+    <Bx p={[0, 1.6, -2.4]} s={[8, 3.2, 0.1]} c="#2C3244" />
+    <Bx p={[-3.2, 1.6, 0]} s={[0.1, 3.2, 8]} c="#2E3446" />
+    <Bx p={[3.2, 1.6, 0]} s={[0.1, 3.2, 8]} c="#2E3446" />
     <SwivelChair />
     {/* low table + laptop facing L */}
     <Bx p={[0, 0.6, 0.66]} s={[1.1, 0.05, 0.6]} c="#3A2E26" r={0.55} />
@@ -248,7 +248,7 @@ const CBI: React.FC<SetProps> = ({ screens }) => (
 
 const DarkRoom: React.FC<SetProps> = ({ screens }) => (
   <group>
-    <Bx p={[0, -0.05, 0]} s={[7, 0.1, 7]} c="#1A1614" r={0.9} />
+    <Bx p={[0, -0.05, 0]} s={[7, 0.1, 7]} c="#3A302C" r={0.9} />
     <Bx p={[0, 1.6, -2.7]} s={[7, 3.2, 0.1]} c="#5B6B55" r={0.85} />
     {Array.from({ length: 14 }).map((_, i) => (
       <Bx key={i} p={[-3.2 + i * 0.5, 1.6, -2.64]} s={[0.04, 3.2, 0.01]} c="#4E5D49" />
@@ -372,7 +372,7 @@ const Street: React.FC<SetProps> = ({ lf }) => {
 
 const Student: React.FC<SetProps> = () => (
   <group>
-    <Bx p={[0, -0.05, 0]} s={[6, 0.1, 6]} c="#3A3440" r={0.85} />
+    <Bx p={[0, -0.05, 0]} s={[6, 0.1, 6]} c="#4A4452" r={0.85} />
     <Bx p={[0, 1.5, -2]} s={[6, 3, 0.1]} c="#2E3A52" />
     <Bx p={[0.6, 1.6, -1.94]} s={[0.6, 0.8, 0.01]} c="#E86A5A" />
     <Bx p={[-0.6, 1.8, -1.94]} s={[0.5, 0.5, 0.01]} c="#F2C14E" />
@@ -405,13 +405,13 @@ export const SET_VIEWS: Record<string, React.FC<SetProps>> = {
   l_room: LRoom, cbi: CBI, darkroom: DarkRoom, lab: Lab, car: Car, office: Office, street: Street, student: Student,
 };
 // rig strength + rim per set (frame-mean targets: L's room / dark room dark, lab bright)
-export const SET_LIGHT: Record<string, { k: number; rim: string; bg: string }> = {
-  l_room: { k: 0.42, rim: "#6E9CFF", bg: "#0E1018" },
+export const SET_LIGHT: Record<string, { k: number; rim: string; bg: string; fill?: number }> = {
+  l_room: { k: 0.62, rim: "#6E9CFF", bg: "#1C2030", fill: 0.9 },
   cbi: { k: 0.95, rim: "#FFD2A8", bg: "#B8B0A0" },
-  darkroom: { k: 0.6, rim: "#E0303A", bg: "#140E0E" },
+  darkroom: { k: 0.78, rim: "#E0303A", bg: "#24191A", fill: 1.1 },
   lab: { k: 1.1, rim: "#BFF0F0", bg: "#DDE6E8" },
-  car: { k: 0.3, rim: "#FFB45A", bg: "#060810" },
-  office: { k: 0.45, rim: "#8EA8FF", bg: "#141018" },
+  car: { k: 0.55, rim: "#FFB45A", bg: "#141A28", fill: 1.0 },
+  office: { k: 0.65, rim: "#8EA8FF", bg: "#241C26", fill: 0.9 },
   street: { k: 0.9, rim: "#FFC89A", bg: "#E8A87A" },
-  student: { k: 0.4, rim: "#6E7FFF", bg: "#10121C" },
+  student: { k: 0.6, rim: "#6E7FFF", bg: "#1C2030", fill: 0.9 },
 };

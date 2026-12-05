@@ -3,9 +3,12 @@ import "@fontsource/inter/800.css";
 const Y = "#FFE45C";
 const RED = "#E0283A";
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+// stickers grow in with an overshoot (easeOutBack) instead of appearing at full size
 const popK = (lf: number, at: number, len = 6) => {
   const x = clamp01((lf - at) / len);
-  return x <= 0 ? 0 : 1 + 0.25 * Math.sin(x * Math.PI) * (1 - x) - 0.0;
+  if (x <= 0) return 0;
+  const c1 = 1.9;
+  return 1 + (c1 + 1) * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
 };
 
 const Q: React.FC<{ x: number; y: number; s: number; k: number }> = ({ x, y, s, k }) =>

@@ -211,6 +211,8 @@ export const LpsEp02: React.FC<z.infer<typeof lps02Schema>> = ({ audioFile }) =>
       <ThreeCanvas width={width} height={height} shadows gl={{ alpha: true }}>
         <CamRig2 cam={cam} shake={0} t={0} />
         <LpsLights k={light.k} rim={light.rim} />
+        {/* shadow fill for the dark sets: lifts blacks to the reference's p5 (~L* 12) */}
+        {light.fill ? <ambientLight intensity={light.fill} color="#B8C4E0" /> : null}
         <SetView f={f} shot={s.id} lf={lf} len={len} screens={screens} />
         {[...s.cast, ...(EXTRA_CAST[s.id] ?? [])].map((c, i) => {
           const look = LOOK[c.c];
@@ -239,7 +241,7 @@ export const LpsEp02: React.FC<z.infer<typeof lps02Schema>> = ({ audioFile }) =>
       </ThreeCanvas>
       <Overlays shot={s.id} lf={lf} len={len} w={width} h={height} />
       <Caption f={f} h={height} />
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)", pointerEvents: "none" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.22) 100%)", pointerEvents: "none" }} />
       <Audio src={staticFile(audioFile)} />
     </AbsoluteFill>
   );
