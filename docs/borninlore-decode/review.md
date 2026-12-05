@@ -38,6 +38,8 @@ living photos and motivated transitions.
 - Arms are drawn in front of the torso (no true depth sorting of a crossed arm behind the body).
 - Background people are silhouettes on purpose, so they don't compete with the hero.
 - Render cost: roughly 2–4× v3 per frame, because of 3D planes, filters and live DOM UIs.
+- Render with `--concurrency=1`. Parallel tabs corrupt frames that use the 3D camera
+  (a repeated tile pattern) in headless software-GL Chromium; see the README.
 
 ## v3: motion, wind, grass, texture, shadows
 

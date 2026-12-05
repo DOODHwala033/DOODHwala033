@@ -277,8 +277,15 @@ Run `npm run dev` and open **LoreStyleDemo** (v3 childhood sampler) or **LoreSty
 
 ```bash
 npx remotion render src/index.ts LoreStyleDemo out/LoreStyleDemo.mp4
-npx remotion render src/index.ts LoreStyleDemoV4 out/LoreStyleDemo_v4.mp4
+npx remotion render src/index.ts LoreStyleDemoV4 out/LoreStyleDemo_v4.mp4 --concurrency=1
 ```
+
+> **v4 render note:** render v4 with `--concurrency=1`. Its 3D camera planes make
+> headless Chromium (software rendering) return corrupted frames when several tabs
+> render at once: the top-left tile of the frame is repeated across the whole image.
+> In tests it happened at concurrency 2 and 4 with every `--gl` backend and with PNG
+> or JPEG capture; concurrency 1 was clean. On this 4-core container that is about
+> 22 min for 38 s. Spot-check a few frames of the output whichever way you render.
 
 All characters and sets in the kit are original. Do not trace the channel's frames or copy
 their characters. Use the *techniques* (proportions, line weights, lighting, layout grammar)
