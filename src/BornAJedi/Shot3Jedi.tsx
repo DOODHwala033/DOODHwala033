@@ -1,0 +1,168 @@
+import React from "react";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { Bloom, Grain, Vignette } from "../LoreStyle/kit/Atmosphere";
+import { AgeTag, LabelArrow } from "../LoreStyle/kit/Overlays";
+import { snoise } from "../LoreStyle/kit/Wind";
+import { Humanoid, arm } from "./characters";
+import { Cam, Layer, MistBands, PAL, Rain, Svg, clamp, ink } from "./common";
+
+// SHOT 03 · Jedi (0:07-0:10, 72 f). Twilight sanctuary overlook.
+// 28 mm, low angle tilted up 20°; aggressive push-in (60 cm) + crane rise
+// (25 cm). Ignition at 7.6 s (local f14), camera locks at 9.2 s (local f53),
+// final 0.8 s hold while robe and glow settle. Storm clouds part to reveal
+// a silver-amber horizon.
+const IGNITE = 14;
+const LOCK = 53;
+const FIG = { x: 960, y: 1015, H: 760 };
+
+const Monolith: React.FC<{ x: number; base: number; w: number; h: number; lit?: number }> = ({ x, base, w, h, lit = 0 }) => (
+  <g>
+    <path d={`M ${x - w / 2} ${base} L ${x - w / 2 + 6} ${base - h + 30} L ${x} ${base - h} L ${x + w / 2 - 4} ${base - h + 24} L ${x + w / 2} ${base} Z`} fill="#46546b" {...ink} strokeWidth={3} />
+    <path d={`M ${x - w / 2} ${base} L ${x - w / 2 + 6} ${base - h + 30} L ${x - w * 0.1} ${base - h + 8} L ${x - w * 0.12} ${base} Z`} fill="#323d50" />
+    <rect x={x - w * 0.18} y={base - h * 0.75} width={w * 0.36} height={h * 0.3} fill="none" stroke="#8ea2bd" strokeWidth={3} opacity={0.55} />
+    <path d={`M ${x + w / 2 - 4} ${base - h + 24} L ${x + w / 2} ${base}`} stroke={PAL.blade} strokeWidth={4} opacity={0.15 + 0.6 * lit} />
+  </g>
+);
+
+export const Shot3Jedi: React.FC = () => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [0, LOCK], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const cam: Cam = { x: 0, y: 40 - 110 * p, zoom: 1 + 0.15 * p, fx: FIG.x, fy: 360 };
+
+  const raise = interpolate(f, [0, IGNITE - 1], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const ignite = interpolate(f, [IGNITE, IGNITE + 6], [0, 1], { ...clamp, easing: Easing.out(Easing.exp) });
+  const lit = ignite;
+  const armR: [number, number] = [interpolate(raise, [0, 1], [74, -8]), interpolate(raise, [0, 1], [8, -34])];
+  const saberAngle = interpolate(raise, [0, 1], [70, -62]);
+  const armL: [number, number] = [102, -6];
+  // gusts settle into the final hold
+  const settle = interpolate(f, [LOCK, 72], [1, 0.45], clamp);
+  const wind = (0.55 + 0.45 * snoise(f / 16, 21)) * settle;
+  const blink = f >= 40 && f < 44 ? Math.sin(((f - 40) / 4) * Math.PI) : 0;
+  const breathe = Math.sin((f / 24) * Math.PI * 2 * 0.35);
+  const part = interpolate(f, [4, 72], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+
+  // where the blade is, for glow + reflection
+  const u = FIG.H / 720;
+  const hh = FIG.H / 7.5;
+  const sh = -(FIG.H - hh * 1.06);
+  const sw = 92 * u;
+  const a = arm(sw - 4 * u, sh + 12 * u, armR[0], armR[1], 112 * u, 104 * u);
+  const r = Math.PI / 180;
+  const bladeMid = {
+    x: FIG.x + a.hx + Math.cos(saberAngle * r) * 230 * u,
+    y: FIG.y + a.hy + Math.sin(saberAngle * r) * 230 * u,
+  };
+  const flash = interpolate(f, [IGNITE, IGNITE + 2, IGNITE + 8], [0, 1, 0], clamp);
+  const hum = 0.9 + 0.1 * snoise(f / 1.5, 4);
+
+  return (
+    <AbsoluteFill style={{ background: "#141a2c" }}>
+      {/* BG: indigo storm sky with a silver-amber break */}
+      <Layer cam={cam} depth={6} blur={6}>
+        <Svg>
+          <defs>
+            <linearGradient id="s3sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#141a30" />
+              <stop offset="0.55" stopColor="#2c3756" />
+              <stop offset="0.78" stopColor="#5c6a86" />
+              <stop offset="1" stopColor="#384560" />
+            </linearGradient>
+            <radialGradient id="s3break" cx="0.62" cy="0.62" r="0.4">
+              <stop offset="0" stopColor="#f2d8a4" stopOpacity="1" />
+              <stop offset="0.45" stopColor="#c8b8a0" stopOpacity="0.6" />
+              <stop offset="1" stopColor="#c8b8a0" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect x={-600} y={-300} width={3120} height={1500} fill="url(#s3sky)" />
+          <rect x={-600} y={-300} width={3120} height={1500} fill="url(#s3break)" opacity={0.25 + 0.75 * part} />
+        </Svg>
+      </Layer>
+      {/* storm clouds part */}
+      <Layer cam={cam} depth={5} blur={8}>
+        <Svg>
+          <g transform={`translate(${-420 * part} ${-40 * part})`}>
+            <path d="M -400 -100 L 1500 -100 L 1500 260 Q 1380 340 1240 300 Q 1120 400 960 330 Q 820 420 660 340 Q 480 410 320 330 Q 120 400 -400 320 Z" fill="#232b44" />
+            <path d="M -400 200 Q 300 330 900 290 Q 1200 280 1400 230" fill="none" stroke="#6f7c99" strokeWidth={10} opacity={0.4} />
+          </g>
+          <g transform={`translate(${460 * part} ${-30 * part})`}>
+            <path d="M 900 -100 L 2400 -100 L 2400 360 Q 2100 420 1900 360 Q 1740 440 1560 370 Q 1400 450 1240 380 Q 1080 420 900 330 Z" fill="#1d2439" />
+            <path d="M 1000 330 Q 1500 420 2300 340" fill="none" stroke="#7d8aa6" strokeWidth={10} opacity={0.35} />
+          </g>
+        </Svg>
+      </Layer>
+      {/* canyon valley */}
+      <Layer cam={cam} depth={4} blur={5}>
+        <Svg>
+          <path d="M -500 700 L -200 480 L 80 600 L 360 440 L 640 600 L 960 470 L 1260 610 L 1540 450 L 1820 600 L 2100 470 L 2400 640 L 2400 1000 L -500 1000 Z" fill="#4a5a76" />
+          <path d="M 360 440 L 300 500 L 380 480 Z M 960 470 L 900 530 L 980 512 Z M 1540 450 L 1480 510 L 1560 494 Z" fill="#9aa9c2" opacity={0.6} />
+        </Svg>
+        <MistBands y0={600} y1={700} color="#8a98b4" count={5} opacity={0.4} speed={1.2} seed="s3valley" blur={18} />
+      </Layer>
+      <Layer cam={cam} depth={2.6} blur={3}>
+        <Svg>
+          <path d="M -500 760 L 0 600 L 420 700 L 900 620 L 1380 710 L 1900 610 L 2400 740 L 2400 1000 L -500 1000 Z" fill="#3a475f" />
+        </Svg>
+      </Layer>
+      {/* MG: carved monoliths + wet basalt terrace with grid + reflections */}
+      <Layer cam={cam} depth={1.5} blur={1.5}>
+        <Svg>
+          <rect x={-500} y={790} width={2920} height={500} fill="#2a3346" />
+          {new Array(8).fill(0).map((_, i) => (
+            <line key={`h${i}`} x1={-500} y1={790 + i * i * 7 + i * 12} x2={2420} y2={790 + i * i * 7 + i * 12} stroke="#46556f" strokeWidth={2} />
+          ))}
+          {new Array(31).fill(0).map((_, i) => {
+            const x = -540 + i * 100;
+            return <line key={`v${i}`} x1={960 + (x - 960) * 0.3} y1={790} x2={960 + (x - 960) * 1.8} y2={1290} stroke="#46556f" strokeWidth={2} />;
+          })}
+          {/* FX06: cyan bounce on wet stone */}
+          <ellipse cx={bladeMid.x} cy={1000} rx={420} ry={90} fill={PAL.blade} opacity={0.22 * lit * hum} style={{ filter: "blur(30px)" }} />
+          <rect x={bladeMid.x - 10} y={830} width={20} height={300} fill="#bfefff" opacity={0.5 * lit * hum} style={{ filter: "blur(6px)" }} />
+          {new Array(10).fill(0).map((_, i) => (
+            <rect key={`sp${i}`} x={bladeMid.x - 120 + ((i * 53) % 240)} y={860 + i * 26} width={40 + (i % 3) * 20} height={3} fill="#cdf3ff" opacity={0.55 * lit} />
+          ))}
+          <Monolith x={250} base={900} w={150} h={420} lit={lit * 0.4} />
+          <Monolith x={500} base={850} w={90} h={250} lit={lit * 0.6} />
+          <Monolith x={1460} base={850} w={90} h={230} lit={lit * 0.7} />
+          <Monolith x={1700} base={905} w={150} h={440} lit={lit * 0.5} />
+        </Svg>
+      </Layer>
+      {/* hero */}
+      <Layer cam={cam} depth={1}>
+        <Svg>
+          <ellipse cx={FIG.x} cy={FIG.y + 4} rx={200} ry={26} fill="#0b0f1a" opacity={0.5} style={{ filter: "blur(6px)" }} />
+          {/* figure reflection on the wet basalt */}
+          <g transform={`translate(${FIG.x} ${FIG.y + 6}) scale(1 -0.35)`} opacity={0.18} style={{ filter: "blur(3px)" }}>
+            <Humanoid variant="knight" H={FIG.H} blink={0} breathe={breathe} wind={wind} armL={armL} armR={armR} saber={{ ignite, angle: saberAngle, length: 400 }} rim="#5ee1ff" />
+          </g>
+          <g transform={`translate(${FIG.x} ${FIG.y})`}>
+            <Humanoid
+              variant="knight"
+              H={FIG.H}
+              blink={blink}
+              breathe={breathe}
+              wind={wind}
+              armL={armL}
+              armR={armR}
+              saber={{ ignite, angle: saberAngle, flicker: snoise(f / 1.7, 2), length: 400 }}
+              look={0}
+              lookY={-0.3}
+              rim={lit > 0.1 ? "#5ee1ff" : "#9fb0d0"}
+            />
+          </g>
+        </Svg>
+      </Layer>
+      {/* cyan key: blade lights the face and robe (screen blend) */}
+      <Bloom x={bladeMid.x} y={bladeMid.y} radius={620} color={PAL.blade} strength={0.42 * lit * hum} />
+      <Bloom x={1200} y={560} radius={900} color="#f2d8a4" strength={0.18 + 0.2 * part} />
+      {/* FX04: fine rain + low mist */}
+      <Rain count={150} opacity={0.4} />
+      <MistBands y0={920} y1={1060} color="#7f8eab" count={5} opacity={0.35} speed={1.6} seed="s3mist" blur={20} />
+      {flash > 0 && <AbsoluteFill style={{ background: "#d9f6ff", opacity: 0.4 * flash, mixBlendMode: "screen" }} />}
+      <Vignette strength={0.62} />
+      <Grain opacity={0.06} />
+      <AgeTag text="AGE 25" x={1590} y={200} delay={IGNITE + 6} />
+      <LabelArrow title="YOU" subtitle="Jedi Knight" x={250} y={300} targets={[{ x: 880, y: 360 }]} delay={IGNITE + 12} size={72} />
+    </AbsoluteFill>
+  );
+};

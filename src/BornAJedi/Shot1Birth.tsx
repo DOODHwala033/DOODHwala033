@@ -1,0 +1,147 @@
+import React from "react";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { Bloom, Grain, LightShafts, Particles, Vignette } from "../LoreStyle/kit/Atmosphere";
+import { AgeTag, LabelArrow } from "../LoreStyle/kit/Overlays";
+import { snoise } from "../LoreStyle/kit/Wind";
+import { Baby } from "./characters";
+import { Cam, Layer, PAL, Rolled, Svg, clamp, ease, ink } from "./common";
+
+// SHOT 01 · Birth (0:00-0:03, 72 f). Frontier homestead nursery.
+// 50 mm, high angle 30° down, slow dolly push toward the cradle (35 cm),
+// 2° roll settles at 2.5 s, ends on a golden eye highlight → whip-pan.
+const CRADLE = { x: 900, y: 770 };
+
+const Pot: React.FC<{ x: number; y: number; s: number; c: string }> = ({ x, y, s, c }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M -22 -70 L 22 -70 L 18 -58 Q 48 -40 44 -10 Q 40 6 0 8 Q -40 6 -44 -10 Q -48 -40 -18 -58 Z" fill={c} {...ink} strokeWidth={3} />
+    <path d="M -44 -10 Q -40 6 0 8 Q -30 0 -34 -30 Q -36 -46 -18 -58 Q -48 -40 -44 -10 Z" fill="#000" opacity={0.18} />
+    <path d="M -36 -34 Q 0 -26 36 -34" fill="none" stroke="#f0c79a" strokeWidth={3} opacity={0.6} />
+  </g>
+);
+
+export const Shot1Birth: React.FC = () => {
+  const f = useCurrentFrame();
+  const p = ease(f, 0, 72, 0, 1, Easing.inOut(Easing.sin));
+  const cam: Cam = { x: 0, y: -30 * p, zoom: 1 + 0.16 * p, fx: CRADLE.x, fy: CRADLE.y - 120 };
+  const roll = interpolate(f, [0, 60], [2, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const breathe = Math.sin((f / 24) * Math.PI * 2 * 0.55);
+  const blink = f >= 30 && f < 34 ? Math.sin(((f - 30) / 4) * Math.PI) : 0;
+  const glint = interpolate(f, [56, 64, 72], [0, 1.1, 0.9], clamp);
+  const sunPulse = 1 + 0.02 * snoise(f / 30, 3);
+
+  return (
+    <AbsoluteFill style={{ background: "#7a4a2a" }}>
+      <Rolled roll={roll}>
+        {/* BG: arched window, desert mesas, moisture-vaporator spires */}
+        <Layer cam={cam} depth={3} blur={5}>
+          <Svg>
+            <defs>
+              <linearGradient id="s1sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#f2b877" />
+                <stop offset="1" stopColor="#f9dcaa" />
+              </linearGradient>
+            </defs>
+            <rect x={1180} y={130} width={420} height={640} fill="url(#s1sky)" />
+            <circle cx={1400} cy={300} r={78 * sunPulse} fill="#fff1c8" />
+            <path d="M 1180 600 L 1260 520 L 1330 540 L 1400 470 L 1480 530 L 1600 500 L 1600 770 L 1180 770 Z" fill="#d9925d" />
+            <path d="M 1180 650 L 1300 610 L 1440 640 L 1600 600 L 1600 770 L 1180 770 Z" fill="#c47c4b" />
+            {[1270, 1520].map((x) => (
+              <g key={x} stroke="#8a5534" strokeWidth={4}>
+                <line x1={x} y1={640} x2={x} y2={500} />
+                <line x1={x - 16} y1={530} x2={x + 16} y2={530} />
+              </g>
+            ))}
+          </Svg>
+        </Layer>
+        {/* MG: plastered sandstone wall, timber shelf, clay vessels */}
+        <Layer cam={cam} depth={2} blur={3}>
+          <Svg>
+            <defs>
+              <linearGradient id="s1wall" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#7c4a2b" />
+                <stop offset="0.55" stopColor="#b77a4a" />
+                <stop offset="1" stopColor="#9a6236" />
+              </linearGradient>
+              <mask id="s1win">
+                <rect width={1920} height={1080} fill="#fff" />
+                <path d="M 1180 770 L 1180 330 Q 1180 130 1390 130 Q 1600 130 1600 330 L 1600 770 Z" fill="#000" />
+              </mask>
+            </defs>
+            <rect width={1920} height={1080} fill="url(#s1wall)" mask="url(#s1win)" />
+            {/* window frame */}
+            <path d="M 1150 790 L 1150 330 Q 1150 100 1390 100 Q 1630 100 1630 330 L 1630 790" fill="none" stroke="#5e3620" strokeWidth={34} />
+            <path d="M 1180 770 L 1180 330 Q 1180 130 1390 130 Q 1600 130 1600 330 L 1600 770" fill="none" stroke="#e8b27a" strokeWidth={6} opacity={0.7} />
+            <rect x={1130} y={770} width={520} height={30} rx={6} fill="#e9c08c" stroke="#5e3620" strokeWidth={2} />
+            {/* recessed niche + shelf */}
+            <rect x={150} y={330} width={640} height={270} rx={18} fill="#4f2c18" />
+            <rect x={120} y={590} width={700} height={22} rx={5} fill="#d9a46a" stroke="#5e3620" strokeWidth={2} />
+            <Pot x={260} y={590} s={0.9} c="#b86e46" />
+            <Pot x={420} y={590} s={1.3} c="#c27a4f" />
+            <Pot x={580} y={590} s={0.85} c="#a8633e" />
+            {/* floor */}
+            <rect x={0} y={800} width={1920} height={280} fill="#8b5532" />
+            <rect x={0} y={800} width={1920} height={18} fill="#5e3620" opacity={0.5} />
+          </Svg>
+        </Layer>
+        {/* FX01: golden window beam + dust */}
+        <Layer cam={cam} depth={1.6}>
+          <LightShafts x={1180} y={200} width={360} angle={140} length={1400} color="#ffe2a8" strength={0.3} beams={3} />
+          <Particles color="#ffe2b0" count={46} seed="nursery" rise={10} />
+        </Layer>
+        {/* FG: woven reed cradle + wooden training sphere + newborn */}
+        <Layer cam={cam} depth={1}>
+          <Svg>
+            <ellipse cx={CRADLE.x} cy={CRADLE.y + 140} rx={480} ry={70} fill="#3a1d0e" opacity={0.35} style={{ filter: "blur(12px)" }} />
+            {/* basket back rim */}
+            <ellipse cx={CRADLE.x} cy={CRADLE.y - 60} rx={410} ry={130} fill="#8a5a30" {...ink} strokeWidth={5} />
+            <ellipse cx={CRADLE.x} cy={CRADLE.y - 52} rx={372} ry={108} fill={PAL.cream} {...ink} strokeWidth={3.5} />
+            <path d={`M ${CRADLE.x - 330} ${CRADLE.y - 40} Q ${CRADLE.x - 150} ${CRADLE.y - 110} ${CRADLE.x - 20} ${CRADLE.y - 60} Q ${CRADLE.x + 140} ${CRADLE.y - 120} ${CRADLE.x + 320} ${CRADLE.y - 50}`} fill="none" stroke="#dcd0bd" strokeWidth={4} />
+          </Svg>
+          {/* baby lies in the linen, tilted */}
+          <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+            <g transform={`translate(${CRADLE.x - 10} ${CRADLE.y - 120}) rotate(-62) scale(0.95)`}>
+              <Baby breathe={breathe} blink={blink} glint={0} look={-0.4} />
+            </g>
+          </svg>
+          <Svg>
+            {/* basket front wall (woven) */}
+            <path d={`M ${CRADLE.x - 410} ${CRADLE.y - 60} Q ${CRADLE.x - 400} ${CRADLE.y + 150} ${CRADLE.x} ${CRADLE.y + 160} Q ${CRADLE.x + 400} ${CRADLE.y + 150} ${CRADLE.x + 410} ${CRADLE.y - 60} Q ${CRADLE.x} ${CRADLE.y + 40} ${CRADLE.x - 410} ${CRADLE.y - 60} Z`} fill="#9a6a3a" {...ink} strokeWidth={5} />
+            {new Array(17).fill(0).map((_, i) => {
+              const x = CRADLE.x - 360 + i * 45;
+              return <path key={i} d={`M ${x} ${CRADLE.y - 4 + Math.abs(i - 8) * -4} Q ${x + (i - 8) * 3} ${CRADLE.y + 80} ${x + (i - 8) * 6} ${CRADLE.y + 140 - Math.abs(i - 8) * 6}`} fill="none" stroke="#6e4422" strokeWidth={3} opacity={0.75} />;
+            })}
+            {[0, 1, 2].map((k) => (
+              <path key={k} d={`M ${CRADLE.x - 395 + k * 20} ${CRADLE.y + k * 45} Q ${CRADLE.x} ${CRADLE.y + 90 + k * 30} ${CRADLE.x + 395 - k * 20} ${CRADLE.y + k * 45}`} fill="none" stroke="#c48d55" strokeWidth={4} opacity={0.65} />
+            ))}
+            <path d={`M ${CRADLE.x - 410} ${CRADLE.y - 60} Q ${CRADLE.x} ${CRADLE.y + 40} ${CRADLE.x + 410} ${CRADLE.y - 60}`} fill="none" stroke="#e7b77d" strokeWidth={4} opacity={0.7} />
+            {/* P02 wooden training sphere */}
+            <g transform={`translate(${CRADLE.x + 470} ${CRADLE.y + 110})`}>
+              <circle r={46} fill="#b0703c" {...ink} strokeWidth={5} />
+              <path d="M -44 -8 Q 0 10 44 -8 M 0 -46 Q -14 0 0 46 M -30 -34 Q 10 -14 36 -30" fill="none" stroke="#6b3e1c" strokeWidth={3.5} />
+              <path d="M -30 -20 Q -20 -36 0 -40" fill="none" stroke="#f0c08a" strokeWidth={5} strokeLinecap="round" />
+            </g>
+          </Svg>
+          {/* eye glint sits above the basket so it reads on the out-point */}
+          <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+            <g transform={`translate(${CRADLE.x - 10} ${CRADLE.y - 120}) rotate(-62) scale(0.95)`}>
+              <g transform="translate(0 0)">{glint > 0 && <BabyGlint g={glint} />}</g>
+            </g>
+          </svg>
+        </Layer>
+        <Bloom x={1400} y={300} radius={760} color="#ffe7b5" strength={0.55} />
+      </Rolled>
+      <Vignette strength={0.5} />
+      <Grain opacity={0.05} />
+      {/* lore UI: age tag + label/arrow for the new character */}
+      <AgeTag text="AGE 0" x={360} y={180} delay={10} />
+      <LabelArrow title="YOU" subtitle="a frontier newborn" x={180} y={760} targets={[{ x: 760, y: 700 }]} delay={18} size={70} />
+    </AbsoluteFill>
+  );
+};
+
+const BabyGlint: React.FC<{ g: number }> = ({ g }) => (
+  <g transform={`translate(30 -6) scale(${g})`} opacity={Math.min(1, g)}>
+    <circle r={40} fill="#ffe6a3" opacity={0.55} style={{ filter: "blur(8px)" }} />
+    <path d="M 0 -46 L 7 -7 L 46 0 L 7 7 L 0 46 L -7 7 L -46 0 L -7 -7 Z" fill="#fff6d6" />
+  </g>
+);

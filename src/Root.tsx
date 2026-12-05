@@ -1,6 +1,7 @@
 import { Composition, Folder } from "remotion";
 import { AiTakeover, AI_TAKEOVER_DURATION } from "./AiTakeover/AiTakeover";
 import { aiTakeoverDefaults, aiTakeoverSchema } from "./AiTakeover/schema";
+import { BORN_A_JEDI, BornAJedi } from "./BornAJedi/BornAJedi";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
@@ -51,6 +52,15 @@ export const RemotionRoot: React.FC = () => {
           titleText: "Welcome to Remotion",
           titleColor: "#000000",
         }}
+      />
+      <Composition
+        id="BornAJedi"
+        component={BornAJedi}
+        durationInFrames={BORN_A_JEDI.durationInFrames}
+        fps={BORN_A_JEDI.fps}
+        width={BORN_A_JEDI.width}
+        height={BORN_A_JEDI.height}
+        defaultProps={{ withAudio: true }}
       />
       <Composition
         id="AiTakeover"
