@@ -21,19 +21,19 @@ What *was* done frame by frame is a check of **every one of EP02's 1870 frames**
 | **Mean shot length** | 1.43 s | 1.42 s | **99%** |
 | **Shot-length rhythm** (histogram overlap, see §2) | 7 · 24 · 9 · 2 · 2 | 1 · 26 · 16 · 1 · 0 | **80%** |
 | **Shot-size mix** (faces / medium + inserts / wides) | ~43% / 43% / 14% | 36% / 43% / 20% | **93%** |
-| **Frame brightness** (median L*) | 41.2 | 44.9 | 91% |
-| **Shadows** (median 5th percentile) | 12.0 | 9.3 | 78% |
+| **Frame brightness** (median L*) | 41.2 | 44.7 | 92% |
+| **Shadows** (median 5th percentile) | 12.0 | 9.2 | 77% |
 | **Highlights** (median 95th percentile) | 82.5 | 90.1 | 91% |
 | **Saturation** | 0.31 | 0.30 | **97%** |
 | **Warmth** (R−B) | +0.04 | +0.04 | **100%** |
-| **Rim / edge highlights** | 1.29% | 1.29% | **100%** |
+| **Rim / edge highlights** | 1.29% | 1.52% | 85% (slightly more rim than the channel) |
 | **Brightness consistency** (interquartile range of frame L*) | 32–47 (15 points) | 26–66 (40 points) | **38%** |
 | **Animation QA** (dead holds / unintended pops) | n/a | 0 / 0 after fixes | Pass |
 | **Narration pace** | ~3.3 words/s | 3.44 words/s | 96% |
 | **Loudness** | n/a | −15.0 LUFS (target −14.8 ±0.4) | Pass |
 
 Where it matches the reference:
-- Pacing, overall grade (saturation, warmth, rim), shot-size grammar and narration pace are within a few percent.
+- Pacing, overall grade (saturation, warmth), shot-size grammar and narration pace are within a few percent.
 
 Where it still falls short:
 - **Consistency:** EP02 swings between a bright lab and dark rooms far more than the channel does.
@@ -62,9 +62,10 @@ EP02 splits every line evenly in proportion, which smooths that out.
 | Sparkle stickers jumped from nothing to full size in one frame (E10) | Stickers grow in with an overshoot (easeOutBack, 6 frames) |
 | L's hand travelled lap → chin in about 2 frames (E10) | Pose transitions up to 14 frames; L's thinking beat starts at frame 16. He now glides, which fits his "slow and economical" note. |
 | The caption blanked for exactly one frame between word groups, all through the video | The previous words now hold until the next word lands |
-| Crushed blacks in the dark sets (shadows at L* ~3.6) | Per-set shadow fill, lighter surfaces, a softer vignette. Shadows now at L* 9.3. |
+| Crushed blacks in the dark sets (shadows at L* ~3.6) | Per-set shadow fill, lighter surfaces, a softer vignette. Shadows now at L* 9.2. |
 
 **Remaining flags (all intended):**
+- **E10, E11:** a caption group being replaced.
 - **E25, E27, E28:** a thought bubble growing in.
 - **E32:** the delete dialog appearing, then the file vanishing.
 
