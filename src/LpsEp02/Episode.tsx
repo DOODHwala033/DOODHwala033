@@ -46,7 +46,7 @@ const CAM_FIX: Record<string, Partial<Shot["cam"]>> = {
   E09: { target: "lawl.chest", az: 25, el: 12, dist: 3.4, lens: 28 },
 };
 const KEY_FIX: Record<string, Record<string, Key[]>> = {
-  E10: { lawl: [[0, "crouch_type", "l_stare"], [9, "crouch_think", "l_think"]] },
+  E10: { lawl: [[0, "crouch_type", "l_stare"], [16, "crouch_think", "l_think"]] },
   E39: { lawl: [[0, "crouch_eat", "l_stare"], [12, "crouch_type", "l_smile"]] },
 };
 // seated characters face the way their seat faces (the set layout wins over storyboard yaws)
