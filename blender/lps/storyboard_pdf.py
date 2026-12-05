@@ -13,13 +13,17 @@ SB_FILE, SRC_FILE, OUT_NAME = ARGS[0] or "storyboard.json", ARGS[1] or "storyboa
 sb = json.load(open(os.path.join(ROOT, SB_FILE)))
 src = open(os.path.join(ROOT, SRC_FILE)).read()
 LINES = dict((int(k), v) for k, v in re.findall(r'^ (\d+): "(.*)",$', src, re.M))
+if not LINES:  # sources that read the narration from public/<ep>/script.txt
+    m = re.search(r'"public", "(lps\d+)", "script.txt"', src)
+    if m:
+        LINES = {i + 1: l for i, l in enumerate(open(os.path.join(REPO, "public", m.group(1), "script.txt")).read().strip().split("\n"))}
 kit = open(os.path.join(ROOT, "lps_kit.py")).read()
 SET_COL = {"rooftop": "#8EC5FF", "cbi": "#DDE7F2", "studio": "#FF4FA3", "darkroom": "#B3171F",
            "motel_ext": "#FF9A4D", "motel_room": "#FFC07A", "student": "#F2C14E",
-           "l_room": "#6E9CFF", "lab": "#3E8A8A", "car": "#FFB45A", "office": "#C9A44A"}
+           "l_room": "#6E9CFF", "lab": "#3E8A8A", "car": "#FFB45A", "office": "#C9A44A", "street": "#FF9A4D"}
 CHAR_COL = {"shika": "#5F7A3A", "redjohn": "#2E2B2A", "follower": "#23252B", "agentA": "#EDEFF2",
             "agentB": "#6A6F78", "anchor": "#6E1F2E", "student": "#8FB3D9", "police1": "#1E2A44", "pigeon": "#8C8F99",
-            "lawl": "#F2F2EE", "cop": "#1E2A44", "labtech": "#3E8A8A", "fbi": "#16181D", "sheriff": "#0B0B0D"}
+            "lawl": "#F2F2EE", "cop": "#1E2A44", "labtech": "#3E8A8A", "fbi": "#16181D", "sheriff": "#0B0B0D", "shika": "#5F7A3A"}
 e = html.escape
 
 
@@ -73,6 +77,19 @@ def swatches():
     return "<table class='cast'>" + "".join(rows) + "</table>"
 
 
+# real cut frames from the generated timing file when the storyboard has only target times
+_tim = {}
+for _p in ("src/LpsEp01/timing.ts", "src/LpsEp02/timing.ts"):
+    _f = os.path.join(REPO, _p)
+    if os.path.exists(_f):
+        _m = re.search(r"SHOT_FRAMES[^=]*= (\{.*?\});", open(_f).read())
+        if _m:
+            _tim.update(json.loads(_m.group(1)))
+for s in sb["shots"]:
+    if "f0" not in s:
+        f0, f1 = _tim.get(s["id"], (round(s["t"][0] * 30), round(s["t"][1] * 30)))
+        s["f0"], s["f1"] = f0, f1
+        s["t"] = [f0 / 30, f1 / 30]
 cards = []
 for s in sb["shots"]:
     c = s["cam"]
@@ -90,6 +107,7 @@ for s in sb["shots"]:
       <p><b>Body mechanics.</b> {e(s['mech'])}</p>
       <p class="small"><b>Keys.</b> {keys}</p>
       <p class="small"><b>FX.</b> {e('; '.join(s['fx'])) or '—'} &nbsp; <b>SFX.</b> {e('; '.join(s['sfx'])) or '—'}</p>
+      {f'<p class="small" style="color:#B3171F"><b>CLIP C{s["clip"]} HANDOFF.</b> {e(s["handoff"])}</p>' if s.get("handoff") else ''}
     </div>
   </div>
 </div>""")
