@@ -62,19 +62,30 @@ export const Saber: React.FC<{
   const L = length * ignite;
   const glow = 1 + flicker * 0.08;
   const sm = smear !== null && Math.abs(smear - angle) > 4 && L > 1 ? smear - angle : 0;
-  const R0 = 40;
   const R1 = 30 + L;
   const arcPt = (r: number, a: number) => `${Math.cos(a * rad) * r} ${Math.sin(a * rad) * r}`;
   return (
     <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
-      {sm !== 0 && (
-        <path
-          d={`M ${arcPt(R0, 0)} L ${arcPt(R1, 0)} A ${R1} ${R1} 0 0 ${sm > 0 ? 1 : 0} ${arcPt(R1, sm)} L ${arcPt(R0, sm)} Z`}
-          fill={PAL.blade}
-          opacity={0.32}
-          style={{ filter: "blur(6px)" }}
-        />
-      )}
+      {sm !== 0 && (() => {
+        // v5 QC fix: a full pie wedge (hilt → tip) read as a cyan sheet across the face and torso.
+        // Hand-drawn smears live at the TIP: a tapered outer band plus 2 dry-brush streaks, span capped at 48°.
+        const span = Math.max(-48, Math.min(48, sm));
+        const dir = span > 0 ? 1 : 0;
+        const Ri = 30 + L * 0.62;
+        return (
+          <g opacity={0.9}>
+            <path
+              d={`M ${arcPt(Ri, 0)} L ${arcPt(R1, 0)} A ${R1} ${R1} 0 0 ${dir} ${arcPt(R1, span)} L ${arcPt(R1 - 10, span)} A ${Ri} ${Ri} 0 0 ${1 - dir} ${arcPt(Ri, 0)} Z`}
+              fill={PAL.blade}
+              opacity={0.22}
+              style={{ filter: "blur(4px)" }}
+            />
+            {[0.98, 0.86].map((k, i) => (
+              <path key={i} d={`M ${arcPt(R1 * k, 0)} A ${R1 * k} ${R1 * k} 0 0 ${dir} ${arcPt(R1 * k, span * (0.8 - i * 0.25))}`} fill="none" stroke="#dff7ff" strokeWidth={5 - i * 2} strokeLinecap="round" opacity={0.55 - i * 0.2} />
+            ))}
+          </g>
+        );
+      })()}
       {L > 1 && (
         <g>
           <line x1={30} y1={0} x2={30 + L} y2={0} stroke={PAL.blade} strokeWidth={64 * glow} strokeLinecap="round" opacity={0.2} style={{ filter: "blur(18px)" }} />
@@ -748,7 +759,7 @@ export const Baby: React.FC<{ breathe: number; blink: number; glint: number; loo
         ))}
         <path d={`M -4 ${cy + 26} L 0 ${cy + 30} L 4 ${cy + 26}`} fill="none" stroke={INK} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
         {mouth > 0.05 ? (
-          <ellipse cx={0} cy={cy + 44} rx={6 + mouth * 3} ry={4 + mouth * 6} fill="#6e2422" stroke={INK} strokeWidth={3} />
+          <ellipse cx={0} cy={cy + 42} rx={4.5 + mouth * 2} ry={3 + mouth * 4} fill="#4a1a18" stroke={INK} strokeWidth={2.5} />
         ) : (
           <path d={`M ${-9 - smile * 6} ${cy + 42 - smile * 2} Q 0 ${cy + 50 + smile * 8} ${9 + smile * 6} ${cy + 42 - smile * 2}`} fill={smile > 0.3 ? "#6e2422" : "none"} stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
         )}

@@ -13,31 +13,51 @@ import { H, PAL, SHOT1, SHOT2, SHOT3, SplitPanel, Svg, W, WhipStreaks, clamp } f
 const WHIP_OUT = 6;
 const WHIP_IN = 6;
 
-const Whip: React.FC<{ children: React.ReactNode; dur: number; mode: "out" | "in" }> = ({ children, dur, mode }) => {
+// v5 QC fix: each shot used to slide alone, leaving a black strip at the trailing edge (f70–73).
+// Now the whip is one continuous push: the outgoing shot drags the incoming one in behind it
+// (frozen on its first frame), and the incoming shot drags the outgoing one's last frame out.
+const Whip: React.FC<{ children: React.ReactNode; dur: number; mode: "out" | "in"; neighbour: React.ReactNode }> = ({ children, dur, mode, neighbour }) => {
   const f = useCurrentFrame();
   const t =
     mode === "out"
       ? interpolate(f, [dur - WHIP_OUT, dur], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) })
       : interpolate(f, [0, WHIP_IN], [1, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const x = mode === "out" ? -t * 900 : t * 900;
+  // half a frame-width per side, so where "out" ends (−W/2 | +W/2) is exactly where "in" starts
+  const x = mode === "out" ? (-t * W) / 2 : (t * W) / 2;
+  const blur = t > 0.01 ? `blur(${t * 40}px)` : undefined;
   return (
-    <AbsoluteFill style={{ transform: `translateX(${x}px)`, filter: t > 0.01 ? `blur(${t * 40}px)` : undefined }}>
-      {children}
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <AbsoluteFill style={{ transform: `translateX(${x}px)`, filter: blur, overflow: "hidden" }}>{children}</AbsoluteFill>
+      {t > 0.01 && (
+        <AbsoluteFill style={{ transform: `translateX(${mode === "out" ? x + W : x - W}px)`, filter: blur, overflow: "hidden" }}>{neighbour}</AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 };
 
-// Motion-blurred robe sweep crossing the lens (6.8 s → 7.0 s cut → out)
+// Robe sweep crossing the lens (cut hidden under it at f8).
+// v5 QC fix: the old 2300 px slab eased through the frame and left 6 frames of flat empty blue,
+// with a stray glowing arc line. Now it is a cloth band (folds, hem, cyan rim from the blade side)
+// moving at constant whip speed: fully covers the frame for ~1 frame, reveals the new shot behind it.
 const RobeSweep: React.FC = () => {
-  const f = useCurrentFrame(); // 0..16, cut at 8
-  const x = interpolate(f, [0, 8, 16], [-2600, -300, 2200], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const f = useCurrentFrame(); // 0..12, cut at 8
+  const BAND = 2150;
+  // accelerate in, decelerate out: full cover only on the cut frame (a human editor hides the cut, not 6 frames)
+  const x =
+    f <= 8
+      ? interpolate(f, [0, 8], [-BAND - 120, -100], { ...clamp, easing: Easing.in(Easing.quad) })
+      : interpolate(f, [8, 12], [-100, 2000], { ...clamp, easing: Easing.out(Easing.quad) });
+  const folds = [260, 540, 880, 1180, 1460, 1760];
   return (
-    <AbsoluteFill style={{ pointerEvents: "none", filter: "blur(18px)" }}>
+    <AbsoluteFill style={{ pointerEvents: "none", filter: "blur(9px)" }}>
       <Svg>
         <g transform={`translate(${x} 0)`}>
-          <path d={`M 0 -100 L 2300 -100 Q 2500 ${H / 2} 2300 ${H + 100} L 0 ${H + 100} Z`} fill={PAL.slateShade} />
-          <path d={`M 1700 -100 Q 1900 ${H / 2} 1700 ${H + 100}`} fill="none" stroke={PAL.taupe} strokeWidth={60} opacity={0.6} />
-          <path d={`M 2200 -100 Q 2420 ${H / 2} 2200 ${H + 100}`} fill="none" stroke="#5ee1ff" strokeWidth={10} opacity={0.5} />
+          <path d={`M 0 -100 Q -120 ${H / 2} 0 ${H + 100} L ${BAND} ${H + 100} Q ${BAND + 140} ${H / 2} ${BAND} -100 Z`} fill={PAL.slateShade} />
+          {folds.map((fx, i) => (
+            <path key={fx} d={`M ${fx} -100 Q ${fx + (i % 2 ? 90 : -70)} ${H / 2} ${fx + 30} ${H + 100}`} fill="none" stroke={i % 2 ? PAL.slate : "#141a2c"} strokeWidth={i % 2 ? 70 : 46} opacity={0.55} />
+          ))}
+          <path d={`M ${BAND - 60} -100 Q ${BAND + 80} ${H / 2} ${BAND - 60} ${H + 100}`} fill="none" stroke={PAL.taupe} strokeWidth={50} opacity={0.5} />
+          <path d={`M ${BAND} -100 Q ${BAND + 140} ${H / 2} ${BAND} ${H + 100}`} fill="none" stroke="#5ee1ff" strokeWidth={8} opacity={0.45} />
         </g>
       </Svg>
     </AbsoluteFill>
@@ -65,13 +85,16 @@ export type BornAJediProps = { withAudio: boolean };
 export const BornAJedi: React.FC<BornAJediProps> = ({ withAudio }) => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
+      {/* v5 grade: measured against both references the clip was ~45 % less saturated (0.31 vs 0.47–0.60
+          mean HSV S). One global grade node, like a colourist's final pass, instead of re-tinting every asset. */}
+      <AbsoluteFill style={{ filter: "saturate(1.28) contrast(1.03)" }}>
       <Sequence from={SHOT1.from} durationInFrames={SHOT1.dur} name="01 Birth">
-        <Whip dur={SHOT1.dur} mode="out">
+        <Whip dur={SHOT1.dur} mode="out" neighbour={<Freeze frame={0}><Shot2Trial /></Freeze>}>
           <Shot1Birth />
         </Whip>
       </Sequence>
       <Sequence from={SHOT2.from} durationInFrames={SHOT2.dur} name="02 Trial">
-        <Whip dur={SHOT2.dur} mode="in">
+        <Whip dur={SHOT2.dur} mode="in" neighbour={<Freeze frame={SHOT1.dur - 1}><Shot1Birth /></Freeze>}>
           <Shot2Trial />
         </Whip>
       </Sequence>
@@ -84,9 +107,10 @@ export const BornAJedi: React.FC<BornAJediProps> = ({ withAudio }) => {
       <Sequence from={SHOT3.from - SPLIT_IN} durationInFrames={SPLIT_IN} name="split-screen">
         <SplitIn />
       </Sequence>
-      <Sequence from={SHOT3.from - 8} durationInFrames={16} name="robe sweep">
+      <Sequence from={SHOT3.from - 8} durationInFrames={12} name="robe sweep">
         <RobeSweep />
       </Sequence>
+      </AbsoluteFill>
       {withAudio && (
         <>
           <Audio src={staticFile("born-a-jedi/music.mp3")} volume={0.32} />

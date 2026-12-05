@@ -108,7 +108,7 @@ export const Shot2Trial: React.FC = () => {
     <AbsoluteFill style={{ background: "#cfd8dc" }}>
       <Rolled roll={roll + hcam.roll}>
       {/* BG: pale-gold sky, misty drop, temple spires */}
-      <Layer cam={cam} depth={6} blur={5}>
+      <Layer cam={cam} depth={6} blur={2}>
         <Svg>
           <defs>
             <linearGradient id="s2sky" x1="0" y1="0" x2="0" y2="1">
@@ -121,7 +121,7 @@ export const Shot2Trial: React.FC = () => {
           <circle cx={1500} cy={330} r={90} fill="#fff6dc" opacity={0.9} />
         </Svg>
       </Layer>
-      <Layer cam={cam} depth={4} blur={3}>
+      <Layer cam={cam} depth={4} blur={1.5}>
         <Svg>
           <path d="M -400 640 L -100 420 L 120 560 L 380 360 L 640 560 L 900 400 L 1160 580 L 1420 380 L 1700 560 L 1980 420 L 2300 600 L 2300 900 L -400 900 Z" fill="#91a7b8" />
           <path d="M 380 360 L 330 410 L 360 400 L 400 420 L 430 395 Z M 1420 380 L 1370 430 L 1410 420 L 1440 438 L 1470 420 Z M 900 400 L 860 440 L 900 432 L 940 445 Z" fill="#eef3f5" />
@@ -131,14 +131,14 @@ export const Shot2Trial: React.FC = () => {
           ))}
         </Svg>
       </Layer>
-      <Layer cam={cam} depth={3.2} blur={3}>
+      <Layer cam={cam} depth={3.2} blur={1.5}>
         <Svg>
           <path d="M -400 700 L 0 520 L 260 640 L 560 500 L 860 650 L 1240 520 L 1560 660 L 1900 540 L 2300 680 L 2300 900 L -400 900 Z" fill="#7f95a6" />
         </Svg>
         <MistBands y0={600} y1={720} color="#f4f1e8" count={6} opacity={0.75} speed={2.4} seed="s2cloud" blur={16} />
       </Layer>
       {/* MG: balustrade + flagstone terrace with geometric inlay */}
-      <Layer cam={cam} depth={1.5} blur={2}>
+      <Layer cam={cam} depth={1.5} blur={1}>
         <Svg>
           <rect x={-500} y={700} width={2920} height={20} fill="#d6ccb2" {...ink} strokeWidth={2} />
           {new Array(40).fill(0).map((_, i) => (

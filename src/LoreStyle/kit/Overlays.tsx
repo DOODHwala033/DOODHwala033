@@ -612,7 +612,8 @@ export const PlaceBadge: React.FC<{
   const frame = useCurrentFrame();
   const t = frame - delay;
   const slide = interpolate(t, [0, 9], [-1, 0], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
-  const flick = t === 4 || t === 6 ? 0.25 : 1;
+  // v8: one soft dip, not two hard blinks (two hard blinks read as a render glitch)
+  const flick = t === 5 ? 0.6 : 1;
   if (t < 0) return null;
   return (
     <div

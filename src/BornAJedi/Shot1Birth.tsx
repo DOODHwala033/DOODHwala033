@@ -41,10 +41,18 @@ export const Shot1Birth: React.FC = () => {
   const glint = interpolate(f, [56, 64, 72], [0, 1.1, 0.9], clamp);
   // v4 action: the newborn reaches, and the wooden sphere lifts off the floor, hovers, then drops and bounces
   const reach = interpolate(f, [4, 14, 34, 42], [0, 1, 1, 0.35], { ...clamp, easing: Easing.inOut(Easing.sin) });
-  const lift = interpolate(f, [12, 24, 31, 36], [0, 1, 1, 0], { ...clamp, easing: Easing.inOut(Easing.quad) });
-  const bounce = f >= 36 && f < 46 ? Math.abs(Math.sin(((f - 36) / 10) * Math.PI * 2)) * 18 * (1 - (f - 36) / 10) : 0;
-  const sphereY = -lift * 190 - bounce + Math.sin(f / 2.2) * 4 * lift;
-  const sphereX = -70 * lift;
+  // v5 QC fix: the sphere used to rise 190 px and stop ~330 px short of the hand, then fall back to the
+  // floor, so the reach and the toy never connected. Now it is pulled up INTO the open hand's reach,
+  // hovers a palm-width away, then drops onto the linen beside the baby (not back on the floor) and bounces.
+  const lift = interpolate(f, [12, 18, 31, 34], [0, 1, 1, 0], { ...clamp, easing: Easing.inOut(Easing.quad) }); // glow / motes
+  const pull = interpolate(f, [12, 24], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const fall = interpolate(f, [31, 36], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
+  const bounce = f >= 36 && f < 46 ? Math.abs(Math.sin(((f - 36) / 10) * Math.PI * 2)) * 14 * (1 - (f - 36) / 10) : 0;
+  const HOVER = { x: -260, y: -320 };
+  const LAND = { x: -230, y: -190 };
+  const sphereX = interpolate(fall, [0, 1], [HOVER.x * pull, LAND.x]);
+  const sphereY = interpolate(fall, [0, 1], [HOVER.y * pull + Math.sin(f / 2.2) * 5 * lift, LAND.y]) - bounce;
+  const landed = f >= 36;
   const sphereSpin = f * 4 * lift + (f > 36 ? (f - 36) * 9 : 0);
   const sunPulse = 1 + 0.02 * snoise(f / 30, 3);
 
@@ -52,7 +60,7 @@ export const Shot1Birth: React.FC = () => {
     <AbsoluteFill style={{ background: "#7a4a2a" }}>
       <Rolled roll={roll}>
         {/* BG: arched window, desert mesas, moisture-vaporator spires */}
-        <Layer cam={cam} depth={3} blur={5 * bgBlur}>
+        <Layer cam={cam} depth={3} blur={3 * bgBlur}>
           <Svg>
             <defs>
               <linearGradient id="s1sky" x1="0" y1="0" x2="0" y2="1">
@@ -73,7 +81,7 @@ export const Shot1Birth: React.FC = () => {
           </Svg>
         </Layer>
         {/* MG: plastered sandstone wall, timber shelf, clay vessels */}
-        <Layer cam={cam} depth={2} blur={3 * bgBlur}>
+        <Layer cam={cam} depth={2} blur={2 * bgBlur}>
           <Svg>
             <defs>
               <linearGradient id="s1wall" x1="0" y1="0" x2="1" y2="0">
@@ -140,7 +148,8 @@ export const Shot1Birth: React.FC = () => {
             ))}
             <path d={`M ${CRADLE.x - 410} ${CRADLE.y - 60} Q ${CRADLE.x} ${CRADLE.y + 40} ${CRADLE.x + 410} ${CRADLE.y - 60}`} fill="none" stroke="#e7b77d" strokeWidth={4} opacity={0.7} />
             {/* P02 wooden training sphere */}
-            <ellipse cx={CRADLE.x + 470} cy={CRADLE.y + 152} rx={46 - 14 * lift} ry={9 - 3 * lift} fill="#2a1408" opacity={0.5 - 0.25 * lift} style={{ filter: "blur(3px)" }} />
+            <ellipse cx={CRADLE.x + 470 + sphereX * 0.15} cy={CRADLE.y + 152} rx={46 - 20 * pull} ry={9 - 4 * pull} fill="#2a1408" opacity={0.5 * (1 - pull)} style={{ filter: "blur(3px)" }} />
+            {landed && <ellipse cx={CRADLE.x + 470 + LAND.x + 6} cy={CRADLE.y + 110 + LAND.y + 40} rx={40 - bounce} ry={8} fill="#7a5a3a" opacity={0.45} style={{ filter: "blur(3px)" }} />}
             {lift > 0.02 && <circle cx={CRADLE.x + 470 + sphereX} cy={CRADLE.y + 110 + sphereY} r={80} fill="#ffe2a0" opacity={0.35 * lift} style={{ filter: "blur(14px)" }} />}
             {lift > 0.02 && [0, 1, 2].map((k) => {
               const a = (f * 7 + k * 120) * (Math.PI / 180);

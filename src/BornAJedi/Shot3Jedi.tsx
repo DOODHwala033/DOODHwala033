@@ -75,14 +75,16 @@ export const Shot3Jedi: React.FC = () => {
     ? interpolate(f, [0, CUT], [-3, -1.2], { ...clamp, easing: Easing.inOut(Easing.sin) })
     : interpolate(f, [CUT, LOCK], [1.6, 0], { ...clamp, easing: Easing.out(Easing.cubic) }) + st * 0.6;
   const turn = interpolate(f, [IGNITE - 2, IGNITE + 8], [-0.3, 0.4], { ...clamp, easing: Easing.inOut(Easing.sin) });
-  const flash = interpolate(f, [IGNITE, IGNITE + 2, IGNITE + 8], [0, 1, 0], clamp);
+  // v5 QC fix: a full-frame 0.4 screen wash for 8 f greyed the whole shot (read as fog / a bad grade).
+  // Now: a 1-frame peak, 5-frame decay, centred on the blade so the face and robe get the light, not the sky.
+  const flash = interpolate(f, [IGNITE, IGNITE + 1, IGNITE + 5], [0, 1, 0], { ...clamp, easing: Easing.out(Easing.quad) });
   const hum = 0.9 + 0.1 * snoise(f / 1.5, 4);
 
   return (
     <AbsoluteFill style={{ background: "#141a2c" }}>
       <Rolled roll={roll + hcam.roll}>
       {/* BG: indigo storm sky with a silver-amber break */}
-      <Layer cam={cam} depth={6} blur={6}>
+      <Layer cam={cam} depth={6} blur={3}>
         <Svg>
           <defs>
             <linearGradient id="s3sky" x1="0" y1="0" x2="0" y2="1">
@@ -102,7 +104,7 @@ export const Shot3Jedi: React.FC = () => {
         </Svg>
       </Layer>
       {/* storm clouds part */}
-      <Layer cam={cam} depth={5} blur={8}>
+      <Layer cam={cam} depth={5} blur={4}>
         <Svg>
           <g transform={`translate(${-420 * part} ${-40 * part})`}>
             <path d="M -400 -100 L 1500 -100 L 1500 260 Q 1380 340 1240 300 Q 1120 400 960 330 Q 820 420 660 340 Q 480 410 320 330 Q 120 400 -400 320 Z" fill="#232b44" />
@@ -115,14 +117,14 @@ export const Shot3Jedi: React.FC = () => {
         </Svg>
       </Layer>
       {/* canyon valley */}
-      <Layer cam={cam} depth={4} blur={5}>
+      <Layer cam={cam} depth={4} blur={2.5}>
         <Svg>
           <path d="M -500 700 L -200 480 L 80 600 L 360 440 L 640 600 L 960 470 L 1260 610 L 1540 450 L 1820 600 L 2100 470 L 2400 640 L 2400 1000 L -500 1000 Z" fill="#4a5a76" />
           <path d="M 360 440 L 300 500 L 380 480 Z M 960 470 L 900 530 L 980 512 Z M 1540 450 L 1480 510 L 1560 494 Z" fill="#9aa9c2" opacity={0.6} />
         </Svg>
         <MistBands y0={600} y1={700} color="#8a98b4" count={5} opacity={0.4} speed={1.2} seed="s3valley" blur={18} />
       </Layer>
-      <Layer cam={cam} depth={2.6} blur={3}>
+      <Layer cam={cam} depth={2.6} blur={1.5}>
         <Svg>
           <path d="M -500 760 L 0 600 L 420 700 L 900 620 L 1380 710 L 1900 610 L 2400 740 L 2400 1000 L -500 1000 Z" fill="#3a475f" />
         </Svg>
@@ -202,8 +204,16 @@ export const Shot3Jedi: React.FC = () => {
       <DepthDust color={lit > 0.2 ? "#9fe6ff" : "#a9b8d6"} count={12} near seed="s3near" drift={[-0.6, 3.2]} />
       <KeyFalloff x={lit > 0.2 ? bladeMid.x : 1200} y={lit > 0.2 ? bladeMid.y : 560} inner={lit > 0.2 ? 260 : 400} outer={1300} color="8,10,24" strength={0.35 + 0.25 * lit} />
       <MistBands y0={920} y1={1060} color="#7f8eab" count={5} opacity={0.35} speed={1.6} seed="s3mist" blur={20} />
-      {flash > 0 && <AbsoluteFill style={{ background: "#d9f6ff", opacity: 0.4 * flash, mixBlendMode: "screen" }} />}
-      <Vignette strength={0.62} />
+      {flash > 0 && (
+        <AbsoluteFill
+          style={{
+            background: `radial-gradient(circle at ${bladeMid.x}px ${bladeMid.y}px, rgba(222,248,255,0.9) 0px, rgba(150,225,255,0.35) 320px, rgba(150,225,255,0) 820px)`,
+            opacity: flash,
+            mixBlendMode: "screen",
+          }}
+        />
+      )}
+      <Vignette strength={0.5} />
       <Grain opacity={0.06} />
       {!close && <AgeTag text="AGE 25" x={1590} y={200} delay={IGNITE + 4} />}
       {close && <LabelArrow title="YOU" subtitle="Jedi Knight" x={150} y={420} targets={[{ x: 640, y: 380 }]} delay={CUT + 4} size={72} />}
