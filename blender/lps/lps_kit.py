@@ -79,7 +79,7 @@ def bm_xform(bm, M):
     return bm
 
 
-def bm_cyl(p0, p1, r0, r1=None, sides=8):
+def bm_cyl(p0, p1, r0, r1=None, sides=12):
     """Tapered cylinder between two world points."""
     p0, p1 = Vector(p0), Vector(p1)
     d = p1 - p0
@@ -90,12 +90,12 @@ def bm_cyl(p0, p1, r0, r1=None, sides=8):
     return bm_xform(bm, Matrix.Translation((p0 + p1) / 2) @ rot)
 
 
-def bm_box(center, size, bevel=0.0):
+def bm_box(center, size, bevel=0.0, segments=3):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
     bm_xform(bm, Matrix.Translation(center) @ Matrix.Diagonal((*size, 1)))
     if bevel:
-        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel, segments=1, affect="EDGES")
+        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel, segments=segments, affect="EDGES")
     return bm
 
 
@@ -138,7 +138,7 @@ SPECS = {
     "shika": dict(height=1.80, skin="#F2D3B3", hair="#1C1C22", hair_style="ponytail", top="#5F7A3A",
                   vest=True, sleeve="#2A3142", pants="#2A3142", shoes="#2C4A7A", wraps=True,
                   earrings=True, arm_plate=True, lid=0.55),
-    "redjohn": dict(height=1.86, skin="#E7C9AE", hair="#6B5B4E", hair_style="short", top="#2E2B2A",
+    "redjohn": dict(height=1.86, silhouette=True, skin="#E7C9AE", hair="#6B5B4E", hair_style="short", top="#2E2B2A",
                     coat=True, sleeve="#2E2B2A", pants="#2E2B2A", shoes="#1A1A1A", gloves="#1A1A1A",
                     hat="flatcap", hanky=True, lid=0.35),
     "follower": dict(height=1.76, skin="#EBC7A3", hair="#3A2E26", hair_style="short", top="#23252B",
@@ -157,16 +157,21 @@ SPECS = {
 }
 
 
+HEADS = 6.6  # body height in heads (frames: ~6.5-7)
+
+
 def joints(H):
     """Rest joint positions (character's left = +X). Returns dict of name -> Vector."""
-    hh = H / 7
+    hh = H / HEADS
+    # From the channel's frames: a long thin neck (~0.65 head heights) between high,
+    # narrow shoulders and a smooth egg head.
     J = dict(
-        root=(0, 0, 0), hips=(0, 0, 0.50 * H), spine=(0, 0, 0.56 * H), chest=(0, 0, 0.68 * H),
-        neck=(0, 0, 0.78 * H), head=(0, 0, H - hh), top=(0, 0, H),
+        root=(0, 0, 0), hips=(0, 0, 0.50 * H), spine=(0, 0, 0.56 * H), chest=(0, 0, 0.66 * H),
+        neck=(0, 0, 0.745 * H), head=(0, 0, H - hh), top=(0, 0, H),
     )
     for s, sx in (("L", 1), ("R", -1)):
-        J[f"clav.{s}"] = (0.02 * H * sx, 0, 0.775 * H)
-        J[f"shoulder.{s}"] = (0.11 * H * sx, 0, 0.765 * H)
+        J[f"clav.{s}"] = (0.02 * H * sx, 0, 0.74 * H)
+        J[f"shoulder.{s}"] = (0.105 * H * sx, 0, 0.735 * H)
         J[f"elbow.{s}"] = (0.125 * H * sx, 0.005 * H, 0.60 * H)
         J[f"wrist.{s}"] = (0.13 * H * sx, -0.005 * H, 0.45 * H)
         J[f"knuckle.{s}"] = (0.132 * H * sx, -0.005 * H, 0.405 * H)
@@ -332,7 +337,7 @@ def mouth_mesh(name, c, w, coll):
 def build_character(cid, spec=None, coll_name="LPS_cast"):
     sp = dict(SPECS[cid]) if spec is None else spec
     H = sp["height"]
-    hh = H / 7
+    hh = H / HEADS
     coll = collection(f"{cid}", collection(coll_name))
     arm, J = build_armature(cid, H, coll)
     skin = mat(sp["skin"], 0.6)
@@ -342,9 +347,11 @@ def build_character(cid, spec=None, coll_name="LPS_cast"):
     pants = mat(sp["pants"], 0.65)
     shoes = mat(sp["shoes"], 0.5)
     hand_mat = mat(sp["gloves"], 0.5) if sp.get("gloves") else skin
+    if sp.get("silhouette"):  # the channel's Red John: pure black, faceless until the reveal
+        skin = hair = top = sleeve = pants = shoes = hand_mat = mat("#0B0B0D", 0.85)
     P = {}
 
-    def part(name, bm, material, bone_name, smooth=False):
+    def part(name, bm, material, bone_name, smooth=True):
         ob = mesh_obj(f"{cid}_{name}", bm, material, coll, smooth)
         P[name] = attach(ob, arm, bone_name)
         return ob
@@ -354,7 +361,8 @@ def build_character(cid, spec=None, coll_name="LPS_cast"):
     hw = hh * 0.42
     part("head", bm_sphere(hc, (hw, hw * 0.92, hh * 0.56), 16, 10), skin, "head", True)
     part("neck", bm_cyl(J["neck"] - Vector((0, 0, 0.01)), J["head"] + Vector((0, 0, hh * 0.15)), hw * 0.34, hw * 0.3, 8), skin, "neck")
-    part("nose", bm_sphere(hc + Vector((0, -hw * 0.9, -hh * 0.12)), (hw * 0.07, hw * 0.08, hw * 0.08), 8, 6), skin, "head", True)
+    part("nose", bm_sphere(hc + Vector((0, -hw * 0.9, -hh * 0.10)), (hw * 0.08, hw * 0.12, hw * 0.12), 10, 8), skin, "head", True)
+    part("nose_tip", bm_sphere(hc + Vector((0, -hw * 1.0, -hh * 0.13)), (hw * 0.06,) * 3, 8, 6), mat(sp.get("nose", "#E9A99A"), 0.6), "head", True)
     for s, sx in (("L", 1), ("R", -1)):
         part(f"ear.{s}", bm_sphere(hc + Vector((hw * 0.98 * sx, 0.01, -0.01)), (hw * 0.12, hw * 0.2, hw * 0.24), 8, 6), skin, "head", True)
 
@@ -363,13 +371,14 @@ def build_character(cid, spec=None, coll_name="LPS_cast"):
     er = hw * 0.30
     for s, sx in (("L", 1), ("R", -1)):
         ec = Vector((hw * 0.40 * sx, face_y, hc.z + hh * 0.02))
-        part(f"sclera.{s}", bm_disc(ec, er * 0.95), mat("#FFFFFF", 0.4), "head")
-        part(f"ring.{s}", bm_torus(ec + Vector((0, -0.001, 0)), er, er * 0.14), mat("#111111", 0.5), "head", True)
+        oval = lambda bm: bm_xform(bm, Matrix.Translation(ec) @ Matrix.Diagonal((1, 1, 1.18, 1)) @ Matrix.Translation(-ec))
+        part(f"sclera.{s}", oval(bm_disc(ec, er * 0.95)), mat("#FFFFFF", 0.4), "head")
+        part(f"ring.{s}", oval(bm_torus(ec + Vector((0, -0.001, 0)), er, er * 0.18)), mat("#111111", 0.5), "head", True)
         part(f"pupil.{s}", bm_disc(ec + Vector((0, -0.002, -er * 0.05)), er * 0.38), mat("#151515", 0.3), "head")
         part(f"glint.{s}", bm_disc(ec + Vector((er * 0.18, -0.0028, er * 0.12)), er * 0.1), mat("#FFFFFF", 0.2, emit=1.5), "head")
         lid = lid_mesh(f"{cid}_lid.{s}", ec + Vector((0, -0.0034, 0)), er * 1.02, skin, coll)
         P[f"lid.{s}"] = attach(lid, arm, "head")
-        part(f"brow.{s}", bm_box(ec + Vector((0, -0.003, er * 1.45)), (er * 1.5, 0.004, er * 0.22)), hair, "head")
+        part(f"brow.{s}", bm_sphere(ec + Vector((0, -0.004, er * 1.55)), (er * 0.85, er * 0.16, er * 0.2), 10, 6), mat(sp.get("brow", sp["hair"]), 0.6), "head", True)
     mo = mouth_mesh(f"{cid}_mouth", Vector((0, face_y - 0.002, hc.z - hh * 0.27)), hw * 0.42, coll)
     P["mouth"] = attach(mo, arm, "head")
 
@@ -413,9 +422,9 @@ def build_character(cid, spec=None, coll_name="LPS_cast"):
 
     # torso
     chest_w = 0.22 * H
-    part("pelvis", bm_box(J["hips"] + Vector((0, 0, 0.015 * H)), (0.17 * H, 0.10 * H, 0.08 * H), 0.008), pants, "hips")
-    part("waist", bm_box((J["spine"] + J["chest"]) / 2, (0.165 * H, 0.10 * H, 0.12 * H), 0.008), top, "spine")
-    part("chest", bm_box((J["chest"] + J["neck"]) / 2 + Vector((0, 0, -0.005 * H)), (chest_w, 0.115 * H, 0.11 * H), 0.01), top, "chest")
+    part("pelvis", bm_box(J["hips"] + Vector((0, 0, 0.015 * H)), (0.17 * H, 0.10 * H, 0.08 * H), 0.03 * H), pants, "hips")
+    part("waist", bm_box((J["spine"] + J["chest"]) / 2, (0.165 * H, 0.10 * H, 0.12 * H), 0.03 * H), top, "spine")
+    part("chest", bm_box((J["chest"] + J["neck"]) / 2 + Vector((0, 0, -0.005 * H)), (chest_w, 0.115 * H, 0.11 * H), 0.035 * H), top, "chest")
     if sp.get("vest"):
         part("collar", bm_torus(J["neck"] + Vector((0, 0, 0.012 * H)), hw * 0.55, hw * 0.13, (0, 0, 1), 14, 5), top, "chest", True)
         for i, (x, z) in enumerate(((-0.05, 0.71), (0.05, 0.71), (-0.05, 0.66), (0.05, 0.66))):
@@ -593,7 +602,7 @@ EXPRESSIONS = {
     "seat_stare": dict(lid=(0.3, 0.3), mouth={}, pupil=0.9, brow=0.0),
     "nervous": dict(lid=(0.1, 0.1), mouth={"frown": 0.7}, pupil=0.6, brow=0.005),
     "masked": dict(lid=(0.1, 0.1), mouth={}, pupil=0.7, brow=0.0, mask=True),
-    "hidden_face": dict(lid=(0.35, 0.35), mouth={"smile": 0.2}, pupil=1.0, brow=0.0),
+    "hidden_face": dict(lid=(0.35, 0.35), mouth={"smile": 0.2}, pupil=1.0, brow=0.0, no_face=True),
 }
 
 
@@ -631,6 +640,16 @@ def set_expression(arm, name, frame):
             b.delta_location = (0, 0, e["brow"])
             if frame is not None:
                 b.keyframe_insert("delta_location", frame=frame)
+    # faceless silhouette: hide every face piece (Red John until his reveal)
+    for k in ("sclera.L", "sclera.R", "ring.L", "ring.R", "pupil.L", "pupil.R", "glint.L", "glint.R",
+              "lid.L", "lid.R", "brow.L", "brow.R", "mouth"):
+        m = O.get(k)
+        if m and arm.get("lps_id") == "redjohn":
+            hide = e.get("no_face", False)
+            m.hide_render = m.hide_viewport = hide
+            if frame is not None:
+                m.keyframe_insert("hide_render", frame=frame)
+                m.keyframe_insert("hide_viewport", frame=frame)
     for k in ("mask", "mask_eye.L", "mask_eye.R", "mask_smile"):
         m = O.get(k)
         if m:

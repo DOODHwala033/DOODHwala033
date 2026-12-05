@@ -1578,12 +1578,12 @@
       [
        14,
        "sit_phone_look",
-       "calm_smile"
+       "hidden_face"
       ]
      ]
     }
    ],
-   "action": "Red John's phone lights up on the side table; he picks it up; the smiley photo glows on his face.",
+   "action": "Red John's phone lights up on the side table; he picks it up; the smiley photo glows on his faceless black silhouette.",
    "mech": "Reach is slow and precise: wrist-only rotation at the end; head tilts 10 deg toward the screen (he likes it).",
    "fx": [
     "phone light on the face",
@@ -1625,7 +1625,7 @@
       [
        0,
        "admire_tilt",
-       "admiring"
+       "hidden_face"
       ]
      ]
     }
@@ -1670,17 +1670,17 @@
       [
        0,
        "walk_a",
-       "calm_smile"
+       "hidden_face"
       ],
       [
        16,
        "walk_b",
-       "calm_smile"
+       "hidden_face"
       ],
       [
        32,
        "walk_a",
-       "calm_smile"
+       "hidden_face"
       ]
      ]
     }
@@ -1786,7 +1786,7 @@
       [
        0,
        "door_open_step",
-       "calm_smile"
+       "hidden_face"
       ]
      ]
     }
@@ -1833,7 +1833,7 @@
       [
        0,
        "stand_coat",
-       "calm_smile"
+       "hidden_face"
       ]
      ]
     },
@@ -1944,7 +1944,7 @@
      ]
     }
    ],
-   "action": "Red John frozen mid-step in the doorway, coat mid-swing, face finally lit: shock. Red reticle locks on.",
+   "action": "Red John frozen mid-step in the doorway, coat mid-swing. The faceless black silhouette suddenly shows two wide white shocked eyes. Red reticle locks on.",
    "mech": "Fully frozen; pupils shrink 1.0->0.55 over 6 frames (the only motion).",
    "fx": [
     "red reticle lock",

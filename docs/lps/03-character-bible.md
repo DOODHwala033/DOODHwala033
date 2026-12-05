@@ -8,13 +8,13 @@ All sizes are Blender metres. Characters stand on Z = 0 and face −Y, which is 
 
 | Rule | Value |
 |---|---|
-| Height | ~7 heads (head height = height ÷ 7) |
-| Neck | Long and thin: length ≈ 0.55 × head height, radius ≈ 0.16 × head width |
+| Height | ~6.6 heads (head height = height ÷ 6.6; `HEADS` in the kit). Updated from the real frames, see `06-frame-study.md`. |
+| Neck | **Very** long and thin: length ≈ 0.65 × head height, radius ≈ 0.14 × head width. It's the channel's signature. |
 | Head | Egg shape, widest at the cranium. UV sphere with 16 segments × 10 rings, scaled (1.0, 0.92, 1.18) |
-| Body shading | Flat-ish low poly: **Shade Flat** on clothes and props, **Shade Auto Smooth 40°** on heads and hands |
+| Body shading | **Smooth shading on everything.** "Low poly" means simple silhouettes (tubes, eggs, rounded blocks), not visible facets. Cylinders 12 sides; boxes bevelled with 3 segments. |
 | Outlines | **None.** No Freestyle, no inverted-hull outline. |
 | Materials | Principled BSDF, roughness 0.55, specular 0.3, one flat colour per part. Decals are separate thin planes. |
-| Eyes | Black ring (torus) about 25% of head width, white disc, small black pupil with a white highlight dot, and an **upper eyelid strip with a `close` shape key** plus a black lid line |
+| Eyes | **Tall ovals** (×1.18) with a thick black rim (torus, 0.18 × radius), about 25% of head width each, white sclera, small black pupil with a white glint, and an **upper eyelid strip with a `close` shape key** plus a thick black lid line. **Brows** are raised 3D sausages; the **nose** is a bump with a pink tip. |
 | Mouth | A small flat plane with shape keys: `flat`, `smile`, `smirk`, `open`, `grin`, `yawn`, `frown`, `tch` |
 | Hands | Palm + 4 fingers × 2 segments + thumb × 2 segments, each piece parented to its own bone |
 | Rig | One FK armature per character, 42 bones (list in §6). Body parts are **bone-parented**, no weight painting. This gives the channel's rigid, segmented low-poly look and survives any pose. Bone rolls are aligned so rotation X+ always flexes a limb forward and the right side mirrors the left as (x, −y, −z). |
@@ -31,7 +31,7 @@ All sizes are Blender metres. Characters stand on Z = 0 and face −Y, which is 
 | Ponytail | 5 cones, 6 sides, fanned upward and back from a point 0.06 m behind the crown, length 0.09–0.13 | n/a | #1C1C22 |
 | Ears | Flattened spheres, 8 segments | n/a | Skin |
 | Earrings | Small torus studs, 0.012 m | n/a | #C9CED6 |
-| Eyes | Ring outer radius 0.032. **Default lid = 55% closed** (his trademark). Brows: thin slanted boxes, low. | n/a | Ring #111, sclera #FFF |
+| Eyes | Ring outer radius 0.032. **Default lid = 55% closed** (his trademark). Brows: 3D sausages, set low. | n/a | Ring #111, sclera #FFF |
 | Flak vest | Torso box, 2 subdivisions, bevelled 0.01. Front collar ring (torus, scaled tall). 4 pocket boxes on the chest. | Chest width 0.40 | Vest #5F7A3A, pockets #4E6630 |
 | Undershirt / sleeves | Arm cylinders, 8 sides | n/a | #2A3142 |
 | Mesh wrist cuffs | Thin cylinders at the wrists | n/a | #3A4258 |
@@ -64,7 +64,9 @@ All sizes are Blender metres. Characters stand on Z = 0 and face −Y, which is 
 
 ## 2. Red John (villain)
 
-**Silhouette test:** a long coat to the knees, flat cap, and a narrow tall frame that leans forward slightly. His face stays in shadow until S39.
+**Silhouette test:** a long coat to the knees, flat cap, and a narrow tall frame that leans forward slightly.
+
+**How the channel draws him:** a **pure-black faceless silhouette** (`silhouette=True` in `SPECS`, every material #0B0B0D). We keep that. His face pieces stay hidden (`hidden_face`) until S39, where two white shocked eyes pop open on the black. The colours in the table below are only used if you switch the silhouette off.
 
 | Part | Build | Size | Colour |
 |---|---|---|---|

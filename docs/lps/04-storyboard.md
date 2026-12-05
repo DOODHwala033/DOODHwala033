@@ -346,9 +346,9 @@ Camera notes: az = degrees around the subject (0 = in front), el = degrees up, l
 ### S32 · 46.20–48.00 s · frames 1386–1440 · darkroom · MCU
 
 - **Caption:** —
-- **Picture:** Red John's phone lights up on the side table; he picks it up; the smiley photo glows on his face.
+- **Picture:** Red John's phone lights up on the side table; he picks it up; the smiley photo glows on his faceless black silhouette.
 - **Camera:** 50 mm on `darkroom.table`, az 30°, el 30°, 1.2 m · move: push 0.08
-- **Animation keys:** **redjohn** @ darkroom.chair: f0 sit_armchair_grip (hidden_face) → f14 sit_phone_look (calm_smile)
+- **Animation keys:** **redjohn** @ darkroom.chair: f0 sit_armchair_grip (hidden_face) → f14 sit_phone_look (hidden_face)
 - **Body mechanics:** Reach is slow and precise: wrist-only rotation at the end; head tilts 10 deg toward the screen (he likes it).
 - **Effects:** phone light on the face; ゴゴゴ faint
 - **Sound:** text chime; soft exhale
@@ -361,7 +361,7 @@ Camera notes: az = degrees around the subject (0 = in front), el = degrees up, l
 - **Caption:** always comes back
 - **Picture:** Memory flash (sepia grade): Red John standing before an old painted smiley, head tilted, admiring it.
 - **Camera:** 40 mm on `cbi.evidence_wall`, az -25°, el 5°, 2.4 m · move: orbit 12
-- **Animation keys:** **redjohn** @ cbi.wall_front: f0 admire_tilt (admiring)
+- **Animation keys:** **redjohn** @ cbi.wall_front: f0 admire_tilt (hidden_face)
 - **Body mechanics:** Hands clasped behind his back; weight rocks heel-toe once (40 frames).
 - **Effects:** sepia + film grain + vignette for the flashback
 - **Sound:** music box note
@@ -371,7 +371,7 @@ Camera notes: az = degrees around the subject (0 = in front), el = degrees up, l
 - **Caption:** at sunrise
 - **Picture:** Dawn: orange sky, sun low behind him; Red John walks across the wet lot toward room 7, coat swaying.
 - **Camera:** 24 mm on `motel.door7`, az 20°, el 4°, 14.0 m · move: crane 0.8
-- **Animation keys:** **redjohn** @ motel.lot: f0 walk_a (calm_smile) → f16 walk_b (calm_smile) → f32 walk_a (calm_smile)
+- **Animation keys:** **redjohn** @ motel.lot: f0 walk_a (hidden_face) → f16 walk_b (hidden_face) → f32 walk_a (hidden_face)
 - **Body mechanics:** Walk 16 frames per step, small stride 0.55 m; coat skirt lags hips by 3 frames (rotate + slight scale).
 - **Effects:** sun glare; long shadow ahead of him; puddle reflections
 - **Sound:** birds; footsteps on wet asphalt
@@ -391,7 +391,7 @@ Camera notes: az = degrees around the subject (0 = in front), el = degrees up, l
 - **Caption:** the sun / right behind him
 - **Picture:** The door swings open: blinding sunrise behind Red John in the doorway; a huge long shadow stretches into the room.
 - **Camera:** 24 mm on `room.doorway`, az 0°, el -10°, 3.4 m · move: locked
-- **Animation keys:** **redjohn** @ room.doorway: f0 door_open_step (calm_smile)
+- **Animation keys:** **redjohn** @ room.doorway: f0 door_open_step (hidden_face)
 - **Body mechanics:** Door swing 10 frames with a 1-frame overshoot; he steps in on frame 14 (light step).
 - **Effects:** bloom/glare burst on the sun; light shafts
 - **Sound:** door creak; music swell
@@ -401,7 +401,7 @@ Camera notes: az = degrees around the subject (0 = in front), el = degrees up, l
 - **Caption:** —
 - **Picture:** Top-down: Red John's long sunrise shadow slides across the floor and touches Shikamaru's.
 - **Camera:** 35 mm on `room.floor_mid`, az 0°, el 89°, 5.0 m · move: push 0.06
-- **Animation keys:** **redjohn** @ room.doorway_in: f0 stand_coat (calm_smile); **shika** @ room.wall_sit: f0 sit_wall_lean (sleepy_one_eye)
+- **Animation keys:** **redjohn** @ room.doorway_in: f0 stand_coat (hidden_face); **shika** @ room.wall_sit: f0 sit_wall_lean (sleepy_one_eye)
 - **Body mechanics:** Contact on frame 30; black ring + white spark.
 - **Effects:** ink-link flash; 3-frame shake
 - **Sound:** deep click thump; music cut
@@ -422,7 +422,7 @@ Camera notes: az = degrees around the subject (0 = in front), el = degrees up, l
 ### S39 · 56.80–57.80 s · frames 1704–1734 · motel_room · ORBIT
 
 - **Caption:** complete
-- **Picture:** Red John frozen mid-step in the doorway, coat mid-swing, face finally lit: shock. Red reticle locks on.
+- **Picture:** Red John frozen mid-step in the doorway, coat mid-swing. The faceless black silhouette suddenly shows two wide white shocked eyes. Red reticle locks on.
 - **Camera:** 40 mm on `redjohn.chest`, az 20°, el 5°, 2.6 m · move: orbit 18
 - **Animation keys:** **redjohn** @ room.doorway_in: f0 frozen_coat (frozen_shock)
 - **Body mechanics:** Fully frozen; pupils shrink 1.0->0.55 over 6 frames (the only motion).
