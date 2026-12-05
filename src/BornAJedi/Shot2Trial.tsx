@@ -3,7 +3,7 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { Bloom, Grain, Particles, Vignette } from "../LoreStyle/kit/Atmosphere";
 import { AgeTag, LocationStamp } from "../LoreStyle/kit/Overlays";
 import { snoise } from "../LoreStyle/kit/Wind";
-import { Humanoid, arm } from "./characters";
+import { Humanoid, pose, Expr } from "./characters";
 import { Cam, DepthDust, FloorShadow, KeyFalloff, Layer, MistBands, Spark, Svg, WindLines, clamp, handheld, ink, shake } from "./common";
 
 // SHOT 02 · Trial (0:03-0:07, 96 f). Cliffside temple courtyard.
@@ -62,21 +62,24 @@ export const Shot2Trial: React.FC = () => {
   const crouch = 22 * Math.max(0, coil) + 6;
   const lean = -5 * coil + 3 * swing;
   const weight = 6 * Math.sin((f / 24) * Math.PI * 0.8); // idle weight shift between hips
-  const headTilt = -4 * coil + 2 * Math.sin(f / 20);
+
+  // eyes lead, the head follows 3 f later, the body last (overlapping action)
+  const coilLag = interpolate(f - 3, [ACCENT - 9, ACCENT - 3, ACCENT, ACCENT + 6, ACCENT + 16], [0, 1, 0.2, -0.35, 0], clamp);
+  const headLag = -6 * coilLag + 2 * Math.sin(f / 20) + 3 * interpolate(f, [ACCENT - 14, ACCENT - 8], [0, 1], clamp);
+  // squash on the coil, stretch on the snap (chibi bodies sell weight this way)
+  const squash = 0.05 * Math.max(0, coil) - 0.035 * Math.max(0, swing - 0.6) * (f < ACCENT + 6 ? 1 : 0);
+  // acting: calm → focus as the remote charges → effort shout on the hit → determined
+  const expr: Expr = f < ACCENT - 16 ? "calm" : f < ACCENT - 2 ? "focus" : f < ACCENT + 9 ? "effort" : "determined";
+  const mouthOpen = interpolate(f, [ACCENT - 2, ACCENT + 1, ACCENT + 9], [0.2, 1, 0.5], clamp);
+  const look = interpolate(f, [ACCENT - 18, ACCENT - 12], [0.2, 0.9], clamp);
+  const swingPrev = interpolate(f - 2, [ACCENT - 8, ACCENT, ACCENT + 10], [0, 1, 0.7], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
+  const smear = f > ACCENT - 7 && f < ACCENT + 4 ? -52 + 22 * swingPrev : null;
 
   // locate the blade so the bolt lands on it (same maths as the rig)
-  const u = FIG.H / 720;
-  const hh = FIG.H / 6.5;
-  const sh = -(FIG.H - hh * 1.06);
-  const sw = 80 * u;
-  const a = arm(sw - 4 * u, sh + 12 * u, armR[0], armR[1], 112 * u, 104 * u);
-  const r = Math.PI / 180;
-  const hitL = 30 * u + 200 * u;
-  const hit = {
-    x: FIG.x + a.hx + Math.cos(saberAngle * r) * hitL,
-    y: FIG.y + a.hy + Math.sin(saberAngle * r) * hitL,
-  };
-  const handL = arm(-sw + 4 * u, sh + 12 * u, armL[0], armL[1], 112 * u, 104 * u);
+  const P = pose("padawan", FIG.H, { armL, armR, lean, shift: weight, crouch });
+  const hb = P.blade(saberAngle, 250);
+  const hit = { x: FIG.x + hb.x, y: FIG.y + hb.y };
+  const handL = P.handL;
 
   // training remote (P03) hovers, glows, fires at ACCENT-5
   const remote = { x: 1420 + 18 * snoise(f / 30, 1), y: 430 + 14 * Math.sin(f / 9) };
@@ -151,16 +154,16 @@ export const Shot2Trial: React.FC = () => {
         <Layer cam={cam} depth={1}>
           <AbsoluteFill style={{ transform: `rotateY(${turn}deg)`, transformOrigin: `${FIG.x}px 700px` }}>
             <Svg>
-              <FloorShadow x={FIG.x} y={FIG.y} skew={0.55} squash={-0.24} opacity={0.3} blur={4}>
-                <Humanoid variant="padawan" H={FIG.H} blink={0} breathe={0} wind={wind} armL={armL} armR={armR} saber={null} rim="#000" crouch={crouch} lean={lean} shift={weight} silhouette />
+              <FloorShadow x={FIG.x} y={FIG.y} skew={0.55} squash={-0.24} opacity={0.45} blur={5}>
+                <Humanoid variant="padawan" H={FIG.H} blink={0} breathe={0} wind={wind} armL={armL} armR={armR} saber={null} rim="#000" crouch={crouch} lean={lean} shift={weight} squash={squash} silhouette />
               </FloorShadow>
               <ellipse cx={FIG.x} cy={FIG.y + 4} rx={120} ry={16} fill="#3a3528" opacity={0.45} style={{ filter: "blur(4px)" }} />
               {/* stones */}
               {stones.map((s, i) => {
                 const t = f / 24;
-                const sx = FIG.x + handL.hx - 120 + Math.cos(t * 1.6 + s.ph) * 75;
+                const sx = FIG.x + handL.x - 110 + Math.cos(t * 1.6 + s.ph) * 75;
                 const groundY = FIG.y - 8;
-                const airY = FIG.y + handL.hy - 30 + Math.sin(t * 2.2 + s.ph) * 34 - i * 18;
+                const airY = FIG.y + handL.y - 60 + Math.sin(t * 2.2 + s.ph) * 34 - i * 18;
                 const sy = groundY + (airY - groundY) * stoneRise;
                 return (
                   <g key={i}>
@@ -181,15 +184,20 @@ export const Shot2Trial: React.FC = () => {
                   wind={wind}
                   armL={armL}
                   armR={armR}
-                  saber={{ ignite: 1, angle: saberAngle, flicker: snoise(f / 2, 9), length: 340 }}
-                  look={0.7}
+                  saber={{ ignite: 1, angle: saberAngle, flicker: snoise(f / 2, 9), length: 330, smear }}
+                  look={look}
                   lookY={-0.6}
+                  expr={expr}
+                  mouthOpen={mouthOpen}
+                  squash={squash}
+                  light={1}
+                  emote={{ kind: "sweat", t: (f - ACCENT - 3) / 14 }}
                   rim="#fff2c4"
                   openLeftHand
                   crouch={crouch}
                   lean={lean}
                   shift={weight}
-                  headTilt={headTilt}
+                  headTilt={headLag}
                 />
               </g>
               {/* training remote */}

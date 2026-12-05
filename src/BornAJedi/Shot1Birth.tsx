@@ -3,7 +3,7 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { Bloom, Grain, LightShafts, Particles, Vignette } from "../LoreStyle/kit/Atmosphere";
 import { AgeTag, LabelArrow } from "../LoreStyle/kit/Overlays";
 import { snoise } from "../LoreStyle/kit/Wind";
-import { Baby } from "./characters";
+import { Baby, BABY_EYE } from "./characters";
 import { Cam, FloorPool, FloorShadow, KeyFalloff, Layer, PAL, Rolled, Svg, clamp, ease, handheld, ink } from "./common";
 
 // SHOT 01 · Birth (0:00-0:03, 72 f). Frontier homestead nursery.
@@ -118,7 +118,7 @@ export const Shot1Birth: React.FC = () => {
           {/* baby lies in the linen, tilted */}
           <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
             <g transform={`translate(${CRADLE.x - 10} ${CRADLE.y - 120}) rotate(-62) scale(0.95)`}>
-              <Baby breathe={breathe} blink={blink} glint={0} look={-0.4} />
+              <Baby breathe={breathe} blink={blink} glint={0} look={interpolate(f, [10, 22, 50, 58], [-0.5, 0.2, 0.2, 0.7], clamp)} mouth={interpolate(f, [12, 18, 26, 32], [0, 1, 1, 0], clamp)} wiggle={Math.sin(f / 3.2) * interpolate(f, [8, 14, 34, 40], [0, 1, 1, 0], clamp)} />
             </g>
           </svg>
           <Svg>
@@ -160,7 +160,7 @@ export const Shot1Birth: React.FC = () => {
 };
 
 const BabyGlint: React.FC<{ g: number }> = ({ g }) => (
-  <g transform={`translate(30 -6) scale(${g})`} opacity={Math.min(1, g)}>
+  <g transform={`translate(${BABY_EYE.x} ${BABY_EYE.y}) scale(${g})`} opacity={Math.min(1, g)}>
     <circle r={40} fill="#ffe6a3" opacity={0.55} style={{ filter: "blur(8px)" }} />
     <path d="M 0 -46 L 7 -7 L 46 0 L 7 7 L 0 46 L -7 7 L -46 0 L -7 -7 Z" fill="#fff6d6" />
   </g>

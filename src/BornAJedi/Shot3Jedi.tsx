@@ -3,7 +3,7 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { Bloom, Grain, Vignette } from "../LoreStyle/kit/Atmosphere";
 import { AgeTag, LabelArrow } from "../LoreStyle/kit/Overlays";
 import { snoise } from "../LoreStyle/kit/Wind";
-import { Humanoid, arm } from "./characters";
+import { Humanoid, pose, Expr } from "./characters";
 import { Cam, DepthDust, FloorShadow, KeyFalloff, Layer, MistBands, PAL, Rain, Svg, clamp, handheld, ink, settle as settleCam, shake } from "./common";
 
 // SHOT 03 · Jedi (0:07-0:10, 72 f). Twilight sanctuary overlook.
@@ -51,7 +51,6 @@ export const Shot3Jedi: React.FC = () => {
   const dip = interpolate(f, [0, 6, IGNITE, IGNITE + 6], [0, 1, -0.3, 0], { ...clamp, easing: Easing.inOut(Easing.sin) });
   const crouch = 16 * Math.max(0, dip);
   const lean = -3 * dip + 1.5 * lit;
-  const headTilt = interpolate(f, [0, IGNITE, IGNITE + 10], [3, -2, 0], clamp);
   // gusts settle into the final hold
   const settle = interpolate(f, [LOCK, 72], [1, 0.45], clamp);
   const wind = (0.55 + 0.45 * snoise(f / 16, 21)) * settle;
@@ -60,16 +59,15 @@ export const Shot3Jedi: React.FC = () => {
   const part = interpolate(f, [4, 72], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
 
   // where the blade is, for glow + reflection
-  const u = FIG.H / 720;
-  const hh = FIG.H / 7.5;
-  const sh = -(FIG.H - hh * 1.06);
-  const sw = 92 * u;
-  const a = arm(sw - 4 * u, sh + 12 * u, armR[0], armR[1], 112 * u, 104 * u);
-  const r = Math.PI / 180;
-  const bladeMid = {
-    x: FIG.x + a.hx + Math.cos(saberAngle * r) * 230 * u,
-    y: FIG.y + a.hy + Math.sin(saberAngle * r) * 230 * u,
-  };
+  const P = pose("knight", FIG.H, { armL, armR, lean, crouch });
+  const bm = P.blade(saberAngle, 230);
+  const bladeMid = { x: FIG.x + bm.x, y: FIG.y + bm.y };
+  // acting: calm → focus on the dip → awe as the blade lights the face → determined at the lock
+  const expr: Expr = f < 5 ? "calm" : f < IGNITE ? "focus" : f < LOCK - 6 ? "awe" : "determined";
+  const raisePrev = interpolate(f - 2, [0, IGNITE - 1], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const smear = f > 2 && f < IGNITE ? interpolate(raisePrev, [0, 1], [70, -62]) : null;
+  // the head follows the hand 3 f late; a tiny settle on the lock
+  const headLag = interpolate(f - 3, [0, IGNITE, IGNITE + 10], [3, -4, 0], clamp) + 1.2 * Math.sin(f / 14);
   const flash = interpolate(f, [IGNITE, IGNITE + 2, IGNITE + 8], [0, 1, 0], clamp);
   const hum = 0.9 + 0.1 * snoise(f / 1.5, 4);
 
@@ -149,7 +147,7 @@ export const Shot3Jedi: React.FC = () => {
         <Svg>
           <ellipse cx={FIG.x} cy={FIG.y + 4} rx={200} ry={26} fill="#0b0f1a" opacity={0.5} style={{ filter: "blur(6px)" }} />
           {/* the blade becomes the key: cast shadow thrown left across the wet stone */}
-          <FloorShadow x={FIG.x} y={FIG.y} skew={1.6} squash={0.16} opacity={0.42 * lit} blur={6}>
+          <FloorShadow x={FIG.x} y={FIG.y} skew={1.6} squash={0.16} opacity={0.5 * lit} blur={6}>
             <Humanoid variant="knight" H={FIG.H} blink={0} breathe={0} wind={wind} armL={armL} armR={armR} saber={null} rim="#000" crouch={crouch} lean={lean} silhouette />
           </FloorShadow>
           {/* figure reflection on the wet basalt */}
@@ -165,13 +163,15 @@ export const Shot3Jedi: React.FC = () => {
               wind={wind}
               armL={armL}
               armR={armR}
-              saber={{ ignite, angle: saberAngle, flicker: snoise(f / 1.7, 2), length: 400 }}
+              saber={{ ignite, angle: saberAngle, flicker: snoise(f / 1.7, 2), length: 400, smear }}
+              expr={expr}
+              light={1}
               look={interpolate(f, [IGNITE - 2, IGNITE + 6], [0, 0.55], clamp)}
               lookY={interpolate(f, [IGNITE - 2, IGNITE + 6], [0.2, -0.5], clamp)}
               rim={lit > 0.1 ? "#5ee1ff" : "#9fb0d0"}
               crouch={crouch}
               lean={lean}
-              headTilt={headTilt}
+              headTilt={headLag}
             />
           </g>
         </Svg>
