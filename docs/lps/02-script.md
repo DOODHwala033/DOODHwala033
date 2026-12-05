@@ -1,5 +1,7 @@
 # LPS-EP01 · "Could Shikamaru Catch Red John?" · script
 
+> **Superseded narration:** v2 (faster, linked-sentence style learned from the channel) is in `08-script-craft.md` §3. The story and beat map below still apply.
+
 Format: Low Poly Stick-style "Could X catch Y?" Short, 9:16, ~63 s, ~165 words.
 This is an original script. It is reverse-engineered from the *structure* of "Could L Catch Red John?" (see `01-channel-study.md`); no lines are reused.
 
