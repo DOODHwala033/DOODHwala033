@@ -1,6 +1,7 @@
 import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { PACING } from "../theme";
+import { planeTransform, useCine } from "./Cine";
 
 // The "2.5D" camera. Born in Lore shots are flat layers (sky, far, mid,
 // character, foreground) moved at different speeds while the camera
@@ -69,7 +70,23 @@ export const Layer: React.FC<{
   children: React.ReactNode;
   style?: React.CSSProperties;
 }> = ({ depth, blur = 0, children, style }) => {
+  const cine = useCine();
   const cam = useContext(CamCtx);
+  if (cine) {
+    // inside a v4 <Cine>: real z-depth plane
+    return (
+      <AbsoluteFill
+        style={{
+          transform: planeTransform(cine, depth),
+          transformOrigin: "50% 50%",
+          filter: blur ? `blur(${blur}px)` : undefined,
+          ...style,
+        }}
+      >
+        {children}
+      </AbsoluteFill>
+    );
+  }
   const factor = 1 / (depth + 0.0001 + 0.5);
   const zoom = 1 + (cam.zoom - 1) * Math.min(1.5, factor * 1.5);
   return (

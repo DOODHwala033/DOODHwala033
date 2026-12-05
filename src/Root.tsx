@@ -5,6 +5,8 @@ import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import { LORE_DEMO_DURATION, LoreStyleDemo } from "./LoreStyle/LoreStyleDemo";
+import { RigTest } from "./LoreStyle/dev/RigTest";
+import { LORE_V4_DURATION, LoreStyleDemoV4 } from "./LoreStyle/LoreStyleDemoV4";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -72,6 +74,16 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={{ handle: "@yourchannel" }}
       />
+      <Composition
+        id="LoreStyleDemoV4"
+        component={LoreStyleDemoV4}
+        durationInFrames={LORE_V4_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ handle: "@yourchannel" }}
+      />
+      <Composition id="LoreRigTest" component={RigTest} durationInFrames={120} fps={30} width={1920} height={1080} />
     </>
   );
 };

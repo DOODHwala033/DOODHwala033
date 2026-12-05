@@ -4,6 +4,41 @@ Comparison sheet: `out/compare/side_by_side_v1_v2.jpg` (local render, not commit
 contains reference frames). Rows: baby, kids, adult bust, map, evidence board, chapter card.
 Columns: reference | v1 (first build) | v2 (after this review).
 
+## v4: cinematic camera, adult performance, living screens, transitions
+
+Video: `out/LoreStyleDemo_v4.mp4` (composition **LoreStyleDemoV4**, 38 s, 14 shots).
+Contact sheets: `out/compare/v4_shots.jpg` (one frame per shot), `out/compare/v4_transitions.jpg`
+(mid-transition frames). Rig preview: composition **LoreRigTest**.
+
+v4 is "Chapter IV: The Night Shift", the adult chapter of the same life story. It was built
+to the v4 brief: realistic motion, cinematic camera, living backgrounds, device mockups,
+living photos and motivated transitions.
+
+### What changed, by brief item
+
+| Brief item | v3 | v4 |
+|------------|----|----|
+| Camera | 2D layer slide + 0.6 %/s push | **True multi-plane 3D camera** (`kit/Cine.tsx`): every `<Layer>` sits at a real z depth in a CSS perspective. Push-ins, dollies, cranes, orbits (±6°), tilts for high/low angle, dutch roll, layered-noise handheld, and directional motion blur computed from the camera's own speed. Existing sets work unchanged. |
+| Shot variety | wide / close per scene | establishing crane, multi-plane dolly through foreground leaves, close-up push, screen insert with orbit, low-angle orbit, high-angle crane over the audience, handheld documentary audience shot, push-through into a photo |
+| Transitions | hard cuts | `kit/Transitions.tsx` `<Timeline>`: light sweep, zoom-through (with light burst), whip pan (60 px directional blur), rack-focus depth dissolve, lit-edge wipe, iris reveal, parallax push, flash, and a **seamless push-into-photo → flashback** match |
+| Adult performance | bust: blink + lip flap | `characters/Adult.tsx`, waist-up rig: **eyes lead** (held gaze → 3–4 frame saccades, micro-saccades, reading sweeps, audience scanning); **head follows** at 60 % on a slow spring; blinks every 2–5 s irregularly, plus on big gaze shifts and expression changes, with occasional double blinks; breathing in shoulders and chest; slow weight transfer with a head counter-roll; posture lean (forward = focused, back = thinking) |
+| Expressions | 3 fixed | parametric face (brows, furrow, asymmetry, lids, cheeks, smile, width, jaw, mouth shift, teeth) with presets **neutral, smile, bigSmile, thinking, focused, confident, surprised** blended on an overdamped spring (~12 f), plus micro-motion so a held face is never frozen |
+| Hands | none on adults | 2-bone IK arms with gravity-correct elbows; gestures **type, present, explain, think, point, open, wave, rest** travel on arcs with slight overshoot; talk beats pulse the hands, brows and a small nod; 6 hand shapes; the thinking hand cradles the other elbow |
+| Background life | wind, grass, leaves | + night traffic light streaks, office windows switching on and off, blinking antenna lights, a plane, coworkers typing (monitor flicker on faces), people walking past, pendant lights swaying, glass reflections sliding, steam, moving stage beams in drifting haze, audience heads bobbing and turning, phones held up, clapping |
+| Screens / photos | flat polaroids | `kit/Devices.tsx`: CSS-3D **laptop** (hinged lid, keyboard deck, glowing logo when seen from behind), **phone** (wakes with a notification), **LED wall** (pixel grid, panel seams). Every panel has emissive glow that spills onto the desk and the face, a glass glare band that slides as the device turns, and perspective foreshortening. Live UI: bursty human-rhythm code typing → terminal deploy, analytics dashboard (counting KPIs, chart drawing itself, bars rising, activity feed, cursor with arc motion, click ripple, toast). |
+| Screen-driven lighting | none | the face's spill light, glasses reflection and laptop glow change colour with the screen content (blue while coding, green when tests pass) |
+| Photo → video | none | `kit/LivingPhoto.tsx`: a framed print that contains a **live scene** with its own drifting camera (kids blink, wave, grass moves). The camera pushes in until the print fills the frame, then cuts to the same scene full-screen with no seam (`<Sequence from={-108}>` keeps the animation time continuous). A warm memory grade and light leak are applied to both. |
+
+### Honest limits
+- This is still the Born in Lore **2D cel style**. "Premium commercial" here means camera,
+  timing, transitions, lighting and performance, not photorealism. Photoreal humans would
+  need a 3D pipeline (Blender, Unreal MetaHumans) or AI video, which is a different product.
+- The adult rig is parametric. The reference's hand-drawn likenesses still have more
+  individual character in the face.
+- Arms are drawn in front of the torso (no true depth sorting of a crossed arm behind the body).
+- Background people are silhouettes on purpose, so they don't compete with the hero.
+- Render cost: roughly 2–4× v3 per frame, because of 3D planes, filters and live DOM UIs.
+
 ## v3: motion, wind, grass, texture, shadows
 
 Comparison sheet: `out/compare/side_by_side_v2_v3.jpg` (v2 | v3 per shot, plus the new

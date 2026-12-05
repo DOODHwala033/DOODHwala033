@@ -262,14 +262,22 @@ pip install yt-dlp opencv-python numpy pillow scenedetect faster-whisper
 | `kit/Wind.ts` | One shared wind field (`windAt`, `gust`, `windDrift`, smooth noise) that every moving element samples, so gusts travel across the frame |
 | `kit/Grass.tsx` | `GrassField` (hundreds of wind-bent blades, depth-sorted), `GrassTuft`, `Flowers`, palettes `GRASS.day/dusk/dry/night` |
 | `kit/Nature.tsx` | `SwayTree`, `DriftClouds`, `Birds`, `BlowingLeaves`, `WindStreaks`, `SandDrift`, `Tumbleweed`, `Curtain`, `Mobile` (pendulum sim), `DustPuff` |
+| `kit/Cine.tsx` (v4) | `<Cine keys handheld motionBlur>`, a true multi-plane 3D camera: push, dolly, crane, orbit, tilt, roll, handheld, velocity motion blur; `LensStreak` |
+| `kit/Transitions.tsx` (v4) | `<Timeline shots>` with light sweep, zoom-through, whip, depth (rack focus), wipe, iris, push and flash transitions |
+| `characters/Adult.tsx` (v4) | Waist-up adult performer: gaze and saccades, natural blinks, breathing, weight shift, lean, IK gesture arms, blended expressions, talk beats, glasses with screen reflections, screen-light spill |
+| `kit/Devices.tsx` (v4) | CSS-3D `Laptop`, `Phone` and `LedWall` with glow and glare; live UIs `CodeEditor`, `Dashboard`, `Cursor` and `PhoneNotification` |
+| `kit/LivingPhoto.tsx` (v4) | A framed photo containing a live scene (push-in → seamless flashback), plus `MemoryGrade` |
+| `kit/Crowd.tsx` (v4) | `CrowdLane` walkers, `DeskWorker` coworkers, and an `Audience` with phones and clapping |
+| `scenes/Office.tsx` (v4) | `CityNight`, `OfficeBack`, `OfficeDesk`, `ForegroundLeaves`, `StageBack`, `StageBeams` and `Haze` |
 | `kit/Texture.tsx` | `Speckle`, `Mottle`, `PaperGrain` (static, no boiling), `CastShadow`, `AOBand` |
 | `kit/Physics.tsx` | Spring follow-through, overlap, squash and stretch, ballistic tumbles, motion lines, idle loop |
 | `LoreStyleDemo.tsx` | 28 s sampler (v3), 10 shots at the measured cutting rhythm: chapter card → baby (wide, tantrum close) → kids walking (tracking shot) → kids (wide, action with jump and tumble) → adult (medium, close) → map → evidence board |
 
-Run `npm run dev` and open **LoreStyleDemo**, or render:
+Run `npm run dev` and open **LoreStyleDemo** (v3 childhood sampler) or **LoreStyleDemoV4** (v4 cinematic adult chapter), or render:
 
 ```bash
 npx remotion render src/index.ts LoreStyleDemo out/LoreStyleDemo.mp4
+npx remotion render src/index.ts LoreStyleDemoV4 out/LoreStyleDemo_v4.mp4
 ```
 
 All characters and sets in the kit are original. Do not trace the channel's frames or copy
