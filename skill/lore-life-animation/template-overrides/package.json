@@ -1,0 +1,31 @@
+{
+  "name": "lore-life-animation",
+  "version": "1.0.0",
+  "description": "Script -> animated video in the lore life-story 2D style (Remotion)",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "remotion studio",
+    "lint": "eslint src && tsc --noEmit",
+    "timing": "python3 scripts/timing.py",
+    "render": "bash scripts/render.sh"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "^5.3.0",
+    "@fontsource/grenze-gotisch": "^5.3.0",
+    "@fontsource/nunito": "^5.3.0",
+    "@fontsource/permanent-marker": "^5.3.0",
+    "@remotion/cli": "^4.0.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "^4.0.0",
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "eslint": "9.39.5",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  }
+}

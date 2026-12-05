@@ -293,6 +293,27 @@ with your own designs and subjects. The reference channel itself labels its vide
 unofficial fan works with original art; if you also cover game characters, design your own
 versions and add a similar disclaimer.
 
+### Script → video: the episode engine and the skill package
+
+`src/LoreStyle/episode/` turns ONE plain object (an `Episode`: cast + a list of shots in seconds)
+into a finished video. It covers 18 shot kinds (chapter cards, baby, kids, a walking tracking shot,
+the adult performer in 6 sets or 6 mood backdrops, the bust puppet, city, screens, phone, desk →
+memory push, stage, audience, map, board, big numbers, title and end cards), camera presets,
+transitions, overlays that aim at the subject automatically, captions, voiceover, music and SFX.
+Episodes live in `src/episodes/` (example: `example-founder.ts`). Each one gets a video
+composition and a `-sheet` contact-sheet composition.
+
+`skill/lore-life-animation/` is the same thing packaged as a reusable **skill** for any chat model:
+- `SKILL.md`, the reference docs and prompts
+- helper scripts (timing from a script or a voiceover, skeleton generator, safe render, frame check)
+- a ready-to-run template project
+
+Build the zip with:
+
+```bash
+bash tools/build_skill.sh     # -> out/lore-life-animation-skill.zip
+```
+
 ### Production recipe for one 10-minute episode
 
 1. Write the script from the template (≈1,500 words = 10 min at 154 wpm).
