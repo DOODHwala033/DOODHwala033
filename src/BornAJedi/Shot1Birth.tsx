@@ -4,12 +4,16 @@ import { Bloom, Grain, LightShafts, Particles, Vignette } from "../LoreStyle/kit
 import { AgeTag, LabelArrow } from "../LoreStyle/kit/Overlays";
 import { snoise } from "../LoreStyle/kit/Wind";
 import { Baby } from "./characters";
-import { Cam, Layer, PAL, Rolled, Svg, clamp, ease, ink } from "./common";
+import { Cam, FloorPool, FloorShadow, KeyFalloff, Layer, PAL, Rolled, Svg, clamp, ease, handheld, ink } from "./common";
 
 // SHOT 01 · Birth (0:00-0:03, 72 f). Frontier homestead nursery.
 // 50 mm, high angle 30° down, slow dolly push toward the cradle (35 cm),
 // 2° roll settles at 2.5 s, ends on a golden eye highlight → whip-pan.
 const CRADLE = { x: 900, y: 770 };
+// v2 coverage: wide (0-1.8 s) → straight cut → close insert on the face
+// (1.8-3.0 s), as the bible's "closer detail / eye-highlight cut" panel asks.
+const CUT = 43;
+const FACE = { x: 884, y: 646 };
 
 const Pot: React.FC<{ x: number; y: number; s: number; c: string }> = ({ x, y, s, c }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -21,9 +25,17 @@ const Pot: React.FC<{ x: number; y: number; s: number; c: string }> = ({ x, y, s
 
 export const Shot1Birth: React.FC = () => {
   const f = useCurrentFrame();
-  const p = ease(f, 0, 72, 0, 1, Easing.inOut(Easing.sin));
-  const cam: Cam = { x: 0, y: -30 * p, zoom: 1 + 0.16 * p, fx: CRADLE.x, fy: CRADLE.y - 120 };
-  const roll = interpolate(f, [0, 60], [2, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const close = f >= CUT;
+  const hh = handheld(f, 2.5, 1);
+  // wide: high-angle dolly push (35 cm ≈ +14 %), 2° roll settling
+  const p = ease(f, 0, CUT, 0, 1, Easing.out(Easing.sin));
+  // close: slow push on the eyes, accelerating into the whip (speed ramp)
+  const q = ease(f, CUT, 72, 0, 1, Easing.in(Easing.quad));
+  const cam: Cam = close
+    ? { x: FACE.x - 960 + 60 * q + hh.x, y: FACE.y - 560 + hh.y, zoom: 3.1 + 0.35 * q, fx: FACE.x, fy: FACE.y }
+    : { x: hh.x, y: -30 * p + hh.y, zoom: 1 + 0.14 * p, fx: CRADLE.x, fy: CRADLE.y - 120 };
+  const roll = close ? hh.roll : interpolate(f, [0, CUT], [2, 0.3], { ...clamp, easing: Easing.out(Easing.cubic) }) + hh.roll;
+  const bgBlur = close ? 3 : 1; // rack focus: background softens further in the insert
   const breathe = Math.sin((f / 24) * Math.PI * 2 * 0.55);
   const blink = f >= 30 && f < 34 ? Math.sin(((f - 30) / 4) * Math.PI) : 0;
   const glint = interpolate(f, [56, 64, 72], [0, 1.1, 0.9], clamp);
@@ -33,7 +45,7 @@ export const Shot1Birth: React.FC = () => {
     <AbsoluteFill style={{ background: "#7a4a2a" }}>
       <Rolled roll={roll}>
         {/* BG: arched window, desert mesas, moisture-vaporator spires */}
-        <Layer cam={cam} depth={3} blur={5}>
+        <Layer cam={cam} depth={3} blur={5 * bgBlur}>
           <Svg>
             <defs>
               <linearGradient id="s1sky" x1="0" y1="0" x2="0" y2="1">
@@ -54,7 +66,7 @@ export const Shot1Birth: React.FC = () => {
           </Svg>
         </Layer>
         {/* MG: plastered sandstone wall, timber shelf, clay vessels */}
-        <Layer cam={cam} depth={2} blur={3}>
+        <Layer cam={cam} depth={2} blur={3 * bgBlur}>
           <Svg>
             <defs>
               <linearGradient id="s1wall" x1="0" y1="0" x2="1" y2="0">
@@ -91,7 +103,13 @@ export const Shot1Birth: React.FC = () => {
         {/* FG: woven reed cradle + wooden training sphere + newborn */}
         <Layer cam={cam} depth={1}>
           <Svg>
-            <ellipse cx={CRADLE.x} cy={CRADLE.y + 140} rx={480} ry={70} fill="#3a1d0e" opacity={0.35} style={{ filter: "blur(12px)" }} />
+            {/* window patch on the floor, then the cradle's shadow thrown left, away from the key */}
+            <FloorPool cx={CRADLE.x + 120} cy={CRADLE.y + 150} rx={620} ry={110} color="#ffcf8a" opacity={0.35} />
+            <FloorShadow x={CRADLE.x + 40} y={CRADLE.y + 150} skew={1.4} squash={0.22} opacity={0.4} blur={10}>
+              <ellipse cx={0} cy={-120} rx={400} ry={150} fill="#000" />
+            </FloorShadow>
+            {/* tight contact shadow */}
+            <ellipse cx={CRADLE.x} cy={CRADLE.y + 150} rx={420} ry={34} fill="#2a1408" opacity={0.55} style={{ filter: "blur(8px)" }} />
             {/* basket back rim */}
             <ellipse cx={CRADLE.x} cy={CRADLE.y - 60} rx={410} ry={130} fill="#8a5a30" {...ink} strokeWidth={5} />
             <ellipse cx={CRADLE.x} cy={CRADLE.y - 52} rx={372} ry={108} fill={PAL.cream} {...ink} strokeWidth={3.5} />
@@ -130,11 +148,13 @@ export const Shot1Birth: React.FC = () => {
         </Layer>
         <Bloom x={1400} y={300} radius={760} color="#ffe7b5" strength={0.55} />
       </Rolled>
+      {/* one motivated key (the window): corners fall off into warm shadow */}
+      <KeyFalloff x={close ? 1100 : 1050} y={close ? 420 : 520} inner={close ? 420 : 380} outer={close ? 1250 : 1350} color="40,18,8" strength={0.6} />
       <Vignette strength={0.5} />
       <Grain opacity={0.05} />
       {/* lore UI: age tag + label/arrow for the new character */}
-      <AgeTag text="AGE 0" x={360} y={180} delay={10} />
-      <LabelArrow title="YOU" subtitle="a frontier newborn" x={180} y={760} targets={[{ x: 760, y: 700 }]} delay={18} size={70} />
+      {!close && <LabelArrow title="YOU" subtitle="a frontier newborn" x={180} y={760} targets={[{ x: 760, y: 700 }]} delay={8} size={70} />}
+      {close && <AgeTag text="AGE 0" x={400} y={200} delay={CUT + 3} />}
     </AbsoluteFill>
   );
 };

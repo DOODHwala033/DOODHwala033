@@ -57,10 +57,11 @@ export const Layer: React.FC<{
   return (
     <AbsoluteFill
       style={{
-        transform: `translate(${-cam.x * f}px, ${-cam.y * f}px) scale(${zoom})`,
-        transformOrigin: `${cam.fx ?? W / 2}px ${cam.fy ?? H / 2}px`,
-        filter: blur ? `blur(${blur}px)` : undefined,
+        // caller style first: it may add props but can never drop the camera
         ...style,
+        transform: `translate(${-cam.x * f}px, ${-cam.y * f}px) scale(${zoom})${style?.transform ? ` ${style.transform}` : ""}`,
+        transformOrigin: `${cam.fx ?? W / 2}px ${cam.fy ?? H / 2}px`,
+        filter: blur ? `blur(${blur}px)` : style?.filter,
       }}
     >
       {children}
@@ -189,3 +190,155 @@ export const WhipStreaks: React.FC<{ t: number; color?: string }> = ({ t, color 
 };
 
 export const ink = { stroke: INK, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+
+// ============================================================================
+// v2: lighting, depth and camera grammar learned from the reference
+// ============================================================================
+
+// One motivated key light, deep falloff: everything away from the key goes
+// darker (multiply), so the eye lands where the light is.
+export const KeyFalloff: React.FC<{
+  x: number;
+  y: number;
+  inner?: number; // px fully lit
+  outer?: number; // px fully dark
+  color?: string; // shadow colour (tinted, never pure black)
+  strength?: number; // 0..1
+}> = ({ x, y, inner = 300, outer = 1300, color = "20,12,30", strength = 0.6 }) => (
+  <AbsoluteFill
+    style={{
+      pointerEvents: "none",
+      mixBlendMode: "multiply",
+      background: `radial-gradient(circle at ${x}px ${y}px, rgba(${color},0) ${inner}px, rgba(${color},${strength}) ${outer}px)`,
+    }}
+  />
+);
+
+// Pool of light on a floor plane (lamp, window patch, blade bounce)
+export const FloorPool: React.FC<{ cx: number; cy: number; rx: number; ry: number; color: string; opacity?: number }> = ({
+  cx,
+  cy,
+  rx,
+  ry,
+  color,
+  opacity = 0.5,
+}) => (
+  <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={color} opacity={opacity} style={{ filter: `blur(${Math.max(12, ry * 0.4)}px)`, mixBlendMode: "screen" }} />
+);
+
+// Directional cast shadow on the floor: the subject drawn as a silhouette,
+// squashed onto the ground and sheared AWAY from the key light.
+// skew > 0 throws the shadow to the left (key light on the right).
+export const FloorShadow: React.FC<{
+  x: number;
+  y: number;
+  skew?: number;
+  squash?: number;
+  opacity?: number;
+  blur?: number;
+  children: React.ReactNode;
+}> = ({ x, y, skew = 0.9, squash = 0.28, opacity = 0.32, blur = 5, children }) => (
+  <g transform={`translate(${x} ${y}) matrix(1 0 ${skew} ${squash} 0 0)`} opacity={opacity} style={{ filter: `brightness(0) blur(${blur}px)` }}>
+    {children}
+  </g>
+);
+
+// Aerial perspective: a sky-coloured veil laid over far layers
+export const Haze: React.FC<{ color: string; opacity: number; from?: number; to?: number }> = ({ color, opacity, from = 0, to = H }) => (
+  <AbsoluteFill
+    style={{
+      pointerEvents: "none",
+      background: `linear-gradient(180deg, transparent ${from}px, ${color} ${(from + to) / 2}px, transparent ${to}px)`,
+      opacity,
+    }}
+  />
+);
+
+// Never-dead camera: tiny organic drift (2-4 px, <0.2 deg) on every shot
+export const handheld = (f: number, amp = 3, seed = 0) => {
+  const n = (t: number, s: number) => Math.sin(t * 1.3 + s) * 0.6 + Math.sin(t * 2.7 + s * 2.1) * 0.4;
+  return { x: n(f / 24, seed) * amp, y: n(f / 24, seed + 5) * amp * 0.7, roll: n(f / 30, seed + 9) * amp * 0.04 };
+};
+
+// Impact shake: sharp, decays over ~10 frames
+export const shake = (f: number, at: number, amp = 14, dur = 10) => {
+  const t = f - at;
+  if (t < 0 || t > dur) return { x: 0, y: 0 };
+  const k = 1 - t / dur;
+  return { x: Math.sin(t * 2.6) * amp * k * k, y: Math.cos(t * 3.3) * amp * 0.6 * k * k };
+};
+
+// Camera lock with a small overshoot-and-settle (instead of a dead stop)
+export const settle = (f: number, at: number, amount = 1) => {
+  const t = (f - at) / 24;
+  if (t <= 0) return 0;
+  return amount * Math.exp(-6 * t) * Math.sin(t * 14);
+};
+
+// Depth-layered dust/embers: far = small, slow, sharp; near = big, fast, blurred
+export const DepthDust: React.FC<{
+  color: string;
+  count?: number;
+  near?: boolean;
+  seed?: string;
+  drift?: [number, number]; // px per frame
+  glow?: boolean;
+}> = ({ color, count = 30, near = false, seed = "dd", drift = [0.4, -0.6], glow = false }) => {
+  const frame = useCurrentFrame();
+  return (
+    <Svg style={{ pointerEvents: "none", mixBlendMode: "screen" }}>
+      {new Array(count).fill(0).map((_, i) => {
+        const sp = (near ? 2.4 : 0.8) * (0.5 + random(`${seed}v${i}`));
+        const x = (((random(`${seed}x${i}`) * (W + 200) + frame * drift[0] * sp) % (W + 200)) + W + 200) % (W + 200) - 100;
+        const y = (((random(`${seed}y${i}`) * (H + 200) + frame * drift[1] * sp) % (H + 200)) + H + 200) % (H + 200) - 100;
+        const r = near ? 6 + random(`${seed}r${i}`) * 12 : 1.5 + random(`${seed}r${i}`) * 3;
+        const tw = 0.45 + 0.55 * Math.abs(Math.sin(frame / 9 + i * 1.7));
+        return (
+          <circle
+            key={i}
+            cx={x + Math.sin(frame / 20 + i) * 8}
+            cy={y}
+            r={r}
+            fill={color}
+            opacity={(near ? 0.35 : 0.8) * tw}
+            style={{ filter: near ? "blur(6px)" : glow ? `drop-shadow(0 0 4px ${color})` : undefined }}
+          />
+        );
+      })}
+    </Svg>
+  );
+};
+
+// Wind streaks: thin fast lines that sell air movement
+export const WindLines: React.FC<{ count?: number; y0?: number; y1?: number; color?: string; seed?: string; speed?: number }> = ({
+  count = 10,
+  y0 = 200,
+  y1 = 900,
+  color = "#ffffff",
+  seed = "wl",
+  speed = 38,
+}) => {
+  const frame = useCurrentFrame();
+  return (
+    <Svg style={{ pointerEvents: "none" }}>
+      {new Array(count).fill(0).map((_, i) => {
+        const len = 140 + random(`${seed}l${i}`) * 220;
+        const per = W + len + 600;
+        const x = ((random(`${seed}x${i}`) * per + frame * speed * (0.7 + random(`${seed}s${i}`) * 0.6)) % per) - len - 300;
+        const y = y0 + random(`${seed}y${i}`) * (y1 - y0);
+        const life = Math.sin(((x + len + 300) / per) * Math.PI);
+        return (
+          <path
+            key={i}
+            d={`M ${x} ${y} q ${len / 2} ${-12} ${len} 0`}
+            fill="none"
+            stroke={color}
+            strokeWidth={2.2}
+            strokeLinecap="round"
+            opacity={0.45 * life}
+          />
+        );
+      })}
+    </Svg>
+  );
+};

@@ -4,7 +4,7 @@ import { Bloom, Grain, Vignette } from "../LoreStyle/kit/Atmosphere";
 import { AgeTag, LabelArrow } from "../LoreStyle/kit/Overlays";
 import { snoise } from "../LoreStyle/kit/Wind";
 import { Humanoid, arm } from "./characters";
-import { Cam, Layer, MistBands, PAL, Rain, Svg, clamp, ink } from "./common";
+import { Cam, DepthDust, FloorShadow, KeyFalloff, Layer, MistBands, PAL, Rain, Svg, clamp, handheld, ink, settle as settleCam, shake } from "./common";
 
 // SHOT 03 · Jedi (0:07-0:10, 72 f). Twilight sanctuary overlook.
 // 28 mm, low angle tilted up 20°; aggressive push-in (60 cm) + crane rise
@@ -14,6 +14,9 @@ import { Cam, Layer, MistBands, PAL, Rain, Svg, clamp, ink } from "./common";
 const IGNITE = 14;
 const LOCK = 53;
 const FIG = { x: 960, y: 1015, H: 760 };
+// v2 coverage: low-angle wide with the ignition (0-1.42 s) → straight cut →
+// chest-up insert in the blade's cyan key (bible: "closer detail / cyan face-light")
+const CUT = 34;
 
 const Monolith: React.FC<{ x: number; base: number; w: number; h: number; lit?: number }> = ({ x, base, w, h, lit = 0 }) => (
   <g>
@@ -26,8 +29,17 @@ const Monolith: React.FC<{ x: number; base: number; w: number; h: number; lit?: 
 
 export const Shot3Jedi: React.FC = () => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [0, LOCK], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-  const cam: Cam = { x: 0, y: 40 - 110 * p, zoom: 1 + 0.15 * p, fx: FIG.x, fy: 360 };
+  const close = f >= CUT;
+  const hcam = handheld(f, f < LOCK ? 3 : 1.2, 3);
+  const sk = shake(f, IGNITE, 9, 8);
+  const st = settleCam(f, LOCK, 1);
+  // wide: aggressive push (60 cm) + crane rise (25 cm); insert: continues the
+  // push, LOCKS at 9.2 s with a small overshoot-and-settle, then holds
+  const pw = interpolate(f, [0, CUT], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
+  const pc = interpolate(f, [CUT, LOCK], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const cam: Cam = close
+    ? { x: 150 + hcam.x, y: -150 - 40 * pc + hcam.y + st * 10, zoom: 2.0 + 0.22 * pc + st * 0.02, fx: FIG.x, fy: 420 }
+    : { x: hcam.x + sk.x, y: 40 - 90 * pw + hcam.y + sk.y, zoom: 1 + 0.16 * pw, fx: FIG.x, fy: 360 };
 
   const raise = interpolate(f, [0, IGNITE - 1], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const ignite = interpolate(f, [IGNITE, IGNITE + 6], [0, 1], { ...clamp, easing: Easing.out(Easing.exp) });
@@ -35,6 +47,11 @@ export const Shot3Jedi: React.FC = () => {
   const armR: [number, number] = [interpolate(raise, [0, 1], [74, -8]), interpolate(raise, [0, 1], [8, -34])];
   const saberAngle = interpolate(raise, [0, 1], [70, -62]);
   const armL: [number, number] = [102, -6];
+  // anticipation: dip + lean back before the raise, then rise into the ignition
+  const dip = interpolate(f, [0, 6, IGNITE, IGNITE + 6], [0, 1, -0.3, 0], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const crouch = 16 * Math.max(0, dip);
+  const lean = -3 * dip + 1.5 * lit;
+  const headTilt = interpolate(f, [0, IGNITE, IGNITE + 10], [3, -2, 0], clamp);
   // gusts settle into the final hold
   const settle = interpolate(f, [LOCK, 72], [1, 0.45], clamp);
   const wind = (0.55 + 0.45 * snoise(f / 16, 21)) * settle;
@@ -131,6 +148,10 @@ export const Shot3Jedi: React.FC = () => {
       <Layer cam={cam} depth={1}>
         <Svg>
           <ellipse cx={FIG.x} cy={FIG.y + 4} rx={200} ry={26} fill="#0b0f1a" opacity={0.5} style={{ filter: "blur(6px)" }} />
+          {/* the blade becomes the key: cast shadow thrown left across the wet stone */}
+          <FloorShadow x={FIG.x} y={FIG.y} skew={1.6} squash={0.16} opacity={0.42 * lit} blur={6}>
+            <Humanoid variant="knight" H={FIG.H} blink={0} breathe={0} wind={wind} armL={armL} armR={armR} saber={null} rim="#000" crouch={crouch} lean={lean} silhouette />
+          </FloorShadow>
           {/* figure reflection on the wet basalt */}
           <g transform={`translate(${FIG.x} ${FIG.y + 6}) scale(1 -0.35)`} opacity={0.18} style={{ filter: "blur(3px)" }}>
             <Humanoid variant="knight" H={FIG.H} blink={0} breathe={breathe} wind={wind} armL={armL} armR={armR} saber={{ ignite, angle: saberAngle, length: 400 }} rim="#5ee1ff" />
@@ -145,9 +166,12 @@ export const Shot3Jedi: React.FC = () => {
               armL={armL}
               armR={armR}
               saber={{ ignite, angle: saberAngle, flicker: snoise(f / 1.7, 2), length: 400 }}
-              look={0}
-              lookY={-0.3}
+              look={interpolate(f, [IGNITE - 2, IGNITE + 6], [0, 0.55], clamp)}
+              lookY={interpolate(f, [IGNITE - 2, IGNITE + 6], [0.2, -0.5], clamp)}
               rim={lit > 0.1 ? "#5ee1ff" : "#9fb0d0"}
+              crouch={crouch}
+              lean={lean}
+              headTilt={headTilt}
             />
           </g>
         </Svg>
@@ -157,12 +181,15 @@ export const Shot3Jedi: React.FC = () => {
       <Bloom x={1200} y={560} radius={900} color="#f2d8a4" strength={0.18 + 0.2 * part} />
       {/* FX04: fine rain + low mist */}
       <Rain count={150} opacity={0.4} />
+      {/* near plane: big out-of-focus rain glints catching the cyan */}
+      <DepthDust color={lit > 0.2 ? "#9fe6ff" : "#a9b8d6"} count={12} near seed="s3near" drift={[-0.6, 3.2]} />
+      <KeyFalloff x={lit > 0.2 ? bladeMid.x : 1200} y={lit > 0.2 ? bladeMid.y : 560} inner={lit > 0.2 ? 260 : 400} outer={1300} color="8,10,24" strength={0.35 + 0.25 * lit} />
       <MistBands y0={920} y1={1060} color="#7f8eab" count={5} opacity={0.35} speed={1.6} seed="s3mist" blur={20} />
       {flash > 0 && <AbsoluteFill style={{ background: "#d9f6ff", opacity: 0.4 * flash, mixBlendMode: "screen" }} />}
       <Vignette strength={0.62} />
       <Grain opacity={0.06} />
-      <AgeTag text="AGE 25" x={1590} y={200} delay={IGNITE + 6} />
-      <LabelArrow title="YOU" subtitle="Jedi Knight" x={250} y={300} targets={[{ x: 880, y: 360 }]} delay={IGNITE + 12} size={72} />
+      {!close && <AgeTag text="AGE 25" x={1590} y={200} delay={IGNITE + 4} />}
+      {close && <LabelArrow title="YOU" subtitle="Jedi Knight" x={150} y={420} targets={[{ x: 640, y: 380 }]} delay={CUT + 4} size={72} />}
     </AbsoluteFill>
   );
 };

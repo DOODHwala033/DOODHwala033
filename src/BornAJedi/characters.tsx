@@ -160,6 +160,16 @@ export type HumanoidProps = {
   lookY?: number;
   rim: string;
   openLeftHand?: boolean;
+  // v2 performance controls (learned from the reference): contrapposto and
+  // anticipation. lean = upper-body tilt (deg, + leans to viewer-right),
+  // shift = weight shift over one hip (px), crouch = knees bend (px),
+  // headTilt = head roll (deg, the eyes/head lead the body).
+  lean?: number;
+  shift?: number;
+  crouch?: number;
+  headTilt?: number;
+  // render as a flat silhouette (for cast shadows): no rim, no detail colour
+  silhouette?: boolean;
 };
 
 export const Humanoid: React.FC<HumanoidProps> = ({
@@ -175,6 +185,11 @@ export const Humanoid: React.FC<HumanoidProps> = ({
   lookY = 0,
   rim,
   openLeftHand,
+  lean = 0,
+  shift = 0,
+  crouch = 0,
+  headTilt = 0,
+  silhouette = false,
 }) => {
   const knight = variant === "knight";
   // bible ratios: Padawan 1:6.5, Knight 1:7.5
@@ -185,7 +200,7 @@ export const Humanoid: React.FC<HumanoidProps> = ({
   const waist = -0.56 * H;
   const hem = knight ? -0.3 * H : -0.37 * H;
   const bootTop = -0.28 * H;
-  const hip = -0.42 * H;
+  const hip = -0.42 * H + crouch;
   const br = breathe * 2.5 * u;
   const hemSway = wind * 16 * u;
 
@@ -198,8 +213,12 @@ export const Humanoid: React.FC<HumanoidProps> = ({
   const aR = arm(sw - 4 * u, sh + 12 * u, armR[0], armR[1], 112 * u, 104 * u);
 
   const flare = wind * 40 * u;
+  // upper body pivots about the waist; crouch drops it, shift moves weight
+  const up = `translate(${shift} ${crouch}) rotate(${lean} 0 ${waist})`;
+  const neck = -H + hh * 1.02;
   return (
-    <g style={{ filter: `drop-shadow(${5 * u}px ${-2 * u}px 0 ${rim}cc)` }}>
+    <g style={{ filter: silhouette ? "brightness(0)" : `drop-shadow(${5 * u}px ${-2 * u}px 0 ${rim}cc)` }}>
+      <g transform={up}>
       {/* knight cloak, back panel */}
       {knight && (
         <path
@@ -214,6 +233,7 @@ export const Humanoid: React.FC<HumanoidProps> = ({
       {knight && (
         <path d={`M ${-sw - 30 * u} ${-0.45 * H} Q ${-sw - 50 * u - flare} ${-0.2 * H} ${-sw - 60 * u - flare} ${-14 * u}`} fill="none" stroke={PAL.slateShade} strokeWidth={10 * u} opacity={0.8} />
       )}
+      </g>
       {/* legs */}
       <polygon points={`${-48 * u},${hip} ${-6 * u},${hip} ${-30 * u},${bootTop} ${-68 * u},${bootTop}`} fill={trouser} {...ink} strokeWidth={LINE.character} />
       <polygon points={`${6 * u},${hip} ${48 * u},${hip} ${68 * u},${bootTop} ${30 * u},${bootTop}`} fill={trouser} {...ink} strokeWidth={LINE.character} />
@@ -230,6 +250,7 @@ export const Humanoid: React.FC<HumanoidProps> = ({
           <path d={`M ${s * 34 * u} ${bootTop} L ${s * 36 * u} ${-20 * u}`} stroke={PAL.bootShade} strokeWidth={10 * u} opacity={s < 0 ? 0.9 : 0} />
         </g>
       ))}
+      <g transform={up}>
       {/* tunic skirt (sways in the wind) */}
       <path
         d={`M ${-72 * u} ${waist} L ${72 * u} ${waist} L ${96 * u + hemSway} ${hem} Q ${hemSway * 0.5} ${hem + 8 * u} ${-96 * u + hemSway} ${hem} Z`}
@@ -294,7 +315,10 @@ export const Humanoid: React.FC<HumanoidProps> = ({
       {saber && <Saber x={aR.hx} y={aR.hy} angle={saber.angle} ignite={saber.ignite} flicker={saber.flicker} length={(saber.length ?? 380) * u} scale={u} />}
       <circle cx={aR.hx} cy={aR.hy} r={16 * u} fill={PAL.skin} {...ink} strokeWidth={LINE.inner} />
       {/* head */}
-      <Head top={-H} hh={hh} blink={blink} look={look} lookY={lookY} braid={knight ? null : wind * 14 * u + 4 * u} jaw={knight ? 1 : 0} rim={rim} smile={knight ? 0.15 : 0.45} />
+      <g transform={`rotate(${headTilt} 0 ${neck})`}>
+        <Head top={-H} hh={hh} blink={blink} look={look} lookY={lookY} braid={knight ? null : wind * 14 * u + 4 * u} jaw={knight ? 1 : 0} rim={rim} smile={knight ? 0.15 : 0.45} />
+      </g>
+      </g>
     </g>
   );
 };

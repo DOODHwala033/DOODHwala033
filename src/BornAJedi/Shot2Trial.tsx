@@ -4,14 +4,16 @@ import { Bloom, Grain, Particles, Vignette } from "../LoreStyle/kit/Atmosphere";
 import { AgeTag, LocationStamp } from "../LoreStyle/kit/Overlays";
 import { snoise } from "../LoreStyle/kit/Wind";
 import { Humanoid, arm } from "./characters";
-import { Cam, Layer, MistBands, Spark, Svg, clamp, ink } from "./common";
+import { Cam, DepthDust, FloorShadow, KeyFalloff, Layer, MistBands, Spark, Svg, WindLines, clamp, handheld, ink, shake } from "./common";
 
 // SHOT 02 · Trial (0:03-0:07, 96 f). Cliffside temple courtyard.
 // 35 mm anamorphic, eye level; curved-track orbit around the Padawan that
 // accelerates to the 5.2 s accent (local f53: bolt deflected), stones
 // levitate by the left hand, braid + hem in the wind. Robe sweep at 6.8 s.
 const ACCENT = 53;
-const FIG = { x: 960, y: 990, H: 700 };
+const FIG = { x: 880, y: 990, H: 700 }; // a third left: the remote owns the right third
+// v2 coverage: wide orbit (0-1.83 s) → straight cut → medium on the deflection
+const CUT = 44;
 
 const Column: React.FC<{ x: number; top: number; w: number; h: number }> = ({ x, top, w, h }) => (
   <g>
@@ -26,14 +28,21 @@ const Column: React.FC<{ x: number; top: number; w: number; h: number }> = ({ x,
   </g>
 );
 
+const ease2 = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+
 export const Shot2Trial: React.FC = () => {
   const f = useCurrentFrame();
   // orbit accelerates into the accent, then eases out
+  const close = f >= CUT;
   const ox = interpolate(f, [0, ACCENT, 96], [-260, 140, 260], {
     ...clamp,
     easing: Easing.inOut(Easing.quad),
   });
-  const cam: Cam = { x: ox, y: 0, zoom: 1.04 + 0.04 * Math.sin((f / 96) * Math.PI), fx: FIG.x, fy: 600 };
+  const hcam = handheld(f, 3, 2);
+  const sk = shake(f, ACCENT, 16, 10); // impact on the deflection
+  const cam: Cam = close
+    ? { x: 170 + ox * 0.3 + hcam.x + sk.x, y: -90 + hcam.y + sk.y, zoom: 1.4 + 0.07 * ease2(f, CUT, 96), fx: FIG.x, fy: 600 }
+    : { x: ox + hcam.x, y: 0 + hcam.y, zoom: 1.04 + 0.05 * ease2(f, 0, CUT), fx: FIG.x, fy: 600 };
   const turn = interpolate(f, [0, 96], [14, -14], clamp); // perspective "orbit" on the character plane
   const wind = 0.55 + 0.45 * snoise(f / 18, 5);
   const blink = f >= 20 && f < 24 ? Math.sin(((f - 20) / 4) * Math.PI) : 0;
@@ -44,9 +53,16 @@ export const Shot2Trial: React.FC = () => {
     ...clamp,
     easing: Easing.out(Easing.back(1.6)),
   });
-  const armR: [number, number] = [-24 - 16 * swing, -34 - 6 * swing];
-  const saberAngle = -48 - 26 * swing;
-  const armL: [number, number] = [118, -22];
+  // the blade swings OUT toward the remote to meet the bolt (not straight up)
+  const armR: [number, number] = [-24 + 6 * swing, -34 + 14 * swing];
+  const saberAngle = -52 + 22 * swing;
+  const armL: [number, number] = [118 - 10 * swing, -22];
+  // anticipation (crouch + coil away) → pivot (lean into the blade) → follow-through
+  const coil = interpolate(f, [ACCENT - 9, ACCENT - 3, ACCENT, ACCENT + 6, ACCENT + 16], [0, 1, 0.2, -0.35, 0], clamp);
+  const crouch = 22 * Math.max(0, coil) + 6;
+  const lean = -5 * coil + 3 * swing;
+  const weight = 6 * Math.sin((f / 24) * Math.PI * 0.8); // idle weight shift between hips
+  const headTilt = -4 * coil + 2 * Math.sin(f / 20);
 
   // locate the blade so the bolt lands on it (same maths as the rig)
   const u = FIG.H / 720;
@@ -55,7 +71,7 @@ export const Shot2Trial: React.FC = () => {
   const sw = 80 * u;
   const a = arm(sw - 4 * u, sh + 12 * u, armR[0], armR[1], 112 * u, 104 * u);
   const r = Math.PI / 180;
-  const hitL = 30 * u + 250 * u;
+  const hitL = 30 * u + 200 * u;
   const hit = {
     x: FIG.x + a.hx + Math.cos(saberAngle * r) * hitL,
     y: FIG.y + a.hy + Math.sin(saberAngle * r) * hitL,
@@ -132,10 +148,13 @@ export const Shot2Trial: React.FC = () => {
       </Layer>
       {/* character plane */}
       <AbsoluteFill style={{ perspective: 1600 }}>
-        <Layer cam={cam} depth={1} style={{ transform: undefined }}>
+        <Layer cam={cam} depth={1}>
           <AbsoluteFill style={{ transform: `rotateY(${turn}deg)`, transformOrigin: `${FIG.x}px 700px` }}>
             <Svg>
-              <ellipse cx={FIG.x} cy={FIG.y + 4} rx={150} ry={22} fill="#4a4538" opacity={0.35} style={{ filter: "blur(6px)" }} />
+              <FloorShadow x={FIG.x} y={FIG.y} skew={0.55} squash={-0.24} opacity={0.3} blur={4}>
+                <Humanoid variant="padawan" H={FIG.H} blink={0} breathe={0} wind={wind} armL={armL} armR={armR} saber={null} rim="#000" crouch={crouch} lean={lean} shift={weight} silhouette />
+              </FloorShadow>
+              <ellipse cx={FIG.x} cy={FIG.y + 4} rx={120} ry={16} fill="#3a3528" opacity={0.45} style={{ filter: "blur(4px)" }} />
               {/* stones */}
               {stones.map((s, i) => {
                 const t = f / 24;
@@ -167,6 +186,10 @@ export const Shot2Trial: React.FC = () => {
                   lookY={-0.6}
                   rim="#fff2c4"
                   openLeftHand
+                  crouch={crouch}
+                  lean={lean}
+                  shift={weight}
+                  headTilt={headTilt}
                 />
               </g>
               {/* training remote */}
@@ -219,11 +242,15 @@ export const Shot2Trial: React.FC = () => {
         </Svg>
       </Layer>
       <Particles color="#ffffff" count={22} seed="court" rise={6} />
+      {/* air: wind streaks + near, out-of-focus motes on a faster plane */}
+      <WindLines count={close ? 7 : 10} y0={180} y1={880} color="#ffffff" seed="s2wind" speed={close ? 50 : 36} />
+      <DepthDust color="#fff6e0" count={10} near seed="s2near" drift={[2.2, -0.3]} />
+      <KeyFalloff x={1500} y={330} inner={500} outer={1700} color="40,46,60" strength={0.3} />
       <Bloom x={1500} y={330} radius={820} color="#fff3d2" strength={0.5} />
       {f >= ACCENT && f < ACCENT + 3 && <AbsoluteFill style={{ background: "#fff6dc", opacity: 0.35 * (1 - (f - ACCENT) / 3) }} />}
       <Vignette strength={0.32} />
       <Grain opacity={0.05} />
-      <AgeTag text="AGE 14" x={1600} y={190} delay={8} />
+      <AgeTag text="AGE 14" x={1600} y={190} delay={close ? CUT + 3 : 8} />
       <LocationStamp parts={["Cliffside temple", "Training"]} delay={12} />
     </AbsoluteFill>
   );
