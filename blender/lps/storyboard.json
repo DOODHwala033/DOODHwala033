@@ -1,0 +1,2177 @@
+{
+ "fps": 30,
+ "title": "Could Shikamaru Catch Red John?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "S01",
+   "t": [
+    0.0,
+    1.1
+   ],
+   "line": 1,
+   "caption": "could shikamaru",
+   "set": "rooftop",
+   "size": "ECU",
+   "cam": {
+    "target": "shika.eyes",
+    "az": 0,
+    "el": 75,
+    "dist": 0.55,
+    "lens": 85,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "lie_spot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "lie_clouds",
+       "eyes_closed"
+      ],
+      [
+       8,
+       "lie_clouds",
+       "default_bored"
+      ]
+     ]
+    }
+   ],
+   "action": "Shikamaru's eyes open lazily to his 55% half-lid; clouds slide across the reflection in his pupils.",
+   "mech": "Lids open in 8 frames, ease-out; one slow look left->centre (pupils lead, head follows 3 frames later by 4 deg).",
+   "fx": [
+    "cloud shadows sweep across the face (animated gobo)",
+    "caption at mid-screen"
+   ],
+   "sfx": [
+    "wind on a rooftop",
+    "single soft synth note"
+   ],
+   "f0": 0,
+   "f1": 33
+  },
+  {
+   "id": "S02",
+   "t": [
+    1.1,
+    2.6
+   ],
+   "line": 1,
+   "caption": "catch red john?",
+   "set": "cbi",
+   "size": "WIDE-LOW",
+   "cam": {
+    "target": "cbi.evidence_wall",
+    "az": 0,
+    "el": -8,
+    "dist": 4.0,
+    "lens": 28,
+    "move": {
+     "push": 0.1
+    }
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "cbi.doorway",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "stand_coat",
+       "hidden_face"
+      ]
+     ]
+    }
+   ],
+   "action": "The red smiley face on the evidence wall drips. Red John's silhouette stands in the backlit doorway, face hidden by the cap brim.",
+   "mech": "He doesn't move except one slow 8 deg head tilt (frames 10-40): stillness = menace.",
+   "fx": [
+    "ゴゴゴ text right side, jitter 1 px/frame",
+    "drip: 3 shape-key drips grow 0->1 over the shot",
+    "door backlight, volumetric haze"
+   ],
+   "sfx": [
+    "low rumble",
+    "drip"
+   ],
+   "f0": 33,
+   "f1": 78
+  },
+  {
+   "id": "S03",
+   "t": [
+    2.6,
+    4.2
+   ],
+   "line": 2,
+   "caption": "red john / has escaped",
+   "set": "cbi",
+   "size": "WIDE-HIGH",
+   "cam": {
+    "target": "cbi.center",
+    "az": 35,
+    "el": 55,
+    "dist": 9.0,
+    "lens": 24,
+    "move": {
+     "crane": -1.5,
+     "orbit": 8
+    }
+   },
+   "cast": [
+    {
+     "c": "agentA",
+     "at": "cbi.desk2",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_desk_type",
+       "neutral"
+      ]
+     ]
+    },
+    {
+     "c": "agentB",
+     "at": "cbi.desk5",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_desk_phone",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "action": "Busy CBI bullpen; a thick file with an UNSOLVED stamp lands on the centre desk (dropped by an agent).",
+   "mech": "File drop: falls 0.4 m in 6 frames, 2-frame squash on contact, papers fan 4 frames later (overlap).",
+   "fx": [
+    "UNSOLVED red stamp decal pops 1.3->1.0"
+   ],
+   "sfx": [
+    "office murmur",
+    "paper slap"
+   ],
+   "f0": 78,
+   "f1": 126
+  },
+  {
+   "id": "S04",
+   "t": [
+    4.2,
+    5.6
+   ],
+   "line": 2,
+   "caption": "for over ten years",
+   "set": "cbi",
+   "size": "MCU",
+   "cam": {
+    "target": "cbi.calendar",
+    "az": 0,
+    "el": 0,
+    "dist": 1.2,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Wall calendar pages tear off one after another, faster and faster (10 pages); the year counter overlay rolls 1..10.",
+   "mech": "Each page flips on a hinge (rotation X 0->-170 deg in 3 frames) then falls with a tumble; interval shrinks 6->2 frames.",
+   "fx": [
+    "'10 YEARS' counter, yellow with black outline"
+   ],
+   "sfx": [
+    "page rips accelerating",
+    "clock ticks"
+   ],
+   "f0": 126,
+   "f1": 168
+  },
+  {
+   "id": "S05",
+   "t": [
+    5.6,
+    7.2
+   ],
+   "line": 2,
+   "caption": "his followers / are everywhere",
+   "set": "cbi",
+   "size": "MS",
+   "cam": {
+    "target": "agentA.head",
+    "az": 30,
+    "el": 5,
+    "dist": 2.2,
+    "lens": 40,
+    "move": {
+     "orbit": 15
+    }
+   },
+   "cast": [
+    {
+     "c": "agentA",
+     "at": "cbi.desk2",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_desk_phone",
+       "neutral"
+      ],
+      [
+       16,
+       "sit_desk_phone",
+       "calm_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "An agent looks at his phone and smiles; the wallpaper is a tiny red smiley.",
+   "mech": "Smile spreads slowly (12 frames), shoulders drop 1 cm (relaxed); eyes flick to the side once to check nobody saw (frames 30-38).",
+   "fx": [
+    "phone screen emissive, smiley wallpaper"
+   ],
+   "sfx": [
+    "phone buzz"
+   ],
+   "f0": 168,
+   "f1": 216
+  },
+  {
+   "id": "S06",
+   "t": [
+    7.2,
+    8.4
+   ],
+   "line": 2,
+   "caption": "",
+   "set": "cbi",
+   "size": "CU",
+   "cam": {
+    "target": "cbi.desk5_drawer",
+    "az": -40,
+    "el": 25,
+    "dist": 0.8,
+    "lens": 50,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "agentB",
+     "at": "cbi.desk5",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_desk_slip_file",
+       "nervous"
+      ]
+     ]
+    }
+   ],
+   "action": "Close on hands: an agent slips a file into a drawer and closes it with his knee.",
+   "mech": "Hand slides file in 8 frames; knee bump closes drawer (anticipation: knee pulls back 3 frames first).",
+   "fx": [
+    "blue sweat drop slides down the temple"
+   ],
+   "sfx": [
+    "drawer thunk"
+   ],
+   "f0": 216,
+   "f1": 252
+  },
+  {
+   "id": "S07",
+   "t": [
+    8.4,
+    9.8
+   ],
+   "line": 2,
+   "caption": "even inside / the cbi",
+   "set": "cbi",
+   "size": "TOP-DOWN",
+   "cam": {
+    "target": "cbi.center",
+    "az": 0,
+    "el": 89,
+    "dist": 11.0,
+    "lens": 30,
+    "move": {
+     "orbit": -10
+    }
+   },
+   "cast": [
+    {
+     "c": "agentA",
+     "at": "cbi.desk2",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_desk_type",
+       "neutral"
+      ]
+     ]
+    },
+    {
+     "c": "agentB",
+     "at": "cbi.desk5",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_desk_type",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "action": "Top-down over the bullpen: red reticle rings snap onto four agents one after another.",
+   "mech": "Agents keep working (loop typing, 12-frame cycle) — they don't know they're marked.",
+   "fx": [
+    "red target reticles x4, pop-in with overshoot, 6 frames apart"
+   ],
+   "sfx": [
+    "4 rising digital blips"
+   ],
+   "f0": 252,
+   "f1": 294
+  },
+  {
+   "id": "S08",
+   "t": [
+    9.8,
+    11.4
+   ],
+   "line": 3,
+   "caption": "shikamaru",
+   "set": "rooftop",
+   "size": "WIDE-LOW",
+   "cam": {
+    "target": "shika.hips",
+    "az": 0,
+    "el": 10,
+    "dist": 3.2,
+    "lens": 24,
+    "move": {
+     "pan": 10
+    }
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "lie_spot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "lie_clouds",
+       "default_bored"
+      ]
+     ]
+    }
+   ],
+   "action": "Wide from his feet: Shikamaru on his back, hands behind head, one knee up; big clouds drift over the city.",
+   "mech": "Breathing: chest scale 1.00->1.02, 90-frame cycle. Raised knee sways 3 deg (idle). Toes wiggle once.",
+   "fx": [
+    "clouds move 0.3 m/s",
+    "laundry line flaps in the background"
+   ],
+   "sfx": [
+    "birds",
+    "distant city"
+   ],
+   "f0": 294,
+   "f1": 342
+  },
+  {
+   "id": "S09",
+   "t": [
+    11.4,
+    12.8
+   ],
+   "line": 3,
+   "caption": "iq over / two hundred",
+   "set": "rooftop",
+   "size": "CU",
+   "cam": {
+    "target": "shika.head",
+    "az": 25,
+    "el": 60,
+    "dist": 0.9,
+    "lens": 50,
+    "move": {
+     "push": 0.07
+    }
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "lie_spot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "lie_clouds",
+       "default_bored"
+      ]
+     ]
+    }
+   ],
+   "action": "Close on his face; a hologram of spinning shogi-piece gears appears above his head. His pupils track one cloud.",
+   "mech": "Pupils drift right over 30 frames; no head move. One slow blink at frame 28.",
+   "fx": [
+    "'IQ 200+' yellow pop sticker",
+    "translucent cyan gear/shogi hologram, rotating 20 deg/s"
+   ],
+   "sfx": [
+    "sparkle"
+   ],
+   "f0": 342,
+   "f1": 384
+  },
+  {
+   "id": "S10",
+   "t": [
+    12.8,
+    14.4
+   ],
+   "line": 3,
+   "caption": "lying on a roof",
+   "set": "rooftop",
+   "size": "TOP-DOWN",
+   "cam": {
+    "target": "shika.chest",
+    "az": 0,
+    "el": 89,
+    "dist": 3.6,
+    "lens": 35,
+    "move": {
+     "orbit": 20
+    }
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "lie_spot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "lie_clouds",
+       "default_bored"
+      ],
+      [
+       18,
+       "lie_catch_paper",
+       "default_bored"
+      ],
+      [
+       34,
+       "lie_clouds",
+       "default_bored"
+      ]
+     ]
+    }
+   ],
+   "action": "Top-down: case files spread around him. Wind lifts one page; without looking, his hand snaps up and catches it, then drops back.",
+   "mech": "Arm: 3-frame anticipation (elbow dips), 4-frame snap up, hold 6, 10-frame ease back. Head and eyes do NOT move (the joke).",
+   "fx": [
+    "page flies on a noise path",
+    "small whoosh lines"
+   ],
+   "sfx": [
+    "paper flutter",
+    "catch slap"
+   ],
+   "f0": 384,
+   "f1": 432
+  },
+  {
+   "id": "S11",
+   "t": [
+    14.4,
+    16.6
+   ],
+   "line": 3,
+   "caption": "like you / pretending to study",
+   "set": "student",
+   "size": "MS",
+   "cam": {
+    "target": "student.head",
+    "az": 15,
+    "el": 10,
+    "dist": 1.6,
+    "lens": 50,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "student",
+     "at": "student.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "student_desk",
+       "default_bored"
+      ],
+      [
+       40,
+       "student_desk",
+       "smirk"
+      ]
+     ]
+    }
+   ],
+   "action": "A student at a desk, textbook up, phone hidden inside it, wearing Shikamaru's exact bored face.",
+   "mech": "Thumb scrolls the phone in a 10-frame loop; at frame 40 he hears something, snaps the book shut (3 frames) and fakes reading.",
+   "fx": [
+    "phone glow on the face",
+    "'!' pop at frame 40"
+   ],
+   "sfx": [
+    "scroll ticks",
+    "book snap"
+   ],
+   "f0": 432,
+   "f1": 498
+  },
+  {
+   "id": "S12",
+   "t": [
+    16.6,
+    18.2
+   ],
+   "line": 4,
+   "caption": "his shadow / freezes anyone",
+   "set": "rooftop",
+   "size": "LOW-MS",
+   "cam": {
+    "target": "shika.chest",
+    "az": 20,
+    "el": -12,
+    "dist": 2.4,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "roof_stand",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "hands_in_pockets_slouch",
+       "default_bored"
+      ],
+      [
+       6,
+       "seal_rat",
+       "default_bored"
+      ]
+     ]
+    }
+   ],
+   "action": "Standing, he snaps into the rat hand sign; his shadow on the roof stretches forward like spilled ink.",
+   "mech": "Hands leave pockets 3 frames, sign locks on frame 6 (snap) with a 2-frame overshoot of the elbows. Weight stays on the back leg.",
+   "fx": [
+    "shadow-stretch decal: black plane scaling along Y 1->6 m over 30 frames, wavy edge"
+   ],
+   "sfx": [
+    "hand clap",
+    "ink slide"
+   ],
+   "f0": 498,
+   "f1": 546
+  },
+  {
+   "id": "S13",
+   "t": [
+    18.2,
+    19.4
+   ],
+   "line": 4,
+   "caption": "it touches",
+   "set": "rooftop",
+   "size": "GROUND",
+   "cam": {
+    "target": "roof.pigeon",
+    "az": 90,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "pigeon",
+     "at": "roof.pigeon",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pigeon_hop",
+       ""
+      ],
+      [
+       12,
+       "pigeon_frozen",
+       ""
+      ]
+     ]
+    }
+   ],
+   "action": "The ink shadow reaches a pigeon's shadow; the pigeon freezes mid-hop in the air.",
+   "mech": "Hop arc stops dead at the apex (frame 12); feathers keep a 2-frame jitter (it's trying).",
+   "fx": [
+    "shadow contact flash (black ring)",
+    "'!' over the pigeon"
+   ],
+   "sfx": [
+    "coo cut off",
+    "tiny click"
+   ],
+   "f0": 546,
+   "f1": 582
+  },
+  {
+   "id": "S14",
+   "t": [
+    19.4,
+    21.0
+   ],
+   "line": 4,
+   "caption": "only where / there's light",
+   "set": "rooftop",
+   "size": "MS",
+   "cam": {
+    "target": "shika.head",
+    "az": -20,
+    "el": 5,
+    "dist": 2.0,
+    "lens": 40,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "roof_stand",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "seal_rat",
+       "default_bored"
+      ],
+      [
+       24,
+       "hands_in_pockets_slouch",
+       "tch"
+      ]
+     ]
+    }
+   ],
+   "action": "A cloud covers the sun; every shadow fades. The pigeon flutters away. Shikamaru drops the sign: 'what a drag'.",
+   "mech": "Light dims over 10 frames (sun strength 4->0.6). Shoulders slump 3 cm on frame 24, head drops 6 deg, slow exhale.",
+   "fx": [
+    "cloud shadow sweeps the roof"
+   ],
+   "sfx": [
+    "pigeon flap",
+    "sigh"
+   ],
+   "f0": 582,
+   "f1": 630
+  },
+  {
+   "id": "S15",
+   "t": [
+    21.0,
+    22.6
+   ],
+   "line": 5,
+   "caption": "live tv",
+   "set": "studio",
+   "size": "MS",
+   "cam": {
+    "target": "shika.chest",
+    "az": 30,
+    "el": 5,
+    "dist": 2.8,
+    "lens": 35,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "studio.guest",
+     "yaw": 200,
+     "keys": [
+      [
+       0,
+       "guest_chair_slouch",
+       "default_bored"
+      ]
+     ]
+    },
+    {
+     "c": "anchor",
+     "at": "studio.host",
+     "yaw": 160,
+     "keys": [
+      [
+       0,
+       "anchor_sit",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "action": "TV studio: Shikamaru slouched in the guest chair, legs crossed, under hot studio lights; the anchor leans in.",
+   "mech": "Anchor leans 10 deg forward (eager); Shikamaru doesn't change pose, only his foot bobs (8-frame cycle).",
+   "fx": [
+    "'LIVE' bug top-left on the LED wall"
+   ],
+   "sfx": [
+    "studio hum",
+    "audience murmur"
+   ],
+   "f0": 630,
+   "f1": 678
+  },
+  {
+   "id": "S16",
+   "t": [
+    22.6,
+    24.0
+   ],
+   "line": 5,
+   "caption": "a boring copycat",
+   "set": "studio",
+   "size": "CU",
+   "cam": {
+    "target": "shika.head",
+    "az": 10,
+    "el": 0,
+    "dist": 0.8,
+    "lens": 85,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "studio.guest",
+     "yaw": 200,
+     "keys": [
+      [
+       0,
+       "guest_chair_slouch",
+       "default_bored"
+      ],
+      [
+       10,
+       "guest_chair_slouch",
+       "smirk"
+      ]
+     ]
+    }
+   ],
+   "action": "Close: he says it flatly, then a tiny smirk.",
+   "mech": "Lip-sync to 'boring copycat'; smirk on frame 10 lifts one mouth corner only; eyes stay bored.",
+   "fx": [
+    "'COPYCAT' stamp decal slams in 1.4->1.0, 2-frame shake"
+   ],
+   "sfx": [
+    "stamp thud",
+    "audience 'ooh'"
+   ],
+   "f0": 678,
+   "f1": 720
+  },
+  {
+   "id": "S17",
+   "t": [
+    24.0,
+    25.6
+   ],
+   "line": 5,
+   "caption": "",
+   "set": "darkroom",
+   "size": "CU",
+   "cam": {
+    "target": "redjohn.hand_r",
+    "az": 60,
+    "el": 20,
+    "dist": 1.0,
+    "lens": 85,
+    "move": {
+     "push": 0.1
+    }
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "darkroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_armchair_grip",
+       "hidden_face"
+      ]
+     ]
+    }
+   ],
+   "action": "A dark room lit only by a TV showing the broadcast. A gloved hand tightens on the armrest; the teacup on the side table cracks.",
+   "mech": "Fingers curl over 12 frames (tendons: each finger 2 frames after the previous); cup crack at frame 30.",
+   "fx": [
+    "ゴゴゴ",
+    "anger vein pulse x2",
+    "crack decal on the cup"
+   ],
+   "sfx": [
+    "TV audio muffled",
+    "ceramic crack"
+   ],
+   "f0": 720,
+   "f1": 768
+  },
+  {
+   "id": "S18",
+   "t": [
+    25.6,
+    27.0
+   ],
+   "line": 6,
+   "caption": "that night",
+   "set": "motel_ext",
+   "size": "WIDE",
+   "cam": {
+    "target": "motel.door7",
+    "az": 0,
+    "el": 6,
+    "dist": 12.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Motel exterior at night, rain, the neon MOTEL sign flickers; room 7's window goes dark.",
+   "mech": "n/a (environment). Neon flicker: off frames 9-11 and 24.",
+   "fx": [
+    "rain particles",
+    "puddle ripples",
+    "neon emission flicker"
+   ],
+   "sfx": [
+    "rain",
+    "neon buzz"
+   ],
+   "f0": 768,
+   "f1": 810
+  },
+  {
+   "id": "S19",
+   "t": [
+    27.0,
+    28.6
+   ],
+   "line": 6,
+   "caption": "every light off",
+   "set": "motel_room",
+   "size": "MS",
+   "cam": {
+    "target": "shika.chest",
+    "az": 35,
+    "el": 10,
+    "dist": 2.6,
+    "lens": 35,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "room.bed_edge",
+     "yaw": 150,
+     "keys": [
+      [
+       0,
+       "reach_lamp",
+       "default_bored"
+      ],
+      [
+       10,
+       "sit_bed_edge",
+       "default_bored"
+      ]
+     ]
+    }
+   ],
+   "action": "He clicks off the bedside lamp and settles on the bed edge, elbows on knees, in the dark.",
+   "mech": "Reach: 4-frame reach, click on frame 4, arm returns over 6 frames; settling = hips drop 2 cm with a 4-frame bounce.",
+   "fx": [
+    "lamp light 1->0 on frame 4"
+   ],
+   "sfx": [
+    "switch click"
+   ],
+   "f0": 810,
+   "f1": 858
+  },
+  {
+   "id": "S20",
+   "t": [
+    28.6,
+    30.2
+   ],
+   "line": 6,
+   "caption": "except one bulb",
+   "set": "motel_room",
+   "size": "LOW",
+   "cam": {
+    "target": "room.bulb",
+    "az": 0,
+    "el": -55,
+    "dist": 1.8,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Low angle up at one bare bulb above the door, gently swinging; a hard light cone on the floor.",
+   "mech": "Bulb pendulum: ±6 deg, 60-frame period, damped.",
+   "fx": [
+    "volumetric cone (World volume scatter 0.02)",
+    "dust motes"
+   ],
+   "sfx": [
+    "bulb hum"
+   ],
+   "f0": 858,
+   "f1": 906
+  },
+  {
+   "id": "S21",
+   "t": [
+    30.2,
+    31.8
+   ],
+   "line": 6,
+   "caption": "",
+   "set": "motel_room",
+   "size": "TOP-DOWN",
+   "cam": {
+    "target": "room.floor_mid",
+    "az": 0,
+    "el": 89,
+    "dist": 4.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "room.bed_edge",
+     "yaw": 150,
+     "keys": [
+      [
+       0,
+       "sit_bed_edge",
+       "default_bored"
+      ],
+      [
+       16,
+       "sit_bed_edge_footslide",
+       "default_bored"
+      ]
+     ]
+    }
+   ],
+   "action": "Top-down: his shadow on the carpet points toward the door. He slides one foot 2 cm to line it up perfectly.",
+   "mech": "Foot slide 8 frames, ease-in-out; nothing else moves.",
+   "fx": [
+    "dotted line overlay from his shadow to the door (fades in)"
+   ],
+   "sfx": [
+    "carpet scuff"
+   ],
+   "f0": 906,
+   "f1": 954
+  },
+  {
+   "id": "S22",
+   "t": [
+    31.8,
+    33.0
+   ],
+   "line": 7,
+   "caption": "the door opens",
+   "set": "motel_room",
+   "size": "ECU",
+   "cam": {
+    "target": "room.door_handle",
+    "az": -20,
+    "el": 0,
+    "dist": 0.45,
+    "lens": 85,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The door handle turns slowly.",
+   "mech": "Handle rotates 0->-35 deg in 20 frames with a 2-frame hitch halfway.",
+   "fx": [],
+   "sfx": [
+    "handle creak",
+    "rain louder as the door cracks"
+   ],
+   "f0": 954,
+   "f1": 990
+  },
+  {
+   "id": "S23",
+   "t": [
+    33.0,
+    34.6
+   ],
+   "line": 7,
+   "caption": "the intruder",
+   "set": "motel_room",
+   "size": "LOW-WIDE",
+   "cam": {
+    "target": "follower.chest",
+    "az": 10,
+    "el": -15,
+    "dist": 3.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "follower",
+     "at": "room.doorway",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sneak_a",
+       "masked"
+      ],
+      [
+       18,
+       "sneak_b",
+       "masked"
+      ],
+      [
+       36,
+       "sneak_a",
+       "masked"
+      ]
+     ]
+    }
+   ],
+   "action": "A hooded intruder in a white smiley mask steps in under the bulb, knife low.",
+   "mech": "Sneak walk: crouched, knees 35 deg, contact-passing every 18 frames, heel-toe roll, shoulders counter-rotate 6 deg.",
+   "fx": [
+    "rain streaks in the doorway"
+   ],
+   "sfx": [
+    "wet footstep",
+    "door swing"
+   ],
+   "f0": 990,
+   "f1": 1038
+  },
+  {
+   "id": "S24",
+   "t": [
+    34.6,
+    36.4
+   ],
+   "line": 7,
+   "caption": "straight into / shikamaru's",
+   "set": "motel_room",
+   "size": "TOP-DOWN",
+   "cam": {
+    "target": "room.floor_mid",
+    "az": 0,
+    "el": 89,
+    "dist": 4.6,
+    "lens": 35,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "follower",
+     "at": "room.step_in",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sneak_b",
+       "masked"
+      ]
+     ]
+    },
+    {
+     "c": "shika",
+     "at": "room.bed_edge",
+     "yaw": 150,
+     "keys": [
+      [
+       0,
+       "sit_bed_edge",
+       "default_bored"
+      ],
+      [
+       34,
+       "seal_rat",
+       "default_bored"
+      ]
+     ]
+    }
+   ],
+   "action": "Top-down: the bulb throws the intruder's shadow long across the floor; it touches Shikamaru's shadow. Ink connects.",
+   "mech": "Shadow contact on frame 30; Shikamaru's sign snaps on 34 (reaction lag 4 frames).",
+   "fx": [
+    "ink-link flash where shadows meet (black ring + white spark)",
+    "screen micro-shake 3 frames"
+   ],
+   "sfx": [
+    "deep 'click' thump"
+   ],
+   "f0": 1038,
+   "f1": 1092
+  },
+  {
+   "id": "S25",
+   "t": [
+    36.4,
+    37.6
+   ],
+   "line": 8,
+   "caption": "freezes mid-step",
+   "set": "motel_room",
+   "size": "ORBIT",
+   "cam": {
+    "target": "follower.chest",
+    "az": -30,
+    "el": 5,
+    "dist": 2.4,
+    "lens": 35,
+    "move": {
+     "orbit": 25
+    }
+   },
+   "cast": [
+    {
+     "c": "follower",
+     "at": "room.step_in",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "frozen_step",
+       "masked"
+      ]
+     ]
+    }
+   ],
+   "action": "Bullet-time orbit around the frozen intruder: one foot in the air, knife raised.",
+   "mech": "Fully frozen except a 1-frame tremble every 6 frames in the hands (fighting it). Hood string mid-swing, frozen.",
+   "fx": [
+    "slight desaturation 20%"
+   ],
+   "sfx": [
+    "heartbeat",
+    "low drone"
+   ],
+   "f0": 1092,
+   "f1": 1128
+  },
+  {
+   "id": "S26",
+   "t": [
+    37.6,
+    38.8
+   ],
+   "line": 8,
+   "caption": "knife raised",
+   "set": "motel_room",
+   "size": "2-SHOT",
+   "cam": {
+    "target": "room.floor_mid",
+    "az": 90,
+    "el": 8,
+    "dist": 3.4,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "room.bed_edge",
+     "yaw": 150,
+     "keys": [
+      [
+       0,
+       "seal_rat",
+       "default_bored"
+      ],
+      [
+       12,
+       "stand_seal",
+       "default_bored"
+      ]
+     ]
+    },
+    {
+     "c": "follower",
+     "at": "room.step_in",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "frozen_step",
+       "masked"
+      ],
+      [
+       12,
+       "stand_seal_mirror",
+       "masked"
+      ]
+     ]
+    }
+   ],
+   "action": "Profile two-shot: Shikamaru stands up slowly; the intruder stands up straight in perfect sync, like a puppet.",
+   "mech": "Both rise over 14 frames; follower uses STEPPED keys every 2 frames (jerky = controlled).",
+   "fx": [
+    "faint ink tether line between their feet"
+   ],
+   "sfx": [
+    "fabric rustle"
+   ],
+   "f0": 1128,
+   "f1": 1164
+  },
+  {
+   "id": "S27",
+   "t": [
+    38.8,
+    40.2
+   ],
+   "line": 8,
+   "caption": "under the mask",
+   "set": "motel_room",
+   "size": "OTS",
+   "cam": {
+    "target": "follower.head",
+    "az": 160,
+    "el": 10,
+    "dist": 1.6,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "room.bed_edge_stand",
+     "yaw": 150,
+     "keys": [
+      [
+       0,
+       "stand_seal",
+       "default_bored"
+      ],
+      [
+       8,
+       "unmask_reach",
+       "default_bored"
+      ]
+     ]
+    },
+    {
+     "c": "follower",
+     "at": "room.step_in",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "stand_seal_mirror",
+       "masked"
+      ],
+      [
+       8,
+       "unmask_reach",
+       "masked"
+      ],
+      [
+       28,
+       "unmask_pull",
+       "nervous"
+      ]
+     ]
+    }
+   ],
+   "action": "Over Shikamaru's shoulder: he lifts a hand to his own face as if pulling off a mask; the intruder copies it and pulls his mask off.",
+   "mech": "Mask peels: hinge at the chin, rotates up 0->110 deg over 6 frames, then the arm drops it (falls 0.9 m, bounces once).",
+   "fx": [],
+   "sfx": [
+    "mask clatter"
+   ],
+   "f0": 1164,
+   "f1": 1206
+  },
+  {
+   "id": "S28",
+   "t": [
+    40.2,
+    41.6
+   ],
+   "line": 8,
+   "caption": "just a follower",
+   "set": "motel_room",
+   "size": "CU",
+   "cam": {
+    "target": "follower.head",
+    "az": 5,
+    "el": 0,
+    "dist": 0.9,
+    "lens": 50,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "follower",
+     "at": "room.step_in",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "unmask_pull",
+       "nervous"
+      ]
+     ]
+    }
+   ],
+   "action": "Reveal: a sweaty nobody, not Red John. Cut-in to Shikamaru: 'tch'.",
+   "mech": "Follower's eyes dart L-R-L (4 frames each) — the only thing he can move.",
+   "fx": [
+    "'?' over the follower",
+    "sweat drops x2"
+   ],
+   "sfx": [
+    "comic sting (low)"
+   ],
+   "f0": 1206,
+   "f1": 1248
+  },
+  {
+   "id": "S29",
+   "t": [
+    41.6,
+    43.0
+   ],
+   "line": 9,
+   "caption": "twitches his thumb",
+   "set": "motel_room",
+   "size": "MACRO",
+   "cam": {
+    "target": "shika.hand_r",
+    "az": 20,
+    "el": 10,
+    "dist": 0.35,
+    "lens": 85,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "room.bed_edge_stand",
+     "yaw": 150,
+     "keys": [
+      [
+       0,
+       "stand_seal",
+       "default_bored"
+      ],
+      [
+       12,
+       "thumb_twitch",
+       "default_bored"
+      ]
+     ]
+    }
+   ],
+   "action": "Macro: his thumb twitches once.",
+   "mech": "Thumb flexes 25 deg in 3 frames, back in 5. That's all.",
+   "fx": [
+    "tiny ink ripple from the thumb"
+   ],
+   "sfx": [
+    "tiny click"
+   ],
+   "f0": 1248,
+   "f1": 1290
+  },
+  {
+   "id": "S30",
+   "t": [
+    43.0,
+    44.6
+   ],
+   "line": 9,
+   "caption": "paints a smiley face",
+   "set": "motel_room",
+   "size": "MS",
+   "cam": {
+    "target": "follower.chest",
+    "az": 40,
+    "el": 5,
+    "dist": 2.4,
+    "lens": 35,
+    "move": {
+     "orbit": -10
+    }
+   },
+   "cast": [
+    {
+     "c": "follower",
+     "at": "room.wall_paint",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "paint_brush_a",
+       "nervous"
+      ],
+      [
+       12,
+       "paint_brush_b",
+       "nervous"
+      ],
+      [
+       24,
+       "paint_brush_a",
+       "nervous"
+      ],
+      [
+       36,
+       "paint_brush_b",
+       "nervous"
+      ]
+     ]
+    }
+   ],
+   "action": "The follower paints a red smiley on the wall with puppet strokes — matching Shikamaru's lazy brush motions in the air.",
+   "mech": "Stroke = shoulder leads, elbow 2 frames later, wrist 2 frames after (drag/overlap). 12-frame strokes.",
+   "fx": [
+    "smiley paint reveals stroke by stroke (shape-key or mask wipe)",
+    "drips grow"
+   ],
+   "sfx": [
+    "brush strokes"
+   ],
+   "f0": 1290,
+   "f1": 1338
+  },
+  {
+   "id": "S31",
+   "t": [
+    44.6,
+    46.2
+   ],
+   "line": 9,
+   "caption": "texts his boss / 'it's done'",
+   "set": "motel_room",
+   "size": "INSERT",
+   "cam": {
+    "target": "follower.phone",
+    "az": 0,
+    "el": 70,
+    "dist": 0.4,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "follower",
+     "at": "room.wall_paint",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "phone_type",
+       "nervous"
+      ]
+     ]
+    }
+   ],
+   "action": "Phone insert: the photo of the smiley attaches; the thumb types 'it's done'; SEND.",
+   "mech": "Thumb taps every 3 frames; screen UI animates (texture swap per frame group).",
+   "fx": [
+    "typed text with a blinking cursor",
+    "'sent' whoosh"
+   ],
+   "sfx": [
+    "keyboard taps",
+    "send swoosh"
+   ],
+   "f0": 1338,
+   "f1": 1386
+  },
+  {
+   "id": "S32",
+   "t": [
+    46.2,
+    48.0
+   ],
+   "line": 9,
+   "caption": "",
+   "set": "darkroom",
+   "size": "MCU",
+   "cam": {
+    "target": "darkroom.table",
+    "az": 30,
+    "el": 30,
+    "dist": 1.2,
+    "lens": 50,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "darkroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_armchair_grip",
+       "hidden_face"
+      ],
+      [
+       14,
+       "sit_phone_look",
+       "calm_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Red John's phone lights up on the side table; he picks it up; the smiley photo glows on his face.",
+   "mech": "Reach is slow and precise: wrist-only rotation at the end; head tilts 10 deg toward the screen (he likes it).",
+   "fx": [
+    "phone light on the face",
+    "ゴゴゴ faint"
+   ],
+   "sfx": [
+    "text chime",
+    "soft exhale"
+   ],
+   "f0": 1386,
+   "f1": 1440
+  },
+  {
+   "id": "S33",
+   "t": [
+    48.0,
+    49.6
+   ],
+   "line": 10,
+   "caption": "always comes back",
+   "set": "cbi",
+   "size": "MS",
+   "cam": {
+    "target": "cbi.evidence_wall",
+    "az": -25,
+    "el": 5,
+    "dist": 2.4,
+    "lens": 40,
+    "move": {
+     "orbit": 12
+    }
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "cbi.wall_front",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "admire_tilt",
+       "admiring"
+      ]
+     ]
+    }
+   ],
+   "action": "Memory flash (sepia grade): Red John standing before an old painted smiley, head tilted, admiring it.",
+   "mech": "Hands clasped behind his back; weight rocks heel-toe once (40 frames).",
+   "fx": [
+    "sepia + film grain + vignette for the flashback"
+   ],
+   "sfx": [
+    "music box note"
+   ],
+   "f0": 1440,
+   "f1": 1488
+  },
+  {
+   "id": "S34",
+   "t": [
+    49.6,
+    51.0
+   ],
+   "line": 10,
+   "caption": "at sunrise",
+   "set": "motel_ext",
+   "size": "WIDE",
+   "cam": {
+    "target": "motel.door7",
+    "az": 20,
+    "el": 4,
+    "dist": 14.0,
+    "lens": 24,
+    "move": {
+     "crane": 0.8
+    }
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "motel.lot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "calm_smile"
+      ],
+      [
+       16,
+       "walk_b",
+       "calm_smile"
+      ],
+      [
+       32,
+       "walk_a",
+       "calm_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Dawn: orange sky, sun low behind him; Red John walks across the wet lot toward room 7, coat swaying.",
+   "mech": "Walk 16 frames per step, small stride 0.55 m; coat skirt lags hips by 3 frames (rotate + slight scale).",
+   "fx": [
+    "sun glare",
+    "long shadow ahead of him",
+    "puddle reflections"
+   ],
+   "sfx": [
+    "birds",
+    "footsteps on wet asphalt"
+   ],
+   "f0": 1488,
+   "f1": 1530
+  },
+  {
+   "id": "S35",
+   "t": [
+    51.0,
+    52.4
+   ],
+   "line": 10,
+   "caption": "",
+   "set": "motel_room",
+   "size": "MS",
+   "cam": {
+    "target": "shika.head",
+    "az": 30,
+    "el": 5,
+    "dist": 1.8,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "room.wall_sit",
+     "yaw": 200,
+     "keys": [
+      [
+       0,
+       "sit_wall_lean",
+       "eyes_closed"
+      ],
+      [
+       20,
+       "sit_wall_lean",
+       "sleepy_one_eye"
+      ]
+     ]
+    },
+    {
+     "c": "follower",
+     "at": "room.wall_paint",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "stand_seal_mirror",
+       "nervous"
+      ]
+     ]
+    }
+   ],
+   "action": "Inside: Shikamaru sits against the wall in the corner, seemingly asleep; the follower still frozen. He opens ONE eye.",
+   "mech": "One lid opens 100->40% in 6 frames on frame 20; nothing else.",
+   "fx": [
+    "dawn light leaking under the door"
+   ],
+   "sfx": [
+    "footsteps outside, approaching"
+   ],
+   "f0": 1530,
+   "f1": 1572
+  },
+  {
+   "id": "S36",
+   "t": [
+    52.4,
+    54.0
+   ],
+   "line": 10,
+   "caption": "the sun / right behind him",
+   "set": "motel_room",
+   "size": "LOW-WIDE",
+   "cam": {
+    "target": "room.doorway",
+    "az": 0,
+    "el": -10,
+    "dist": 3.4,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "room.doorway",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "door_open_step",
+       "calm_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "The door swings open: blinding sunrise behind Red John in the doorway; a huge long shadow stretches into the room.",
+   "mech": "Door swing 10 frames with a 1-frame overshoot; he steps in on frame 14 (light step).",
+   "fx": [
+    "bloom/glare burst on the sun",
+    "light shafts"
+   ],
+   "sfx": [
+    "door creak",
+    "music swell"
+   ],
+   "f0": 1572,
+   "f1": 1620
+  },
+  {
+   "id": "S37",
+   "t": [
+    54.0,
+    55.6
+   ],
+   "line": 10,
+   "caption": "",
+   "set": "motel_room",
+   "size": "TOP-DOWN",
+   "cam": {
+    "target": "room.floor_mid",
+    "az": 0,
+    "el": 89,
+    "dist": 5.0,
+    "lens": 35,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "room.doorway_in",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "stand_coat",
+       "calm_smile"
+      ]
+     ]
+    },
+    {
+     "c": "shika",
+     "at": "room.wall_sit",
+     "yaw": 200,
+     "keys": [
+      [
+       0,
+       "sit_wall_lean",
+       "sleepy_one_eye"
+      ]
+     ]
+    }
+   ],
+   "action": "Top-down: Red John's long sunrise shadow slides across the floor and touches Shikamaru's.",
+   "mech": "Contact on frame 30; black ring + white spark.",
+   "fx": [
+    "ink-link flash",
+    "3-frame shake"
+   ],
+   "sfx": [
+    "deep click thump",
+    "music cut"
+   ],
+   "f0": 1620,
+   "f1": 1668
+  },
+  {
+   "id": "S38",
+   "t": [
+    55.6,
+    56.8
+   ],
+   "line": 11,
+   "caption": "shadow possession",
+   "set": "motel_room",
+   "size": "CU",
+   "cam": {
+    "target": "shika.head",
+    "az": 0,
+    "el": 0,
+    "dist": 1.4,
+    "lens": 50,
+    "move": {
+     "push": 0.45
+    }
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "room.wall_sit",
+     "yaw": 200,
+     "keys": [
+      [
+       0,
+       "sit_wall_seal",
+       "eyes_open_rare"
+      ]
+     ]
+    }
+   ],
+   "action": "Shikamaru snaps the sign, eyes fully open for the only time in the episode; fast push-in.",
+   "mech": "Sign snap in 4 frames; hair ponytail overshoots 8 deg and settles (spring, 2 bounces).",
+   "fx": [
+    "speed lines",
+    "wind on the hair"
+   ],
+   "sfx": [
+    "whoosh",
+    "hand clap"
+   ],
+   "f0": 1668,
+   "f1": 1704
+  },
+  {
+   "id": "S39",
+   "t": [
+    56.8,
+    57.8
+   ],
+   "line": 11,
+   "caption": "complete",
+   "set": "motel_room",
+   "size": "ORBIT",
+   "cam": {
+    "target": "redjohn.chest",
+    "az": 20,
+    "el": 5,
+    "dist": 2.6,
+    "lens": 40,
+    "move": {
+     "orbit": 18
+    }
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "room.doorway_in",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "frozen_coat",
+       "frozen_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "Red John frozen mid-step in the doorway, coat mid-swing, face finally lit: shock. Red reticle locks on.",
+   "mech": "Fully frozen; pupils shrink 1.0->0.55 over 6 frames (the only motion).",
+   "fx": [
+    "red reticle lock",
+    "'COMPLETE' stamp",
+    "sweat drop"
+   ],
+   "sfx": [
+    "stamp thud (+3 dB)"
+   ],
+   "f0": 1704,
+   "f1": 1734
+  },
+  {
+   "id": "S40",
+   "t": [
+    57.8,
+    59.4
+   ],
+   "line": 12,
+   "caption": "ten years",
+   "set": "motel_ext",
+   "size": "WIDE-HIGH",
+   "cam": {
+    "target": "motel.lot",
+    "az": 30,
+    "el": 35,
+    "dist": 13.0,
+    "lens": 28,
+    "move": {
+     "crane": -2.0
+    }
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "motel.lot",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "cuffed_walk_a",
+       "seat_stare"
+      ],
+      [
+       16,
+       "cuffed_walk_b",
+       "seat_stare"
+      ]
+     ]
+    },
+    {
+     "c": "police1",
+     "at": "motel.lot_b",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "neutral"
+      ],
+      [
+       16,
+       "walk_b",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "action": "Morning: police cars in the lot, lights flashing; officers walk Red John and the follower out in cuffs.",
+   "mech": "Cuffed walk: arms locked behind, shoulders rolled forward, shorter stride 0.45 m.",
+   "fx": [
+    "red/blue light bar flashing (8-frame alternation)"
+   ],
+   "sfx": [
+    "siren chirp",
+    "radio chatter"
+   ],
+   "f0": 1734,
+   "f1": 1782
+  },
+  {
+   "id": "S41",
+   "t": [
+    59.4,
+    60.8
+   ],
+   "line": 12,
+   "caption": "caught by / his own shadow",
+   "set": "motel_ext",
+   "size": "CU",
+   "cam": {
+    "target": "redjohn.head",
+    "az": -15,
+    "el": 5,
+    "dist": 0.9,
+    "lens": 85,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "redjohn",
+     "at": "motel.car_back",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "car_seat",
+       "seat_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "Red John in the back seat; his own shadow falls across his lap from the window. He stares at it.",
+   "mech": "Eyes lower slowly 12 frames; no other motion.",
+   "fx": [
+    "window shadow bars"
+   ],
+   "sfx": [
+    "car door thunk"
+   ],
+   "f0": 1782,
+   "f1": 1824
+  },
+  {
+   "id": "S42",
+   "t": [
+    60.8,
+    62.2
+   ],
+   "line": 12,
+   "caption": "shikamaru / just yawned",
+   "set": "rooftop",
+   "size": "MS",
+   "cam": {
+    "target": "shika.head",
+    "az": 20,
+    "el": 45,
+    "dist": 2.0,
+    "lens": 40,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "lie_spot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "lie_clouds",
+       "default_bored"
+      ],
+      [
+       6,
+       "lie_yawn_stretch",
+       "yawn"
+      ],
+      [
+       34,
+       "lie_clouds",
+       "default_bored"
+      ]
+     ]
+    }
+   ],
+   "action": "Back on the roof: Shikamaru stretches into a huge yawn, tears in the eye corners.",
+   "mech": "Yawn: jaw opens over 10 frames, arms stretch up (shoulders lead), hold 8, collapse back over 12 with a small bounce.",
+   "fx": [
+    "tear dots",
+    "cloud drift"
+   ],
+   "sfx": [
+    "yawn",
+    "birds"
+   ],
+   "f0": 1824,
+   "f1": 1866
+  },
+  {
+   "id": "S43",
+   "t": [
+    62.2,
+    63.0
+   ],
+   "line": 12,
+   "caption": "",
+   "set": "rooftop",
+   "size": "ECU",
+   "cam": {
+    "target": "shika.eyes",
+    "az": 0,
+    "el": 75,
+    "dist": 0.55,
+    "lens": 85,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "shika",
+     "at": "lie_spot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "lie_clouds",
+       "default_bored"
+      ],
+      [
+       16,
+       "lie_clouds",
+       "eyes_closed"
+      ]
+     ]
+    }
+   ],
+   "action": "Loop shot: the same ECU as S01, eyes closing — cuts straight back into S01's eyes opening.",
+   "mech": "Lids close over 14 frames, ease-in. Match S01's camera exactly for a seamless loop.",
+   "fx": [],
+   "sfx": [
+    "wind (crossfades into S01)"
+   ],
+   "f0": 1866,
+   "f1": 1890
+  }
+ ]
+}
