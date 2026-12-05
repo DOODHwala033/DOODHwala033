@@ -256,11 +256,15 @@ pip install yt-dlp opencv-python numpy pillow scenedetect faster-whisper
 | `kit/Camera.tsx` | `<Camera move>` slow push-in/drift/shake + `<Layer depth blur>` parallax with depth-of-field blur |
 | `kit/Atmosphere.tsx` | `Particles`, `Bokeh`, `LightPool`, `GodRays`, `Vignette`, `Grain` |
 | `kit/Overlays.tsx` | `LabelArrow`, `AgeTag`, `LocationStamp`, `ChapterCard`, `SpeechBubble`, `ImpactStar`, `AngerMark`, `Polaroid`, `MapRoute`, `Watermark` |
-| `characters/Chibi.tsx` | Baby/kid puppet: expressions, blink, breathe, wave, cel-shade crescent, rim light |
+| `characters/Chibi.tsx` | Baby/kid rig (v3): IK legs with planted feet, shoulder–elbow–hand arms (open/fist/point), `motion` = idle / walk / run / jump / tantrum / talk, `gesture` = wave / cheer / point / fist / hips / shrug blended on a spring at `gestureAt`, 3/4 `facing`, `look`, `talking`, hair in the wind, cast shadow that shrinks in the air |
 | `characters/AdultBust.tsx` | Adult bust puppet: cel-shade plane, rim light, stubble/beard, beret, blink, talking jaw |
-| `scenes/Sets.tsx` | Layered sets: `NightBedroom` + `CribFront`, `DayHill`, `DuskDesert` |
+| `scenes/Sets.tsx` | Animated layered sets: `NightBedroom` (billowing curtains, twinkling stars, moon shafts, dust) + `CribFront`, `DayHill` (grass field, swaying trees, clouds, birds, flag), `DuskDesert` (sand drift, wind streaks, swaying shrubs, long shadows), `ParkPath` + `ParkFrontGrass` (self-scrolling tracking shot) |
+| `kit/Wind.ts` | One shared wind field (`windAt`, `gust`, `windDrift`, smooth noise) that every moving element samples, so gusts travel across the frame |
+| `kit/Grass.tsx` | `GrassField` (hundreds of wind-bent blades, depth-sorted), `GrassTuft`, `Flowers`, palettes `GRASS.day/dusk/dry/night` |
+| `kit/Nature.tsx` | `SwayTree`, `DriftClouds`, `Birds`, `BlowingLeaves`, `WindStreaks`, `SandDrift`, `Tumbleweed`, `Curtain`, `Mobile` (pendulum sim), `DustPuff` |
+| `kit/Texture.tsx` | `Speckle`, `Mottle`, `PaperGrain` (static, no boiling), `CastShadow`, `AOBand` |
 | `kit/Physics.tsx` | Spring follow-through, overlap, squash and stretch, ballistic tumbles, motion lines, idle loop |
-| `LoreStyleDemo.tsx` | 25 s sampler, 9 shots at the measured cutting rhythm: chapter card → baby (wide, close) → kids (wide, action) → adult (medium, close) → map → evidence board |
+| `LoreStyleDemo.tsx` | 28 s sampler (v3), 10 shots at the measured cutting rhythm: chapter card → baby (wide, tantrum close) → kids walking (tracking shot) → kids (wide, action with jump and tumble) → adult (medium, close) → map → evidence board |
 
 Run `npm run dev` and open **LoreStyleDemo**, or render:
 

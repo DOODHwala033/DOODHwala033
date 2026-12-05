@@ -4,6 +4,39 @@ Comparison sheet: `out/compare/side_by_side_v1_v2.jpg` (local render, not commit
 contains reference frames). Rows: baby, kids, adult bust, map, evidence board, chapter card.
 Columns: reference | v1 (first build) | v2 (after this review).
 
+## v3: motion, wind, grass, texture, shadows
+
+Comparison sheet: `out/compare/side_by_side_v2_v3.jpg` (v2 | v3 per shot, plus the new
+walking shot). Video: `out/LoreStyleDemo_v3.mp4` (28 s, 10 shots).
+
+The v2 feedback was: backgrounds too plain, kids too stiff (no leg or hand motion).
+v3 goes past the reference on the points below. The reference holds most of its
+backgrounds still and animates characters with a few poses per shot.
+
+| Parameter | Reference | v2 | v3 |
+|-----------|-----------|----|----|
+| Background motion | mostly held; occasional particles | particles only | **every set moves**: one shared wind field drives grass, trees, shrubs, ocotillo, curtains, flag, clouds, birds, dust, leaves, tumbleweed |
+| Grass | flat green shapes with a few tufts | 40 static "w" strokes | **650+ tapered blades per shot**, depth-sorted, 5 greens, gust waves roll across the field, flowers on swaying stems |
+| Legs | short legs, mostly static or pose swaps | static capsules | **2-bone IK legs**: knees bend, feet stay planted, walk/run/jump/tantrum cycles, heel-strike and toe-off shoe pitch |
+| Arms / hands | pose swaps | rigid capsules, 5 fixed poses | **shoulder → elbow → hand** with open, fist and point hands; arms swing opposite the legs with lag; gestures (wave, cheer, point, fist pump, hands on hips, shrug) blend in on a spring |
+| Secondary motion | hair mostly static | — | hair lags the head and leans in the wind; spikes flutter; head lags the body bob; idle weight shift, breathing, glances |
+| Physics | hand-keyed bounces | ballistic tumble | + squash/stretch jumps, a crib mobile run as a real pendulum sim from frame 0, rolling and hopping tumbleweed, dust puffs on landings |
+| Texture | flat vector | flat | static speckle and mottle on sand, grass, floors and rugs; cork pores; paper grain on the map. It is static so it never "boils" |
+| Shadows | contact ellipse | contact ellipse | contact shadow that shrinks in the air; long dusk shadows that fall away from the sun; fence, lamp and bench cast shadows; AO bands at wall and ground joins; head shadow on the chest; darker back limbs |
+| Tracking shot | used for walks | none | **new**: the park path scrolls at exactly the walk speed (4.38 px/frame), so planted feet don't skate, and near grass overlaps the feet |
+
+**How the no-skate walk works:** each foot spends 50 % of the cycle planted and slides back
+at a constant speed of `2·stride / (stance·cycle)` = 60 / 13 = 4.62 model px per frame. The set
+scrolls at that speed times the character scale. A sine-based cycle (v2 plan) would
+skate, because sine speed isn't constant.
+
+**Where the reference still leads:** the adult likenesses, which are drawn one by one. The adult bust
+didn't get the wind and secondary-motion upgrade in v3, so that is next. The reference sets are also more specific to each scene.
+Kid arms are short by design (chibi), so a wave keeps the hand beside the head.
+
+**Render cost:** grass is plain SVG paths. A shot with about 1,500 blades renders at roughly 2–3 fps
+per Chrome tab. Lower `count` on `GrassField` for faster previews.
+
 ## Scorecard (how close to the reference, 1–10)
 
 | Area | v1 | v2 | What still separates v2 from the reference |
