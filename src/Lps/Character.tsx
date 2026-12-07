@@ -8,7 +8,7 @@ import {
   EGG_Y, FOREARM, HEAD_CY, HEAD_R, HIP_X, HIP_Y, NECK_BASE, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM,
   type Arm, type Expr, type Leg, type Look, type Pose,
 } from "./design";
-import { drawFace, drawIronMask, drawMask, EYE_DU, EYE_V, FACE_PATCH, FW, NOSE_V, sph } from "./face";
+import { drawFace, drawIronMask, drawMask, drawSymbolMask, EYE_DU, EYE_V, FACE_PATCH, FW, NOSE_V, sph } from "./face";
 
 type V3 = [number, number, number];
 const M: React.FC<{ c: string; r?: number; e?: string; ei?: number }> = ({ c, r = 0.62, e, ei = 0 }) => (
@@ -290,6 +290,7 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
   const face = useCanvasTex();
   const mask = useCanvasTex();
   if (look.ironMask) drawIronMask(face.g, look);
+  else if (look.faceMask) drawSymbolMask(face.g, look.faceMask);
   else drawFace(face.g, look, expr);
   face.t.needsUpdate = true;
   if (masked) {
@@ -298,7 +299,7 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
   }
   const R = HEAD_R;
   const showFace = !look.silhouette || expr.glow;
-  const iron = !!look.ironMask;
+  const iron = !!look.ironMask || !!look.faceMask;
   const browY = expr.browY ?? 0;
   const browAng = expr.browAng ?? 0;
   const hairDark = look.hair;
@@ -497,6 +498,77 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
             );
           })
         : null}
+      {look.hairStyle === "flow" ? (
+        <>
+          {/* Star Platinum: a wild mane sweeping up and back */}
+          <group scale={[1, EGG_Y, 0.96]}>
+            <mesh rotation={[-0.25, 0, 0]}>
+              <sphereGeometry args={[R * 1.07, 40, 24, 0, Math.PI * 2, 0, 1.25]} />
+              <M c={hairDark} r={0.6} />
+            </mesh>
+          </group>
+          {Array.from({ length: 16 }).map((_, i) => {
+            const a = (i / 15 - 0.5) * 2.6;
+            const up = 0.35 + 0.5 * Math.cos(a * 0.9);
+            const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(Math.sin(a) * 0.8, up, -0.9).normalize());
+            return (
+              <group key={i} position={[Math.sin(a) * R * 0.8, R * EGG_Y * (0.35 + 0.4 * Math.cos(a)), -R * 0.55]} quaternion={q}>
+                <mesh position={[0, 0.16, 0]} castShadow>
+                  <coneGeometry args={[0.045, 0.32 + (i % 3) * 0.06, 7]} />
+                  <M c={hairDark} r={0.6} />
+                </mesh>
+              </group>
+            );
+          })}
+        </>
+      ) : null}
+      {look.hairStyle === "bob" ? (
+        <>
+          {/* the doll's black bob: back/sides shell to the jaw + straight bangs */}
+          <group scale={[1, EGG_Y, 0.96]}>
+            <mesh>
+              <sphereGeometry args={[R * 1.1, 40, 24, Math.PI * 0.82, Math.PI * 1.36, 0, 2.25]} />
+              <meshStandardMaterial color={hairDark} roughness={0.55} side={2} />
+            </mesh>
+            <mesh rotation={[0.35, 0, 0]}>
+              <sphereGeometry args={[R * 1.085, 40, 24, 0, Math.PI * 2, 0, 0.95]} />
+              <M c={hairDark} r={0.55} />
+            </mesh>
+          </group>
+          {[-1, 1].map((s) => (
+            <Ball key={s} r={0.04} c={hairDark} p={[s * R * 0.95, R * EGG_Y * 0.55, -R * 0.2]} />
+          ))}
+        </>
+      ) : null}
+      {look.headband ? <Ring r={R * 1.03} t={0.012} c={look.headband} p={[0, R * EGG_Y * 0.45, 0]} rot={[Math.PI / 2 - 0.15, 0, 0]} s={[1, 0.96, 1]} /> : null}
+      {look.jojoCap ? (
+        <>
+          {/* Jotaro's cap: crown + short brim + badge; the back tears into the hair */}
+          <group rotation={[-0.12, 0, 0]}>
+            <Cyl r={R * 1.04} r2={R * 1.08} h={0.075} c={look.hair} p={[0, R * EGG_Y * 0.66, -0.005]} rough={0.6} />
+            <Box s={[R * 1.45, 0.014, R * 0.55]} c={look.hair} p={[0, R * EGG_Y * 0.52, R * 0.88]} rot={[0.16, 0, 0]} rough={0.5} />
+            <Box s={[0.05, 0.028, 0.008]} c={look.jojoCap} p={[0, R * EGG_Y * 0.66, R * 1.06]} rough={0.3} />
+          </group>
+          <group scale={[1, EGG_Y, 0.96]}>
+            <mesh>
+              <sphereGeometry args={[R * 1.05, 40, 24, Math.PI * 1.0, Math.PI * 1.0, 0.25, 1.75]} />
+              <M c={look.hair} r={0.65} />
+            </mesh>
+          </group>
+          {Array.from({ length: 7 }).map((_, i) => {
+            const a = (i / 6 - 0.5) * 2.0;
+            const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(Math.sin(a) * 0.6, -0.35, -1).normalize());
+            return (
+              <group key={i} position={[Math.sin(a) * R * 0.9, R * EGG_Y * 0.45, -R * 0.75]} quaternion={q}>
+                <mesh position={[0, 0.06, 0]} castShadow>
+                  <coneGeometry args={[0.035, 0.14, 6]} />
+                  <M c={look.hair} r={0.65} />
+                </mesh>
+              </group>
+            );
+          })}
+        </>
+      ) : null}
       {look.cap === "flat" ? (
         <>
           <Cyl r={R * 0.98} r2={R * 1.04} h={0.05} c="#0E0E10" p={[0, R * EGG_Y * 0.6, 0]} rough={0.85} />
@@ -551,7 +623,7 @@ export const LpsCharacter: React.FC<{
               <Ring r={0.036} t={0.007} c="#B3171F" p={[0, 0.33, -0.1]} rot={[0, 0, 0]} />
             </>
           ) : null}
-          {look.coat
+          {look.coat && look.id !== "doll"
             ? [-1, 1].map((s) => <Box key={s} s={[0.06, 0.2, 0.012]} c={look.silhouette ? look.top2 : (look.coat ?? look.top)} p={[s * 0.07, 0.31, 0.09]} rot={[0, 0, s * 0.22]} rough={0.7} />)
             : null}
           {look.tie ? (
@@ -592,6 +664,27 @@ export const LpsCharacter: React.FC<{
               <meshStandardMaterial color={look.cape} roughness={0.85} side={2} />
             </mesh>
           ) : null}
+          {look.chain
+            ? [0, 1, 2, 3, 4, 5].map((i) => (
+                <Ring key={i} r={0.011} t={0.004} c={look.chain!} p={[-0.07 - i * 0.004, 0.43 - i * 0.03, 0.1]} rot={[0, i % 2 ? Math.PI / 2 : 0, 0.3]} />
+              ))
+            : null}
+          {look.scarf ? (
+            <>
+              <Ring r={0.085} t={0.038} c={look.scarf} p={[0, NECK_BASE - HIP_Y + 0.04, -0.005]} rot={[Math.PI / 2 - 0.25, 0, 0]} s={[1.15, 1, 1]} />
+              {[-1, 1].map((s) => (
+                <Box key={s} s={[0.07, 0.32, 0.02]} c={look.scarf!} p={[s * 0.06, 0.3, -0.12]} rot={[-0.25, 0, s * 0.15]} />
+              ))}
+            </>
+          ) : null}
+          {look.pauldrons
+            ? [-1, 1].map((s) => (
+                <mesh key={s} position={[s * SHOULDER_X * 1.05, SHOULDER_Y - HIP_Y + 0.05, 0]} scale={[1.15, 0.75, 1.05]} castShadow>
+                  <sphereGeometry args={[0.085, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+                  <meshStandardMaterial color={look.pauldrons} roughness={0.3} metalness={0.5} />
+                </mesh>
+              ))
+            : null}
           {look.belt ? (
             <>
               <Cyl r={0.135} h={0.035} c={look.belt} p={[0, 0.07, 0]} s={[1.18, 1, 0.8]} rough={0.3} />

@@ -1,0 +1,1951 @@
+{
+ "fps": 30,
+ "title": "Could Jotaro Kujo Win Squid Game?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "J01",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.9,
+   "set": "rlgl",
+   "size": "WIDE-LOW",
+   "caption": "could jotaro kujo",
+   "cam": {
+    "target": "rlgl.center",
+    "az": 180,
+    "el": 4,
+    "dist": 8.5,
+    "lens": 24,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "rlgl.finish",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_stern"
+      ]
+     ]
+    },
+    {
+     "c": "doll",
+     "at": "rlgl.doll",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "doll_stand",
+       "doll_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "Cold open on the aftermath: a frozen crowd, the giant doll staring, and Jotaro already past the finish line, hands in pockets. Claim: JOTARO vs SQUID GAME.",
+   "mech": "Jotaro breathes; nobody else moves.",
+   "fx": [
+    "frame-0 claim",
+    "ゴゴゴ"
+   ],
+   "sfx": [
+    "low drone",
+    "wind"
+   ],
+   "handoff": "",
+   "t": [
+    0.0,
+    1.9
+   ]
+  },
+  {
+   "id": "J02",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.4,
+   "set": "rlgl",
+   "size": "CU",
+   "caption": "win squid game?",
+   "cam": {
+    "target": "jotaro.head",
+    "az": 15,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "rlgl.finish",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_stern"
+      ],
+      [
+       10,
+       "cap_tip",
+       "jotaro_yare"
+      ]
+     ]
+    }
+   ],
+   "action": "Close: Jotaro tips his cap — 'yare yare daze'.",
+   "mech": "Hand to brim in 10 frames.",
+   "fx": [
+    "'yare yare daze'"
+   ],
+   "sfx": [
+    "cloth"
+   ],
+   "handoff": "",
+   "t": [
+    1.9,
+    3.3
+   ]
+  },
+  {
+   "id": "J03",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.5,
+   "set": "rlgl",
+   "size": "WIDE-HIGH",
+   "caption": "four hundred and fifty-six players",
+   "cam": {
+    "target": "rlgl.crowd",
+    "az": 0,
+    "el": 35,
+    "dist": 9.0,
+    "lens": 28,
+    "move": {
+     "crane": -1.0
+    }
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "rlgl.jotaro",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "High wide on the start line: a sea of green tracksuits — and one black coat. 456 counter.",
+   "mech": "Crane down.",
+   "fx": [
+    "456 counter"
+   ],
+   "sfx": [
+    "crowd murmur"
+   ],
+   "handoff": "",
+   "t": [
+    3.3,
+    4.8
+   ]
+  },
+  {
+   "id": "J04",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.3,
+   "set": "rlgl",
+   "size": "MS",
+   "caption": "six children's games",
+   "cam": {
+    "target": "guard.head",
+    "az": 20,
+    "el": 2,
+    "dist": 2.6,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "guard",
+     "at": "rlgl.guard1",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "at_ease",
+       "none"
+      ]
+     ]
+    },
+    {
+     "c": "guardT",
+     "at": "rlgl.guard3",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "at_ease",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Masked guards (○ △) at attention; six game icons pop in a row.",
+   "mech": "Locked.",
+   "fx": [
+    "6 game icons"
+   ],
+   "sfx": [
+    "stamp x6"
+   ],
+   "handoff": "",
+   "t": [
+    4.8,
+    6.1
+   ]
+  },
+  {
+   "id": "J05",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.6,
+   "set": "playhall",
+   "size": "LOW",
+   "caption": "and only one walks out / with forty-five point six billion won",
+   "cam": {
+    "target": "hall.piggy",
+    "az": 0,
+    "el": -25,
+    "dist": 7.5,
+    "lens": 28,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [],
+   "action": "Looking up at the giant glass piggy bank stuffed with cash; prize counter racing to ₩45,600,000,000.",
+   "mech": "Slow push.",
+   "fx": [
+    "prize counter"
+   ],
+   "sfx": [
+    "coins",
+    "cash register"
+   ],
+   "handoff": "",
+   "t": [
+    6.1,
+    7.7
+   ]
+  },
+  {
+   "id": "J06",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.3,
+   "set": "rlgl",
+   "size": "MCU",
+   "caption": "",
+   "cam": {
+    "target": "jotaro.head",
+    "az": -20,
+    "el": 6,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "rlgl.jotaro",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Jotaro in the crowd, the only one not in a tracksuit; the players around him stare.",
+   "mech": "Locked.",
+   "fx": [],
+   "sfx": [
+    "whoosh into C2"
+   ],
+   "handoff": "STARE → STAND: Jotaro's stare; Star Platinum rises behind him",
+   "t": [
+    7.7,
+    9.0
+   ]
+  },
+  {
+   "id": "J07",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.5,
+   "set": "rlgl",
+   "size": "MS",
+   "caption": "jotaro has star platinum",
+   "cam": {
+    "target": "jotaro.head",
+    "az": 160,
+    "el": 8,
+    "dist": 2.8,
+    "lens": 35,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "rlgl.jotaro",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_stern"
+      ]
+     ]
+    },
+    {
+     "c": "starplat",
+     "at": "rlgl.sp",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sp_guard",
+       "sp_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "From behind: Star Platinum materialises over Jotaro's shoulder. ゴゴゴ. Stand stat card slides in.",
+   "mech": "Stand rises 0.4 m in 10 frames.",
+   "fx": [
+    "ゴゴゴ",
+    "stat card"
+   ],
+   "sfx": [
+    "stand whoosh",
+    "bass hit"
+   ],
+   "handoff": "",
+   "t": [
+    9.0,
+    10.5
+   ]
+  },
+  {
+   "id": "J08",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.5,
+   "set": "rlgl",
+   "size": "ECU",
+   "caption": "a stand precise enough / to catch a bullet with two fingers",
+   "cam": {
+    "target": "starplat.hand_r",
+    "az": 0,
+    "el": 0,
+    "dist": 0.6,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "starplat",
+     "at": "rlgl.sp",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sp_catch",
+       "sp_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Macro: a bullet stopped between two purple fingers.",
+   "mech": "Fingers close on frame 6.",
+   "fx": [
+    "bullet",
+    "PRECISION A"
+   ],
+   "sfx": [
+    "ping"
+   ],
+   "handoff": "",
+   "t": [
+    10.5,
+    12.0
+   ]
+  },
+  {
+   "id": "J09",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "rlgl",
+   "size": "CU",
+   "caption": "and it can stop time",
+   "cam": {
+    "target": "starplat.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "starplat",
+     "at": "rlgl.sp",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sp_guard",
+       "sp_ora"
+      ]
+     ]
+    }
+   ],
+   "action": "Star Platinum's face, mid-shout: 'STAR PLATINUM: ZA WARUDO!' burst.",
+   "mech": "Mouth opens over 4 frames.",
+   "fx": [
+    "ZA WARUDO burst"
+   ],
+   "sfx": [
+    "shout",
+    "boom"
+   ],
+   "handoff": "",
+   "t": [
+    12.0,
+    13.3
+   ]
+  },
+  {
+   "id": "J10",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.4,
+   "set": "rlgl",
+   "size": "WIDE",
+   "caption": "for a few seconds",
+   "cam": {
+    "target": "rlgl.crowd",
+    "az": 20,
+    "el": 12,
+    "dist": 7.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "rlgl.jotaro",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_stern"
+      ]
+     ]
+    },
+    {
+     "c": "starplat",
+     "at": "rlgl.sp",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sp_guard",
+       "sp_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "The world inverts colour for 3 frames, then everything goes grey and still: time is stopped.",
+   "mech": "Shockwave sphere expands from Jotaro.",
+   "fx": [
+    "invert flash",
+    "grey world",
+    "shockwave"
+   ],
+   "sfx": [
+    "time-stop chime",
+    "silence"
+   ],
+   "handoff": "",
+   "t": [
+    13.3,
+    14.7
+   ]
+  },
+  {
+   "id": "J11",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.5,
+   "set": "rlgl",
+   "size": "WIDE",
+   "caption": "red light green light",
+   "cam": {
+    "target": "doll.head",
+    "az": 0,
+    "el": -6,
+    "dist": 7.5,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doll",
+     "at": "rlgl.doll",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "doll_stand",
+       "doll_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "The doll's head swivels to face the field; the song ends.",
+   "mech": "Head turns 180° in 16 frames.",
+   "fx": [
+    "song notes"
+   ],
+   "sfx": [
+    "creepy song",
+    "head whirr"
+   ],
+   "handoff": "",
+   "t": [
+    14.7,
+    16.2
+   ]
+  },
+  {
+   "id": "J12",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.6,
+   "set": "rlgl",
+   "size": "MS",
+   "caption": "he stops time / walks to the finish line",
+   "cam": {
+    "target": "jotaro.chest",
+    "az": 70,
+    "el": 6,
+    "dist": 3.4,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "rlgl.jotaro",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "jotaro_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Grey stopped world: Jotaro strolls between frozen players, hands in pockets, right under the doll's gaze.",
+   "mech": "Walk cycle; he covers the field.",
+   "fx": [
+    "grey world"
+   ],
+   "sfx": [
+    "footsteps only"
+   ],
+   "handoff": "",
+   "t": [
+    16.2,
+    17.8
+   ]
+  },
+  {
+   "id": "J13",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.4,
+   "set": "rlgl",
+   "size": "CU",
+   "caption": "and the doll just sees",
+   "cam": {
+    "target": "doll.head",
+    "az": 0,
+    "el": -4,
+    "dist": 3.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doll",
+     "at": "rlgl.doll",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "doll_stand",
+       "doll_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "Colour snaps back: the doll's huge eyes — and a '?' — Jotaro is suddenly past the line.",
+   "mech": "Pupils shrink 4 frames.",
+   "fx": [
+    "'?'"
+   ],
+   "sfx": [
+    "record scratch"
+   ],
+   "handoff": "",
+   "t": [
+    17.8,
+    19.2
+   ]
+  },
+  {
+   "id": "J14",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.4,
+   "set": "rlgl",
+   "size": "WIDE",
+   "caption": "a man who teleported",
+   "cam": {
+    "target": "rlgl.center",
+    "az": 190,
+    "el": 6,
+    "dist": 11.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "rlgl.finish",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_yare"
+      ]
+     ]
+    },
+    {
+     "c": "doll",
+     "at": "rlgl.doll",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "doll_stand",
+       "doll_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "Wide: the crowd gasps (arms up), Jotaro stands at the finish like he was always there.",
+   "mech": "Crowd arms snap up.",
+   "fx": [
+    "'!' x3"
+   ],
+   "sfx": [
+    "gasp",
+    "whoosh into C3"
+   ],
+   "handoff": "CUT ON THE GASP → J15: same pastel world, next game",
+   "t": [
+    19.2,
+    20.6
+   ]
+  },
+  {
+   "id": "J15",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.4,
+   "set": "playhall",
+   "size": "WIDE",
+   "caption": "honeycomb",
+   "cam": {
+    "target": "hall.center",
+    "az": 0,
+    "el": 18,
+    "dist": 7.5,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "hall.jotaro",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "jotaro_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "The pastel playground hall; players kneel over tins; Jotaro among them.",
+   "mech": "Locked.",
+   "fx": [
+    "pastel hall"
+   ],
+   "sfx": [
+    "tension pad"
+   ],
+   "handoff": "",
+   "t": [
+    20.6,
+    22.0
+   ]
+  },
+  {
+   "id": "J16",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.3,
+   "set": "playhall",
+   "size": "ECU",
+   "caption": "star platinum cuts out the umbrella",
+   "cam": {
+    "target": "hall.candy",
+    "az": 0,
+    "el": 80,
+    "dist": 0.45,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "hall.jotaro",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "jotaro_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Top-down on the tin: the hardest shape — the umbrella.",
+   "mech": "Locked.",
+   "fx": [
+    "UMBRELLA label"
+   ],
+   "sfx": [
+    "sting"
+   ],
+   "handoff": "",
+   "t": [
+    22.0,
+    23.3
+   ]
+  },
+  {
+   "id": "J17",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.5,
+   "set": "playhall",
+   "size": "MS",
+   "caption": "with one needle / in a tenth of a second",
+   "cam": {
+    "target": "starplat.head",
+    "az": 30,
+    "el": 12,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "hall.jotaro",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "jotaro_stern"
+      ]
+     ]
+    },
+    {
+     "c": "starplat",
+     "at": "hall.sp",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sp_needle",
+       "sp_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Star Platinum hunches over the candy, needle blurring; 0.1 s timer.",
+   "mech": "Needle hand vibrates (2-frame cycle).",
+   "fx": [
+    "0.1 s",
+    "speed lines"
+   ],
+   "sfx": [
+    "ORA ORA (tiny)"
+   ],
+   "handoff": "",
+   "t": [
+    23.3,
+    24.8
+   ]
+  },
+  {
+   "id": "J18",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.4,
+   "set": "playhall",
+   "size": "ECU",
+   "caption": "",
+   "cam": {
+    "target": "hall.candy",
+    "az": 0,
+    "el": 80,
+    "dist": 0.45,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "hall.jotaro",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "jotaro_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "The cut traces the umbrella in one bright line.",
+   "mech": "Cut line draws over 40%.",
+   "fx": [
+    "cut line"
+   ],
+   "sfx": [
+    "crackle"
+   ],
+   "handoff": "",
+   "t": [
+    24.8,
+    26.2
+   ]
+  },
+  {
+   "id": "J19",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.5,
+   "set": "sticker",
+   "size": "MS",
+   "caption": "like you peeling a sticker / off in one go",
+   "cam": {
+    "target": "you.head",
+    "az": 25,
+    "el": -12,
+    "dist": 1.3,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "you",
+     "at": "student.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "crush_blush"
+      ]
+     ]
+    }
+   ],
+   "action": "You at your desk, peeling a sticker off in one perfect go.",
+   "mech": "Sticker peels in one smooth arc.",
+   "fx": [
+    "'satisfying'"
+   ],
+   "sfx": [
+    "peel",
+    "ding"
+   ],
+   "handoff": "",
+   "t": [
+    26.2,
+    27.7
+   ]
+  },
+  {
+   "id": "J20",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.2,
+   "set": "playhall",
+   "size": "ECU",
+   "caption": "",
+   "cam": {
+    "target": "hall.candy",
+    "az": 0,
+    "el": 80,
+    "dist": 0.45,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "hall.jotaro",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "jotaro_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "The umbrella lifts out clean. PASS stamp.",
+   "mech": "Locked.",
+   "fx": [
+    "PASS stamp"
+   ],
+   "sfx": [
+    "stamp"
+   ],
+   "handoff": "",
+   "t": [
+    27.7,
+    28.9
+   ]
+  },
+  {
+   "id": "J21",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.4,
+   "set": "tug",
+   "size": "WIDE",
+   "caption": "tug of war is ten against ten",
+   "cam": {
+    "target": "tug.center",
+    "az": 90,
+    "el": 10,
+    "dist": 7.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "tug.jotaro",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Side view: two towers over a black drop, the rope between, ten on each side.",
+   "mech": "Locked.",
+   "fx": [
+    "10 vs 10"
+   ],
+   "sfx": [
+    "drum roll"
+   ],
+   "handoff": "",
+   "t": [
+    28.9,
+    30.3
+   ]
+  },
+  {
+   "id": "J22",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.4,
+   "set": "tug",
+   "size": "MS",
+   "caption": "but star platinum pulls",
+   "cam": {
+    "target": "starplat.chest",
+    "az": 30,
+    "el": 6,
+    "dist": 2.6,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "tug.jotaro",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_stern"
+      ]
+     ]
+    },
+    {
+     "c": "starplat",
+     "at": "tug.sp",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sp_pull",
+       "sp_ora"
+      ]
+     ]
+    }
+   ],
+   "action": "Star Platinum grabs the rope and leans back.",
+   "mech": "Grip + lean in 6 frames.",
+   "fx": [
+    "ゴゴゴ"
+   ],
+   "sfx": [
+    "creak"
+   ],
+   "handoff": "",
+   "t": [
+    30.3,
+    31.7
+   ]
+  },
+  {
+   "id": "J23",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.3,
+   "set": "tug",
+   "size": "MS",
+   "caption": "like a truck",
+   "cam": {
+    "target": "tug.center",
+    "az": 90,
+    "el": 6,
+    "dist": 5.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "tug.jotaro",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_stern"
+      ]
+     ]
+    },
+    {
+     "c": "starplat",
+     "at": "tug.sp",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sp_pull",
+       "sp_ora"
+      ]
+     ]
+    }
+   ],
+   "action": "The rope zips toward our side; a truck icon slams in.",
+   "mech": "Rope moves 1.2 m.",
+   "fx": [
+    "truck icon"
+   ],
+   "sfx": [
+    "truck horn"
+   ],
+   "handoff": "",
+   "t": [
+    31.7,
+    33.0
+   ]
+  },
+  {
+   "id": "J24",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.6,
+   "set": "tug",
+   "size": "WIDE",
+   "caption": "and the other team / takes a very long fall",
+   "cam": {
+    "target": "tug.center",
+    "az": 70,
+    "el": 14,
+    "dist": 6.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "tug.jotaro",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_yare"
+      ]
+     ]
+    },
+    {
+     "c": "starplat",
+     "at": "tug.sp",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sp_pull",
+       "sp_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "The other team is yanked off the edge and drops into the dark.",
+   "mech": "Bodies tip one after another.",
+   "fx": [
+    "speed lines"
+   ],
+   "sfx": [
+    "whoosh",
+    "distant thud"
+   ],
+   "handoff": "",
+   "t": [
+    33.0,
+    34.6
+   ]
+  },
+  {
+   "id": "J25",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.1,
+   "set": "tug",
+   "size": "HIGH",
+   "caption": "",
+   "cam": {
+    "target": "tug.gap",
+    "az": 0,
+    "el": 75,
+    "dist": 6.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Looking down the black drop.",
+   "mech": "Locked.",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "handoff": "SILENCE → MARBLES: the dark drop cuts to a single marble in Jotaro's palm",
+   "t": [
+    34.6,
+    35.7
+   ]
+  },
+  {
+   "id": "J26",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.6,
+   "set": "alley",
+   "size": "ECU",
+   "caption": "but game four is marbles",
+   "cam": {
+    "target": "alley.marbles",
+    "az": 90,
+    "el": 30,
+    "dist": 0.75,
+    "lens": 50,
+    "move": {
+     "push": 0.35
+    }
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "alley.jotaro",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "kneel_give",
+       "jotaro_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Hinge: a slow 35% push onto marbles in Jotaro's hand at dusk. ゴゴゴ.",
+   "mech": "Camera push only.",
+   "fx": [
+    "ゴゴゴ"
+   ],
+   "sfx": [
+    "record scratch",
+    "music box"
+   ],
+   "handoff": "",
+   "t": [
+    35.7,
+    37.3
+   ]
+  },
+  {
+   "id": "J27",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.5,
+   "set": "alley",
+   "size": "WIDE",
+   "caption": "you play against your partner",
+   "cam": {
+    "target": "alley.center",
+    "az": 0,
+    "el": 14,
+    "dist": 4.2,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "alley.jotaro",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "jotaro_stern"
+      ]
+     ]
+    },
+    {
+     "c": "oldman",
+     "at": "alley.old",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "oldman_kind"
+      ]
+     ]
+    }
+   ],
+   "action": "Dusk alley: Jotaro and the old man kneel face to face over a ring of marbles.",
+   "mech": "Locked.",
+   "fx": [],
+   "sfx": [
+    "evening ambience"
+   ],
+   "handoff": "",
+   "t": [
+    37.3,
+    38.8
+   ]
+  },
+  {
+   "id": "J28",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.4,
+   "set": "alley",
+   "size": "CU",
+   "caption": "and only one of you leaves",
+   "cam": {
+    "target": "oldman.head",
+    "az": 0,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "oldman",
+     "at": "alley.old",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "oldman_kind"
+      ]
+     ]
+    }
+   ],
+   "action": "The old man's kind, tired smile.",
+   "mech": "Slow blink.",
+   "fx": [],
+   "sfx": [
+    "soft piano"
+   ],
+   "handoff": "",
+   "t": [
+    38.8,
+    40.2
+   ]
+  },
+  {
+   "id": "J29",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.5,
+   "set": "alley",
+   "size": "CU",
+   "caption": "and jotaro's partner / is an old man",
+   "cam": {
+    "target": "jotaro.head",
+    "az": 0,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "alley.jotaro",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "jotaro_soft"
+      ]
+     ]
+    }
+   ],
+   "action": "Jotaro's stern face softens.",
+   "mech": "Brows relax over 10 frames.",
+   "fx": [],
+   "sfx": [
+    "soft piano"
+   ],
+   "handoff": "",
+   "t": [
+    40.2,
+    41.7
+   ]
+  },
+  {
+   "id": "J30",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.6,
+   "set": "alley",
+   "size": "MS",
+   "caption": "who reminds him / of his grandpa joseph",
+   "cam": {
+    "target": "joseph.head",
+    "az": 0,
+    "el": 4,
+    "dist": 1.4,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "joseph",
+     "at": "alley.joseph",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "laugh"
+      ]
+     ]
+    }
+   ],
+   "action": "Sepia flashback: an old man in a fedora laughing — grandpa Joseph.",
+   "mech": "Laugh shake.",
+   "fx": [
+    "sepia",
+    "vignette"
+   ],
+   "sfx": [
+    "warm chord"
+   ],
+   "handoff": "FLASHBACK → PRESENT: sepia fades back to dusk",
+   "t": [
+    41.7,
+    43.3
+   ]
+  },
+  {
+   "id": "J31",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.3,
+   "set": "alley",
+   "size": "MS",
+   "caption": "star platinum could win in a second",
+   "cam": {
+    "target": "starplat.chest",
+    "az": 20,
+    "el": 4,
+    "dist": 2.4,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "alley.jotaro",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "jotaro_soft"
+      ]
+     ]
+    },
+    {
+     "c": "starplat",
+     "at": "alley.sp",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "sp_guard",
+       "sp_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Star Platinum looms, ready.",
+   "mech": "Stand rises.",
+   "fx": [
+    "ゴゴゴ"
+   ],
+   "sfx": [
+    "bass hit"
+   ],
+   "handoff": "",
+   "t": [
+    43.3,
+    44.6
+   ]
+  },
+  {
+   "id": "J32",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.2,
+   "set": "alley",
+   "size": "MS",
+   "caption": "but jotaro just",
+   "cam": {
+    "target": "jotaro.chest",
+    "az": 160,
+    "el": 8,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "alley.jotaro",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "kneel_give",
+       "jotaro_soft"
+      ]
+     ]
+    }
+   ],
+   "action": "Jotaro raises a hand: no. Star Platinum fades.",
+   "mech": "Hand up 6 frames.",
+   "fx": [],
+   "sfx": [
+    "whoosh"
+   ],
+   "handoff": "",
+   "t": [
+    44.6,
+    45.8
+   ]
+  },
+  {
+   "id": "J33",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.5,
+   "set": "alley",
+   "size": "ECU",
+   "caption": "slides all ten of his marbles / across the table",
+   "cam": {
+    "target": "alley.marbles",
+    "az": 90,
+    "el": 25,
+    "dist": 0.9,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "alley.jotaro",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "kneel_give",
+       "jotaro_soft"
+      ]
+     ]
+    },
+    {
+     "c": "oldman",
+     "at": "alley.old",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "oldman_kind"
+      ]
+     ]
+    }
+   ],
+   "action": "All ten marbles roll across to the old man's side. ×10.",
+   "mech": "Marbles slide over 80%.",
+   "fx": [
+    "×10"
+   ],
+   "sfx": [
+    "marbles rolling"
+   ],
+   "handoff": "",
+   "t": [
+    45.8,
+    47.3
+   ]
+  },
+  {
+   "id": "J34",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.4,
+   "set": "alley",
+   "size": "CU",
+   "caption": "the old man smiles",
+   "cam": {
+    "target": "oldman.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "oldman",
+     "at": "alley.old",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "kneel_watch",
+       "oldman_kind"
+      ],
+      [
+       12,
+       "kneel_watch",
+       "oldman_reveal"
+      ]
+     ]
+    }
+   ],
+   "action": "The kind smile turns knowing. ゴゴゴ.",
+   "mech": "Smile shifts on frame 12.",
+   "fx": [
+    "ゴゴゴ"
+   ],
+   "sfx": [
+    "low sting"
+   ],
+   "handoff": "",
+   "t": [
+    47.3,
+    48.7
+   ]
+  },
+  {
+   "id": "J35",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.6,
+   "set": "creator",
+   "size": "WIDE",
+   "caption": "because he isn't a player at all",
+   "cam": {
+    "target": "creator.center",
+    "az": 0,
+    "el": 12,
+    "dist": 5.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "oldman",
+     "at": "creator.bed",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_bed_edge",
+       "oldman_reveal"
+      ]
+     ]
+    }
+   ],
+   "action": "The truth: the old man on a bed in a dark room, a wall of monitors showing every game.",
+   "mech": "Monitors flicker.",
+   "fx": [
+    "monitor wall"
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "handoff": "",
+   "t": [
+    48.7,
+    50.3
+   ]
+  },
+  {
+   "id": "J36",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.4,
+   "set": "creator",
+   "size": "CU",
+   "caption": "he's the man / who built the game",
+   "cam": {
+    "target": "creator.monitors",
+    "az": 0,
+    "el": 2,
+    "dist": 3.2,
+    "lens": 35,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [],
+   "action": "The monitors: ○ △ □ ☂ — every game, live. CREATOR label.",
+   "mech": "Push.",
+   "fx": [
+    "CREATOR"
+   ],
+   "sfx": [
+    "stamp"
+   ],
+   "handoff": "MONITORS → DOOR: the camera turns to the door as Jotaro walks in",
+   "t": [
+    50.3,
+    51.7
+   ]
+  },
+  {
+   "id": "J37",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.5,
+   "set": "creator",
+   "size": "MS",
+   "caption": "so jotaro stops time / one last time",
+   "cam": {
+    "target": "jotaro.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "creator.walk",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_stern"
+      ],
+      [
+       8,
+       "cap_tip",
+       "jotaro_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Jotaro in the doorway tips his cap; ZA WARUDO burst; the world inverts, then goes grey.",
+   "mech": "Cap tip 8 frames.",
+   "fx": [
+    "ZA WARUDO burst",
+    "invert flash"
+   ],
+   "sfx": [
+    "time-stop chime"
+   ],
+   "handoff": "",
+   "t": [
+    51.7,
+    53.2
+   ]
+  },
+  {
+   "id": "J38",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.5,
+   "set": "creator",
+   "size": "WIDE",
+   "caption": "walks up to the creator / of every game",
+   "cam": {
+    "target": "jotaro.chest",
+    "az": 90,
+    "el": 8,
+    "dist": 4.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "creator.walk",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "jotaro_stern"
+      ]
+     ]
+    },
+    {
+     "c": "oldman",
+     "at": "creator.bed",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_bed_edge",
+       "oldman_reveal"
+      ]
+     ]
+    }
+   ],
+   "action": "Grey stopped world: Jotaro walks the length of the room to the bed.",
+   "mech": "Walk 1.8 m.",
+   "fx": [
+    "grey world"
+   ],
+   "sfx": [
+    "footsteps only"
+   ],
+   "handoff": "",
+   "t": [
+    53.2,
+    54.7
+   ]
+  },
+  {
+   "id": "J39",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.5,
+   "set": "creator",
+   "size": "LOW",
+   "caption": "and the last word / anyone hears",
+   "cam": {
+    "target": "starplat.head",
+    "az": 20,
+    "el": -18,
+    "dist": 2.6,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jotaro",
+     "at": "creator.jotaro",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "jotaro_stern"
+      ]
+     ]
+    },
+    {
+     "c": "starplat",
+     "at": "creator.sp",
+     "yaw": 200,
+     "keys": [
+      [
+       0,
+       "sp_punch_r",
+       "sp_ora"
+      ]
+     ]
+    },
+    {
+     "c": "oldman",
+     "at": "creator.bed",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_bed_edge",
+       "oldman_reveal"
+      ]
+     ]
+    }
+   ],
+   "action": "Low angle: Star Platinum raises a fist over the frozen creator.",
+   "mech": "Fist winds back.",
+   "fx": [
+    "ゴゴゴ",
+    "speed lines"
+   ],
+   "sfx": [
+    "bass swell"
+   ],
+   "handoff": "",
+   "t": [
+    54.7,
+    56.2
+   ]
+  },
+  {
+   "id": "J40",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.4,
+   "set": "creator",
+   "size": "ECU",
+   "caption": "is",
+   "cam": {
+    "target": "starplat.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.12
+    }
+   },
+   "cast": [
+    {
+     "c": "starplat",
+     "at": "creator.sp",
+     "yaw": 200,
+     "keys": [
+      [
+       0,
+       "sp_punch_r",
+       "sp_ora"
+      ]
+     ]
+    }
+   ],
+   "action": "Freeze-frame on the shout — 'To Be Continued ⇦' slides in. Loops to J01.",
+   "mech": "Freeze.",
+   "fx": [
+    "To Be Continued arrow"
+   ],
+   "sfx": [
+    "record stop"
+   ],
+   "handoff": "LOOP → J01: the aftermath on the field",
+   "t": [
+    56.2,
+    57.6
+   ]
+  }
+ ]
+}

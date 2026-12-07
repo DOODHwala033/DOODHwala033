@@ -337,3 +337,23 @@ export const drawIronMask = (g: CanvasRenderingContext2D, look: Look) => {
     g.fill();
   }
 };
+
+/** Squid-Game-style guard mask: a black plate with one white symbol (circle, triangle or square). */
+export const drawSymbolMask = (g: CanvasRenderingContext2D, shape: "circle" | "triangle" | "square") => {
+  g.fillStyle = "#0E0E12";
+  g.fillRect(0, 0, FW, FW);
+  g.strokeStyle = "#F4F4F4";
+  g.lineWidth = 26;
+  const cx = FW / 2;
+  const cy = EYE_V * FW + 30;
+  g.beginPath();
+  if (shape === "circle") g.arc(cx, cy, 95, 0, Math.PI * 2);
+  if (shape === "triangle") {
+    g.moveTo(cx, cy - 110);
+    g.lineTo(cx + 115, cy + 85);
+    g.lineTo(cx - 115, cy + 85);
+    g.closePath();
+  }
+  if (shape === "square") g.rect(cx - 90, cy - 90, 180, 180);
+  g.stroke();
+};

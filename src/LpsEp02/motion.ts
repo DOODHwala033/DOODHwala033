@@ -81,6 +81,23 @@ Object.assign(EXTRA_POSES, {
   kneel_slump: { legL: { lift: 0.05, out: 0.12, knee: 1.6, foot: -0.4 }, legR: { lift: 0.25, out: 0.12, knee: 1.75, foot: -0.4 }, hipDrop: 0.42, armL: { lift: 0.05, out: 0.15, elbow: 0.15, curl: 0.4 }, armR: { lift: 0.05, out: 0.15, elbow: 0.15, curl: 0.4 }, spine: 0.62, headPitch: 0.55 },
   dust_off: { ...standLegs, armL: pocket, armR: { lift: 0.4, out: -0.3, elbow: 1.3, curl: 0.3, twist: -0.4 }, spine: 0.0, headPitch: 0.05 },
 });
+// ---- EP05 "Could Jotaro Kujo Win Squid Game?"
+const kneelLegs = { legL: { lift: 0.05, out: 0.12, knee: 1.6, foot: -0.4 }, legR: { lift: 0.25, out: 0.12, knee: 1.75, foot: -0.4 }, hipDrop: 0.42 };
+Object.assign(EXTRA_POSES, {
+  cap_tip: { ...standLegs, armL: pocket, armR: { lift: 2.2, out: -0.12, elbow: 2.35, curl: 0.7, thumb: 0.5, twist: -0.3 }, spine: -0.03, headPitch: 0.12 },
+  jojo_point: { legL: { lift: 0.1, out: 0.12, knee: 0.12 }, legR: { lift: -0.12, out: 0.1, knee: 0.08 }, armL: pocket, armR: { lift: 1.45, out: 0.35, elbow: 0.05, curl: 0.95, thumb: 0.8 }, spine: -0.05, twist: -0.2, headPitch: -0.04 },
+  sp_guard: { ...standLegs, armL: { lift: 1.1, out: 0.05, elbow: 1.9, curl: 1.0, thumb: 0.9 }, armR: { lift: 1.1, out: 0.05, elbow: 1.9, curl: 1.0, thumb: 0.9 }, spine: 0.12, headPitch: 0.05 },
+  sp_punch_l: { ...standLegs, armL: { lift: 1.5, out: -0.05, elbow: 0.08, curl: 1.0, thumb: 0.9 }, armR: { lift: 1.0, out: 0.05, elbow: 1.95, curl: 1.0, thumb: 0.9 }, spine: 0.18, twist: -0.2 },
+  sp_punch_r: { ...standLegs, armL: { lift: 1.0, out: 0.05, elbow: 1.95, curl: 1.0, thumb: 0.9 }, armR: { lift: 1.5, out: -0.05, elbow: 0.08, curl: 1.0, thumb: 0.9 }, spine: 0.18, twist: 0.2 },
+  sp_catch: { ...standLegs, armL: { lift: 0.3, out: 0.2, elbow: 0.6, curl: 0.8 }, armR: { lift: 1.55, out: -0.1, elbow: 0.25, curl: 0.25, thumb: 0.5 }, spine: 0.05, headPitch: 0.0 },
+  sp_pull: { legL: { lift: 0.55, out: 0.12, knee: 0.45 }, legR: { lift: -0.35, out: 0.12, knee: 0.15 }, armL: { lift: 0.95, out: -0.22, elbow: 0.25, curl: 0.95, thumb: 0.9 }, armR: { lift: 0.85, out: -0.22, elbow: 0.3, curl: 0.95, thumb: 0.9 }, spine: -0.3, headPitch: -0.1, hipDrop: 0.1 },
+  sp_needle: { ...standLegs, armL: { lift: 0.9, out: -0.1, elbow: 1.3, curl: 0.5 }, armR: { lift: 1.0, out: -0.28, elbow: 1.45, curl: 0.55, thumb: 0.6, twist: -0.3 }, spine: 0.42, headPitch: 0.45 },
+  kneel_give: { ...kneelLegs, armL: { lift: 0.2, out: 0.2, elbow: 0.4, curl: 0.6 }, armR: { lift: 1.15, out: -0.05, elbow: 0.3, curl: 0.35, thumb: 0.3 }, spine: 0.35, headPitch: 0.25 },
+  kneel_watch: { ...kneelLegs, armL: { lift: 0.4, out: 0.1, elbow: 1.2, curl: 0.6 }, armR: { lift: 0.4, out: 0.1, elbow: 1.2, curl: 0.6 }, spine: 0.25, headPitch: 0.15 },
+  at_ease: { ...standLegs, armL: { lift: -0.42, out: -0.05, elbow: 0.6, curl: 0.8, twist: 0.7 }, armR: { lift: -0.42, out: -0.05, elbow: 0.6, curl: 0.8, twist: 0.7 }, spine: 0.0, headPitch: 0.0 },
+  doll_stand: { legL: { lift: 0, out: 0.04, knee: 0 }, legR: { lift: 0, out: 0.04, knee: 0 }, armL: { lift: 0.02, out: 0.08, elbow: 0.1, curl: 0.3 }, armR: { lift: 0.02, out: 0.08, elbow: 0.1, curl: 0.3 }, spine: 0, headPitch: 0 },
+  fall_back: { legL: { lift: 0.7, out: 0.2, knee: 0.6 }, legR: { lift: 0.4, out: 0.2, knee: 0.9 }, armL: { lift: 2.4, out: 0.6, elbow: 0.5, curl: 0.3 }, armR: { lift: 2.4, out: 0.6, elbow: 0.5, curl: 0.3 }, spine: -0.5, headPitch: -0.4 },
+});
 export const poseOf = (name: string): Pose => EXTRA_POSES[name] ?? POSES[name] ?? POSES.stand_idle;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));

@@ -1,0 +1,36 @@
+{
+  "title": "Could Jotaro Kujo Win Squid Game?",
+  "code": "LPS-EP05",
+  "logline": "Star Platinum breaks five of Squid Game's six games in seconds, and the only one Jotaro loses on purpose reveals who built the game.",
+  "format": "9:16 Short · 1080×1920 · 30 fps · Kokoro VO (am_michael, 1.32×) · captions 1–3 words, yellow",
+  "clips": {
+    "1": ["COLD OPEN + STAKES", "#E8417A"],
+    "2": ["STAR PLATINUM + RED LIGHT", "#8C78D8"],
+    "3": ["HONEYCOMB + TUG OF WAR", "#F2A541"],
+    "4": ["THE HINGE: MARBLES", "#2E8B7A"],
+    "5": ["THE GIFT + THE REVEAL", "#C8A060"],
+    "6": ["ONE LAST TIME STOP", "#3A3F4A"]
+  },
+  "beats": {
+    "1": "HOOK — the title as a spoken question, over the cold-open aftermath",
+    "2": "STAKES — 456 players · 6 games · ₩45.6 billion",
+    "3": "POWER — Star Platinum: precision A (bullet), time stop",
+    "4": "RUN 1 — Red Light: time stop, the doll sees a teleport",
+    "5": "RUN 2 + VIEWER GAG — Honeycomb in 0.1 s · 'like you peeling a sticker'",
+    "6": "RUN 3 — Tug of war: 'pulls like a truck'",
+    "7": "HINGE — 'But game four is marbles.' (5 words, alone, push-in)",
+    "8": "THE WALL — partner game; the old man reminds him of Joseph",
+    "9": "CHOICE — Jotaro gives away all ten marbles",
+    "10": "TWIST — the old man built the game",
+    "11": "OPEN LOOP — one last time stop, cut on 'is…' + To Be Continued ⇦"
+  },
+  "devices": [
+    ["Cold open on the ending", "J01 starts on the aftermath (as in DIO vs Fort Knox), the last shot loops back to it"],
+    ["Stand stat card", "J07: Power A · Speed A · Range C · Durability A · Precision A · Potential A (manga canon)"],
+    ["ZA WARUDO burst + time stop", "Invert flash 3 frames → grey stopped world + shockwave sphere (J09–J10, J12, J37–J38)"],
+    ["ゴゴゴ menacing", "Every threat: Stand reveal, the hinge, the old man's smile, the final fist"],
+    ["Comedy beat at ~45%", "J19 viewer gag (sticker) right after the power peaks"],
+    ["Two stacked rules", "Partner game (only one leaves) → the partner is the creator"],
+    ["To Be Continued ⇦", "J40: sepia freeze + the JoJo arrow on the severed last line"]
+  ]
+}

@@ -4,7 +4,7 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -36,7 +36,7 @@ export type Look = {
   nose: string;
   silhouette?: boolean;
   mask?: boolean;
-  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "none";
+  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "none";
   eyeBags?: boolean; // L's insomnia rings
   barefoot?: boolean;
   tie?: string;
@@ -56,6 +56,13 @@ export type Look = {
   // ---- EP04 "Could Gojo Survive the Death Note?"
   irisRim?: string; // outer colour of the iris ring (default Six Eyes blue)
   wings?: string; // folded shinigami wings behind the shoulders
+  // ---- EP05 "Could Jotaro Kujo Win Squid Game?"
+  jojoCap?: string; // Jotaro's cap that melts into his hair at the back (value = badge colour)
+  chain?: string; // gold chain hanging from the collar
+  scarf?: string; // Star Platinum's scarf
+  pauldrons?: string; // gold shoulder guards
+  headband?: string; // metal headband
+  faceMask?: "circle" | "triangle" | "square"; // guard mask: black plate with a white symbol
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -123,6 +130,32 @@ export const LOOKS: Record<CharId, Look> = {
     id: "ryuk", height: 2.2, skin: "#6E7C8C", hair: "#121216", brow: "#121216", top: "#16161A", top2: "#26262C",
     sleeve: "#16161A", pants: "#16161A", shoes: "#101014", nose: "#5E6B7A", hairStyle: "spiky", iris: "#F2D23A", irisRim: "#C2410C", wings: "#1A1A20",
   },
+  // ---- EP05: Jotaro (long black coat, cap fused with hair, gold chain), Star Platinum (purple, flowing hair,
+  // red scarf, gold pauldrons), the giant doll, masked guards, green-tracksuit players, the old man (player 001)
+  jotaro: {
+    id: "jotaro", height: 1.95, skin: "#E6C09C", hair: "#121216", brow: "#121216", top: "#16181E", top2: "#3E4A40",
+    sleeve: "#16181E", pants: "#16181E", shoes: "#2A1E18", nose: "#D9A08C", hairStyle: "none", jojoCap: "#E8C24A", chain: "#E8C24A", collar: "#16181E", coat: "#16181E",
+  },
+  starplat: {
+    id: "starplat", height: 2.15, skin: "#8C78D8", hair: "#141218", brow: "#141218", top: "#8C78D8", top2: "#E8C24A",
+    sleeve: "#8C78D8", pants: "#8C78D8", shoes: "#6A58B0", nose: "#7A68C4", hairStyle: "flow", scarf: "#C8102E", pauldrons: "#E8C24A", headband: "#C9CED6", belt: "#E8C24A",
+  },
+  doll: {
+    id: "doll", height: 5.2, skin: "#F4D6BC", hair: "#141418", brow: "#141418", top: "#F4D23C", top2: "#F4D23C",
+    sleeve: "#F4D23C", pants: "#F4D6BC", shoes: "#3A2A20", nose: "#E9A99A", hairStyle: "bob", coat: "#F28C28",
+  },
+  guard: {
+    id: "guard", height: 1.82, skin: "#E8C2A0", hair: "#E8417A", brow: "#111", top: "#E8417A", top2: "#D03068",
+    sleeve: "#E8417A", pants: "#E8417A", shoes: "#111", nose: "#111", hairStyle: "none", hood: "#E8417A", faceMask: "circle",
+  },
+  player: {
+    id: "player", height: 1.76, skin: "#E6C09C", hair: "#1C1C1C", brow: "#1C1C1C", top: "#2E8B7A", top2: "#F2F2EE",
+    sleeve: "#2E8B7A", pants: "#2E8B7A", shoes: "#F2F2EE", nose: "#D9A08C", hairStyle: "short",
+  },
+  oldman: {
+    id: "oldman", height: 1.66, skin: "#E2BC98", hair: "#D4D4D8", brow: "#D4D4D8", top: "#2E8B7A", top2: "#F2F2EE",
+    sleeve: "#2E8B7A", pants: "#2E8B7A", shoes: "#F2F2EE", nose: "#D69A86", hairStyle: "short", eyeBags: true,
+  },
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
     sleeve: "#7A2E2E", pants: "#2E2E34", shoes: "#111", nose: "#C98E78", hairStyle: "short",
@@ -179,6 +212,15 @@ export const EXPRESSIONS: Record<string, Expr> = {
   gojo_pain: { lidL: 0.5, lidR: 0.5, mouth: "frown", browAng: -0.35, browY: 0.006 },
   gojo_still: { lidL: 1, lidR: 1, mouth: "flat" },
   crush_blush: { closedArc: true, mouth: "smile", blush: 1 },
+  jotaro_stern: { lidL: 0.42, lidR: 0.42, mouth: "flat", browAng: 0.4, browY: -0.004 },
+  jotaro_yare: { lidL: 0.6, lidR: 0.6, mouth: "tch", browAng: 0.25, gaze: [-0.3, 0] },
+  jotaro_soft: { lidL: 0.45, lidR: 0.45, mouth: "smile", browAng: 0.05 },
+  sp_stern: { lidL: 0.3, lidR: 0.3, mouth: "flat", browAng: 0.5, pupil: 0.7 },
+  sp_ora: { lidL: 0.1, lidR: 0.1, mouth: "yawn", browAng: 0.6, pupil: 0.6 },
+  doll_stare: { lidL: 0, lidR: 0, pupil: 0.75, mouth: "smile" },
+  player_fear: { lidL: 0, lidR: 0, pupil: 0.5, mouth: "frown", browAng: -0.35, browY: 0.008 },
+  oldman_kind: { lidL: 0.55, lidR: 0.55, mouth: "smile", browAng: -0.1 },
+  oldman_reveal: { lidL: 0.35, lidR: 0.35, mouth: "smirk", browAng: 0.25 },
 };
 
 // ---------------------------------------------------------------- poses (radians)
