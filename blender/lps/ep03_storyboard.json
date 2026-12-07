@@ -1,0 +1,2155 @@
+{
+ "fps": 30,
+ "title": "Could Doctor Doom Survive Gojo's Domain Expansion?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "D01",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.5,
+   "set": "lab",
+   "size": "ECU",
+   "caption": "could doctor doom",
+   "cam": {
+    "target": "doom.head",
+    "az": 0,
+    "el": 4,
+    "dist": 1.15,
+    "lens": 85,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "doom",
+     "at": "lab.throne",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "throne_sit",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Doom's iron mask fills the frame; green monitor light slides across the metal; torchlight flickers on the rivets.",
+   "mech": "Head turns 6° toward camera over 18 frames; slow breath.",
+   "fx": [
+    "monitor glow"
+   ],
+   "sfx": [
+    "low synth drone",
+    "torch crackle"
+   ],
+   "handoff": "",
+   "t": [
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "D02",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.7,
+   "set": "void",
+   "size": "LOW-MS",
+   "caption": "survive / gojo's domain expansion?",
+   "cam": {
+    "target": "gojo.chest",
+    "az": 15,
+    "el": -12,
+    "dist": 2.4,
+    "lens": 35,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "void.gojo",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_smile"
+      ],
+      [
+       14,
+       "domain_sign",
+       "gojo_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Low angle: Gojo in the starry Infinite Void, blindfolded, raises the crossed-finger sign.",
+   "mech": "Right hand comes out of the pocket and snaps up (anticipation dip, 4% overshoot).",
+   "fx": [
+    "stars",
+    "galaxy rings"
+   ],
+   "sfx": [
+    "whoosh",
+    "shimmer"
+   ],
+   "handoff": "",
+   "t": [
+    1.5,
+    3.2
+   ]
+  },
+  {
+   "id": "D03",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.5,
+   "set": "rooftop",
+   "size": "WIDE-LOW",
+   "caption": "gojo satoru",
+   "cam": {
+    "target": "roof.gap",
+    "az": -90,
+    "el": 8,
+    "dist": 4.2,
+    "lens": 28,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "roof.gojo",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ]
+     ]
+    },
+    {
+     "c": "thug",
+     "at": "roof.thug",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "thug_angry"
+      ],
+      [
+       30,
+       "punch_wind",
+       "thug_angry"
+      ]
+     ]
+    }
+   ],
+   "action": "Side view on a sunny rooftop: Gojo, hands in pockets; a thug squares up and winds back a punch.",
+   "mech": "Thug's weight shifts back over 10 frames; Gojo only breathes.",
+   "fx": [
+    "laundry flutter"
+   ],
+   "sfx": [
+    "wind",
+    "city"
+   ],
+   "handoff": "",
+   "t": [
+    3.2,
+    4.7
+   ]
+  },
+  {
+   "id": "D04",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.2,
+   "set": "rooftop",
+   "size": "CU",
+   "caption": "from jujutsu kaisen",
+   "cam": {
+    "target": "gojo.head",
+    "az": 0,
+    "el": 4,
+    "dist": 0.95,
+    "lens": 70,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "roof.gojo",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Close on the blindfold and the lazy smile; JUJUTSU KAISEN sticker pops.",
+   "mech": "Head tilts 4°.",
+   "fx": [
+    "show sticker"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "handoff": "",
+   "t": [
+    4.7,
+    5.9
+   ]
+  },
+  {
+   "id": "D05",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.6,
+   "set": "rooftop",
+   "size": "MS",
+   "caption": "has never been touched / in a fight",
+   "cam": {
+    "target": "roof.gap",
+    "az": -90,
+    "el": 4,
+    "dist": 2.4,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "roof.gojo",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ]
+     ]
+    },
+    {
+     "c": "thug",
+     "at": "roof.thug",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "punch_wind",
+       "thug_angry"
+      ],
+      [
+       12,
+       "punch_extend",
+       "thug_angry"
+      ]
+     ]
+    }
+   ],
+   "action": "The thug throws a full punch at Gojo's face; at the last moment the fist stops dead; first blue ripple.",
+   "mech": "Punch: 12-frame wind, 4-frame snap, 2-frame overshoot, then a dead stop.",
+   "fx": [
+    "infinity ripple"
+   ],
+   "sfx": [
+    "whoosh",
+    "thud"
+   ],
+   "handoff": "",
+   "t": [
+    5.9,
+    7.5
+   ]
+  },
+  {
+   "id": "D06",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.4,
+   "set": "rooftop",
+   "size": "CU",
+   "caption": "because his infinity",
+   "cam": {
+    "target": "roof.gap",
+    "az": -60,
+    "el": 2,
+    "dist": 1.1,
+    "lens": 40,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "roof.gojo",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets_lean",
+       "gojo_smile"
+      ]
+     ]
+    },
+    {
+     "c": "thug",
+     "at": "roof.thug",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "punch_extend",
+       "thug_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "Close on the fist trembling a finger's width from Gojo's face; blue rings pulse between them.",
+   "mech": "Fist shakes ±3 mm at 2-frame rate (pushing, getting nowhere).",
+   "fx": [
+    "INFINITY label",
+    "ripples"
+   ],
+   "sfx": [
+    "shimmer",
+    "buzz"
+   ],
+   "handoff": "",
+   "t": [
+    7.5,
+    8.9
+   ]
+  },
+  {
+   "id": "D07",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.5,
+   "set": "rooftop",
+   "size": "MS",
+   "caption": "slows anything / coming at him",
+   "cam": {
+    "target": "gojo.chest",
+    "az": 60,
+    "el": 5,
+    "dist": 2.6,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "roof.gojo",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Thrown rocks hang in the air in front of Gojo, each one halving its distance every few frames, never arriving.",
+   "mech": "Rocks: gap halves every 9 frames; spin slows with them.",
+   "fx": [
+    "infinity shell",
+    "1/2 1/4 1/8 labels"
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "handoff": "",
+   "t": [
+    8.9,
+    10.4
+   ]
+  },
+  {
+   "id": "D08",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.4,
+   "set": "rooftop",
+   "size": "ECU",
+   "caption": "until it never arrives",
+   "cam": {
+    "target": "roof.gap",
+    "az": -90,
+    "el": 2,
+    "dist": 1.05,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "roof.gojo",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets_lean",
+       "gojo_grin"
+      ]
+     ]
+    },
+    {
+     "c": "thug",
+     "at": "roof.thug",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "punch_extend",
+       "thug_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "Extreme close side view: fist on the right, Gojo's grin on the left, the shimmering gap between.",
+   "mech": "Grin lands on frame 6.",
+   "fx": [
+    "ripples",
+    "sparkle"
+   ],
+   "sfx": [
+    "sparkle",
+    "whoosh into C2"
+   ],
+   "handoff": "MATCH CUT → D09: Gojo's grin on screen left becomes Doom's stern mask in the same spot",
+   "t": [
+    10.4,
+    11.8
+   ]
+  },
+  {
+   "id": "D09",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "lab",
+   "size": "MCU",
+   "caption": "doctor doom / is a genius",
+   "cam": {
+    "target": "doom.head",
+    "az": 20,
+    "el": 2,
+    "dist": 1.3,
+    "lens": 50,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "doom",
+     "at": "lab.throne",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "throne_sit",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Doom on his throne, torches either side; GENIUS sticker.",
+   "mech": "Chin lifts 3°.",
+   "fx": [
+    "GENIUS sticker"
+   ],
+   "sfx": [
+    "pop",
+    "drone"
+   ],
+   "handoff": "",
+   "t": [
+    11.8,
+    13.1
+   ]
+  },
+  {
+   "id": "D10",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.2,
+   "set": "lab",
+   "size": "MS",
+   "caption": "a sorcerer",
+   "cam": {
+    "target": "doom.chest",
+    "az": -25,
+    "el": 6,
+    "dist": 2.0,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom",
+     "at": "lab.throne",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "throne_sit",
+       "none"
+      ],
+      [
+       6,
+       "throne_point",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "He opens his palm: a green sorcery orb blooms above it.",
+   "mech": "Arm rises in 6 frames; orb scales up with ease-out.",
+   "fx": [
+    "green orb",
+    "SORCERER"
+   ],
+   "sfx": [
+    "magic swell"
+   ],
+   "handoff": "",
+   "t": [
+    13.1,
+    14.3
+   ]
+  },
+  {
+   "id": "D11",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "castle",
+   "size": "WIDE",
+   "caption": "and a king",
+   "cam": {
+    "target": "castle.keep",
+    "az": 0,
+    "el": 12,
+    "dist": 16,
+    "lens": 24,
+    "move": {
+     "crane": -1.5
+    }
+   },
+   "cast": [],
+   "action": "Castle Doom in a storm, green banners, lightning; a crown sticker drops on the keep.",
+   "mech": "Crane down.",
+   "fx": [
+    "lightning",
+    "crown"
+   ],
+   "sfx": [
+    "thunder",
+    "rain"
+   ],
+   "handoff": "",
+   "t": [
+    14.3,
+    15.6
+   ]
+  },
+  {
+   "id": "D12",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.5,
+   "set": "lab",
+   "size": "WIDE",
+   "caption": "who never fights / in person",
+   "cam": {
+    "target": "lab.center",
+    "az": 0,
+    "el": 10,
+    "dist": 3.5,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom",
+     "at": "lab.throne",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "throne_sit",
+       "none"
+      ],
+      [
+       8,
+       "throne_point",
+       "none"
+      ]
+     ]
+    },
+    {
+     "c": "doombotOff",
+     "at": "lab.bot",
+     "yaw": -15,
+     "keys": [
+      [
+       0,
+       "robot_stand",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Doom stays seated and points: an identical armoured figure stands ready beside him. A crossed-fists ✕ sticker.",
+   "mech": "Point in 8 frames; the figure doesn't move at all.",
+   "fx": [
+    "✕ fists"
+   ],
+   "sfx": [
+    "stamp thud"
+   ],
+   "handoff": "",
+   "t": [
+    15.6,
+    17.1
+   ]
+  },
+  {
+   "id": "D13",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.6,
+   "set": "home",
+   "size": "WIDE",
+   "caption": "like you making / your little brother",
+   "cam": {
+    "target": "home.center",
+    "az": 15,
+    "el": 14,
+    "dist": 4.6,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "you",
+     "at": "home.couch",
+     "yaw": -35,
+     "keys": [
+      [
+       0,
+       "guest_chair_slouch",
+       "default_bored"
+      ],
+      [
+       10,
+       "couch_point",
+       "default_bored"
+      ]
+     ]
+    },
+    {
+     "c": "kid",
+     "at": "home.hall",
+     "yaw": 220,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "kid_scared"
+      ]
+     ]
+    }
+   ],
+   "action": "Living room: you stay on the couch and point at the door; your little brother trudges toward it.",
+   "mech": "Point in 10 frames; kid walks with short steps (16-frame cycle).",
+   "fx": [
+    "knock lines"
+   ],
+   "sfx": [
+    "knock knock",
+    "footsteps"
+   ],
+   "handoff": "",
+   "t": [
+    17.1,
+    18.7
+   ]
+  },
+  {
+   "id": "D14",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "home",
+   "size": "MS",
+   "caption": "answer the door",
+   "cam": {
+    "target": "kid.head",
+    "az": 180,
+    "el": 12,
+    "dist": 2.4,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "kid",
+     "at": "home.door_in",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "kid_nervous",
+       "kid_scared"
+      ],
+      [
+       12,
+       "door_open_step",
+       "kid_scared"
+      ]
+     ]
+    }
+   ],
+   "action": "The kid opens the door; bright light spills in over him.",
+   "mech": "Arm reaches in 6 frames; door swings over 14.",
+   "fx": [
+    "light spill"
+   ],
+   "sfx": [
+    "door creak"
+   ],
+   "handoff": "CUT ON ACTION → D15: the door-opening arm becomes Doom's sending gesture",
+   "t": [
+    18.7,
+    20.0
+   ]
+  },
+  {
+   "id": "D15",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.6,
+   "set": "lab",
+   "size": "WIDE",
+   "caption": "he sends a doombot / instead",
+   "cam": {
+    "target": "lab.center",
+    "az": 0,
+    "el": 8,
+    "dist": 3.4,
+    "lens": 30,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "doom",
+     "at": "lab.stand",
+     "yaw": 15,
+     "keys": [
+      [
+       0,
+       "doom_cross",
+       "none"
+      ],
+      [
+       10,
+       "doom_send",
+       "none"
+      ]
+     ]
+    },
+    {
+     "c": "doombot",
+     "at": "lab.bot",
+     "yaw": -15,
+     "keys": [
+      [
+       0,
+       "robot_stand",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Doom unfolds his arms and gestures; the second Doom's eye slits switch on red: a Doombot.",
+   "mech": "Gesture 10 frames; slits ignite at 50% of the shot.",
+   "fx": [
+    "red slits"
+   ],
+   "sfx": [
+    "power-up hum"
+   ],
+   "handoff": "",
+   "t": [
+    20.0,
+    21.6
+   ]
+  },
+  {
+   "id": "D16",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.4,
+   "set": "lab",
+   "size": "CU",
+   "caption": "a perfect / robot copy",
+   "cam": {
+    "target": "doombot.head",
+    "az": 0,
+    "el": 0,
+    "dist": 1.0,
+    "lens": 60,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "doombot",
+     "at": "lab.bot",
+     "yaw": -15,
+     "keys": [
+      [
+       0,
+       "robot_stand",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Close on the Doombot's mask; a scan line sweeps down: COPY 100%.",
+   "mech": "Locked still (robots don't breathe).",
+   "fx": [
+    "scan line",
+    "COPY 100%"
+   ],
+   "sfx": [
+    "scan beep"
+   ],
+   "handoff": "",
+   "t": [
+    21.6,
+    23.0
+   ]
+  },
+  {
+   "id": "D17",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.5,
+   "set": "lab",
+   "size": "ECU",
+   "caption": "that sees hears / and reports",
+   "cam": {
+    "target": "doombot.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.55,
+    "lens": 85,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doombot",
+     "at": "lab.bot",
+     "yaw": -15,
+     "keys": [
+      [
+       0,
+       "robot_stand",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Glowing slits; eye, ear and signal icons pop one per word.",
+   "mech": "Head ticks 2° per icon (robotic steps).",
+   "fx": [
+    "eye/ear/signal icons"
+   ],
+   "sfx": [
+    "click",
+    "click",
+    "ping"
+   ],
+   "handoff": "",
+   "t": [
+    23.0,
+    24.5
+   ]
+  },
+  {
+   "id": "D18",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.5,
+   "set": "lab",
+   "size": "OTS",
+   "caption": "everything / straight back to him",
+   "cam": {
+    "target": "lab.monitors",
+    "az": 22,
+    "el": 8,
+    "dist": 5.4,
+    "lens": 28,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "doom",
+     "at": "lab.throne",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "throne_sit",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Behind the throne: the monitor wall shows the Doombot's live feed (REC) of a castle courtyard.",
+   "mech": "Push toward the monitors.",
+   "fx": [
+    "REC feed"
+   ],
+   "sfx": [
+    "static",
+    "whoosh into C3"
+   ],
+   "handoff": "PUSH INTO MONITOR → D19: the feed's courtyard becomes the real castle",
+   "t": [
+    24.5,
+    26.0
+   ]
+  },
+  {
+   "id": "D19",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.6,
+   "set": "castle",
+   "size": "WIDE-LOW",
+   "caption": "so when gojo / shows up in latveria",
+   "cam": {
+    "target": "castle.center",
+    "az": 0,
+    "el": 4,
+    "dist": 5.2,
+    "lens": 24,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "castle.gojo_walk",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "gojo_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "From behind: Gojo strolls across the rainy plaza toward Castle Doom; LATVERIA sticker.",
+   "mech": "Walk cycle, hands loose; 1.2 m travel.",
+   "fx": [
+    "LATVERIA",
+    "rain"
+   ],
+   "sfx": [
+    "rain",
+    "footsteps"
+   ],
+   "handoff": "",
+   "t": [
+    26.0,
+    27.6
+   ]
+  },
+  {
+   "id": "D20",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.6,
+   "set": "castle",
+   "size": "MS",
+   "caption": "the doom / that steps out of the castle",
+   "cam": {
+    "target": "doombotOff.chest",
+    "az": 15,
+    "el": 4,
+    "dist": 3.6,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "castle.gojo",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ]
+     ]
+    },
+    {
+     "c": "doombotOff",
+     "at": "castle.gate_in",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "The great gate swings open; Doom steps out into the rain. Gojo's shoulder frames the right edge.",
+   "mech": "Doors swing over 45% of the shot; Doom walks 0.8 m.",
+   "fx": [
+    "green glow from gate"
+   ],
+   "sfx": [
+    "gate creak",
+    "metal steps"
+   ],
+   "handoff": "",
+   "t": [
+    27.6,
+    29.2
+   ]
+  },
+  {
+   "id": "D21",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.4,
+   "set": "castle",
+   "size": "CU",
+   "caption": "is made of metal",
+   "cam": {
+    "target": "doombot.head",
+    "az": 10,
+    "el": -4,
+    "dist": 1.0,
+    "lens": 60,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "doombot",
+     "at": "castle.gate",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "robot_stand",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Lightning: the mask flashes white and the eye slits ignite red. METAL stamp.",
+   "mech": "Eyes on at frame 3, with the flash.",
+   "fx": [
+    "lightning",
+    "METAL stamp"
+   ],
+   "sfx": [
+    "thunder",
+    "clang"
+   ],
+   "handoff": "",
+   "t": [
+    29.2,
+    30.6
+   ]
+  },
+  {
+   "id": "D22",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.3,
+   "set": "castle",
+   "size": "MCU",
+   "caption": "gojo crosses",
+   "cam": {
+    "target": "gojo.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.3,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "castle.gojo",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ],
+      [
+       8,
+       "lift_blindfold",
+       "gojo_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Gojo hooks the blindfold up: the blue Six Eyes open.",
+   "mech": "Hand up in 8 frames; blindfold off at 55%.",
+   "fx": [
+    "eye shine"
+   ],
+   "sfx": [
+    "cloth swish",
+    "chime"
+   ],
+   "handoff": "",
+   "t": [
+    30.6,
+    31.9
+   ]
+  },
+  {
+   "id": "D23",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.2,
+   "set": "castle",
+   "size": "CU",
+   "caption": "his fingers / and opens",
+   "cam": {
+    "target": "gojoE.hand_r",
+    "az": 0,
+    "el": 0,
+    "dist": 0.9,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "castle.gojo",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "lift_blindfold",
+       "gojo_calm"
+      ],
+      [
+       5,
+       "domain_sign",
+       "gojo_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "Close on the hand: index and middle finger cross into the sign.",
+   "mech": "Snap in 5 frames, 2-frame overshoot.",
+   "fx": [
+    "finger-cross flash"
+   ],
+   "sfx": [
+    "snap"
+   ],
+   "handoff": "",
+   "t": [
+    31.9,
+    33.1
+   ]
+  },
+  {
+   "id": "D24",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.8,
+   "set": "void",
+   "size": "WIDE",
+   "caption": "infinite void",
+   "cam": {
+    "target": "void.center",
+    "az": 90,
+    "el": 6,
+    "dist": 6.5,
+    "lens": 24,
+    "move": {
+     "orbit": -20
+    }
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "void.gojo",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "domain_sign",
+       "gojo_grin"
+      ]
+     ]
+    },
+    {
+     "c": "doombot",
+     "at": "void.bot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "robot_stand",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "The castle is gone: the domain blooms into an endless starfield around them. 無量空処 kanji.",
+   "mech": "Stars scale up from 20% with ease-in-out; slow orbit.",
+   "fx": [
+    "white flash",
+    "kanji title"
+   ],
+   "sfx": [
+    "boom",
+    "choir pad"
+   ],
+   "handoff": "",
+   "t": [
+    33.1,
+    34.9
+   ]
+  },
+  {
+   "id": "D25",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.8,
+   "set": "void",
+   "size": "MCU",
+   "caption": "which floods your brain / with infinite information",
+   "cam": {
+    "target": "you.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.5,
+    "lens": 45,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "you",
+     "at": "void.bot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "frozen_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "A normal person (you) inside the void: data pours into their head from every direction; a brain meter fills.",
+   "mech": "Frozen; pupils shrink.",
+   "fx": [
+    "info streams",
+    "brain meter"
+   ],
+   "sfx": [
+    "data rush"
+   ],
+   "handoff": "",
+   "t": [
+    34.9,
+    36.7
+   ]
+  },
+  {
+   "id": "D26",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.8,
+   "set": "void",
+   "size": "CU",
+   "caption": "and two tenths of a second / shuts it down",
+   "cam": {
+    "target": "you.head",
+    "az": 0,
+    "el": -4,
+    "dist": 1.1,
+    "lens": 60,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "you",
+     "at": "void.bot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "frozen_shock"
+      ],
+      [
+       12,
+       "clutch_head",
+       "frozen_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "A timer ticks 0.00 → 0.20 s; the brain meter bursts; SHUTDOWN.",
+   "mech": "Hands to head in 10 frames.",
+   "fx": [
+    "0.2 s timer",
+    "SHUTDOWN"
+   ],
+   "sfx": [
+    "ticks",
+    "power-down"
+   ],
+   "handoff": "MATCH CUT → D27: same framing, the head is now the Doombot's",
+   "t": [
+    36.7,
+    38.5
+   ]
+  },
+  {
+   "id": "D27",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.3,
+   "set": "void",
+   "size": "CU",
+   "caption": "but a robot / doesn't have",
+   "cam": {
+    "target": "doombot.head",
+    "az": 0,
+    "el": -4,
+    "dist": 1.1,
+    "lens": 60,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doombot",
+     "at": "void.bot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "robot_stand",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Same framing: the Doombot's mask, data still pouring in; nothing happens. NO MIND (brain ✕).",
+   "mech": "Perfectly still.",
+   "fx": [
+    "brain ✕"
+   ],
+   "sfx": [
+    "record scratch"
+   ],
+   "handoff": "",
+   "t": [
+    38.5,
+    39.8
+   ]
+  },
+  {
+   "id": "D28",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.3,
+   "set": "void",
+   "size": "MS",
+   "caption": "a mind / to drown",
+   "cam": {
+    "target": "gojoE.head",
+    "az": 15,
+    "el": 2,
+    "dist": 1.4,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "void.gojo",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "domain_sign",
+       "gojo_grin"
+      ],
+      [
+       8,
+       "domain_sign",
+       "gojo_surprise"
+      ]
+     ]
+    }
+   ],
+   "action": "Gojo's grin drops into surprise.",
+   "mech": "Mouth and brows change over 4 frames.",
+   "fx": [
+    "'?'"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "handoff": "",
+   "t": [
+    39.8,
+    41.1
+   ]
+  },
+  {
+   "id": "D29",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.7,
+   "set": "void",
+   "size": "OTS",
+   "caption": "so the doombot / just stands there",
+   "cam": {
+    "target": "doombot.chest",
+    "az": 18,
+    "el": 14,
+    "dist": 4.2,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "void.gojo",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "domain_sign",
+       "gojo_surprise"
+      ]
+     ]
+    },
+    {
+     "c": "doombot",
+     "at": "void.bot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "robot_scan",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Over Gojo's shoulder: the Doombot calmly lifts its face to the stars as information streams in.",
+   "mech": "Head tilts up 20° in 14 frames.",
+   "fx": [
+    "streams"
+   ],
+   "sfx": [
+    "data hum"
+   ],
+   "handoff": "",
+   "t": [
+    41.1,
+    42.8
+   ]
+  },
+  {
+   "id": "D30",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.6,
+   "set": "void",
+   "size": "ECU",
+   "caption": "calmly recording / every bit of it",
+   "cam": {
+    "target": "doombot.eyes",
+    "az": 20,
+    "el": 0,
+    "dist": 0.6,
+    "lens": 85,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "doombot",
+     "at": "void.bot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "robot_scan",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Glowing slits; a REC dot and a counter racing upward.",
+   "mech": "Locked.",
+   "fx": [
+    "REC",
+    "counter"
+   ],
+   "sfx": [
+    "beep loop"
+   ],
+   "handoff": "",
+   "t": [
+    42.8,
+    44.4
+   ]
+  },
+  {
+   "id": "D31",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.2,
+   "set": "void",
+   "size": "UP",
+   "caption": "every star",
+   "cam": {
+    "target": "void.sky",
+    "az": 0,
+    "el": -35,
+    "dist": 9,
+    "lens": 24,
+    "move": {
+     "orbit": 10
+    }
+   },
+   "cast": [],
+   "action": "Looking up: the whole starfield funnels toward one point.",
+   "mech": "Slow orbit.",
+   "fx": [
+    "stars"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "handoff": "",
+   "t": [
+    44.4,
+    45.6
+   ]
+  },
+  {
+   "id": "D32",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.2,
+   "set": "void",
+   "size": "MCU",
+   "caption": "every thought",
+   "cam": {
+    "target": "doombot.head",
+    "az": -30,
+    "el": 4,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {
+     "orbit": 15
+    }
+   },
+   "cast": [
+    {
+     "c": "doombot",
+     "at": "void.bot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "robot_scan",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Thought-bubble glyphs stream into the Doombot's head.",
+   "mech": "Orbit.",
+   "fx": [
+    "thought glyphs"
+   ],
+   "sfx": [
+    "blips"
+   ],
+   "handoff": "",
+   "t": [
+    45.6,
+    46.8
+   ]
+  },
+  {
+   "id": "D33",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.2,
+   "set": "void",
+   "size": "MS",
+   "caption": "every second / of forever",
+   "cam": {
+    "target": "doombot.chest",
+    "az": 160,
+    "el": 10,
+    "dist": 2.6,
+    "lens": 35,
+    "move": {
+     "orbit": -20
+    }
+   },
+   "cast": [
+    {
+     "c": "doombot",
+     "at": "void.bot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "robot_scan",
+       "none"
+      ]
+     ]
+    },
+    {
+     "c": "gojoE",
+     "at": "void.gojo",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "domain_sign",
+       "gojo_surprise"
+      ]
+     ]
+    }
+   ],
+   "action": "Behind the robot toward Gojo: a clock spins impossibly fast; ∞.",
+   "mech": "Orbit.",
+   "fx": [
+    "spinning clock",
+    "∞"
+   ],
+   "sfx": [
+    "ticking accelerates"
+   ],
+   "handoff": "",
+   "t": [
+    46.8,
+    48.0
+   ]
+  },
+  {
+   "id": "D34",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.6,
+   "set": "void",
+   "size": "LOW",
+   "caption": "and it sends all of it / home to its master",
+   "cam": {
+    "target": "doombot.chest",
+    "az": 30,
+    "el": -14,
+    "dist": 3.6,
+    "lens": 28,
+    "move": {
+     "crane": 1.0
+    }
+   },
+   "cast": [
+    {
+     "c": "doombot",
+     "at": "void.bot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "robot_scan",
+       "none"
+      ],
+      [
+       8,
+       "robot_transmit",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "The Doombot raises one arm: a red beam fires up out of the void, packets riding it home.",
+   "mech": "Arm up in 8 frames; beam extends.",
+   "fx": [
+    "red beam",
+    "packets"
+   ],
+   "sfx": [
+    "laser",
+    "whoosh into C5"
+   ],
+   "handoff": "BEAM CONTINUES → D35: the same red beam lands on the castle's antenna",
+   "t": [
+    48.0,
+    49.6
+   ]
+  },
+  {
+   "id": "D35",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.5,
+   "set": "castle",
+   "size": "WIDE-LOW",
+   "caption": "doom always watches / through his robots",
+   "cam": {
+    "target": "castle.tower",
+    "az": -20,
+    "el": -8,
+    "dist": 14,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Storm night: the red beam strikes the antenna on Doom's tower.",
+   "mech": "Beam grows 8 frames.",
+   "fx": [
+    "beam"
+   ],
+   "sfx": [
+    "zap",
+    "thunder"
+   ],
+   "handoff": "",
+   "t": [
+    49.6,
+    51.1
+   ]
+  },
+  {
+   "id": "D36",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.4,
+   "set": "castle",
+   "size": "AERIAL",
+   "caption": "so a thousand miles / away",
+   "cam": {
+    "target": "castle.keep",
+    "az": 30,
+    "el": 25,
+    "dist": 22,
+    "lens": 24,
+    "move": {
+     "push": 0.1
+    }
+   },
+   "cast": [],
+   "action": "High wide of the castle; dotted arc and 1,000 MILES sticker.",
+   "mech": "Push in.",
+   "fx": [
+    "1,000 MILES"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "handoff": "",
+   "t": [
+    51.1,
+    52.5
+   ]
+  },
+  {
+   "id": "D37",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.4,
+   "set": "lab",
+   "size": "MCU",
+   "caption": "the real doom",
+   "cam": {
+    "target": "doom.head",
+    "az": 0,
+    "el": 0,
+    "dist": 1.4,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "doom",
+     "at": "lab.throne",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "throne_sit",
+       "none"
+      ],
+      [
+       6,
+       "throne_lean",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Doom leans in, green INCOMING light on his mask.",
+   "mech": "Lean 10 frames.",
+   "fx": [
+    "INCOMING glow"
+   ],
+   "sfx": [
+    "alert beeps"
+   ],
+   "handoff": "",
+   "t": [
+    52.5,
+    53.9
+   ]
+  },
+  {
+   "id": "D38",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.4,
+   "set": "lab",
+   "size": "OTS",
+   "caption": "opens the report / himself",
+   "cam": {
+    "target": "lab.monitors",
+    "az": 20,
+    "el": 6,
+    "dist": 5.2,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom",
+     "at": "lab.throne",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "throne_sit",
+       "none"
+      ],
+      [
+       6,
+       "throne_point",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "He reaches for the screens: REPORT · INFINITE_VOID.REC · OPEN.",
+   "mech": "Point in 6 frames; OPEN lights at frame 14.",
+   "fx": [
+    "file icon"
+   ],
+   "sfx": [
+    "click"
+   ],
+   "handoff": "",
+   "t": [
+    53.9,
+    55.3
+   ]
+  },
+  {
+   "id": "D39",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.5,
+   "set": "lab",
+   "size": "WIDE",
+   "caption": "infinite void / delivered",
+   "cam": {
+    "target": "doom.chest",
+    "az": 0,
+    "el": 6,
+    "dist": 2.3,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom",
+     "at": "lab.throne",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "throne_point",
+       "none"
+      ],
+      [
+       4,
+       "throne_clutch",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Every monitor floods white with stars and data; Doom clutches his head. DELIVERED stamp.",
+   "mech": "Recoil in 4 frames; shake.",
+   "fx": [
+    "white flood",
+    "DELIVERED"
+   ],
+   "sfx": [
+    "boom",
+    "stamp thud"
+   ],
+   "handoff": "CONTINUED ACTION → D40: still clutching, now on his knees",
+   "t": [
+    55.3,
+    56.8
+   ]
+  },
+  {
+   "id": "D40",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.6,
+   "set": "lab",
+   "size": "HIGH",
+   "caption": "doom never stepped / into the domain",
+   "cam": {
+    "target": "doom.head",
+    "az": 30,
+    "el": 25,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {
+     "orbit": 10
+    }
+   },
+   "cast": [
+    {
+     "c": "doom",
+     "at": "lab.floor",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "kneel_clutch",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "Doom on his knees in the rune circle, monitors still white, stars swirling over the mask.",
+   "mech": "Slow sway.",
+   "fx": [
+    "star swirl"
+   ],
+   "sfx": [
+    "drone"
+   ],
+   "handoff": "",
+   "t": [
+    56.8,
+    58.4
+   ]
+  },
+  {
+   "id": "D41",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.4,
+   "set": "void",
+   "size": "MS",
+   "caption": "but his own robot / brought it home",
+   "cam": {
+    "target": "doombot.chest",
+    "az": 30,
+    "el": 4,
+    "dist": 3.0,
+    "lens": 35,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "doombot",
+     "at": "void.bot",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "robot_transmit",
+       "none"
+      ],
+      [
+       10,
+       "robot_stand",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "The Doombot lowers its arm as the beam fades: delivery complete.",
+   "mech": "Arm down 10 frames.",
+   "fx": [
+    "beam fade"
+   ],
+   "sfx": [
+    "power-down"
+   ],
+   "handoff": "",
+   "t": [
+    58.4,
+    59.8
+   ]
+  },
+  {
+   "id": "D42",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.4,
+   "set": "castle",
+   "size": "MS",
+   "caption": "and gojo / answers the question",
+   "cam": {
+    "target": "gojoE.chest",
+    "az": 0,
+    "el": 4,
+    "dist": 2.4,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "castle.gojo",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Back at the castle in the rain, Gojo turns to camera.",
+   "mech": "Head turn 12 frames.",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "handoff": "",
+   "t": [
+    59.8,
+    61.2
+   ]
+  },
+  {
+   "id": "D43",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.8,
+   "set": "castle",
+   "size": "ECU",
+   "caption": "with a smile",
+   "cam": {
+    "target": "gojoE.head",
+    "az": 0,
+    "el": 2,
+    "dist": 0.9,
+    "lens": 70,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "castle.gojo",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "The Six Eyes and a wide grin; a sparkle. Loops to D01.",
+   "mech": "Grin lands on frame 4.",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": [
+    "sparkle",
+    "synth sting"
+   ],
+   "handoff": "LOOP → D01: the grin cuts back to Doom's mask and the question",
+   "t": [
+    61.2,
+    63.0
+   ]
+  }
+ ]
+}

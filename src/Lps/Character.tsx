@@ -8,7 +8,7 @@ import {
   EGG_Y, FOREARM, HEAD_CY, HEAD_R, HIP_X, HIP_Y, NECK_BASE, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM,
   type Arm, type Expr, type Leg, type Look, type Pose,
 } from "./design";
-import { drawFace, drawMask, EYE_DU, EYE_V, FACE_PATCH, FW, NOSE_V, sph } from "./face";
+import { drawFace, drawIronMask, drawMask, EYE_DU, EYE_V, FACE_PATCH, FW, NOSE_V, sph } from "./face";
 
 type V3 = [number, number, number];
 const M: React.FC<{ c: string; r?: number; e?: string; ei?: number }> = ({ c, r = 0.62, e, ei = 0 }) => (
@@ -215,13 +215,23 @@ const MESSY: [number, number, number, number, number, number, number, number][] 
   [0.2, 0.97, 0.1, 0.35, 0.85, 0.3, 0.06, 0.03], [-0.25, 0.95, -0.2, -0.45, 0.8, -0.3, 0.06, 0.03], [0.15, 0.85, -0.5, 0.2, 0.6, -0.8, 0.065, 0.032],
 ];
 
+// Gojo's crest: tufts rooted around the crown, all pointing UP and slightly out (the blindfold pushes it up).
+const SPIKY: [number, number, number, number, number, number, number, number][] = [
+  [0, 1, 0.1, 0, 1, 0.08, 0.17, 0.05], [0.35, 0.9, 0.25, 0.3, 1, 0.2, 0.15, 0.045], [-0.35, 0.9, 0.25, -0.3, 1, 0.2, 0.15, 0.045],
+  [0.6, 0.75, 0.0, 0.55, 0.9, 0.0, 0.14, 0.045], [-0.6, 0.75, 0.0, -0.55, 0.9, 0.0, 0.14, 0.045],
+  [0.4, 0.8, -0.45, 0.35, 0.9, -0.4, 0.14, 0.048], [-0.4, 0.8, -0.45, -0.35, 0.9, -0.4, 0.14, 0.048], [0, 0.75, -0.65, 0, 0.8, -0.6, 0.14, 0.05],
+  [0.15, 0.85, 0.5, 0.2, 0.9, 0.55, 0.12, 0.04], [-0.15, 0.85, 0.5, -0.2, 0.9, 0.55, 0.12, 0.04], [0, 0.8, 0.6, 0, 0.75, 0.7, 0.11, 0.04],
+  [0.8, 0.45, 0.2, 0.9, 0.5, 0.15, 0.1, 0.04], [-0.8, 0.45, 0.2, -0.9, 0.5, 0.15, 0.1, 0.04], [0.75, 0.45, -0.4, 0.8, 0.45, -0.4, 0.1, 0.042], [-0.75, 0.45, -0.4, -0.8, 0.45, -0.4, 0.1, 0.042],
+];
+
 // convert a point on the unit-scaled sphere to the egg head
 const egg = (p: V3): V3 => [p[0], p[1] * EGG_Y, p[2] * 0.96];
 
 export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = ({ look, expr, masked }) => {
   const face = useCanvasTex();
   const mask = useCanvasTex();
-  drawFace(face.g, look, expr);
+  if (look.ironMask) drawIronMask(face.g, look);
+  else drawFace(face.g, look, expr);
   face.t.needsUpdate = true;
   if (masked) {
     drawMask(mask.g);
@@ -229,6 +239,7 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
   }
   const R = HEAD_R;
   const showFace = !look.silhouette || expr.glow;
+  const iron = !!look.ironMask;
   const browY = expr.browY ?? 0;
   const browAng = expr.browAng ?? 0;
   const hairDark = look.hair;
@@ -272,7 +283,7 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
       {[-1, 1].map((s) => (
         <Ball key={s} r={0.034} c={look.skin} p={[s * R * 0.99, -0.012, -0.004]} s={[0.4, 1, 0.75]} />
       ))}
-      {showFace && !masked ? (
+      {showFace && !masked && !iron ? (
         <>
           {/* nose bump + pink tip */}
           {(() => {
@@ -285,7 +296,7 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
             );
           })()}
           {/* raised 3D sausage brows */}
-          {!look.silhouette
+          {!look.silhouette && !look.blindfold
             ? [-1, 1].map((s) => {
                 const p = egg(sph(0.5 + s * EYE_DU, EYE_V - 0.165, R * 1.025));
                 return (
@@ -376,6 +387,57 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
             return <Ring key={s} r={0.03} t={0.004} c="#2A2A2E" p={p} rot={[0, s * 0.4, 0]} />;
           })
         : null}
+      {look.hairStyle === "spiky" ? (
+        <>
+          {/* Gojo: white hair pushed straight up by the blindfold: a crown shell + a crest of spikes */}
+          <group scale={[1, EGG_Y, 0.96]}>
+            <mesh rotation={[-0.1, 0, 0]}>
+              <sphereGeometry args={[R * 1.06, 40, 24, 0, Math.PI * 2, 0, 1.05]} />
+              <M c={hairDark} r={0.55} />
+            </mesh>
+          </group>
+          {SPIKY.map(([bx, by, bz, dx, dy, dz, l, r], i) => {
+            const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(dx, dy, dz).normalize());
+            const b = new Vector3(bx, by, bz).normalize();
+            return (
+              <group key={i} position={[b.x * R * 0.95, b.y * R * EGG_Y * 0.95, b.z * R * 0.93]} quaternion={q}>
+                <mesh position={[0, l / 2, 0]} castShadow>
+                  <coneGeometry args={[r, l, 7]} />
+                  <M c={hairDark} r={0.55} />
+                </mesh>
+              </group>
+            );
+          })}
+        </>
+      ) : null}
+      {look.blindfold ? (
+        // black band wrapped over the eyes (face texture still draws the mouth below it)
+        <group position={[0, egg(sph(0.5, EYE_V, R))[1] + 0.004, 0]} scale={[1, 1, 0.96]}>
+          <mesh castShadow>
+            <cylinderGeometry args={[R * 1.035, R * 1.045, 0.062, 40, 1, true]} />
+            <meshStandardMaterial color={look.blindfold} roughness={0.75} side={2} />
+          </mesh>
+        </group>
+      ) : null}
+      {look.hood ? (
+        <group scale={[1, EGG_Y, 0.96]}>
+          <mesh position={[0, 0.006, -0.006]}>
+            <sphereGeometry args={[R * 1.2, 40, 24, Math.PI * 0.82, Math.PI * 1.36, 0.0, 2.55]} />
+            <meshStandardMaterial color={look.hood} roughness={0.85} side={2} />
+          </mesh>
+        </group>
+      ) : null}
+      {iron && look.slitGlow
+        ? [-1, 1].map((s) => {
+            const p = egg(sph(0.5 + s * EYE_DU, EYE_V, R * 1.012));
+            return (
+              <mesh key={s} position={p} rotation={[0, s * 0.42, s * 0.05]}>
+                <boxGeometry args={[0.05, 0.011, 0.004]} />
+                <meshStandardMaterial color={look.ironMask} emissive={look.ironMask} emissiveIntensity={look.slitGlow} toneMapped={false} />
+              </mesh>
+            );
+          })
+        : null}
       {look.cap === "flat" ? (
         <>
           <Cyl r={R * 0.98} r2={R * 1.04} h={0.05} c="#0E0E10" p={[0, R * EGG_Y * 0.6, 0]} rough={0.85} />
@@ -446,6 +508,22 @@ export const LpsCharacter: React.FC<{
             </mesh>
           ) : null}
           {look.id === "follower" ? <Box s={[0.16, 0.08, 0.012]} c={look.top2} p={[0, 0.17, 0.075]} /> : null}
+          {look.collar ? <Cyl r={0.062} r2={0.07} h={0.13} c={look.collar} p={[0, NECK_BASE - HIP_Y + 0.05, 0]} open rough={0.6} /> : null}
+          {look.collar ? <Box s={[0.006, 0.3, 0.01]} c="#C9A43A" p={[0, 0.33, 0.1]} rough={0.3} /> : null}
+          {look.hood ? <Cyl r={0.075} r2={0.205} h={0.15} c={look.hood} p={[0, NECK_BASE - HIP_Y - 0.02, -0.005]} s={[1, 1, 0.8]} rough={0.85} /> : null}
+          {look.cape ? (
+            <mesh position={[0, -0.2, -0.02]} scale={[1, 1, 0.7]} castShadow>
+              <cylinderGeometry args={[0.2, 0.36, 1.25, 24, 1, true, Math.PI * 0.55, Math.PI * 0.9]} />
+              <meshStandardMaterial color={look.cape} roughness={0.85} side={2} />
+            </mesh>
+          ) : null}
+          {look.belt ? (
+            <>
+              <Cyl r={0.135} h={0.035} c={look.belt} p={[0, 0.07, 0]} s={[1.18, 1, 0.8]} rough={0.3} />
+              <Box s={[0.05, 0.05, 0.02]} c={look.belt} p={[0, 0.07, 0.11]} rough={0.25} />
+            </>
+          ) : null}
+
           {/* long thin tube neck */}
           <Cyl r={0.036} r2={0.04} h={0.26} c={look.skin} p={[0, NECK_BASE - HIP_Y + 0.11, 0]} rough={look.silhouette ? 0.85 : 0.6} />
           <ArmChain sx={1} arm={pose.armL} look={look} prop={props.L} plate={shika} />

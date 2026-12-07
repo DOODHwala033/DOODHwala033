@@ -58,9 +58,21 @@ const eye = (g: CanvasRenderingContext2D, cx: number, cy: number, lid: number, e
     g.arc(px, py, pr * 0.9, 0, Math.PI * 2);
     g.fill();
   } else {
+    if (look.iris) {
+      // Six Eyes: a big bright iris ring with a pale inner ring, a small pupil
+      const ir = pr * 2.05;
+      const grd = g.createRadialGradient(px, py, ir * 0.2, px, py, ir);
+      grd.addColorStop(0, "#DFF6FF");
+      grd.addColorStop(0.45, look.iris);
+      grd.addColorStop(1, "#1C5FA8");
+      g.fillStyle = grd;
+      g.beginPath();
+      g.arc(px, py, ir, 0, Math.PI * 2);
+      g.fill();
+    }
     g.fillStyle = "#151517";
     g.beginPath();
-    g.arc(px, py, pr, 0, Math.PI * 2);
+    g.arc(px, py, look.iris ? pr * 0.55 : pr, 0, Math.PI * 2);
     g.fill();
     g.fillStyle = "#FFFFFF";
     g.beginPath();
@@ -261,6 +273,67 @@ export const drawMask = (g: CanvasRenderingContext2D) => {
   for (const s of [-1, 1]) {
     g.beginPath();
     g.ellipse(FW / 2 + s * 92, 195, 26, 14, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+};
+
+/** Doctor Doom's iron face plate: brushed silver, brow ridge, two eye slits, a nose ridge,
+ *  a slotted mouth grille and rivets. The slits take the look's ironMask colour (dark for Doom,
+ *  red for a Doombot; the 3D glow is added in Character.tsx). */
+export const drawIronMask = (g: CanvasRenderingContext2D, look: Look) => {
+  const grd = g.createLinearGradient(0, 0, FW, 0);
+  grd.addColorStop(0, "#6E7680");
+  grd.addColorStop(0.5, look.skin);
+  grd.addColorStop(1, "#6E7680");
+  g.fillStyle = grd;
+  g.fillRect(0, 0, FW, FW);
+  const ex = EYE_DU * FW;
+  const ey = EYE_V * FW;
+  // brow ridge
+  g.fillStyle = "rgba(40,44,52,0.55)";
+  g.beginPath();
+  g.moveTo(FW / 2 - ex - 80, ey - 40);
+  g.lineTo(FW / 2, ey - 18);
+  g.lineTo(FW / 2 + ex + 80, ey - 40);
+  g.lineTo(FW / 2 + ex + 80, ey - 62);
+  g.lineTo(FW / 2, ey - 40);
+  g.lineTo(FW / 2 - ex - 80, ey - 62);
+  g.closePath();
+  g.fill();
+  // eye slits (slanted inward = stern)
+  g.fillStyle = look.ironMask ?? "#101114";
+  for (const s of [-1, 1]) {
+    g.beginPath();
+    g.moveTo(FW / 2 + s * (ex - 52), ey - 6);
+    g.lineTo(FW / 2 + s * (ex + 58), ey - 16);
+    g.lineTo(FW / 2 + s * (ex + 58), ey + 4);
+    g.lineTo(FW / 2 + s * (ex - 52), ey + 12);
+    g.closePath();
+    g.fill();
+  }
+  // nose ridge + cheek seams
+  g.strokeStyle = "rgba(30,34,40,0.6)";
+  g.lineWidth = 7;
+  g.beginPath();
+  g.moveTo(FW / 2, ey + 10);
+  g.lineTo(FW / 2, ey + 118);
+  g.stroke();
+  for (const s of [-1, 1]) {
+    g.beginPath();
+    g.moveTo(FW / 2 + s * 40, ey + 60);
+    g.lineTo(FW / 2 + s * 150, ey + 150);
+    g.stroke();
+  }
+  // mouth grille: horizontal slots
+  g.fillStyle = "#1A1C20";
+  for (let i = 0; i < 3; i++) {
+    g.fillRect(FW / 2 - 70 + i * 8, ey + 150 + i * 16, 140 - i * 16, 8);
+  }
+  // rivets
+  g.fillStyle = "#4A5058";
+  for (const [x, y] of [[-150, -70], [150, -70], [-175, 70], [175, 70], [-120, 190], [120, 190]] as const) {
+    g.beginPath();
+    g.arc(FW / 2 + x, ey + y, 8, 0, Math.PI * 2);
     g.fill();
   }
 };

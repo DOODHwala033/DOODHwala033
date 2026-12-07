@@ -41,6 +41,32 @@ export const EXTRA_POSES: Record<string, Pose> = {
     armL: { lift: -0.25, out: 0.12, elbow: 0.3, curl: 0.5 }, armR: { lift: 0.3, out: 0.12, elbow: 0.4, curl: 0.5 }, spine: 0.04,
   },
 };
+// ---- EP03 "Could Doctor Doom Survive Gojo's Domain Expansion?"
+const pocket: Arm = { lift: -0.14, out: 0.2, elbow: 0.42, curl: 0.95, thumb: 0.8, twist: 0.3 };
+const standLegs = { legL: { lift: 0.02, out: 0.07, knee: 0.04 }, legR: { lift: -0.02, out: 0.06, knee: 0.03 } };
+const clutch = (): Arm => ({ lift: 2.25, out: 0.5, elbow: 2.25, curl: 0.75, thumb: 0.6, twist: -0.2 });
+const kneel = { legL: { lift: 0.05, out: 0.1, knee: 1.6, foot: -0.4 }, legR: { lift: 0.25, out: 0.1, knee: 1.75, foot: -0.4 }, hipDrop: 0.42 };
+Object.assign(EXTRA_POSES, {
+  pockets: { ...standLegs, armL: pocket, armR: pocket, spine: -0.05, headPitch: -0.06 },
+  pockets_lean: { ...standLegs, armL: pocket, armR: pocket, spine: -0.1, headPitch: -0.14, headRoll: 0.08 },
+  domain_sign: { ...standLegs, armL: pocket, armR: { lift: 1.32, out: -0.3, elbow: 2.05, curl: 0.12, thumb: 0.4, twist: -0.25 }, spine: 0.0, headPitch: 0.02 },
+  lift_blindfold: { ...standLegs, armL: pocket, armR: { lift: 2.35, out: -0.18, elbow: 2.45, curl: 0.55, thumb: 0.5, twist: -0.3 }, spine: -0.04, headPitch: -0.05 },
+  punch_wind: { legL: { lift: 0.3, out: 0.08, knee: 0.4 }, legR: { lift: -0.2, out: 0.08, knee: 0.25 }, armL: { lift: 0.95, out: 0.1, elbow: 1.9, curl: 1.0, thumb: 0.9 }, armR: { lift: 0.45, out: 0.35, elbow: 1.95, curl: 1.0, thumb: 0.9 }, spine: 0.08, twist: -0.32, hipDrop: 0.04 },
+  punch_extend: { legL: { lift: 0.5, out: 0.08, knee: 0.55 }, legR: { lift: -0.35, out: 0.08, knee: 0.15 }, armL: { lift: 0.85, out: 0.1, elbow: 1.95, curl: 1.0, thumb: 0.9 }, armR: { lift: 2.2, out: -0.05, elbow: 0.06, curl: 1.0, thumb: 0.9 }, spine: 0.08, twist: 0.25, hipDrop: 0.07 },
+  throne_sit: { ...seatLegs(0.42), armL: { lift: 0.42, out: 0.32, elbow: 0.85, curl: 0.7, thumb: 0.5 }, armR: { lift: 0.42, out: 0.32, elbow: 0.85, curl: 0.7, thumb: 0.5 }, spine: -0.08, headPitch: 0.04 },
+  throne_lean: { ...seatLegs(0.42), armL: { lift: 0.42, out: 0.32, elbow: 0.85, curl: 0.7, thumb: 0.5 }, armR: { lift: 1.05, out: -0.12, elbow: 2.3, curl: 0.95, thumb: 0.8 }, spine: 0.24, headPitch: -0.12 },
+  throne_clutch: { ...seatLegs(0.42), armL: clutch(), armR: clutch(), spine: 0.38, headPitch: 0.3 },
+  throne_point: { ...seatLegs(0.42), armL: { lift: 0.42, out: 0.32, elbow: 0.85, curl: 0.7, thumb: 0.5 }, armR: { lift: 1.25, out: 0.1, elbow: 0.08, curl: 0.15, thumb: 0.3 }, spine: 0.08, headPitch: 0.0 },
+  doom_cross: { ...standLegs, armL: { lift: 0.95, out: -0.5, elbow: 1.8, curl: 0.85, twist: -0.45 }, armR: { lift: 1.05, out: -0.5, elbow: 1.75, curl: 0.85, twist: -0.45 }, spine: -0.04, headPitch: -0.04 },
+  doom_send: { ...standLegs, armL: { lift: 0.06, out: 0.14, elbow: 0.2, curl: 0.6 }, armR: { lift: 1.25, out: 0.35, elbow: 0.12, curl: 0.12, thumb: 0.3 }, spine: 0.02, twist: -0.1, headPitch: -0.02 },
+  clutch_head: { legL: { lift: 0.2, out: 0.1, knee: 0.35 }, legR: { lift: 0.05, out: 0.1, knee: 0.3 }, armL: clutch(), armR: clutch(), spine: 0.35, headPitch: 0.3, hipDrop: 0.06 },
+  kneel_clutch: { ...kneel, armL: clutch(), armR: clutch(), spine: 0.42, headPitch: 0.35 },
+  robot_stand: { legL: { lift: 0, out: 0.06, knee: 0.0 }, legR: { lift: 0, out: 0.06, knee: 0.0 }, armL: { lift: 0.0, out: 0.12, elbow: 0.05, curl: 0.55, thumb: 0.3 }, armR: { lift: 0.0, out: 0.12, elbow: 0.05, curl: 0.55, thumb: 0.3 }, spine: 0, headPitch: 0 },
+  robot_scan: { legL: { lift: 0, out: 0.08, knee: 0.0 }, legR: { lift: 0, out: 0.08, knee: 0.0 }, armL: { lift: 0.0, out: 0.3, elbow: 0.05, curl: 0.2, thumb: 0.2 }, armR: { lift: 0.0, out: 0.3, elbow: 0.05, curl: 0.2, thumb: 0.2 }, spine: -0.06, headPitch: -0.38 },
+  robot_transmit: { legL: { lift: 0, out: 0.08, knee: 0.0 }, legR: { lift: 0, out: 0.08, knee: 0.0 }, armL: { lift: 0.0, out: 0.14, elbow: 0.05, curl: 0.55 }, armR: { lift: 2.85, out: 0.12, elbow: 0.05, curl: 0.1, thumb: 0.2 }, spine: -0.05, headPitch: -0.3 },
+  kid_nervous: { ...standLegs, armL: { lift: 0.4, out: -0.22, elbow: 0.95, curl: 0.85 }, armR: { lift: 0.4, out: -0.22, elbow: 0.95, curl: 0.85 }, spine: 0.06, headPitch: 0.1 },
+  couch_point: { legL: { lift: 1.35, out: -0.32, knee: 0.95 }, legR: { lift: 1.5, out: 0.1, knee: 1.45 }, hipDrop: 0.42, armL: { lift: 0.25, out: 0.45, elbow: 0.35, curl: 0.4 }, armR: { lift: 1.3, out: 0.55, elbow: 0.1, curl: 0.85, thumb: 0.6 }, spine: -0.15, headPitch: 0.0, headYaw: -0.3 },
+});
 export const poseOf = (name: string): Pose => EXTRA_POSES[name] ?? POSES[name] ?? POSES.stand_idle;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));

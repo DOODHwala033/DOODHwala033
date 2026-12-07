@@ -18,7 +18,7 @@ if not LINES:  # sources that read the narration from public/<ep>/script.txt
     if m:
         LINES = {i + 1: l for i, l in enumerate(open(os.path.join(REPO, "public", m.group(1), "script.txt")).read().strip().split("\n"))}
 kit = open(os.path.join(ROOT, "lps_kit.py")).read()
-SET_COL = {"rooftop": "#8EC5FF", "cbi": "#DDE7F2", "studio": "#FF4FA3", "darkroom": "#B3171F",
+SET_COL = {"castle": "#9FB4D8", "lab": "#2E9A4A", "void": "#BFE6FF", "home": "#F2A541", "rooftop": "#8EC5FF", "cbi": "#DDE7F2", "studio": "#FF4FA3", "darkroom": "#B3171F",
            "motel_ext": "#FF9A4D", "motel_room": "#FFC07A", "student": "#F2C14E",
            "l_room": "#6E9CFF", "lab": "#3E8A8A", "car": "#FFB45A", "office": "#C9A44A", "street": "#FF9A4D"}
 CHAR_COL = {"shika": "#5F7A3A", "redjohn": "#2E2B2A", "follower": "#23252B", "agentA": "#EDEFF2",

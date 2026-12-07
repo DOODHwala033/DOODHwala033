@@ -4,7 +4,7 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -36,7 +36,7 @@ export type Look = {
   nose: string;
   silhouette?: boolean;
   mask?: boolean;
-  hairStyle?: "ponytail" | "messy" | "short" | "none";
+  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "none";
   eyeBags?: boolean; // L's insomnia rings
   barefoot?: boolean;
   tie?: string;
@@ -44,6 +44,15 @@ export type Look = {
   coat?: string; // knee-length coat colour
   badge?: boolean; // gold star on the chest (the sheriff)
   glasses?: boolean;
+  // ---- EP03 "Could Doctor Doom Survive Gojo's Domain Expansion?"
+  iris?: string; // coloured iris ring (Gojo's Six Eyes)
+  blindfold?: string; // band over the eyes (face hidden behind it)
+  collar?: string; // high stand-up collar (Jujutsu High uniform)
+  ironMask?: string; // metal face plate with eye slits; value = slit colour
+  slitGlow?: number; // emissive strength of the slits (Doombot red glow)
+  hood?: string; // cloth hood over the head
+  cape?: string; // floor-length cloak behind the body
+  belt?: string; // gold belt with buckle
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -84,6 +93,28 @@ export const LOOKS: Record<CharId, Look> = {
     id: "sheriff", height: 1.86, skin: "#0B0B0D", hair: "#0B0B0D", brow: "#0B0B0D", top: "#0B0B0D", top2: "#17171A",
     sleeve: "#0B0B0D", pants: "#0B0B0D", shoes: "#0B0B0D", nose: "#0B0B0D", silhouette: true, cap: "flat", badge: true, hairStyle: "none",
   },
+  // ---- EP03: Gojo (white spiky hair, black blindfold, black high-collar uniform), Doom (silver mask + armour,
+  // green hood, tunic and cloak), Doombot (identical, red glowing slits), the kid brother, a street thug
+  gojo: {
+    id: "gojo", height: 1.9, skin: "#F4DCC6", hair: "#F4F6FA", brow: "#E6EAF0", top: "#15171E", top2: "#2A2E3A",
+    sleeve: "#15171E", pants: "#15171E", shoes: "#0E0E12", nose: "#EBB3A3", hairStyle: "spiky", blindfold: "#0C0C10", collar: "#15171E", iris: "#5EC8FF",
+  },
+  doom: {
+    id: "doom", height: 1.92, skin: "#9EA6B0", hair: "#9EA6B0", brow: "#9EA6B0", top: "#2E6B3C", top2: "#25572F",
+    sleeve: "#8E97A2", pants: "#8E97A2", shoes: "#6E7680", nose: "#9EA6B0", hairStyle: "none", ironMask: "#101114", hood: "#2E6B3C", cape: "#245A31", belt: "#C9A43A", coat: "#2E6B3C",
+  },
+  doombot: {
+    id: "doombot", height: 1.92, skin: "#9AA2AC", hair: "#9AA2AC", brow: "#9AA2AC", top: "#2E6B3C", top2: "#25572F",
+    sleeve: "#8A939E", pants: "#8A939E", shoes: "#6A727C", nose: "#9AA2AC", hairStyle: "none", ironMask: "#FF2A2A", slitGlow: 2.2, hood: "#2E6B3C", cape: "#245A31", belt: "#C9A43A", coat: "#2E6B3C",
+  },
+  kid: {
+    id: "kid", height: 1.32, skin: "#F2D3B3", hair: "#3B2A20", brow: "#3B2A20", top: "#F2A541", top2: "#E0902C",
+    sleeve: "#F2A541", pants: "#3D5A80", shoes: "#EDEDED", nose: "#E9A99A", hairStyle: "messy",
+  },
+  thug: {
+    id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
+    sleeve: "#7A2E2E", pants: "#2E2E34", shoes: "#111", nose: "#C98E78", hairStyle: "short",
+  },
 };
 
 // ---------------------------------------------------------------- expressions
@@ -121,6 +152,14 @@ export const EXPRESSIONS: Record<string, Expr> = {
   l_smile: { lidL: 0.2, lidR: 0.2, pupil: 0.62, mouth: "smirk", browY: 0.002 },
   l_alert: { lidL: 0, lidR: 0, pupil: 0.45, mouth: "flat", browY: 0.008, browAng: -0.15 },
   phone_smile: { lidL: 0.4, lidR: 0.4, gaze: [0, 0.6], mouth: "smile" },
+  // EP03
+  gojo_grin: { lidL: 0.1, lidR: 0.1, mouth: "grin", browY: 0.004, pupil: 0.8 },
+  gojo_smile: { lidL: 0.25, lidR: 0.25, mouth: "smile", browY: 0.002, pupil: 0.8 },
+  gojo_calm: { lidL: 0.3, lidR: 0.3, mouth: "flat", pupil: 0.8 },
+  gojo_surprise: { lidL: 0, lidR: 0, mouth: "o", browY: 0.01, pupil: 0.6 },
+  kid_scared: { lidL: 0, lidR: 0, mouth: "frown", pupil: 0.5, browY: 0.008, browAng: -0.35 },
+  thug_angry: { lidL: 0.15, lidR: 0.15, mouth: "open", browAng: 0.45, browY: -0.003 },
+  thug_shock: { lidL: 0, lidR: 0, mouth: "o", pupil: 0.45, browY: 0.01 },
 };
 
 // ---------------------------------------------------------------- poses (radians)

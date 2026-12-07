@@ -11,3 +11,4 @@ whisper.cpp
 __pycache__/
 public/lps02/voice.wav
 public/lps01/voice.wav
+public/lps03/voice.wav
