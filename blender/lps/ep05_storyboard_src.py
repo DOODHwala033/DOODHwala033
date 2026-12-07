@@ -47,7 +47,7 @@ SHOTS = [
    "Masked guards (○ △) at attention; six game icons pop in a row.", "Locked.", ["6 game icons"], ["stamp x6"]),
  S("J05", 1, 2, 1.6, "playhall", "LOW", "and only one walks out / with forty-five point six billion won", C("hall.piggy", 0, -25, 7.5, 28, push=0.06),
    [], "Looking up at the giant glass piggy bank stuffed with cash; prize counter racing to ₩45,600,000,000.", "Slow push.", ["prize counter"], ["coins", "cash register"]),
- S("J06", 1, 2, 1.3, "rlgl", "MCU", "", C("jotaro.head", -20, 6, 1.6, 40),
+ S("J06", 1, 2, 1.3, "rlgl", "MCU", "", C("jotaro.head", -20, 6, 1.6, 40, push=0.08),
    [J_("rlgl.jotaro", (0, "pockets", "jotaro_stern"))],
    "Jotaro in the crowd, the only one not in a tracksuit; the players around him stare.", "Locked.", [], ["whoosh into C2"],
    handoff="STARE → STAND: Jotaro's stare; Star Platinum rises behind him"),

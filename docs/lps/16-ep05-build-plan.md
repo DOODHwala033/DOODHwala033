@@ -90,3 +90,21 @@ The first round of stills on all 40 shots found seven problems, all fixed:
 | J38 | The creator's room was too dark | Raised the room's light |
 | J18 | The candy cut line was too faint | Made it brighter |
 | J09 | The ZA WARUDO burst covered Star Platinum's face | Moved the burst up |
+
+## Final render QA
+
+Frame by frame, every flagged spike is deliberate: the two time-stop colour flashes (J10, J37) and the To Be Continued arrow (J40).
+
+The first full render had frozen holds in J10, J14, J15 and J20. Each got a slow camera push or drift. One more appeared in J06 after the lighting change; I re-rendered just that shot with a push and spliced it in frame-accurately, so the video is still exactly 1,891 frames.
+
+The first render was also too bright in the pastel arenas (L* 84–90) and too dark in the creator's room (L* 6–8). After rebalancing:
+
+| Measure | EP05 | Channel |
+| --- | --- | --- |
+| Mean L* | 57.9 | 41 |
+| Shadows (p5) | 19 | 12 |
+| Highlights (p95) | 85 | 82 |
+
+The brightness is deliberate: it's Squid Game's pastel daylight look. The creator's room is readable again under the grey time-stop filter.
+
+Loudness is −14.9 LUFS.

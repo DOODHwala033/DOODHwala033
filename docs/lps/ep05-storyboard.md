@@ -65,7 +65,7 @@
 - **Line:** Four hundred and fifty-six players, six children's games, and only one walks out with forty-five point six billion won.
 - **Caption:** —
 - **Picture:** Jotaro in the crowd, the only one not in a tracksuit; the players around him stare.
-- **Camera:** 40 mm on `jotaro.head`, az -20°, el 6°, 1.6 m · move: locked
+- **Camera:** 40 mm on `jotaro.head`, az -20°, el 6°, 1.6 m · move: push 0.08
 - **Animation keys:** **jotaro** @ rlgl.jotaro: f0 pockets (jotaro_stern)
 - **Body mechanics:** Locked.
 - **Effects:** —
