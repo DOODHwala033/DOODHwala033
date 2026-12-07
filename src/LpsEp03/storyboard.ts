@@ -1647,12 +1647,14 @@ export const SHOTS: Shot[] = [
   "set": "lab",
   "size": "OTS",
   "cam": {
-   "target": "lab.monitors",
-   "az": 20,
-   "el": 6,
-   "dist": 5.2,
-   "lens": 28,
-   "move": {}
+   "target": "doom.head",
+   "az": -20,
+   "el": 2,
+   "dist": 2.1,
+   "lens": 35,
+   "move": {
+    "push": 0.08
+   }
   },
   "cast": [
    {
@@ -1679,7 +1681,7 @@ export const SHOTS: Shot[] = [
   "sfx": [
    "click"
   ],
-  "action": "He reaches for the screens: REPORT · INFINITE_VOID.REC · OPEN."
+  "action": "He reaches toward the monitor wall; a green UI card (REPORT · INFINITE_VOID.REC) floats in and OPEN clicks."
  },
  {
   "id": "D39",

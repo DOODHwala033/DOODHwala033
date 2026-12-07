@@ -224,6 +224,17 @@ export const Overlays: React.FC<{ shot: string; lf: number; len: number; w: numb
           <Label text="1,000 MILES" x={w * 0.5} y={h * 0.21} k={popK(lf, 6)} rot={0} />
         </>
       );
+    case "D38": {
+      const k = popK(lf, 2, 7);
+      const clicked = lf > len * 0.55;
+      return k > 0 ? (
+        <div style={{ position: "absolute", left: w * 0.5, top: h * 0.15, transform: `translate(-50%,-50%) scale(${k})`, width: 640, padding: 30, borderRadius: 30, background: "rgba(14,36,22,0.88)", border: "6px solid #7CFF9A", boxShadow: "0 0 50px rgba(124,255,154,0.55)", fontFamily: "Inter", fontWeight: 800, color: "#E8F2EA", textAlign: "center" }}>
+          <div style={{ fontSize: 40, letterSpacing: 4, color: "#7CFF9A" }}>REPORT RECEIVED</div>
+          <div style={{ fontSize: 44, margin: "14px 0 22px" }}>INFINITE_VOID.REC</div>
+          <div style={{ display: "inline-block", padding: "12px 60px", borderRadius: 20, fontSize: 52, background: clicked ? "#FFFFFF" : "#2E9A4A", color: clicked ? "#0E2416" : "#FFFFFF", transform: `scale(${clicked ? 0.94 : 1})` }}>OPEN</div>
+        </div>
+      ) : null;
+    }
     case "D39":
       return (
         <>

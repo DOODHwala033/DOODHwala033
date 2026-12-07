@@ -433,8 +433,8 @@
 
 - **Line:** Doom always watches through his robots, so a thousand miles away, the real Doom opens the report himself.
 - **Caption:** opens the report / himself
-- **Picture:** He reaches for the screens: REPORT · INFINITE_VOID.REC · OPEN.
-- **Camera:** 28 mm on `lab.monitors`, az 20°, el 6°, 5.2 m · move: locked
+- **Picture:** He reaches toward the monitor wall; a green UI card (REPORT · INFINITE_VOID.REC) floats in and OPEN clicks.
+- **Camera:** 35 mm on `doom.head`, az -20°, el 2°, 2.1 m · move: push 0.08
 - **Animation keys:** **doom** @ lab.throne: f0 throne_sit (none) → f6 throne_point (none)
 - **Body mechanics:** Point in 6 frames; OPEN lights at frame 14.
 - **Effects:** file icon

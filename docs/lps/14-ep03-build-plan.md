@@ -111,6 +111,19 @@ The first pass of mid-shot stills on all 43 shots found five problems:
 
 The second pass, after these fixes, came back clean.
 
+The full-render pass checked every frame. All the in-shot spikes it flagged are deliberate flashes: ambient lightning, the D21 lightning reveal, the white-out into the domain and the SHUTDOWN stamp. One dead hold turned up in D38: from behind, the tall throne hid Doom. D38 was reframed from the front, with a floating "REPORT RECEIVED · OPEN" card that clicks.
+
+Lighting against the channel targets:
+
+| Measure | EP03 | Target |
+| --- | --- | --- |
+| Mean L* | 43.9 | 41 |
+| Shadows (p5) | 11.6 | 12 |
+| Highlights (p95) | 77.5 | 82 |
+| Saturation | 0.35 | 0.31 |
+
+The warmth is −0.06 against a target of +0.04. The void and the storm are cool by design.
+
 ## Sound
 
 - The mix comes from `scripts/lps_audio_auto.py` and measures −14.9 LUFS, with a true peak of −3.8 dBTP.
