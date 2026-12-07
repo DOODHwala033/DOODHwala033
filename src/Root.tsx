@@ -278,7 +278,7 @@ export const RemotionRoot: React.FC = () => {
         <Still id="LpsSheet" component={LpsSheet} width={LPS_SHEET_W} height={LPS_SHEET_H} />
         <Composition id="LpsEp03" component={LpsEp03} durationInFrames={LPS03_DURATION} fps={LPS03_FPS} width={1080} height={1920} schema={lps03Schema} defaultProps={{ audioFile: "lps03/mix.mp3" }} />
         <Composition id="LpsEp04" component={LpsEp04} durationInFrames={LPS04_DURATION} fps={LPS04_FPS} width={1080} height={1920} schema={lps04Schema} defaultProps={{ audioFile: "lps04/mix.mp3" }} />
-        <Composition id="LpsEp05" component={LpsEp05} durationInFrames={LPS05_DURATION} fps={LPS05_FPS} width={1080} height={1920} schema={lps05Schema} defaultProps={{ audioFile: "lps05/voice.mp3" }} />
+        <Composition id="LpsEp05" component={LpsEp05} durationInFrames={LPS05_DURATION} fps={LPS05_FPS} width={1080} height={1920} schema={lps05Schema} defaultProps={{ audioFile: "lps05/mix.mp3" }} />
         <Composition id="LpsEp01" component={LpsEp01} durationInFrames={LPS01_DURATION} fps={LPS01_FPS} width={1080} height={1920} schema={lps01Schema} defaultProps={{ audioFile: "lps01/mix.mp3" }} />
         <Composition id="LpsEp02" component={LpsEp02} durationInFrames={LPS02_DURATION} fps={LPS02_FPS} width={1080} height={1920} schema={lps02Schema} defaultProps={{ audioFile: "lps02/mix.mp3" }} />
         <Still id="LpsSheetEp02" component={LpsSheetEp02} width={SHEET2_W} height={SHEET2_H} />
