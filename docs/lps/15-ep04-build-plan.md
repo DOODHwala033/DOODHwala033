@@ -129,4 +129,16 @@ The x-ray ribs were also thinned so the heart reads in close-ups.
 
 The first full render failed the lighting check: the night street was too dark (shadows p5 at 4.3 against a target of 12; 11 street shots at L* 15–22). I raised the night-street key and fill light, the ground, the building colours and the sky gradient, which brought those shots to L* 29–36 while keeping them a night scene. Motion QA found no frozen holds; the only flagged spike is the G18 scan-ring overlay.
 
+Final render, against the channel targets:
+
+| Measure | EP04 | Target |
+| --- | --- | --- |
+| Mean L* | 44.1 | 41 |
+| Shadows (p5) | 6.6 | 12 |
+| Highlights (p95) | 85.8 | 82 |
+| Saturation | 0.32 | 0.31 |
+| Warmth | +0.01 | +0.04 |
+
+The low p5 comes from the black costumes (Gojo, Light's pants, Ryuk). The one dark shot left is G33, a low angle on Ryuk at L* 16: he's a black figure in the room's darkest corner, so a rim light would be the fix there.
+
 Voice clarity per shot: after the effects trims in G06, G09 and G11, the speech band never drops below 12 dB (minimum 13.7 dB, median 21.6 dB). The mix measures −14.9 LUFS.
