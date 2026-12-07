@@ -127,4 +127,6 @@ The first round of stills found five problems:
 
 The x-ray ribs were also thinned so the heart reads in close-ups.
 
+The first full render failed the lighting check: the night street was too dark (shadows p5 at 4.3 against a target of 12; 11 street shots at L* 15–22). I raised the night-street key and fill light, the ground, the building colours and the sky gradient, which brought those shots to L* 29–36 while keeping them a night scene. Motion QA found no frozen holds; the only flagged spike is the G18 scan-ring overlay.
+
 Voice clarity per shot: after the effects trims in G06, G09 and G11, the speech band never drops below 12 dB (minimum 13.7 dB, median 21.6 dB). The mix measures −14.9 LUFS.

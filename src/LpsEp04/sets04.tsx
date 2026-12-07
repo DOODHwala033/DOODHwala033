@@ -95,7 +95,7 @@ const NightStreet: React.FC<SetProps> = ({ shot, lf, len, f }) => {
   return (
     <group>
       {/* wet asphalt, crossing stripes, sidewalks */}
-      <Bx p={[0, -0.05, 0]} s={[30, 0.1, 30]} c="#22252C" r={0.35} />
+      <Bx p={[0, -0.05, 0]} s={[30, 0.1, 30]} c="#3A3F4C" r={0.35} />
       {Array.from({ length: 8 }).map((_, i) => (
         <Bx key={i} p={[-3.15 + i * 0.9, 0.003, 1.6]} s={[0.5, 0.006, 2.4]} c="#D8DCE4" r={0.4} />
       ))}
@@ -109,7 +109,7 @@ const NightStreet: React.FC<SetProps> = ({ shot, lf, len, f }) => {
         const h = 9 + rnd(i + 7) * 9;
         return (
           <group key={i}>
-            <Bx p={[side * 7.2, h / 2, z]} s={[4, h, 3]} c={["#2E3240", "#363A4A", "#2A2E3A"][i % 3]} r={0.85} />
+            <Bx p={[side * 7.2, h / 2, z]} s={[4, h, 3]} c={["#454B60", "#4E546A", "#3E4458"][i % 3]} r={0.85} />
             <Bx p={[side * 5.17, 3 + rnd(i) * 3, z]} s={[0.06, 1.6, 0.9]} c={neon[i % 5]} e={neon[i % 5]} ei={1.6 + 0.4 * Math.sin(f / 7 + i)} />
             {Array.from({ length: 4 }).map((__, k) => (
               <Bx key={k} p={[side * 5.18, 1.6 + k * 1.6, z + 1]} s={[0.04, 0.5, 0.35]} c="#FFD48A" e="#FFC070" ei={rnd(i * 9 + k) > 0.4 ? 0.9 : 0.1} />
@@ -197,7 +197,7 @@ const NightStreet: React.FC<SetProps> = ({ shot, lf, len, f }) => {
       {shot === "G27" || shot === "G36" ? (
         <Glow p={[0, 1.3, 0.12]} r={0.13} c="#BFFFD8" o={shot === "G36" ? 0.22 * (1 - ease(lf / (len * 0.6))) : 0.18} />
       ) : null}
-      <hemisphereLight args={["#5A6A9A", "#1A1A22", 0.7]} />
+      <hemisphereLight args={["#8A9ACA", "#3A3A4A", 1.2]} />
       <pointLight position={[-4, 3, -2]} intensity={5} distance={10} decay={1.3} color="#FF4FA3" />
       <pointLight position={[4, 3, -4]} intensity={5} distance={10} decay={1.3} color="#4FD8FF" />
       <directionalLight position={[2, 8, 6]} intensity={0.9} color="#C8D4FF" castShadow />
@@ -504,7 +504,7 @@ export const SET_VIEWS: Record<string, React.FC<SetProps>> = {
 };
 export const SET_LIGHT: Record<string, { k: number; rim: string; bg: string; fill?: number }> = {
   ...L3,
-  night_street: { k: 0.55, rim: "#FF4FA3", bg: "linear-gradient(180deg, #070A16 0%, #141A33 55%, #23284A 100%)", fill: 0.55 },
+  night_street: { k: 0.85, rim: "#FF4FA3", bg: "linear-gradient(180deg, #121A36 0%, #263158 55%, #3A4470 100%)", fill: 1.25 },
   light_room: { k: 0.5, rim: "#8FB4FF", bg: "#14161E", fill: 0.55 },
   xray: { k: 0.55, rim: "#8FC8FF", bg: "radial-gradient(ellipse at 50% 45%, #1C3E78 0%, #0C1A3A 45%, #050A18 100%)", fill: 0.5 },
   student_note: { k: 0.7, rim: "#9CC8FF", bg: "#1A1E2E", fill: 0.5 },
