@@ -71,8 +71,39 @@ const phoneTex = () => {
   return PHONE_TEX;
 };
 
+// the Death Note cover: black, with the title in pale gothic-ish serif (one shared texture)
+let NOTE_TEX: CanvasTexture | null = null;
+const noteTex = () => {
+  if (NOTE_TEX) return NOTE_TEX;
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 360;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#0C0C10";
+  g.fillRect(0, 0, 256, 360);
+  g.fillStyle = "#E8E8EC";
+  g.font = "italic 700 44px Georgia, serif";
+  g.textAlign = "center";
+  g.fillText("DEATH", 128, 150);
+  g.fillText("NOTE", 128, 200);
+  NOTE_TEX = new CanvasTexture(c);
+  NOTE_TEX.colorSpace = SRGBColorSpace;
+  return NOTE_TEX;
+};
+
+/** A free-standing Death Note (cover facing +Z) for thumbnails and inserts. */
+export const DeathNoteBook: React.FC<{ p: V3; rot?: V3; s?: number }> = ({ p, rot = [0, 0, 0], s = 1 }) => (
+  <group position={p} rotation={rot} scale={s}>
+    <Box s={[0.16, 0.22, 0.018]} c="#0C0C10" rough={0.5} />
+    <mesh position={[0, 0, 0.0095]}>
+      <planeGeometry args={[0.155, 0.215]} />
+      <meshStandardMaterial map={noteTex()} roughness={0.5} emissive="#FFFFFF" emissiveIntensity={0.05} emissiveMap={noteTex()} />
+    </mesh>
+  </group>
+);
+
 // ---------------------------------------------------------------- hands
-export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | undefined;
+export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | undefined;
 const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ sx, arm, skin, prop }) => {
   const curl = arm.curl;
   const fingers = [0.03, 0.01, -0.01, -0.029];
@@ -126,6 +157,16 @@ const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ s
           <mesh position={[0, 0.03, 0.02]} castShadow>
             <sphereGeometry args={[0.014, 10, 8]} />
             <meshStandardMaterial color="#D8243A" roughness={0.4} />
+          </mesh>
+        </group>
+      ) : null}
+      {prop === "deathnote" ? (
+        // held by the spine, cover facing out from the palm
+        <group position={[-sx * 0.04, -0.14, 0.02]} rotation={[0, sx * Math.PI / 2, 0]}>
+          <Box s={[0.16, 0.22, 0.018]} c="#0C0C10" rough={0.5} />
+          <mesh position={[0, 0, 0.0095]}>
+            <planeGeometry args={[0.155, 0.215]} />
+            <meshStandardMaterial map={noteTex()} roughness={0.5} />
           </mesh>
         </group>
       ) : null}

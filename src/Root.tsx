@@ -4,6 +4,7 @@ import { LpsSheet, SHEET_W as LPS_SHEET_W, SHEET_H as LPS_SHEET_H } from "./Lps/
 import { LpsTurntable, LPS_TT_FRAMES } from "./Lps/Turntable";
 import { LpsSheetEp02, SHEET2_W, SHEET2_H } from "./Lps/SheetEp02";
 import { LpsSheetEp03, SHEET3_W, SHEET3_H } from "./Lps/SheetEp03";
+import { LpsThumbEp04 } from "./Lps/ThumbEp04";
 import { LpsEp02, LPS02_DURATION, LPS02_FPS, lps02Schema } from "./LpsEp02/Episode";
 import { LpsEp01, LPS01_DURATION, LPS01_FPS, lps01Schema } from "./LpsEp01/Episode";
 import { LpsEp03, LPS03_DURATION, LPS03_FPS, lps03Schema } from "./LpsEp03/Episode";
@@ -279,6 +280,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="LpsEp02" component={LpsEp02} durationInFrames={LPS02_DURATION} fps={LPS02_FPS} width={1080} height={1920} schema={lps02Schema} defaultProps={{ audioFile: "lps02/mix.mp3" }} />
         <Still id="LpsSheetEp02" component={LpsSheetEp02} width={SHEET2_W} height={SHEET2_H} />
         <Still id="LpsSheetEp03" component={LpsSheetEp03} width={SHEET3_W} height={SHEET3_H} />
+        <Still id="LpsThumbEp04" component={LpsThumbEp04} width={1080} height={1920} defaultProps={{ wide: false }} />
+        <Still id="LpsThumbEp04Wide" component={LpsThumbEp04} width={1280} height={720} defaultProps={{ wide: true }} />
         <Composition id="Gk01Lab" component={Gk01Lab} durationInFrames={6} fps={30} width={1080} height={1920} />
         <Composition
           id="Gk01SaikiPoker"
