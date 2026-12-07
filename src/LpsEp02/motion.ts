@@ -67,6 +67,20 @@ Object.assign(EXTRA_POSES, {
   kid_nervous: { ...standLegs, armL: { lift: 0.4, out: -0.22, elbow: 0.95, curl: 0.85 }, armR: { lift: 0.4, out: -0.22, elbow: 0.95, curl: 0.85 }, spine: 0.06, headPitch: 0.1 },
   couch_point: { legL: { lift: 1.35, out: -0.32, knee: 0.95 }, legR: { lift: 1.5, out: 0.1, knee: 1.45 }, hipDrop: 0.42, armL: { lift: 0.25, out: 0.45, elbow: 0.35, curl: 0.4 }, armR: { lift: 1.3, out: 0.55, elbow: 0.1, curl: 0.85, thumb: 0.6 }, spine: -0.15, headPitch: 0.0, headYaw: -0.3 },
 });
+// ---- EP04 "Could Gojo Survive the Death Note?"
+const handOnChest: Arm = { lift: 0.95, out: -0.42, elbow: 1.95, curl: 0.75, thumb: 0.5, twist: -0.3 };
+Object.assign(EXTRA_POSES, {
+  sit_write: { ...seatLegs(0.4), armL: { lift: 0.75, out: 0.0, elbow: 1.1, curl: 0.5, twist: -0.35 }, armR: { lift: 0.82, out: -0.06, elbow: 1.2, curl: 0.85, thumb: 0.8, twist: -0.3 }, spine: 0.22, headPitch: 0.38 },
+  sit_think: { ...seatLegs(0.4), armL: { lift: 0.75, out: 0.0, elbow: 1.1, curl: 0.5, twist: -0.35 }, armR: { lift: 1.0, out: -0.1, elbow: 2.2, curl: 0.85, thumb: 0.8 }, spine: 0.1, headPitch: 0.12 },
+  sit_lean_back: { ...seatLegs(0.4), armL: { lift: 0.2, out: 0.3, elbow: 0.6, curl: 0.6 }, armR: { lift: 0.82, out: -0.06, elbow: 1.2, curl: 0.85, thumb: 0.8, twist: -0.3 }, spine: -0.18, headPitch: -0.05 },
+  ryuk_apple: { legL: { lift: 0.1, out: 0.1, knee: 0.2 }, legR: { lift: -0.05, out: 0.1, knee: 0.15 }, armL: { lift: 0.1, out: 0.25, elbow: 0.4, curl: 0.6 }, armR: { lift: 1.05, out: -0.15, elbow: 1.9, curl: 0.8, thumb: 0.7 }, spine: 0.3, headPitch: -0.12 },
+  ryuk_laugh: { legL: { lift: 0.1, out: 0.1, knee: 0.2 }, legR: { lift: -0.05, out: 0.1, knee: 0.15 }, armL: { lift: 0.4, out: 0.5, elbow: 0.9, curl: 0.5 }, armR: { lift: 0.4, out: 0.5, elbow: 0.9, curl: 0.5 }, spine: -0.1, headPitch: -0.3 },
+  aim_gun: { legL: { lift: 0.2, out: 0.1, knee: 0.25 }, legR: { lift: -0.15, out: 0.1, knee: 0.15 }, armL: { lift: 1.35, out: -0.25, elbow: 0.35, curl: 0.8 }, armR: { lift: 1.5, out: -0.1, elbow: 0.05, curl: 0.9, thumb: 0.8 }, spine: 0.05, headPitch: 0.05 },
+  chest_clutch: { legL: { lift: 0.15, out: 0.08, knee: 0.3 }, legR: { lift: 0.02, out: 0.08, knee: 0.25 }, armL: { lift: 0.1, out: 0.2, elbow: 0.5, curl: 0.7 }, armR: handOnChest, spine: 0.32, headPitch: 0.25, hipDrop: 0.05 },
+  kneel_chest: { legL: { lift: 0.05, out: 0.1, knee: 1.6, foot: -0.4 }, legR: { lift: 0.25, out: 0.1, knee: 1.75, foot: -0.4 }, hipDrop: 0.42, armL: { lift: 0.3, out: 0.25, elbow: 0.4, curl: 0.6 }, armR: handOnChest, spine: 0.45, headPitch: 0.35 },
+  kneel_slump: { legL: { lift: 0.05, out: 0.12, knee: 1.6, foot: -0.4 }, legR: { lift: 0.25, out: 0.12, knee: 1.75, foot: -0.4 }, hipDrop: 0.42, armL: { lift: 0.05, out: 0.15, elbow: 0.15, curl: 0.4 }, armR: { lift: 0.05, out: 0.15, elbow: 0.15, curl: 0.4 }, spine: 0.62, headPitch: 0.55 },
+  dust_off: { ...standLegs, armL: pocket, armR: { lift: 0.4, out: -0.3, elbow: 1.3, curl: 0.3, twist: -0.4 }, spine: 0.0, headPitch: 0.05 },
+});
 export const poseOf = (name: string): Pose => EXTRA_POSES[name] ?? POSES[name] ?? POSES.stand_idle;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));

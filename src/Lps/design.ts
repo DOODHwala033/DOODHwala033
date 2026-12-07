@@ -4,7 +4,7 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -53,6 +53,9 @@ export type Look = {
   hood?: string; // cloth hood over the head
   cape?: string; // floor-length cloak behind the body
   belt?: string; // gold belt with buckle
+  // ---- EP04 "Could Gojo Survive the Death Note?"
+  irisRim?: string; // outer colour of the iris ring (default Six Eyes blue)
+  wings?: string; // folded shinigami wings behind the shoulders
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -111,6 +114,15 @@ export const LOOKS: Record<CharId, Look> = {
     id: "kid", height: 1.32, skin: "#F2D3B3", hair: "#3B2A20", brow: "#3B2A20", top: "#F2A541", top2: "#E0902C",
     sleeve: "#F2A541", pants: "#3D5A80", shoes: "#EDEDED", nose: "#E9A99A", hairStyle: "messy",
   },
+  // ---- EP04: Light Yagami (tan school blazer, red tie, brown hair) and Ryuk (tall shinigami)
+  light: {
+    id: "light", height: 1.79, skin: "#F2D3B3", hair: "#7A4A2A", brow: "#6A3E22", top: "#B58A5A", top2: "#F2F2EE",
+    sleeve: "#B58A5A", pants: "#3A3530", shoes: "#2A1E18", nose: "#E9A99A", hairStyle: "messy", tie: "#8A1F2B",
+  },
+  ryuk: {
+    id: "ryuk", height: 2.2, skin: "#6E7C8C", hair: "#121216", brow: "#121216", top: "#16161A", top2: "#26262C",
+    sleeve: "#16161A", pants: "#16161A", shoes: "#101014", nose: "#5E6B7A", hairStyle: "spiky", iris: "#F2D23A", irisRim: "#C2410C", wings: "#1A1A20",
+  },
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
     sleeve: "#7A2E2E", pants: "#2E2E34", shoes: "#111", nose: "#C98E78", hairStyle: "short",
@@ -160,6 +172,13 @@ export const EXPRESSIONS: Record<string, Expr> = {
   kid_scared: { lidL: 0, lidR: 0, mouth: "frown", pupil: 0.5, browY: 0.008, browAng: -0.35 },
   thug_angry: { lidL: 0.15, lidR: 0.15, mouth: "open", browAng: 0.45, browY: -0.003 },
   thug_shock: { lidL: 0, lidR: 0, mouth: "o", pupil: 0.45, browY: 0.01 },
+  kira_grin: { lidL: 0.32, lidR: 0.32, mouth: "grin", browAng: 0.38, browY: -0.003, gaze: [0, 0.35] },
+  kira_focus: { lidL: 0.28, lidR: 0.28, mouth: "flat", browAng: 0.32, gaze: [0, 0.55] },
+  kira_smirk: { lidL: 0.3, lidR: 0.3, mouth: "smirk", browAng: 0.3 },
+  ryuk_grin: { lidL: 0, lidR: 0, pupil: 0.5, mouth: "grin", browAng: 0.1 },
+  gojo_pain: { lidL: 0.5, lidR: 0.5, mouth: "frown", browAng: -0.35, browY: 0.006 },
+  gojo_still: { lidL: 1, lidR: 1, mouth: "flat" },
+  crush_blush: { closedArc: true, mouth: "smile", blush: 1 },
 };
 
 // ---------------------------------------------------------------- poses (radians)

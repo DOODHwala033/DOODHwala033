@@ -1,0 +1,1882 @@
+{
+ "fps": 30,
+ "title": "Could Gojo Survive the Death Note?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "G01",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.6,
+   "set": "night_street",
+   "size": "WIDE-LOW",
+   "caption": "could gojo satoru",
+   "cam": {
+    "target": "gojo.chest",
+    "az": 0,
+    "el": 6,
+    "dist": 3.2,
+    "lens": 28,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Frame 0: Gojo in a rainy Shibuya crossing at night; the rain stops in a dome above him. Typeset claim: INFINITY vs DEATH NOTE.",
+   "mech": "Breathing only; hanging drops jitter.",
+   "fx": [
+    "raindrop dome",
+    "typeset claim"
+   ],
+   "sfx": [
+    "rain",
+    "low synth"
+   ],
+   "handoff": "",
+   "t": [
+    0.0,
+    1.6
+   ]
+  },
+  {
+   "id": "G02",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.5,
+   "set": "light_room",
+   "size": "MS",
+   "caption": "survive the death note?",
+   "cam": {
+    "target": "light.head",
+    "az": 70,
+    "el": 8,
+    "dist": 1.6,
+    "lens": 35,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "kira_focus"
+      ]
+     ]
+    },
+    {
+     "c": "ryuk",
+     "at": "lroom.ryuk",
+     "yaw": 210,
+     "keys": [
+      [
+       0,
+       "ryuk_apple",
+       "ryuk_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "Light at his desk, pen over the open Death Note; Ryuk grins behind him with an apple.",
+   "mech": "Pen hovers; Ryuk bites.",
+   "fx": [
+    "lamp glow"
+   ],
+   "sfx": [
+    "pen click",
+    "apple crunch"
+   ],
+   "handoff": "",
+   "t": [
+    1.6,
+    3.1
+   ]
+  },
+  {
+   "id": "G03",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.4,
+   "set": "light_room",
+   "size": "ECU",
+   "caption": "write a person's name / in the death note",
+   "cam": {
+    "target": "lroom.note",
+    "az": 0,
+    "el": 70,
+    "dist": 0.5,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "kira_focus"
+      ]
+     ]
+    }
+   ],
+   "action": "Top-down on the page: a name writes itself in ink, letter by letter.",
+   "mech": "Handwriting progresses over 80% of the shot.",
+   "fx": [
+    "handwriting"
+   ],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "t": [
+    3.1,
+    4.5
+   ]
+  },
+  {
+   "id": "G04",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.3,
+   "set": "light_room",
+   "size": "CU",
+   "caption": "while picturing / their face",
+   "cam": {
+    "target": "light.head",
+    "az": 70,
+    "el": 4,
+    "dist": 0.9,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "eyes_closed"
+      ]
+     ]
+    }
+   ],
+   "action": "Light's eyes close; a thought bubble shows the man's face.",
+   "mech": "Eyes close over 4 frames.",
+   "fx": [
+    "thought bubble"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "handoff": "",
+   "t": [
+    4.5,
+    5.8
+   ]
+  },
+  {
+   "id": "G05",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.3,
+   "set": "night_street",
+   "size": "MS",
+   "caption": "and forty seconds later",
+   "cam": {
+    "target": "thug.chest",
+    "az": 20,
+    "el": 4,
+    "dist": 2.4,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "thug",
+     "at": "nst.victim",
+     "yaw": 20,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "thug_angry"
+      ],
+      [
+       24,
+       "chest_clutch",
+       "thug_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "Across town, a criminal in the rain; a 40-second clock races down.",
+   "mech": "Clutch in 8 frames.",
+   "fx": [
+    "40 s clock"
+   ],
+   "sfx": [
+    "ticking"
+   ],
+   "handoff": "",
+   "t": [
+    5.8,
+    7.1
+   ]
+  },
+  {
+   "id": "G06",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.4,
+   "set": "night_street",
+   "size": "MS",
+   "caption": "their heart stops",
+   "cam": {
+    "target": "thug.chest",
+    "az": -30,
+    "el": 10,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "thug",
+     "at": "nst.victim",
+     "yaw": 20,
+     "keys": [
+      [
+       0,
+       "chest_clutch",
+       "thug_shock"
+      ],
+      [
+       8,
+       "kneel_chest",
+       "thug_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "He drops to his knees; a heart icon flatlines.",
+   "mech": "Drop 8 frames with a 2-frame settle.",
+   "fx": [
+    "flatline heart"
+   ],
+   "sfx": [
+    "heartbeat stop",
+    "thud"
+   ],
+   "handoff": "CUT ON THE FALL → G07: the same rain, now hanging above Gojo",
+   "t": [
+    7.1,
+    8.5
+   ]
+  },
+  {
+   "id": "G07",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.4,
+   "set": "night_street",
+   "size": "CU",
+   "caption": "gojo has infinity",
+   "cam": {
+    "target": "gojo.head",
+    "az": 20,
+    "el": 30,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {
+     "crane": -0.2
+    }
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "From above: raindrops hang on an invisible shell around Gojo's head.",
+   "mech": "Crane down.",
+   "fx": [
+    "raindrop dome",
+    "shell shimmer"
+   ],
+   "sfx": [
+    "shimmer"
+   ],
+   "handoff": "",
+   "t": [
+    8.5,
+    9.9
+   ]
+  },
+  {
+   "id": "G08",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.6,
+   "set": "night_street",
+   "size": "WIDE",
+   "caption": "an invisible wall / that slows anything coming at him",
+   "cam": {
+    "target": "nst.center",
+    "az": -90,
+    "el": 4,
+    "dist": 5.4,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ]
+     ]
+    },
+    {
+     "c": "thug",
+     "at": "nst.thug",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    }
+   ],
+   "action": "Side view: a thug fires; the bullets slow and hang in the air in front of Gojo.",
+   "mech": "Muzzle flash frame 0; bullets halve their gap every 8 frames.",
+   "fx": [
+    "muzzle flash",
+    "bullets"
+   ],
+   "sfx": [
+    "gunshot",
+    "slow-mo whoosh"
+   ],
+   "handoff": "",
+   "t": [
+    9.9,
+    11.5
+   ]
+  },
+  {
+   "id": "G09",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "night_street",
+   "size": "CU",
+   "caption": "until it never touches him",
+   "cam": {
+    "target": "nst.gap",
+    "az": -70,
+    "el": 2,
+    "dist": 1.1,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_smile"
+      ]
+     ]
+    },
+    {
+     "c": "thug",
+     "at": "nst.thug_close",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "punch_extend",
+       "thug_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "A punch stops a hand's width from his face; blue ripples.",
+   "mech": "Fist trembles.",
+   "fx": [
+    "infinity ripples"
+   ],
+   "sfx": [
+    "thud",
+    "buzz"
+   ],
+   "handoff": "",
+   "t": [
+    11.5,
+    12.8
+   ]
+  },
+  {
+   "id": "G10",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.1,
+   "set": "night_street",
+   "size": "ECU",
+   "caption": "not bullets",
+   "cam": {
+    "target": "nst.bullet",
+    "az": -80,
+    "el": 0,
+    "dist": 0.6,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Macro: a bullet tip frozen a centimetre from his jacket. ∞",
+   "mech": "Locked.",
+   "fx": [
+    "∞"
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "handoff": "",
+   "t": [
+    12.8,
+    13.9
+   ]
+  },
+  {
+   "id": "G11",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.1,
+   "set": "night_street",
+   "size": "CU",
+   "caption": "not fists",
+   "cam": {
+    "target": "gojo.head",
+    "az": 10,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 60,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "The blindfold and a cocky grin.",
+   "mech": "Grin on frame 4.",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": [
+    "sparkle"
+   ],
+   "handoff": "",
+   "t": [
+    13.9,
+    15.0
+   ]
+  },
+  {
+   "id": "G12",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.5,
+   "set": "light_room",
+   "size": "OTS",
+   "caption": "so light yagami / turns on the news",
+   "cam": {
+    "target": "lroom.tv",
+    "az": 0,
+    "el": 6,
+    "dist": 1.6,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair_tv",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "sit_lean_back",
+       "kira_focus"
+      ]
+     ]
+    }
+   ],
+   "action": "Over Light's shoulder: the TV shows BREAKING — Gojo in a studio graphic.",
+   "mech": "Head tilts 3°.",
+   "fx": [
+    "TV news"
+   ],
+   "sfx": [
+    "news sting"
+   ],
+   "handoff": "",
+   "t": [
+    15.0,
+    16.5
+   ]
+  },
+  {
+   "id": "G13",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.4,
+   "set": "light_room",
+   "size": "CU",
+   "caption": "sees the strongest / sorcerer alive",
+   "cam": {
+    "target": "light.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair_tv",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "sit_lean_back",
+       "kira_focus"
+      ],
+      [
+       14,
+       "sit_lean_back",
+       "kira_smirk"
+      ]
+     ]
+    }
+   ],
+   "action": "Light's face in blue TV light; a slow smirk.",
+   "mech": "Smirk lands frame 14.",
+   "fx": [
+    "TV glow"
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "handoff": "",
+   "t": [
+    16.5,
+    17.9
+   ]
+  },
+  {
+   "id": "G14",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.6,
+   "set": "light_room",
+   "size": "ECU",
+   "caption": "and writes / gojo satoru",
+   "cam": {
+    "target": "lroom.note",
+    "az": 0,
+    "el": 70,
+    "dist": 0.5,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "kira_focus"
+      ]
+     ]
+    }
+   ],
+   "action": "Top-down: under the first name, 'Gojo Satoru' writes itself.",
+   "mech": "Handwriting over 80%.",
+   "fx": [
+    "handwriting"
+   ],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "t": [
+    17.9,
+    19.5
+   ]
+  },
+  {
+   "id": "G15",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.6,
+   "set": "student_note",
+   "size": "MS",
+   "caption": "the way you write / your crush's name",
+   "cam": {
+    "target": "you.head",
+    "az": 25,
+    "el": 4,
+    "dist": 1.3,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "you",
+     "at": "student.chair",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "crush_blush"
+      ]
+     ]
+    }
+   ],
+   "action": "You at your desk, writing a crush's name surrounded by hearts.",
+   "mech": "Pen loops.",
+   "fx": [
+    "hearts"
+   ],
+   "sfx": [
+    "pen scratch",
+    "aww"
+   ],
+   "handoff": "",
+   "t": [
+    19.5,
+    21.1
+   ]
+  },
+  {
+   "id": "G16",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.3,
+   "set": "light_room",
+   "size": "MS",
+   "caption": "in a notebook",
+   "cam": {
+    "target": "light.head",
+    "az": 120,
+    "el": 10,
+    "dist": 2.0,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "kira_focus"
+      ],
+      [
+       8,
+       "sit_lean_back",
+       "kira_grin"
+      ]
+     ]
+    },
+    {
+     "c": "ryuk",
+     "at": "lroom.ryuk",
+     "yaw": 210,
+     "keys": [
+      [
+       0,
+       "ryuk_laugh",
+       "ryuk_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "Light leans back with a grin; Ryuk laughs behind him.",
+   "mech": "Lean 8 frames.",
+   "fx": [],
+   "sfx": [
+    "Ryuk laugh",
+    "whoosh into C3"
+   ],
+   "handoff": "NAME → MAN: the name on the page cuts to Gojo lifting his blindfold",
+   "t": [
+    21.1,
+    22.4
+   ]
+  },
+  {
+   "id": "G17",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.4,
+   "set": "night_street",
+   "size": "MCU",
+   "caption": "gojo's six eyes",
+   "cam": {
+    "target": "gojo.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.3,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "gojo",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ],
+      [
+       8,
+       "lift_blindfold",
+       "gojo_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Gojo hooks the blindfold up: blue Six Eyes.",
+   "mech": "Hand up 8 frames; blindfold off at 55%.",
+   "fx": [
+    "eye shine"
+   ],
+   "sfx": [
+    "cloth swish",
+    "chime"
+   ],
+   "handoff": "",
+   "t": [
+    22.4,
+    23.8
+   ]
+  },
+  {
+   "id": "G18",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.6,
+   "set": "night_street",
+   "size": "ECU",
+   "caption": "can see every / cursed technique coming",
+   "cam": {
+    "target": "gojoE.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.55,
+    "lens": 85,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "lift_blindfold",
+       "gojo_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "The eyes, with scanning HUD rings.",
+   "mech": "Pupils sweep left-right.",
+   "fx": [
+    "scan rings"
+   ],
+   "sfx": [
+    "scan beeps"
+   ],
+   "handoff": "",
+   "t": [
+    23.8,
+    25.4
+   ]
+  },
+  {
+   "id": "G19",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.6,
+   "set": "night_street",
+   "size": "OTS",
+   "caption": "but the notebook / isn't cursed energy",
+   "cam": {
+    "target": "gojoE.chest",
+    "az": 160,
+    "el": 12,
+    "dist": 3.0,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Behind Gojo over the city: HUD reads CURSED ENERGY 0; a notebook icon with ✕.",
+   "mech": "Locked.",
+   "fx": [
+    "HUD readout",
+    "notebook ✕"
+   ],
+   "sfx": [
+    "error blip"
+   ],
+   "handoff": "",
+   "t": [
+    25.4,
+    27.0
+   ]
+  },
+  {
+   "id": "G20",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.6,
+   "set": "night_street",
+   "size": "WIDE-HIGH",
+   "caption": "so there's nothing / to see",
+   "cam": {
+    "target": "nst.center",
+    "az": 0,
+    "el": 25,
+    "dist": 7,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "High wide: Gojo alone in the empty crossing; nothing is coming.",
+   "mech": "Slow drift.",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain",
+    "distant traffic"
+   ],
+   "handoff": "",
+   "t": [
+    27.0,
+    28.6
+   ]
+  },
+  {
+   "id": "G21",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.5,
+   "set": "night_street",
+   "size": "MS",
+   "caption": "forty seconds later",
+   "cam": {
+    "target": "gojoE.chest",
+    "az": 10,
+    "el": 4,
+    "dist": 3.0,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "gojo_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Gojo strolls toward camera; the 40-second clock hits 0.",
+   "mech": "Walk cycle.",
+   "fx": [
+    "40 s clock at 0"
+   ],
+   "sfx": [
+    "tick",
+    "tick",
+    "ding"
+   ],
+   "handoff": "",
+   "t": [
+    28.6,
+    30.1
+   ]
+  },
+  {
+   "id": "G22",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.5,
+   "set": "night_street",
+   "size": "MS",
+   "caption": "infinity has / nothing to stop",
+   "cam": {
+    "target": "gojoE.chest",
+    "az": 60,
+    "el": 6,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "The Infinity shell shimmers, untouched: nothing is flying at him.",
+   "mech": "Locked.",
+   "fx": [
+    "shell shimmer"
+   ],
+   "sfx": [
+    "shimmer"
+   ],
+   "handoff": "",
+   "t": [
+    30.1,
+    31.6
+   ]
+  },
+  {
+   "id": "G23",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.8,
+   "set": "xray",
+   "size": "XRAY",
+   "caption": "because a heart attack / doesn't fly at you",
+   "cam": {
+    "target": "xray.heart",
+    "az": 0,
+    "el": 4,
+    "dist": 1.3,
+    "lens": 35,
+    "move": {
+     "push": 0.25
+    }
+   },
+   "cast": [],
+   "action": "X-ray push into Gojo's chest: the heart beats, falters, stops. EKG flatlines.",
+   "mech": "Beat slows over 45%, then still.",
+   "fx": [
+    "x-ray",
+    "EKG"
+   ],
+   "sfx": [
+    "heartbeat",
+    "flatline"
+   ],
+   "handoff": "",
+   "t": [
+    31.6,
+    33.4
+   ]
+  },
+  {
+   "id": "G24",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.5,
+   "set": "night_street",
+   "size": "MS",
+   "caption": "it starts / inside your chest",
+   "cam": {
+    "target": "gojoE.chest",
+    "az": -20,
+    "el": 6,
+    "dist": 2.0,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_pain"
+      ],
+      [
+       5,
+       "chest_clutch",
+       "gojo_pain"
+      ],
+      [
+       20,
+       "kneel_chest",
+       "gojo_pain"
+      ]
+     ]
+    }
+   ],
+   "action": "Gojo grabs his chest and goes down to one knee.",
+   "mech": "Clutch 5 frames, kneel 10.",
+   "fx": [],
+   "sfx": [
+    "thud"
+   ],
+   "handoff": "CONTINUED ACTION → G25: his eye, mid-fall",
+   "t": [
+    33.4,
+    34.9
+   ]
+  },
+  {
+   "id": "G25",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.6,
+   "set": "night_street",
+   "size": "ECU",
+   "caption": "but gojo has / one more trick",
+   "cam": {
+    "target": "gojoE.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.9,
+    "lens": 85,
+    "move": {
+     "push": 0.35
+    }
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "kneel_chest",
+       "gojo_pain"
+      ],
+      [
+       14,
+       "kneel_chest",
+       "gojo_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "Hinge: a strong push into one blue eye; the grin comes back.",
+   "mech": "Camera push 35%.",
+   "fx": [
+    "eye shine"
+   ],
+   "sfx": [
+    "record scratch",
+    "whoosh"
+   ],
+   "handoff": "",
+   "t": [
+    34.9,
+    36.5
+   ]
+  },
+  {
+   "id": "G26",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.6,
+   "set": "xray",
+   "size": "XRAY",
+   "caption": "his reverse cursed technique / heals anything",
+   "cam": {
+    "target": "xray.heart",
+    "az": 20,
+    "el": 4,
+    "dist": 0.9,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Inside the chest: a white-green ring sweeps through; the heart jolts and beats again. EKG spikes back.",
+   "mech": "Restart at 35%.",
+   "fx": [
+    "RCT ring",
+    "EKG"
+   ],
+   "sfx": [
+    "defib thump",
+    "heartbeat"
+   ],
+   "handoff": "",
+   "t": [
+    36.5,
+    38.1
+   ]
+  },
+  {
+   "id": "G27",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.6,
+   "set": "night_street",
+   "size": "MS",
+   "caption": "in an instant / so his heart stops restarts",
+   "cam": {
+    "target": "gojoE.chest",
+    "az": 15,
+    "el": 4,
+    "dist": 2.4,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "kneel_chest",
+       "gojo_calm"
+      ],
+      [
+       10,
+       "dust_off",
+       "gojo_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Gojo stands, glowing faintly, and dusts off his jacket.",
+   "mech": "Stand 10 frames.",
+   "fx": [
+    "RCT glow"
+   ],
+   "sfx": [
+    "swish"
+   ],
+   "handoff": "",
+   "t": [
+    38.1,
+    39.7
+   ]
+  },
+  {
+   "id": "G28",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.5,
+   "set": "night_street",
+   "size": "WIDE",
+   "caption": "and he just / keeps walking",
+   "cam": {
+    "target": "gojoE.chest",
+    "az": 170,
+    "el": 8,
+    "dist": 3.2,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "gojo_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "From behind: he walks off through the crossing.",
+   "mech": "Walk cycle.",
+   "fx": [],
+   "sfx": [
+    "footsteps",
+    "rain"
+   ],
+   "handoff": "",
+   "t": [
+    39.7,
+    41.2
+   ]
+  },
+  {
+   "id": "G29",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.2,
+   "set": "light_room",
+   "size": "CU",
+   "caption": "",
+   "cam": {
+    "target": "light.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair_tv",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "sit_lean_back",
+       "kira_focus"
+      ]
+     ]
+    }
+   ],
+   "action": "The TV: LIVE, STILL WALKING. Light's eyes narrow.",
+   "mech": "Lids lower over 6 frames.",
+   "fx": [
+    "TV glow"
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "handoff": "EYES → SMILE: Light's narrowed eyes become the smile that opens C5",
+   "t": [
+    41.2,
+    42.4
+   ]
+  },
+  {
+   "id": "G30",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.2,
+   "set": "light_room",
+   "size": "CU",
+   "caption": "light smiles",
+   "cam": {
+    "target": "light.head",
+    "az": 40,
+    "el": -8,
+    "dist": 0.95,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "kira_focus"
+      ],
+      [
+       6,
+       "sit_write",
+       "kira_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "Back at the desk: the smile.",
+   "mech": "Smile lands frame 6.",
+   "fx": [],
+   "sfx": [
+    "sting"
+   ],
+   "handoff": "",
+   "t": [
+    42.4,
+    43.6
+   ]
+  },
+  {
+   "id": "G31",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.9,
+   "set": "light_room",
+   "size": "ECU",
+   "caption": "because the death note / also controls what you do / before you die",
+   "cam": {
+    "target": "lroom.note",
+    "az": 0,
+    "el": 65,
+    "dist": 0.55,
+    "lens": 35,
+    "move": {
+     "orbit": 10
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "kira_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "The rules page: 'details of the death may be written within 6 minutes 40 seconds' highlighted.",
+   "mech": "Orbit 10°.",
+   "fx": [
+    "rule highlight"
+   ],
+   "sfx": [
+    "page turn"
+   ],
+   "handoff": "",
+   "t": [
+    43.6,
+    45.5
+   ]
+  },
+  {
+   "id": "G32",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.8,
+   "set": "light_room",
+   "size": "MS",
+   "caption": "if you write it within / six minutes",
+   "cam": {
+    "target": "light.chest",
+    "az": 110,
+    "el": 14,
+    "dist": 1.8,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "kira_focus"
+      ]
+     ]
+    }
+   ],
+   "action": "Light writes fast; a 6:40 timer starts counting down.",
+   "mech": "Pen hand scribbles (6-frame loop).",
+   "fx": [
+    "6:40 timer"
+   ],
+   "sfx": [
+    "pen scratch",
+    "ticking"
+   ],
+   "handoff": "",
+   "t": [
+    45.5,
+    47.3
+   ]
+  },
+  {
+   "id": "G33",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.2,
+   "set": "light_room",
+   "size": "LOW",
+   "caption": "and forty seconds",
+   "cam": {
+    "target": "ryuk.head",
+    "az": 20,
+    "el": -6,
+    "dist": 1.4,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "ryuk",
+     "at": "lroom.ryuk",
+     "yaw": 210,
+     "keys": [
+      [
+       0,
+       "ryuk_apple",
+       "ryuk_grin"
+      ],
+      [
+       8,
+       "ryuk_laugh",
+       "ryuk_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "Low angle on Ryuk laughing.",
+   "mech": "Laugh shake.",
+   "fx": [],
+   "sfx": [
+    "Ryuk laugh"
+   ],
+   "handoff": "",
+   "t": [
+    47.3,
+    48.5
+   ]
+  },
+  {
+   "id": "G34",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.5,
+   "set": "light_room",
+   "size": "ECU",
+   "caption": "so light writes / gojo satoru",
+   "cam": {
+    "target": "lroom.note",
+    "az": 0,
+    "el": 70,
+    "dist": 0.5,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "kira_focus"
+      ]
+     ]
+    }
+   ],
+   "action": "The page: three new lines of orders write themselves under Gojo's name.",
+   "mech": "Handwriting over 80%.",
+   "fx": [
+    "handwriting"
+   ],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "t": [
+    48.5,
+    50.0
+   ]
+  },
+  {
+   "id": "G35",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.4,
+   "set": "night_street",
+   "size": "CU",
+   "caption": "switches off his infinity",
+   "cam": {
+    "target": "gojoE.head",
+    "az": 15,
+    "el": 12,
+    "dist": 1.5,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "gojo_calm"
+      ],
+      [
+       8,
+       "pockets",
+       "gojo_surprise"
+      ]
+     ]
+    }
+   ],
+   "action": "The hanging raindrops fall all at once; rain hits Gojo for the first time.",
+   "mech": "Drops fall from frame 4.",
+   "fx": [
+    "falling dome"
+   ],
+   "sfx": [
+    "rain splash",
+    "glass break"
+   ],
+   "handoff": "",
+   "t": [
+    50.0,
+    51.4
+   ]
+  },
+  {
+   "id": "G36",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.3,
+   "set": "night_street",
+   "size": "MS",
+   "caption": "stops healing himself",
+   "cam": {
+    "target": "gojoE.chest",
+    "az": -25,
+    "el": 4,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "chest_clutch",
+       "gojo_pain"
+      ]
+     ]
+    }
+   ],
+   "action": "The healing glow on his chest fades out.",
+   "mech": "Glow fades over 60%.",
+   "fx": [
+    "RCT glow fade"
+   ],
+   "sfx": [
+    "power-down"
+   ],
+   "handoff": "",
+   "t": [
+    51.4,
+    52.7
+   ]
+  },
+  {
+   "id": "G37",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.5,
+   "set": "xray",
+   "size": "XRAY",
+   "caption": "and dies / of a heart attack",
+   "cam": {
+    "target": "xray.heart",
+    "az": 0,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The heart beats twice and stops; EKG flatline.",
+   "mech": "Stop at 40%.",
+   "fx": [
+    "EKG flatline"
+   ],
+   "sfx": [
+    "heartbeat",
+    "flatline"
+   ],
+   "handoff": "SILENCE: 0.5 s of near-silence, then the verdict",
+   "t": [
+    52.7,
+    54.2
+   ]
+  },
+  {
+   "id": "G38",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.6,
+   "set": "night_street",
+   "size": "WIDE-HIGH",
+   "caption": "gojo does not survive / the death note",
+   "cam": {
+    "target": "gojoE.chest",
+    "az": 30,
+    "el": 25,
+    "dist": 4.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "gojoE",
+     "at": "nst.gojo",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "kneel_slump",
+       "gojo_still"
+      ]
+     ]
+    }
+   ],
+   "action": "High wide: Gojo slumped on his knees in the rain, blindfold on the ground. Stamp: DOES NOT SURVIVE.",
+   "mech": "Still.",
+   "fx": [
+    "verdict stamp"
+   ],
+   "sfx": [
+    "stamp thud"
+   ],
+   "handoff": "",
+   "t": [
+    54.2,
+    55.8
+   ]
+  },
+  {
+   "id": "G39",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.1,
+   "set": "light_room",
+   "size": "MS",
+   "caption": "and the next name / light writes",
+   "cam": {
+    "target": "light.head",
+    "az": 120,
+    "el": 10,
+    "dist": 1.8,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_lean_back",
+       "kira_grin"
+      ],
+      [
+       8,
+       "sit_write",
+       "kira_focus"
+      ]
+     ]
+    },
+    {
+     "c": "ryuk",
+     "at": "lroom.ryuk",
+     "yaw": 210,
+     "keys": [
+      [
+       0,
+       "ryuk_apple",
+       "ryuk_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "Light leans in again, pen ready; Ryuk watches.",
+   "mech": "Lean 8 frames.",
+   "fx": [],
+   "sfx": [
+    "pen click"
+   ],
+   "handoff": "",
+   "t": [
+    55.8,
+    56.9
+   ]
+  },
+  {
+   "id": "G40",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.1,
+   "set": "light_room",
+   "size": "ECU",
+   "caption": "belongs to",
+   "cam": {
+    "target": "lroom.note",
+    "az": 0,
+    "el": 70,
+    "dist": 0.5,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "lroom.chair",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "sit_write",
+       "kira_focus"
+      ]
+     ]
+    }
+   ],
+   "action": "A blank line; the pen touches down on the first letter — cut. Loops to G01.",
+   "mech": "First stroke.",
+   "fx": [
+    "handwriting"
+   ],
+   "sfx": [
+    "pen touch"
+   ],
+   "handoff": "LOOP → G01: the open question",
+   "t": [
+    56.9,
+    58.0
+   ]
+  }
+ ]
+}

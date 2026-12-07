@@ -7,6 +7,7 @@ import { LpsSheetEp03, SHEET3_W, SHEET3_H } from "./Lps/SheetEp03";
 import { LpsEp02, LPS02_DURATION, LPS02_FPS, lps02Schema } from "./LpsEp02/Episode";
 import { LpsEp01, LPS01_DURATION, LPS01_FPS, lps01Schema } from "./LpsEp01/Episode";
 import { LpsEp03, LPS03_DURATION, LPS03_FPS, lps03Schema } from "./LpsEp03/Episode";
+import { LpsEp04, LPS04_DURATION, LPS04_FPS, lps04Schema } from "./LpsEp04/Episode";
 import { Gk01, GK01_DURATION, GK01_FPS, gk01Schema } from "./Gk01/Episode";
 import { Ep43, EP43_DURATION, EP43_FPS, ep43Schema } from "./Ep43/Episode";
 import { Ep44, EP44_DURATION, EP44_FPS, ep44Schema } from "./Ep44/Episode";
@@ -273,6 +274,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="LpsTurntable" component={LpsTurntable} durationInFrames={LPS_TT_FRAMES} fps={30} width={1080} height={1920} />
         <Still id="LpsSheet" component={LpsSheet} width={LPS_SHEET_W} height={LPS_SHEET_H} />
         <Composition id="LpsEp03" component={LpsEp03} durationInFrames={LPS03_DURATION} fps={LPS03_FPS} width={1080} height={1920} schema={lps03Schema} defaultProps={{ audioFile: "lps03/mix.mp3" }} />
+        <Composition id="LpsEp04" component={LpsEp04} durationInFrames={LPS04_DURATION} fps={LPS04_FPS} width={1080} height={1920} schema={lps04Schema} defaultProps={{ audioFile: "lps04/mix.mp3" }} />
         <Composition id="LpsEp01" component={LpsEp01} durationInFrames={LPS01_DURATION} fps={LPS01_FPS} width={1080} height={1920} schema={lps01Schema} defaultProps={{ audioFile: "lps01/mix.mp3" }} />
         <Composition id="LpsEp02" component={LpsEp02} durationInFrames={LPS02_DURATION} fps={LPS02_FPS} width={1080} height={1920} schema={lps02Schema} defaultProps={{ audioFile: "lps02/mix.mp3" }} />
         <Still id="LpsSheetEp02" component={LpsSheetEp02} width={SHEET2_W} height={SHEET2_H} />

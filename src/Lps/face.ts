@@ -64,7 +64,7 @@ const eye = (g: CanvasRenderingContext2D, cx: number, cy: number, lid: number, e
       const grd = g.createRadialGradient(px, py, ir * 0.2, px, py, ir);
       grd.addColorStop(0, "#DFF6FF");
       grd.addColorStop(0.45, look.iris);
-      grd.addColorStop(1, "#1C5FA8");
+      grd.addColorStop(1, look.irisRim ?? "#1C5FA8");
       g.fillStyle = grd;
       g.beginPath();
       g.arc(px, py, ir, 0, Math.PI * 2);

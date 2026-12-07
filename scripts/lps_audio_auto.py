@@ -6,7 +6,7 @@ VO centred; a dark detective bed ~7 dB under it; the bed drops out at the plate 
 and returns on the door bang (E40). Master -14.8 LUFS.
 Usage: python3 scripts/lps01_audio.py public/lps01/voice.wav out/lps01_mix.wav
 """
-import json, re, subprocess, sys, wave
+import json, os, re, subprocess, sys, wave
 import numpy as np
 sys.path.insert(0, "scripts")
 from sfxlib import *  # noqa: F401,F403
@@ -201,6 +201,36 @@ for x in sfx:
         g_ = np.where(over, cap / np.maximum(pk_, 1e-9), 1.0)
         g_ = np.minimum(g_, np.convolve(g_, np.ones(256) / 256, mode="same"))  # smoothed gain, never above the hard cap
         x *= np.minimum(1.0, g_)
+# optional per-episode overrides: public/lpsNN/mix_overrides.json
+#   {"sfx_db": {"G09": -6},                 trim effects inside named shots (dB)
+#    "dip": [[t0, t1, db], ...]}            near-silence windows (seconds): bed + ambience + effects drop by db
+OV = json.load(open(f"{PUB}/mix_overrides.json")) if os.path.exists(f"{PUB}/mix_overrides.json") else {}
+
+
+def window_gain(spans, ramp=0.04):
+    g = np.ones(n, np.float32)
+    for t0, t1, db in spans:
+        a, b = int(t0 * SR), int(t1 * SR)
+        r = int(ramp * SR)
+        lo = 10 ** (db / 20)
+        env = np.ones(n, np.float32)
+        env[max(0, a):min(n, b)] = lo
+        for i in range(r):  # linear ramps in and out
+            k = i / r
+            if 0 <= a - r + i < n: env[a - r + i] = 1 + (lo - 1) * k
+            if 0 <= b + i < n: env[b + i] = lo + (1 - lo) * k
+        g *= env
+    return g
+
+
+if OV.get("sfx_db"):
+    sg = window_gain([(SH[k][0] / FPS, SH[k][1] / FPS, db) for k, db in OV["sfx_db"].items() if k in SH])
+    sfx = [x * sg for x in sfx]
+if OV.get("dip"):
+    dg = window_gain(OV["dip"], ramp=0.06)
+    bed = bed * dg
+    am = [a * dg for a in am]
+    sfx = [x * dg for x in sfx]
 st = np.stack([vo * 0.707 + bed * 0.707 + am[0] + sfx[0] * 0.5, vo * 0.707 + bed * 0.707 + am[1] + sfx[1] * 0.5], 1)
 # stems for analysis (same gains as the mix)
 np.savez_compressed(OUT.replace(".wav", "_stems.npz"), vo=vo * 0.707, bed=bed * 0.707, amb=(am[0] + am[1]) / 2, sfx=(sfx[0] + sfx[1]) / 2 * 0.5)

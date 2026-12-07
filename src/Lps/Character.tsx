@@ -72,7 +72,7 @@ const phoneTex = () => {
 };
 
 // ---------------------------------------------------------------- hands
-export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | undefined;
+export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | undefined;
 const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ sx, arm, skin, prop }) => {
   const curl = arm.curl;
   const fingers = [0.03, 0.01, -0.01, -0.029];
@@ -127,6 +127,24 @@ const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ s
             <sphereGeometry args={[0.014, 10, 8]} />
             <meshStandardMaterial color="#D8243A" roughness={0.4} />
           </mesh>
+        </group>
+      ) : null}
+      {prop === "pen" ? (
+        <group position={[-sx * 0.012, -0.085, 0.02]} rotation={[0.9, 0, 0]}>
+          <Cyl r={0.006} h={0.14} c="#15151A" rough={0.3} />
+          <Cyl r={0.0065} h={0.02} c="#C9CED6" p={[0, 0.06, 0]} rough={0.2} />
+        </group>
+      ) : null}
+      {prop === "apple" ? (
+        <group position={[-sx * 0.03, -0.1, 0.03]}>
+          <Ball r={0.042} c="#C8102E" s={[1, 0.92, 1]} rough={0.35} />
+          <Cyl r={0.004} h={0.025} c="#4A3020" p={[0, 0.045, 0]} />
+        </group>
+      ) : null}
+      {prop === "gun" ? (
+        <group position={[-sx * 0.01, -0.08, 0.03]} rotation={[-1.45, 0, 0]}>
+          <Box s={[0.028, 0.08, 0.035]} c="#1E1F24" p={[0, 0, 0]} rough={0.4} />
+          <Box s={[0.026, 0.035, 0.15]} c="#2A2C32" p={[0, 0.045, 0.05]} rough={0.3} />
         </group>
       ) : null}
       {prop === "knife" ? (
@@ -508,6 +526,22 @@ export const LpsCharacter: React.FC<{
             </mesh>
           ) : null}
           {look.id === "follower" ? <Box s={[0.16, 0.08, 0.012]} c={look.top2} p={[0, 0.17, 0.075]} /> : null}
+          {look.wings
+            ? [-1, 1].map((s) => (
+                <group key={s} position={[s * 0.13, 0.42, -0.12]} rotation={[0.25, s * 0.5, s * 0.35]}>
+                  <mesh position={[s * 0.16, 0.12, -0.02]} scale={[0.26, 0.42, 0.03]} castShadow>
+                    <sphereGeometry args={[1, 16, 10]} />
+                    <meshStandardMaterial color={look.wings} roughness={0.8} />
+                  </mesh>
+                  {[0, 1, 2].map((i) => (
+                    <mesh key={i} position={[s * (0.1 + i * 0.1), -0.18 - i * 0.04, -0.02]} rotation={[0, 0, s * 0.3]} castShadow>
+                      <coneGeometry args={[0.035, 0.22, 6]} />
+                      <meshStandardMaterial color={look.wings} roughness={0.8} />
+                    </mesh>
+                  ))}
+                </group>
+              ))
+            : null}
           {look.collar ? <Cyl r={0.062} r2={0.07} h={0.13} c={look.collar} p={[0, NECK_BASE - HIP_Y + 0.05, 0]} open rough={0.6} /> : null}
           {look.collar ? <Box s={[0.006, 0.3, 0.01]} c="#C9A43A" p={[0, 0.33, 0.1]} rough={0.3} /> : null}
           {look.hood ? <Cyl r={0.075} r2={0.205} h={0.15} c={look.hood} p={[0, NECK_BASE - HIP_Y - 0.02, -0.005]} s={[1, 1, 0.8]} rough={0.85} /> : null}
