@@ -188,7 +188,7 @@ export const LpsEp05: React.FC<z.infer<typeof lps05Schema>> = ({ audioFile }) =>
   const stopped = TIMESTOP[s.id] !== undefined && lf >= TIMESTOP[s.id];
   const inv = INVERT_AT[s.id] !== undefined && lf >= INVERT_AT[s.id] && lf < INVERT_AT[s.id] + 3;
   const tbc = s.id === "J40" && lf > len * 0.45;
-  const filter = inv ? "invert(1) hue-rotate(180deg)" : stopped ? "grayscale(0.88) contrast(1.15) brightness(1.04)" : SEPIA.has(s.id) || tbc ? "sepia(0.85) contrast(1.05)" : undefined;
+  const filter = inv ? "invert(1) hue-rotate(180deg)" : stopped ? `grayscale(0.88) contrast(1.12) brightness(${setId === "creator" ? 1.45 : 1.0})` : SEPIA.has(s.id) || tbc ? "sepia(0.85) contrast(1.05)" : undefined;
   const jot = s.cast.find((c) => c.c === "jotaro");
   const waveAt = jot ? (ANCHORS[jot.at]?.p ?? [0, 0, 0]) : [0, 0, 0];
   const waveK = INVERT_AT[s.id] !== undefined ? (lf - INVERT_AT[s.id]) / 14 : -1;

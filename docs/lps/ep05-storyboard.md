@@ -113,7 +113,7 @@
 - **Line:** Jotaro has Star Platinum, a Stand precise enough to catch a bullet with two fingers, and it can stop time for a few seconds.
 - **Caption:** for a few seconds
 - **Picture:** The world inverts colour for 3 frames, then everything goes grey and still: time is stopped.
-- **Camera:** 28 mm on `rlgl.crowd`, az 20°, el 12°, 7.0 m · move: locked
+- **Camera:** 28 mm on `rlgl.crowd`, az 20°, el 12°, 7.0 m · move: push 0.06, orbit 4
 - **Animation keys:** **jotaro** @ rlgl.jotaro: f0 pockets (jotaro_stern); **starplat** @ rlgl.sp: f0 sp_guard (sp_stern)
 - **Body mechanics:** Shockwave sphere expands from Jotaro.
 - **Effects:** invert flash; grey world; shockwave
@@ -157,7 +157,7 @@
 - **Line:** Red light, green light: he stops time, walks to the finish line, and the doll just sees a man who teleported.
 - **Caption:** a man who teleported
 - **Picture:** Wide: the crowd gasps (arms up), Jotaro stands at the finish like he was always there.
-- **Camera:** 24 mm on `rlgl.center`, az 190°, el 6°, 11.0 m · move: locked
+- **Camera:** 24 mm on `rlgl.center`, az 190°, el 6°, 11.0 m · move: push 0.06
 - **Animation keys:** **jotaro** @ rlgl.finish: f0 pockets (jotaro_yare); **doll** @ rlgl.doll: f0 doll_stand (doll_stare)
 - **Body mechanics:** Crowd arms snap up.
 - **Effects:** '!' x3
@@ -172,7 +172,7 @@
 - **Line:** Honeycomb: Star Platinum cuts out the umbrella with one needle in a tenth of a second, like you peeling a sticker off in one go.
 - **Caption:** honeycomb
 - **Picture:** The pastel playground hall; players kneel over tins; Jotaro among them.
-- **Camera:** 24 mm on `hall.center`, az 0°, el 18°, 7.5 m · move: locked
+- **Camera:** 24 mm on `hall.center`, az 0°, el 18°, 7.5 m · move: push 0.07
 - **Animation keys:** **jotaro** @ hall.jotaro: f0 kneel_watch (jotaro_stern)
 - **Body mechanics:** Locked.
 - **Effects:** pastel hall
@@ -227,7 +227,7 @@
 - **Line:** Honeycomb: Star Platinum cuts out the umbrella with one needle in a tenth of a second, like you peeling a sticker off in one go.
 - **Caption:** —
 - **Picture:** The umbrella lifts out clean. PASS stamp.
-- **Camera:** 35 mm on `hall.candy`, az 0°, el 80°, 0.45 m · move: locked
+- **Camera:** 35 mm on `hall.candy`, az 0°, el 80°, 0.45 m · move: push 0.12
 - **Animation keys:** **jotaro** @ hall.jotaro: f0 kneel_watch (jotaro_stern)
 - **Body mechanics:** Locked.
 - **Effects:** PASS stamp

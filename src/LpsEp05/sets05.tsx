@@ -137,15 +137,15 @@ const RLGL: React.FC<SetProps> = ({ shot }) => {
   const after = ["J14", "J15", "J01"].includes(shot);
   return (
     <group>
-      <Bx p={[0, -0.05, -8]} s={[40, 0.1, 40]} c="#D9BE8E" r={0.95} />
+      <Bx p={[0, -0.05, -8]} s={[40, 0.1, 40]} c="#C4A574" r={0.95} />
       {/* start + finish lines */}
       <Bx p={[0, 0.004, 4.6]} s={[30, 0.008, 0.18]} c="#F4F4F4" r={0.6} />
       <Bx p={[0, 0.004, -14.6]} s={[30, 0.008, 0.22]} c="#D7263D" r={0.6} />
       {/* painted sky walls */}
-      <Screen p={[0, 6, -26]} w={40} h={12} glow={0.95} draw={skyWall(false)} />
-      <Screen p={[-19, 6, -8]} rot={[0, Math.PI / 2, 0]} w={40} h={12} glow={0.95} draw={skyWall(false)} />
-      <Screen p={[19, 6, -8]} rot={[0, -Math.PI / 2, 0]} w={40} h={12} glow={0.95} draw={skyWall(false)} />
-      <Screen p={[0, 6, 10]} rot={[0, Math.PI, 0]} w={40} h={12} glow={0.95} draw={skyWall(false)} />
+      <Screen p={[0, 6, -26]} w={40} h={12} glow={0.72} draw={skyWall(false)} />
+      <Screen p={[-19, 6, -8]} rot={[0, Math.PI / 2, 0]} w={40} h={12} glow={0.72} draw={skyWall(false)} />
+      <Screen p={[19, 6, -8]} rot={[0, -Math.PI / 2, 0]} w={40} h={12} glow={0.72} draw={skyWall(false)} />
+      <Screen p={[0, 6, 10]} rot={[0, Math.PI, 0]} w={40} h={12} glow={0.72} draw={skyWall(false)} />
       {/* the dead tree behind the doll */}
       <group position={[1.2, 0, -23.5]}>
         <Cy p={[0, 2.6, 0]} r={0.35} r2={0.55} h={5.2} c="#6A4A30" />
@@ -169,8 +169,8 @@ const RLGL: React.FC<SetProps> = ({ shot }) => {
           </group>
         );
       })() : null}
-      <directionalLight position={[6, 14, 8]} intensity={1.6} color="#FFF4E0" castShadow />
-      <hemisphereLight args={["#CFE6FF", "#B89A70", 1.0]} />
+      <directionalLight position={[6, 14, 8]} intensity={1.3} color="#FFF4E0" castShadow />
+      <hemisphereLight args={["#CFE6FF", "#B89A70", 0.6]} />
     </group>
   );
 };
@@ -220,7 +220,7 @@ const PlayHall: React.FC<SetProps> = ({ shot, lf, len, f }) => {
   const cut = shot === "J17" ? 0 : shot === "J18" ? ease(lf / (len * 0.4)) : shot === "J20" ? 1 : 0;
   return (
     <group>
-      <Bx p={[0, -0.05, -4]} s={[30, 0.1, 30]} c="#F2D8E0" r={0.9} />
+      <Bx p={[0, -0.05, -4]} s={[30, 0.1, 30]} c="#DDB8C6" r={0.9} />
       {/* pastel blocks, slide, rails */}
       {[[-7, 1.5, -9, "#7ACCE8"], [7, 2.5, -10, "#F2C14E"], [-4, 3, -12, "#E8417A"], [4, 1, -6, "#9C8AE0"], [-8, 1, -3, "#F2A0B8"]].map(([x, y, z, c], i) => (
         <Bx key={i} p={[x as number, (y as number) / 2, z as number]} s={[3, y as number, 3]} c={c as string} r={0.8} />
@@ -256,8 +256,8 @@ const PlayHall: React.FC<SetProps> = ({ shot, lf, len, f }) => {
             </mesh>
           ))
         : null}
-      <directionalLight position={[3, 10, 6]} intensity={1.4} color="#FFF4F0" castShadow />
-      <hemisphereLight args={["#FFE8F0", "#C8A0B0", 0.9]} />
+      <directionalLight position={[3, 10, 6]} intensity={1.2} color="#FFF4F0" castShadow />
+      <hemisphereLight args={["#FFE8F0", "#C8A0B0", 0.55]} />
     </group>
   );
 };
@@ -373,7 +373,7 @@ const Creator: React.FC<SetProps> = ({ shot, f }) => (
     <Bx p={[1.1, 0.4, -1.4]} s={[0.45, 0.8, 0.45]} c="#5A4A3A" r={0.7} />
     <pointLight position={[0, 2.2, -2.6]} intensity={5} distance={7} color="#9FC0FF" />
     <pointLight position={[0, 2.6, 2.4]} intensity={4} distance={7} color="#FFE6C8" />
-    <hemisphereLight args={["#8A92B0", "#24242C", 0.95]} />
+    <hemisphereLight args={["#9AA2C0", "#34343C", 1.5]} />
   </group>
 );
 
@@ -421,10 +421,10 @@ export const SET_VIEWS: Record<string, React.FC<SetProps>> = {
 };
 export const SET_LIGHT: Record<string, { k: number; rim: string; bg: string; fill?: number }> = {
   ...L4,
-  rlgl: { k: 1.0, rim: "#FFFFFF", bg: "#8CC4F0" },
-  playhall: { k: 0.95, rim: "#FFD0E0", bg: "#F6E6EC" },
-  tug: { k: 0.6, rim: "#9FB4D8", bg: "radial-gradient(ellipse at 50% 30%, #2A2E40 0%, #0A0A12 80%)", fill: 0.5 },
-  alley: { k: 0.85, rim: "#FFB08A", bg: "#F2B8A8" },
-  creator: { k: 0.55, rim: "#9FC0FF", bg: "#101218", fill: 0.6 },
+  rlgl: { k: 0.75, rim: "#FFFFFF", bg: "#7AB0DC" },
+  playhall: { k: 0.75, rim: "#FFD0E0", bg: "#E8D0DA" },
+  tug: { k: 0.75, rim: "#9FB4D8", bg: "radial-gradient(ellipse at 50% 30%, #3A4058 0%, #14141E 80%)", fill: 0.95 },
+  alley: { k: 0.72, rim: "#FFB08A", bg: "#E0A898" },
+  creator: { k: 0.85, rim: "#9FC0FF", bg: "#2A2E3A", fill: 1.3 },
   sticker: { k: 0.7, rim: "#9CC8FF", bg: "#1A1E2E", fill: 0.5 },
 };
