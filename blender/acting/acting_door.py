@@ -295,6 +295,152 @@ bmesh.ops.create_cone(bm, cap_ends=False, segments=28, radius1=0.07, radius2=0.0
 collar = bm_obj("collar", bm, M["jacket"])
 parent_to_bone(collar, "chest", Matrix.Translation((0, 0, 1.5)))
 
+# ---------------------------------------------------------------- WARDROBE: clothes he WEARS, not paint on the skin
+# Garments are their own meshes: cut from the body, pushed off it (air between cloth and skin, sleeves and
+# trouser legs flaring toward the hem), given real thickness (solidify) and a fabric shader (sheen + weave +
+# soft rumples). The long coat tails are cloth-simulated: pinned at the waist, colliding with the legs.
+
+
+def fabric(name, hexc, rough=0.72, sheen=0.22, weave=0.012, rumple=0.035):
+    m = mat(name, hexc, rough)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Sheen Weight"].default_value = sheen
+    b.inputs["Sheen Roughness"].default_value = 0.35
+    b.inputs["Sheen Tint"].default_value = (*lin("#6A7488"), 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    fine = nt.nodes.new("ShaderNodeTexNoise")  # the weave
+    fine.inputs["Scale"].default_value = 1400
+    fine.inputs["Detail"].default_value = 1
+    soft = nt.nodes.new("ShaderNodeTexNoise")  # broad rumples in the cloth
+    soft.inputs["Scale"].default_value = 7
+    soft.inputs["Detail"].default_value = 1.5
+    for n in (fine, soft):
+        nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
+    b1 = nt.nodes.new("ShaderNodeBump")
+    b1.inputs["Strength"].default_value = weave
+    b2 = nt.nodes.new("ShaderNodeBump")
+    b2.inputs["Strength"].default_value = rumple
+    nt.links.new(fine.outputs["Fac"], b1.inputs["Height"])
+    nt.links.new(soft.outputs["Fac"], b2.inputs["Height"])
+    nt.links.new(b1.outputs["Normal"], b2.inputs["Normal"])
+    nt.links.new(b2.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+F = {"coat": fabric("coat_fabric", "#1C1E2C"), "pants": fabric("pants_fabric", "#23232A", sheen=0.18)}
+collar.data.materials[0] = F["coat"]
+csol = collar.modifiers.new("thick", "SOLIDIFY")
+csol.thickness, csol.offset = 0.007, 1
+
+
+def nearest_bone(co):
+    return min(SEG, key=lambda k: seg_d(co, *SEG[k]))
+
+
+def garment(name, keep, offset, material, thickness=0.007):
+    bm = bmesh.new()
+    bm.from_mesh(body_me)
+    drop = [f for f in bm.faces if not keep(f.calc_center_median(), nearest_bone(f.calc_center_median()))]
+    bmesh.ops.delete(bm, geom=drop, context="FACES")
+    bm.normal_update()
+    for vt in bm.verts:
+        vt.co += vt.normal * offset(vt.co, nearest_bone(vt.co))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = link(bpy.data.objects.new(name, me))
+    for vg in body.vertex_groups:  # same group order -> the copied skin weights stay valid
+        ob.vertex_groups.new(name=vg.name)
+    me.materials.append(material)
+    for p_ in me.polygons:
+        p_.use_smooth = True
+        p_.material_index = 0
+    ob.parent = arm
+    a_ = ob.modifiers.new("arm", "ARMATURE")
+    a_.object = arm
+    so = ob.modifiers.new("thick", "SOLIDIFY")
+    so.thickness, so.offset, so.use_rim = thickness, -1, True
+    return ob
+
+
+def ramp(z, z0, z1):  # 0 at z0 -> 1 at z1
+    return max(0.0, min(1.0, (z - z0) / (z1 - z0)))
+
+
+ELB_Z, WR_Z, KN_Z, AN_Z = 1.15, 0.9, 0.52, 0.09
+jacket = garment(
+    "jacket",
+    keep=lambda c, b: b.startswith(("chest", "spine", "upper_arm", "forearm")) or (b == "neck" and c.z < 1.56),
+    offset=lambda co, b: (0.009 + 0.012 * ramp(co.z, ELB_Z, WR_Z)) if b.startswith(("forearm", "upper_arm")) else 0.016,
+    material=F["coat"])
+pants = garment(
+    "pants",
+    keep=lambda c, b: b.startswith(("hips", "thigh", "shin")),
+    offset=lambda co, b: 0.012 + (0.012 * ramp(co.z, KN_Z, AN_Z) if b.startswith("shin") else 0.0),
+    material=F["pants"])
+
+# the coat tails: an open-fronted skirt from the waist to just above the knee, cloth-simulated
+TAIL_U, TAIL_V, GAP = 44, 16, math.radians(26)
+bm = bmesh.new()
+grid = []
+for j in range(TAIL_V + 1):
+    t = j / TAIL_V
+    z = 1.07 - t * 0.55
+    rx, ry = 0.19 + t * 0.07, 0.145 + t * 0.06
+    row = []
+    for i in range(TAIL_U + 1):
+        th = GAP + (2 * math.pi - 2 * GAP) * i / TAIL_U  # 0 = +Y (front); the front stays open
+        row.append(bm.verts.new((rx * math.sin(th), ry * math.cos(th), z)))
+    grid.append(row)
+for j in range(TAIL_V):
+    for i in range(TAIL_U):
+        bm.faces.new((grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]))
+tails_me = bpy.data.meshes.new("coat_tails")
+bm.to_mesh(tails_me)
+bm.free()
+tails = link(bpy.data.objects.new("coat_tails", tails_me))
+tails_me.materials.append(F["coat"])
+for p_ in tails_me.polygons:
+    p_.use_smooth = True
+gh = tails.vertex_groups.new(name="hips")
+gpin = tails.vertex_groups.new(name="pin")
+for vt in tails_me.vertices:
+    gh.add([vt.index], 1.0, "REPLACE")
+    row_ = round((1.07 - vt.co.z) / 0.55 * TAIL_V)
+    gpin.add([vt.index], 1.0 if row_ == 0 else (0.5 if row_ == 1 else 0.0), "REPLACE")
+tails.parent = arm
+ta = tails.modifiers.new("arm", "ARMATURE")
+ta.object = arm
+cl = tails.modifiers.new("cloth", "CLOTH")
+cs = cl.settings
+cs.quality, cs.mass, cs.air_damping = 14, 0.55, 2.0
+cs.tension_stiffness = cs.compression_stiffness = 40
+cs.shear_stiffness, cs.bending_stiffness = 20, 3.0  # stiff wool: hangs and swings, does not crumple
+cs.vertex_group_mass, cs.pin_stiffness = "pin", 1.0
+# no body collision: fast legs tunnel through the cloth and bunch it at the waist; an open-fronted, flared
+# coat swings clear of the legs on its own (tested: with collision the tails crumple, without they hang and swing)
+cl.collision_settings.use_collision = False
+cl.point_cache.frame_start, cl.point_cache.frame_end = 1, 150
+tso = tails.modifiers.new("thick", "SOLIDIFY")
+tso.thickness, tso.offset = 0.007, -1
+
+# buttons down the front + the gold chain (Jotaro's), riding the chest/spine bones
+for k, z in enumerate((1.42, 1.34, 1.26, 1.18, 1.11)):
+    ry = 0.095 + (0.115 - 0.095) * (1 - abs(z - 1.31) / 0.13) if z > 1.18 else 0.105
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=0.011, radius2=0.011, depth=0.006)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(90), 3, "X"))
+    bt = bm_obj(f"button{k}", bm, M["gold"])
+    parent_to_bone(bt, "chest" if z > 1.25 else "spine", Matrix.Translation((0, ry + 0.026, z)))
+for k in range(8):
+    t = k / 7
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=False, segments=10, radius1=0.009, radius2=0.009, depth=0.004)
+    ln = bm_obj(f"chain{k}", bm, M["gold"])
+    x, z = -0.045 - 0.07 * t, 1.47 - 0.2 * t - 0.05 * math.sin(t * math.pi)
+    parent_to_bone(ln, "chest", Matrix.Translation((x, 0.13 + 0.01 * math.sin(t * math.pi), z)) @ Matrix.Rotation(math.radians(90 if k % 2 else 0), 4, "Z") @ Matrix.Rotation(math.radians(90), 4, "X"))
+
 # ---------------------------------------------------------------- IK: hands on the handle, feet planted
 def empty(name, loc):
     e = link(bpy.data.objects.new(name, None))
@@ -526,6 +672,15 @@ for ob in (door, sign):
 finish_curves(constant_paths=("hide_render", "hide_viewport"))
 
 # ---------------------------------------------------------------- render
+if arg("--cam", default="") == "wide":  # debug: one full-body front-3/4 camera, no cuts
+    dbg = fixed_cam("cam_debug", (1.6, 2.2, 1.3), (0.1, 0.1, 0.8), 28)
+    for m in list(sc.timeline_markers):
+        sc.timeline_markers.remove(m)
+    sc.camera = dbg
+    for ob in (door, sign):
+        ob.animation_data_clear()
+        ob.visible_camera = False
+    bpy.data.objects["wall_l"].visible_camera = False
 sc.render.resolution_x, sc.render.resolution_y = RES
 sc.view_settings.view_transform = "Standard"
 sc.view_settings.look = "None"
@@ -540,10 +695,12 @@ else:
 os.makedirs(OUT, exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "acting_door.blend"))
 if STILLS:
-    for f in [int(x) for x in STILLS.split(",")]:
+    want = sorted(int(x) for x in STILLS.split(","))
+    for f in range(1, want[-1] + 1):  # the coat's cloth sim needs every frame in order
         sc.frame_set(f)
-        sc.render.filepath = os.path.join(OUT, f"still_{f:04d}.png")
-        bpy.ops.render.render(write_still=True)
+        if f in want:
+            sc.render.filepath = os.path.join(OUT, f"still_{f:04d}.png")
+            bpy.ops.render.render(write_still=True)
 else:
     sc.frame_start, sc.frame_end = FR
     sc.render.filepath = os.path.join(OUT, "f_")
