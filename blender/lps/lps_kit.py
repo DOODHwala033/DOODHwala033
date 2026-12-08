@@ -396,7 +396,7 @@ def build_character(cid, spec=None, coll_name="LPS_cast"):
     # hair
     hs = sp["hair_style"]
     cap = bm_sphere(hc + Vector((0, hw * 0.06, hh * 0.04)), (hw * 1.05, hw * 1.0, hh * 0.58), 16, 10)
-    bmesh.ops.delete(bm=cap, geom=[v for v in cap.verts if v.co.z < hc.z - hh * 0.05 and v.co.y < hc.y - hw * 0.2], context="VERTS")
+    bmesh.ops.delete(cap, geom=[v for v in cap.verts if v.co.z < hc.z - hh * 0.05 and v.co.y < hc.y - hw * 0.2], context="VERTS")
     part("hair", cap, hair, "head", True)
     if hs == "ponytail":
         base = hc + Vector((0, hw * 0.55, hh * 0.42))
@@ -425,16 +425,16 @@ def build_character(cid, spec=None, coll_name="LPS_cast"):
         part("cap_brim", bm_box(hc + Vector((0, -hw * 0.95, hh * 0.3)), (hw * 1.2, hw * 0.5, 0.01)), mat("#111111", 0.3), "head")
     if sp.get("hood"):
         hood = bm_sphere(hc + Vector((0, hw * 0.25, -hh * 0.02)), (hw * 1.18, hw * 1.12, hh * 0.62), 14, 8)
-        bmesh.ops.delete(bm=hood, geom=[v for v in hood.verts if v.co.y < hc.y - hw * 0.35], context="VERTS")
+        bmesh.ops.delete(hood, geom=[v for v in hood.verts if v.co.y < hc.y - hw * 0.35], context="VERTS")
         part("hood", hood, top, "head", True)
     if sp.get("mask"):
         mk = bm_sphere(hc + Vector((0, -hw * 0.2, -hh * 0.02)), (hw * 0.95, hw * 0.85, hh * 0.5), 14, 8)
-        bmesh.ops.delete(bm=mk, geom=[v for v in mk.verts if v.co.y > hc.y - hw * 0.45], context="VERTS")
+        bmesh.ops.delete(mk, geom=[v for v in mk.verts if v.co.y > hc.y - hw * 0.45], context="VERTS")
         part("mask", mk, mat("#F4F1EA", 0.5), "head", True)
         for s, sx in (("L", 1), ("R", -1)):
             part(f"mask_eye.{s}", bm_disc(Vector((hw * 0.35 * sx, hc.y - hw * 0.93, hc.z + hh * 0.03)), er * 0.6, segs=10), mat("#B3171F", 0.5), "head")
         sm = bm_torus(Vector((0, hc.y - hw * 0.93, hc.z - hh * 0.12)), hw * 0.42, 0.006, (0, -1, 0), 20, 4)
-        bmesh.ops.delete(bm=sm, geom=[v for v in sm.verts if v.co.z > hc.z - hh * 0.14], context="VERTS")
+        bmesh.ops.delete(sm, geom=[v for v in sm.verts if v.co.z > hc.z - hh * 0.14], context="VERTS")
         part("mask_smile", sm, mat("#B3171F", 0.5), "head")
 
     # torso
