@@ -1,0 +1,73 @@
+{
+  "title": "Could Johan Liebert Outsmart Walter White?",
+  "code": "LPS-EP06",
+  "logline": "Walter has the guns, the exits and a chemical charge. Johan has a voice. In one cartel warehouse the leverage swings back and forth five times, and the last word decides who pulls the trigger.",
+  "format": "9:16 Short · 1080×1920 · 30 fps · Kokoro VO (am_michael, 1.325×) · captions 1–3 words, yellow",
+  "devices_title": "Thriller devices used",
+  "clips": {
+    "1": ["COLD OPEN: THE STANDOFF", "#3A5E9A"],
+    "2": ["TWO KINDS OF POWER", "#8A7A58"],
+    "3": ["THE LOCKDOWN", "#B03A3A"],
+    "4": ["THE TRAP FLIPS", "#4A3A6A"],
+    "5": ["GUNFIRE + THE CHARGE", "#C8781E"],
+    "6": ["THE LAST LINE", "#20242C"]
+  },
+  "beats": {
+    "1": "HOOK: the title as a spoken question over the gun-to-the-head standoff",
+    "2": "CONTRAST: silence (Johan's picture book) vs chemistry (the superlab)",
+    "3": "WALTER'S POWER: hitmen, raids, precision, and the LEVERAGE meter appears",
+    "4": "JOHAN'S POWER: no gun; a whisper turns a guard against himself",
+    "5": "LOCKDOWN: the ambush, roller doors slam, the gun goes to Johan's head",
+    "6": "SWING 1: the interrogation; Johan's photo points at Walter's own men",
+    "7": "SWING 2 → 3: Walter's trap; Johan flips the guards, four barrels turn",
+    "8": "ACTION PEAK: gunfire, the dive, the Hg(CNO)₂ charge, slow-mo throw",
+    "9": "HINGE: 'But Johan doesn't flinch.' (alone, push-in)",
+    "10": "TWIST: one line to Walter's ego as the smoke clears",
+    "11": "OPEN LOOP: 'Yes, the second Walter pulls the trigger out of…' freeze + ‘…’"
+  },
+  "devices": [
+    ["Cold open on the standoff", "K01 starts at the gun-to-the-head moment the story builds back to (K19), so the hook is a picture, not a promise"],
+    ["The LEVERAGE tug-of-war meter", "Appears in K11 and swings 10 times (90→95→50→60→25→15→75→50→30→10). Each swing is the tidal momentum, on screen"],
+    ["Silence vs chemistry", "K03 SILENCE label + picture book; K05 CHEMISTRY label + green flask: one contrast card per power"],
+    ["The sealed room", "K17–K18: roller doors slam, ALL EXITS SEALED stamp, red alarm light stays on to the end"],
+    ["The flip", "K27 high-wide: four guards swing their aim from Johan to Walter in one move, the image of the twist"],
+    ["Action + mind games together", "K29–K33 gunfire, dive and a slow-mo letterboxed throw, cut against Johan's unmoving face (K34)"],
+    ["Cut on the razor's edge", "K40: the last line is cut mid-word; freeze + ‘…’ loops back to the cold open"]
+  ],
+  "sfx_focus": {
+    "K01": "Low drone carries the hook; the lamp creak syncs to the swing apex, rain sits under everything",
+    "K02": "Slow heartbeat lands on 'Walter White'; nothing else in the mix",
+    "K06": "Bass hit on 'grit' (on the cut)",
+    "K10": "Single click on 'precision'; dry, no reverb",
+    "K14": "Tinnitus ring rises under 'everything they love' and cuts hard at the shot end",
+    "K15": "Hammer cock on 'trigger' (the guard's own gun)",
+    "K16": "Gunfire burst + ricochet on 'sideways'; the first loud moment",
+    "K17": "Lever clank on 'locks' then the roller-door steel slam on 'exit'",
+    "K18": "Alarm buzz starts and loops quietly until K29",
+    "K19": "Gun click on 'gun' then heartbeat underneath",
+    "K22": "Sting on the photo reveal; the red circle draws in on the sting tail",
+    "K26": "Whisper then 0.3 s of total silence before 'flips'",
+    "K27": "Four gun clicks staggered 3 frames apart as the guards turn",
+    "K29": "Gunfire peak: full ricochets + glass; duck the VO bed only 2 dB",
+    "K30": "Whoosh on the dive, drum thud on landing",
+    "K31": "Fuse fizz panned to the flask, the only sound",
+    "K33": "Heartbeat slowed 50% under the slow-mo",
+    "K34": "Record scratch into silence on 'But'",
+    "K39": "Trigger creak, the finger's 3 mm curl",
+    "K40": "Record stop on the cut word; music out"
+  },
+  "design": [
+    ["Worn wardrobe (rule)", "Clothes are never painted on. Every garment is its own shell 0.8–2 cm off the body with a darker lining at every hem; coat skirts split into panels that swing with each leg; sleeves end above the wrist so the shirt cuff shows; trousers have a crease and a hem that breaks over the shoe"],
+    ["Johan", "Dark long coat (open V, lapels, stand collar up, back vent, hip flaps), white shirt + dark tie, blond neat fringe, pale blue irises. Expressions: calm (default), whisper, eerie smile. Head: barely moves, a slow tilt plus one micro-twitch"],
+    ["Walter (Heisenberg)", "Khaki work shirt (placket, 5 buttons, two flapped chest pockets, collar points, bloused tail), belt with buckle, charcoal slacks, porkpie hat, glasses, goatee. Expressions: glare, yell, smug, twitch, shock. Head: sharp 3-frame jerks every ~0.5 s in stress beats, one lid squints with each jerk"],
+    ["Walter · the lab", "Baggy yellow hazmat: hood, zip with storm flap, belly folds, black elastic cuffs at wrists and ankles"],
+    ["Henchmen", "Plate carrier over a long-sleeve shirt (3 mag pouches, shoulder straps), cargo pockets, belt. Expressions: alarm → hollow (turned). Heads jerk while being turned (K14, K27)"],
+    ["Cartel rivals", "Bomber jackets: zip, ribbed collar, waistband and cuffs"]
+  ],
+  "twitch": {
+    "K01": "walter 0.5", "K02": "johan tilt", "K06": "walter 0.6", "K10": "walter 0.8", "K13": "johan tilt",
+    "K14": "guard 0.9", "K15": "guard 0.7", "K17": "walter 0.5", "K19": "walter 1.0", "K20": "walter 1.0",
+    "K21": "johan tilt", "K23": "walter 0.6", "K24": "walter 0.7", "K26": "johan tilt · guard 0.8", "K27": "walter 1.0 · guards 0.6",
+    "K28": "walter 1.0", "K34": "johan tilt", "K36": "walter 0.8", "K39": "walter 1.0", "K40": "johan tilt"
+  }
+}

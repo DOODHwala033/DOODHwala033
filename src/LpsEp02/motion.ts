@@ -98,6 +98,19 @@ Object.assign(EXTRA_POSES, {
   doll_stand: { legL: { lift: 0, out: 0.04, knee: 0 }, legR: { lift: 0, out: 0.04, knee: 0 }, armL: { lift: 0.02, out: 0.08, elbow: 0.1, curl: 0.3 }, armR: { lift: 0.02, out: 0.08, elbow: 0.1, curl: 0.3 }, spine: 0, headPitch: 0 },
   fall_back: { legL: { lift: 0.7, out: 0.2, knee: 0.6 }, legR: { lift: 0.4, out: 0.2, knee: 0.9 }, armL: { lift: 2.4, out: 0.6, elbow: 0.5, curl: 0.3 }, armR: { lift: 2.4, out: 0.6, elbow: 0.5, curl: 0.3 }, spine: -0.5, headPitch: -0.4 },
 });
+// ---- EP06 "Could Johan Liebert Outsmart Walter White?"
+Object.assign(EXTRA_POSES, {
+  offer_photo: { ...standLegs, armL: pocket, armR: { lift: 1.05, out: -0.12, elbow: 0.75, curl: 0.35, thumb: 0.6, twist: -0.3 }, spine: 0.02, headPitch: 0.06, headRoll: 0.08 },
+  hold_flask: { ...standLegs, armL: { lift: 0.3, out: 0.1, elbow: 0.9, curl: 0.6 }, armR: { lift: 0.95, out: -0.15, elbow: 1.5, curl: 0.8, thumb: 0.7 }, spine: 0.08, headPitch: 0.18 },
+  crouch_cover: { ...kneelLegs, armL: { lift: 0.5, out: 0.2, elbow: 1.2, curl: 0.7 }, armR: { lift: 0.9, out: -0.2, elbow: 1.8, curl: 0.85, thumb: 0.8 }, spine: 0.45, headPitch: 0.0 },
+  throw_flask: { ...kneelLegs, armL: { lift: 0.9, out: 0.1, elbow: 0.4, curl: 0.4 }, armR: { lift: 2.6, out: 0.35, elbow: 1.5, curl: 0.85, thumb: 0.8 }, spine: 0.1, twist: -0.35, headPitch: -0.1 },
+  whisper_lean: { ...standLegs, armL: pocket, armR: pocket, spine: 0.14, headPitch: 0.05, headRoll: 0.18, headYaw: -0.25 },
+  glasses_adjust: { ...standLegs, armL: { lift: 0.06, out: 0.12, elbow: 0.25, curl: 0.5 }, armR: { lift: 1.25, out: -0.32, elbow: 2.35, curl: 0.35, thumb: 0.3 }, spine: 0.02, headPitch: 0.05 },
+  aim_one: { ...standLegs, armL: { lift: 0.1, out: 0.15, elbow: 0.3, curl: 0.6 }, armR: { lift: 1.5, out: -0.05, elbow: 0.08, curl: 0.9, thumb: 0.8 }, spine: 0.02, twist: 0.12, headPitch: 0.02 },
+  order_point: { ...standLegs, armL: { lift: 0.1, out: 0.15, elbow: 0.3, curl: 0.6 }, armR: { lift: 1.35, out: 0.55, elbow: 0.1, curl: 0.95, thumb: 0.7 }, spine: -0.03, twist: -0.25, headYaw: -0.3 },
+  hands_up: { ...standLegs, armL: { lift: 2.7, out: 0.55, elbow: 1.3, curl: 0.2 }, armR: { lift: 2.7, out: 0.55, elbow: 1.3, curl: 0.2 }, spine: -0.02, headPitch: -0.05 },
+  dive: { legL: { lift: 1.2, out: 0.2, knee: 1.4 }, legR: { lift: 0.4, out: 0.15, knee: 1.9 }, armL: { lift: 1.6, out: 0.2, elbow: 0.4, curl: 0.4 }, armR: { lift: 1.2, out: -0.2, elbow: 1.6, curl: 0.85 }, spine: 0.7, hipDrop: 0.45, headPitch: -0.3 },
+});
 export const poseOf = (name: string): Pose => EXTRA_POSES[name] ?? POSES[name] ?? POSES.stand_idle;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));

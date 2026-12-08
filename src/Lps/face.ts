@@ -237,6 +237,25 @@ export const drawFace = (g: CanvasRenderingContext2D, look: Look, e: Expr) => {
       g.fill();
     }
   }
+  if (look.goatee) {
+    // Heisenberg's goatee: a moustache over the mouth and a chin beard joined at the corners
+    const cx = FW / 2;
+    const my = MOUTH_V * FW;
+    g.fillStyle = look.goatee;
+    g.beginPath();
+    g.ellipse(cx, my - 26, 64, 15, 0, 0, Math.PI * 2);
+    g.fill();
+    g.beginPath();
+    g.moveTo(cx - 62, my - 20);
+    g.quadraticCurveTo(cx - 70, my + 50, cx - 34, my + 92);
+    g.quadraticCurveTo(cx, my + 112, cx + 34, my + 92);
+    g.quadraticCurveTo(cx + 70, my + 50, cx + 62, my - 20);
+    g.lineTo(cx + 44, my - 16);
+    g.quadraticCurveTo(cx + 48, my + 40, cx, my + 62);
+    g.quadraticCurveTo(cx - 48, my + 40, cx - 44, my - 16);
+    g.closePath();
+    g.fill();
+  }
   if (!look.silhouette) mouth(g, e);
 };
 

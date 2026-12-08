@@ -4,7 +4,7 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -36,11 +36,11 @@ export type Look = {
   nose: string;
   silhouette?: boolean;
   mask?: boolean;
-  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "none";
+  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "neat" | "none";
   eyeBags?: boolean; // L's insomnia rings
   barefoot?: boolean;
   tie?: string;
-  cap?: "flat" | "police";
+  cap?: "flat" | "police" | "porkpie";
   coat?: string; // knee-length coat colour
   badge?: boolean; // gold star on the chest (the sheriff)
   glasses?: boolean;
@@ -63,6 +63,10 @@ export type Look = {
   pauldrons?: string; // gold shoulder guards
   headband?: string; // metal headband
   faceMask?: "circle" | "triangle" | "square"; // guard mask: black plate with a white symbol
+  // ---- EP06 "Could Johan Liebert Outsmart Walter White?"
+  goatee?: string; // moustache + chin beard drawn on the face
+  // worn wardrobe (rule since EP06): separate garment shells over the body, never painted on
+  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat";
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -156,6 +160,20 @@ export const LOOKS: Record<CharId, Look> = {
     id: "oldman", height: 1.66, skin: "#E2BC98", hair: "#D4D4D8", brow: "#D4D4D8", top: "#2E8B7A", top2: "#F2F2EE",
     sleeve: "#2E8B7A", pants: "#2E8B7A", shoes: "#F2F2EE", nose: "#D69A86", hairStyle: "short", eyeBags: true,
   },
+  // ---- EP06: Johan (pale, neat blond fringe, pale-blue eyes, dark coat over a white shirt) and Walter White as
+  // Heisenberg (bald, black porkpie hat, glasses, goatee, khaki jacket); his crew
+  johan: {
+    id: "johan", height: 1.8, skin: "#F4E0CE", hair: "#E9D59A", brow: "#D8C27E", top: "#262A36", top2: "#F4F4F0",
+    sleeve: "#262A36", pants: "#262A36", shoes: "#1A1A1E", nose: "#EDB8A8", hairStyle: "neat", iris: "#8FB4E8", irisRim: "#3A5E9A", coat: "#262A36", tie: "#2A2E3A", wear: "coat",
+  },
+  walter: {
+    id: "walter", height: 1.78, skin: "#EAC4A2", hair: "#2A2420", brow: "#5A4A3E", top: "#8A7A58", top2: "#D8CDB4",
+    sleeve: "#8A7A58", pants: "#3A3A3E", shoes: "#2A1E18", nose: "#D9A08C", hairStyle: "none", glasses: true, cap: "porkpie", goatee: "#4A3E34", wear: "shirt",
+  },
+  henchman: {
+    id: "henchman", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#2E3440", top2: "#3A4250",
+    sleeve: "#2E3440", pants: "#25262C", shoes: "#111", nose: "#C98E78", hairStyle: "short", wear: "tactical",
+  },
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
     sleeve: "#7A2E2E", pants: "#2E2E34", shoes: "#111", nose: "#C98E78", hairStyle: "short",
@@ -221,6 +239,16 @@ export const EXPRESSIONS: Record<string, Expr> = {
   player_fear: { lidL: 0, lidR: 0, pupil: 0.5, mouth: "frown", browAng: -0.35, browY: 0.008 },
   oldman_kind: { lidL: 0.55, lidR: 0.55, mouth: "smile", browAng: -0.1 },
   oldman_reveal: { lidL: 0.35, lidR: 0.35, mouth: "smirk", browAng: 0.25 },
+  johan_calm: { lidL: 0.32, lidR: 0.32, mouth: "smile", browAng: -0.05, pupil: 0.75 },
+  johan_eerie: { lidL: 0.02, lidR: 0.02, mouth: "smile", pupil: 0.42, browAng: -0.1 },
+  johan_whisper: { lidL: 0.45, lidR: 0.45, mouth: "smirk", pupil: 0.7, gaze: [-0.4, 0] },
+  walter_glare: { lidL: 0.4, lidR: 0.4, mouth: "frown", browAng: 0.45, browY: -0.004 },
+  walter_yell: { lidL: 0.05, lidR: 0.05, mouth: "open", browAng: 0.55, pupil: 0.6 },
+  walter_smug: { lidL: 0.35, lidR: 0.35, mouth: "smirk", browAng: 0.2 },
+  walter_twitch: { lidL: 0.7, lidR: 0.15, mouth: "tch", browAng: 0.4 },
+  walter_shock: { lidL: 0, lidR: 0, mouth: "o", pupil: 0.5, browY: 0.008 },
+  hench_hollow: { lidL: 0.25, lidR: 0.25, pupil: 0.3, mouth: "flat", browY: 0.004 },
+  hench_alarm: { lidL: 0, lidR: 0, pupil: 0.5, mouth: "o", browAng: -0.3, browY: 0.008 },
 };
 
 // ---------------------------------------------------------------- poses (radians)

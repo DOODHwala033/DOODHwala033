@@ -1,0 +1,2477 @@
+{
+ "fps": 30,
+ "title": "Could Johan Liebert Outsmart Walter White?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "K01",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.8,
+   "set": "warehouse",
+   "size": "WIDE-LOW",
+   "caption": "could johan liebert",
+   "cam": {
+    "target": "wh.center",
+    "az": 0,
+    "el": 6,
+    "dist": 4.6,
+    "lens": 28,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_glare"
+      ]
+     ]
+    },
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    },
+    {
+     "c": "h1",
+     "at": "wh.g1",
+     "yaw": -125,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    },
+    {
+     "c": "h2",
+     "at": "wh.g2",
+     "yaw": -55,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    },
+    {
+     "c": "h3",
+     "at": "wh.g3",
+     "yaw": 50,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    },
+    {
+     "c": "h4",
+     "at": "wh.g4",
+     "yaw": 130,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    }
+   ],
+   "action": "Cold open on the standoff: Walter's gun at Johan's temple under a swinging lamp; four guards ring them. Claim: JOHAN vs WALTER.",
+   "mech": "Walter's gun hand trembles 2 mm; Johan perfectly still; lamp sways.",
+   "fx": [
+    "frame-0 claim",
+    "lamp sway"
+   ],
+   "sfx": [
+    "low drone",
+    "lamp creak",
+    "rain on roof"
+   ],
+   "handoff": "",
+   "bg": "Night warehouse: two hanging lamps swinging, steel columns, rain on the skylights, oil drums right, cash table far left.",
+   "t": [
+    0.0,
+    1.8
+   ]
+  },
+  {
+   "id": "K02",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "ECU",
+   "caption": "outsmart walter white?",
+   "cam": {
+    "target": "johan.eyes",
+    "az": 30,
+    "el": 2,
+    "dist": 0.95,
+    "lens": 70,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_glare"
+      ]
+     ]
+    },
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan's pale-blue eyes, calm, a faint smile; the barrel's edge in frame.",
+   "mech": "One slow blink at 60%.",
+   "fx": [
+    "rim light"
+   ],
+   "sfx": [
+    "heartbeat (slow)"
+   ],
+   "handoff": "",
+   "bg": "Out-of-focus lamp bloom, the gun barrel's edge, dark racks.",
+   "t": [
+    1.8,
+    3.4
+   ]
+  },
+  {
+   "id": "K03",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.6,
+   "set": "jroom",
+   "size": "MS",
+   "caption": "one manipulates minds / in silence",
+   "cam": {
+    "target": "johan.head",
+    "az": 10,
+    "el": 4,
+    "dist": 1.4,
+    "lens": 45,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "johan",
+     "at": "jroom.johan",
+     "yaw": -20,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ],
+      [
+       10,
+       "glasses_adjust",
+       "johan_whisper"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan in moonlight by the window raises a finger to his lips: shh.",
+   "mech": "Hand rises in 10 frames, eyes slide to camera.",
+   "fx": [
+    "moonbeam",
+    "SILENCE label"
+   ],
+   "sfx": [
+    "clock tick",
+    "hush"
+   ],
+   "handoff": "",
+   "bg": "Moonlit window, bookshelves, the desk lamp's warm pool.",
+   "t": [
+    3.4,
+    5.0
+   ]
+  },
+  {
+   "id": "K04",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.0,
+   "set": "jroom",
+   "size": "ECU",
+   "caption": "",
+   "cam": {
+    "target": "jroom.book",
+    "az": 0,
+    "el": 70,
+    "dist": 0.55,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan",
+     "at": "jroom.johan",
+     "yaw": -20,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Top-down: the picture book, 'The Nameless Monster'.",
+   "mech": "Locked.",
+   "fx": [
+    "book"
+   ],
+   "sfx": [
+    "page turn"
+   ],
+   "handoff": "",
+   "bg": "Desk wood grain, lamp light, the picture book.",
+   "t": [
+    5.0,
+    6.0
+   ]
+  },
+  {
+   "id": "K05",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.6,
+   "set": "superlab",
+   "size": "MS",
+   "caption": "the other builds empires / out of chemistry",
+   "cam": {
+    "target": "walterLab.chest",
+    "az": 15,
+    "el": 6,
+    "dist": 1.9,
+    "lens": 40,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "walterLab",
+     "at": "lab6.walter",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "hold_flask",
+       "walter_smug"
+      ]
+     ]
+    }
+   ],
+   "action": "The superlab: Walter in a yellow hazmat suit lifts a glowing flask to the light.",
+   "mech": "Flask rises 6 cm; head tilts.",
+   "fx": [
+    "CHEMISTRY label",
+    "glass glow"
+   ],
+   "sfx": [
+    "bubbling",
+    "hum"
+   ],
+   "handoff": "",
+   "bg": "Stainless benches, glass reactors with blue liquid, yellow drums, white ceiling strips.",
+   "t": [
+    6.0,
+    7.6
+   ]
+  },
+  {
+   "id": "K06",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.3,
+   "set": "warehouse",
+   "size": "CU",
+   "caption": "fear and grit",
+   "cam": {
+    "target": "walter.head",
+    "az": 20,
+    "el": -6,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "walter_glare"
+      ]
+     ]
+    }
+   ],
+   "action": "Low CU: Heisenberg, hat brim shadow over the glare, lamp behind.",
+   "mech": "Chin lifts 4°.",
+   "fx": [
+    "brim shadow"
+   ],
+   "sfx": [
+    "bass hit"
+   ],
+   "handoff": "HAT → EMPIRE: the brim's shadow cuts to the crew lined up behind him",
+   "bg": "Single lamp behind his hat (rim light), black void.",
+   "t": [
+    7.6,
+    8.9
+   ]
+  },
+  {
+   "id": "K07",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "WIDE",
+   "caption": "walter white runs / a ruthless drug empire",
+   "cam": {
+    "target": "wh.wide",
+    "az": 0,
+    "el": 12,
+    "dist": 7.5,
+    "lens": 24,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "walter_glare"
+      ]
+     ]
+    },
+    {
+     "c": "h1",
+     "at": "wh.g1",
+     "yaw": -125,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "neutral"
+      ]
+     ]
+    },
+    {
+     "c": "h2",
+     "at": "wh.g2",
+     "yaw": -55,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "neutral"
+      ]
+     ]
+    },
+    {
+     "c": "h3",
+     "at": "wh.g3",
+     "yaw": 50,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "neutral"
+      ]
+     ]
+    },
+    {
+     "c": "h4",
+     "at": "wh.g4",
+     "yaw": 130,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "action": "Wide: Walter front and centre, his crew behind him, stacked cash on the table.",
+   "mech": "Crew shifts weight; Walter still.",
+   "fx": [
+    "cash table"
+   ],
+   "sfx": [
+    "crowd murmur"
+   ],
+   "handoff": "",
+   "bg": "Crew lined up, cash table, racks of crates, roller doors open to the night.",
+   "t": [
+    8.9,
+    10.5
+   ]
+  },
+  {
+   "id": "K08",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "warehouse",
+   "size": "MS",
+   "caption": "with hitmen",
+   "cam": {
+    "target": "h1.chest",
+    "az": 20,
+    "el": 4,
+    "dist": 2.4,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "h1",
+     "at": "wh.g1",
+     "yaw": -125,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "neutral"
+      ],
+      [
+       8,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    }
+   ],
+   "action": "A hitman snaps his pistol up.",
+   "mech": "Raise in 6 frames, 2-frame settle.",
+   "fx": [],
+   "sfx": [
+    "slide rack"
+   ],
+   "handoff": "",
+   "bg": "Racks, lamp pool.",
+   "t": [
+    10.5,
+    11.8
+   ]
+  },
+  {
+   "id": "K09",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.4,
+   "set": "warehouse",
+   "size": "WIDE",
+   "caption": "high-stakes raids",
+   "cam": {
+    "target": "wh.doorL",
+    "az": 0,
+    "el": 4,
+    "dist": 5.2,
+    "lens": 30,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "h2",
+     "at": "wh.rivalD1",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "thug_angry"
+      ]
+     ]
+    },
+    {
+     "c": "h3",
+     "at": "wh.rivalD2",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "thug_angry"
+      ]
+     ]
+    }
+   ],
+   "action": "Two of his men storm in through the open roller door, guns up.",
+   "mech": "Walk cycle, fast.",
+   "fx": [
+    "night beyond the door"
+   ],
+   "sfx": [
+    "boots",
+    "door rattle"
+   ],
+   "handoff": "",
+   "bg": "Roller door open to blue night; rain.",
+   "t": [
+    11.8,
+    13.2
+   ]
+  },
+  {
+   "id": "K10",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "warehouse",
+   "size": "ECU",
+   "caption": "and deadly precision",
+   "cam": {
+    "target": "walter.head",
+    "az": -15,
+    "el": 2,
+    "dist": 0.95,
+    "lens": 60,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "glasses_adjust",
+       "walter_glare"
+      ]
+     ]
+    }
+   ],
+   "action": "Walter pushes his glasses up one finger.",
+   "mech": "Finger to bridge in 8 frames.",
+   "fx": [
+    "lens glint"
+   ],
+   "sfx": [
+    "click"
+   ],
+   "handoff": "",
+   "bg": "Lamp bloom behind, racks.",
+   "t": [
+    13.2,
+    14.5
+   ]
+  },
+  {
+   "id": "K11",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "CU",
+   "caption": "as long as he controls / the leverage in the room",
+   "cam": {
+    "target": "walter.head",
+    "az": 25,
+    "el": 0,
+    "dist": 1.4,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "walter_smug"
+      ]
+     ]
+    }
+   ],
+   "action": "The smirk; the LEVERAGE meter slides in: WALTER 90%.",
+   "mech": "Smirk lands frame 6.",
+   "fx": [
+    "LEVERAGE meter"
+   ],
+   "sfx": [
+    "sting"
+   ],
+   "handoff": "",
+   "bg": "Dark racks; meter HUD.",
+   "t": [
+    14.5,
+    16.1
+   ]
+  },
+  {
+   "id": "K12",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "MS",
+   "caption": "johan doesn't carry a gun",
+   "cam": {
+    "target": "johan.chest",
+    "az": 30,
+    "el": 4,
+    "dist": 3.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan",
+     "at": "wh.whisperJ",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "johan_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan walks out of the dark between the racks, hands empty.",
+   "mech": "Unhurried walk cycle.",
+   "fx": [
+    "rack shadows"
+   ],
+   "sfx": [
+    "soft footsteps"
+   ],
+   "handoff": "",
+   "bg": "Dark aisle between racks, a lamp far behind.",
+   "t": [
+    16.1,
+    17.7
+   ]
+  },
+  {
+   "id": "K13",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.8,
+   "set": "warehouse",
+   "size": "TWO-SHOT",
+   "caption": "but anyone who talks to him / long enough",
+   "cam": {
+    "target": "wh.whisperC",
+    "az": 0,
+    "el": 4,
+    "dist": 1.9,
+    "lens": 40,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "johan",
+     "at": "wh.whisperJ",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "whisper_lean",
+       "johan_whisper"
+      ]
+     ]
+    },
+    {
+     "c": "hT",
+     "at": "wh.whisperH",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "hench_alarm"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan leans to a henchman's ear and whispers.",
+   "mech": "Lean 10 frames; henchman freezes.",
+   "fx": [
+    "whisper lines"
+   ],
+   "sfx": [
+    "whisper",
+    "drone"
+   ],
+   "handoff": "",
+   "bg": "Racks, crates, deep shadow.",
+   "t": [
+    17.7,
+    19.5
+   ]
+  },
+  {
+   "id": "K14",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.4,
+   "set": "warehouse",
+   "size": "ECU",
+   "caption": "can turn on / everything they love",
+   "cam": {
+    "target": "hT.eyes",
+    "az": 10,
+    "el": 0,
+    "dist": 0.6,
+    "lens": 85,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "hT",
+     "at": "wh.whisperH",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "hench_alarm"
+      ],
+      [
+       10,
+       "stand_idle",
+       "hench_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "The henchman's eyes go hollow.",
+   "mech": "Pupils shrink over 10 frames.",
+   "fx": [
+    "eye light dies"
+   ],
+   "sfx": [
+    "tinnitus"
+   ],
+   "handoff": "",
+   "bg": "Black.",
+   "t": [
+    19.5,
+    20.9
+   ]
+  },
+  {
+   "id": "K15",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "MS",
+   "caption": "or pull the trigger / themselves",
+   "cam": {
+    "target": "hT.chest",
+    "az": 120,
+    "el": 6,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "hT",
+     "at": "wh.whisperH",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "hench_hollow"
+      ],
+      [
+       8,
+       "aim_one",
+       "hench_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "His gun rises, turning away from Johan, toward his own crew.",
+   "mech": "Arm rises 8 frames; body turns 40°.",
+   "fx": [],
+   "sfx": [
+    "hammer cock"
+   ],
+   "handoff": "CUT ON THE TRIGGER → C3: the shot rings out at the door instead",
+   "bg": "Racks; distant crew silhouettes.",
+   "t": [
+    20.9,
+    22.5
+   ]
+  },
+  {
+   "id": "K16",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.7,
+   "set": "warehouse",
+   "size": "WIDE",
+   "caption": "when an ambush goes sideways / at a cartel warehouse",
+   "cam": {
+    "target": "wh.doors",
+    "az": 0,
+    "el": 6,
+    "dist": 7.2,
+    "lens": 26,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "r1",
+     "at": "wh.rival1",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    },
+    {
+     "c": "r2",
+     "at": "wh.rival2",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    }
+   ],
+   "action": "Cartel gunmen burst through the doors firing; sparks off the drums.",
+   "mech": "Muzzle flashes strobe.",
+   "fx": [
+    "muzzle flashes",
+    "sparks"
+   ],
+   "sfx": [
+    "gunfire",
+    "ricochet"
+   ],
+   "handoff": "",
+   "bg": "Roller doors, rain, drums taking sparks.",
+   "t": [
+    22.5,
+    24.2
+   ]
+  },
+  {
+   "id": "K17",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.5,
+   "set": "warehouse",
+   "size": "MS",
+   "caption": "walter locks down / every exit",
+   "cam": {
+    "target": "walter.chest",
+    "az": 60,
+    "el": 6,
+    "dist": 2.4,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.leverW",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_yell"
+      ]
+     ]
+    }
+   ],
+   "action": "Walter slams the lockdown lever; behind him the roller doors crash down.",
+   "mech": "Arm drives down 4 frames.",
+   "fx": [
+    "doors falling",
+    "red light"
+   ],
+   "sfx": [
+    "lever clank",
+    "steel slam"
+   ],
+   "handoff": "",
+   "bg": "Lever panel (yellow), doors falling, red alarm light.",
+   "t": [
+    24.2,
+    25.7
+   ]
+  },
+  {
+   "id": "K18",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.2,
+   "set": "warehouse",
+   "size": "WIDE",
+   "caption": "",
+   "cam": {
+    "target": "wh.doors",
+    "az": 0,
+    "el": 4,
+    "dist": 8.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Doors shut; red light; ALL EXITS SEALED stamp.",
+   "mech": "Dust settles.",
+   "fx": [
+    "SEALED stamp",
+    "dust"
+   ],
+   "sfx": [
+    "alarm buzz"
+   ],
+   "handoff": "",
+   "bg": "Sealed steel doors, red light, dust.",
+   "t": [
+    25.7,
+    26.9
+   ]
+  },
+  {
+   "id": "K19",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "CU",
+   "caption": "and puts a gun / to johan's head",
+   "cam": {
+    "target": "johan.head",
+    "az": -40,
+    "el": 4,
+    "dist": 1.4,
+    "lens": 45,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_glare"
+      ]
+     ]
+    },
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Two-shot from Johan's side: the barrel touches his temple. Meter: WALTER 95%.",
+   "mech": "Barrel presses 1 cm.",
+   "fx": [
+    "LEVERAGE meter"
+   ],
+   "sfx": [
+    "gun click",
+    "heartbeat"
+   ],
+   "handoff": "",
+   "bg": "Ring of guards soft behind.",
+   "t": [
+    26.9,
+    28.5
+   ]
+  },
+  {
+   "id": "K20",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.8,
+   "set": "warehouse",
+   "size": "CU",
+   "caption": "walter demands to know / who tipped off his rivals",
+   "cam": {
+    "target": "walter.head",
+    "az": 20,
+    "el": 2,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_yell"
+      ]
+     ]
+    }
+   ],
+   "action": "Walter shouting, veins at the temple.",
+   "mech": "Head jabs forward on stresses.",
+   "fx": [
+    "anger vein"
+   ],
+   "sfx": [
+    "shout",
+    "echo"
+   ],
+   "handoff": "",
+   "bg": "Lamp behind, smoke-free.",
+   "t": [
+    28.5,
+    30.3
+   ]
+  },
+  {
+   "id": "K21",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "MS",
+   "caption": "and johan calmly / hands him a clue",
+   "cam": {
+    "target": "johan.chest",
+    "az": 25,
+    "el": 4,
+    "dist": 1.8,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ],
+      [
+       8,
+       "offer_photo",
+       "johan_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan slowly draws out a photo and holds it up.",
+   "mech": "Hand rises in 12 frames — slow on purpose.",
+   "fx": [],
+   "sfx": [
+    "paper slide"
+   ],
+   "handoff": "",
+   "bg": "Guards soft behind.",
+   "t": [
+    30.3,
+    31.9
+   ]
+  },
+  {
+   "id": "K22",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.3,
+   "set": "warehouse",
+   "size": "INSERT",
+   "caption": "that points straight at",
+   "cam": {
+    "target": "johan.hand_r",
+    "az": 0,
+    "el": 0,
+    "dist": 0.6,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "offer_photo",
+       "johan_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "The photo: one of Walter's own men shaking hands with the cartel. Meter: 50 / 50.",
+   "mech": "Locked.",
+   "fx": [
+    "photo insert",
+    "meter swing"
+   ],
+   "sfx": [
+    "sting"
+   ],
+   "handoff": "",
+   "bg": "Black (photo insert).",
+   "t": [
+    31.9,
+    33.2
+   ]
+  },
+  {
+   "id": "K23",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "OTS",
+   "caption": "walter's own / inner circle",
+   "cam": {
+    "target": "walter.head",
+    "az": 160,
+    "el": 8,
+    "dist": 2.6,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_twitch"
+      ]
+     ]
+    },
+    {
+     "c": "h1",
+     "at": "wh.g1",
+     "yaw": -125,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "h2",
+     "at": "wh.g2",
+     "yaw": -55,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "h3",
+     "at": "wh.g3",
+     "yaw": 50,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "h4",
+     "at": "wh.g4",
+     "yaw": 130,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_alarm"
+      ]
+     ]
+    }
+   ],
+   "action": "Over Walter's shoulder: his men glance at each other. Suspicion.",
+   "mech": "Heads turn in sequence, 3 frames apart.",
+   "fx": [
+    "eye-line arrows"
+   ],
+   "sfx": [
+    "tension pad"
+   ],
+   "handoff": "DOUBT → TRAP: Walter's twitch becomes his smirk",
+   "bg": "The ring of guards facing the camera.",
+   "t": [
+    33.2,
+    34.8
+   ]
+  },
+  {
+   "id": "K24",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.3,
+   "set": "warehouse",
+   "size": "CU",
+   "caption": "walter spins it / into a trap",
+   "cam": {
+    "target": "walter.head",
+    "az": -20,
+    "el": 2,
+    "dist": 1.2,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_smug"
+      ]
+     ]
+    }
+   ],
+   "action": "Walter's smirk returns: he'll use it. Meter: WALTER 60%.",
+   "mech": "Smirk frame 6.",
+   "fx": [
+    "meter"
+   ],
+   "sfx": [
+    "sting"
+   ],
+   "handoff": "",
+   "bg": "Dark racks.",
+   "t": [
+    34.8,
+    36.1
+   ]
+  },
+  {
+   "id": "K25",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.5,
+   "set": "warehouse",
+   "size": "WIDE",
+   "caption": "and orders his men / to move in",
+   "cam": {
+    "target": "wh.center",
+    "az": 40,
+    "el": 10,
+    "dist": 5.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "order_point",
+       "walter_yell"
+      ]
+     ]
+    },
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    },
+    {
+     "c": "h1",
+     "at": "wh.g1",
+     "yaw": -125,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    },
+    {
+     "c": "h2",
+     "at": "wh.g2",
+     "yaw": -55,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    },
+    {
+     "c": "h3",
+     "at": "wh.g3",
+     "yaw": 50,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    },
+    {
+     "c": "h4",
+     "at": "wh.g4",
+     "yaw": 130,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    }
+   ],
+   "action": "Walter points; the four guards step in, guns on Johan.",
+   "mech": "Guards step 0.3 m in 10 frames.",
+   "fx": [],
+   "sfx": [
+    "boots",
+    "guns up"
+   ],
+   "handoff": "",
+   "bg": "Whole ring of guards, lamps.",
+   "t": [
+    36.1,
+    37.6
+   ]
+  },
+  {
+   "id": "K26",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.3,
+   "set": "warehouse",
+   "size": "ECU",
+   "caption": "until johan",
+   "cam": {
+    "target": "johan.head",
+    "az": 30,
+    "el": 0,
+    "dist": 0.9,
+    "lens": 60,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "whisper_lean",
+       "johan_whisper"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan whispers a single word.",
+   "mech": "Lips only.",
+   "fx": [
+    "whisper ring"
+   ],
+   "sfx": [
+    "whisper",
+    "silence"
+   ],
+   "handoff": "",
+   "bg": "Black.",
+   "t": [
+    37.6,
+    38.9
+   ]
+  },
+  {
+   "id": "K27",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "HIGH-WIDE",
+   "caption": "flips the loyalty",
+   "cam": {
+    "target": "wh.center",
+    "az": 0,
+    "el": 35,
+    "dist": 6.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_glare"
+      ]
+     ]
+    },
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    },
+    {
+     "c": "h1",
+     "at": "wh.g1",
+     "yaw": -125,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h2",
+     "at": "wh.g2",
+     "yaw": -55,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h3",
+     "at": "wh.g3",
+     "yaw": 50,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h4",
+     "at": "wh.g4",
+     "yaw": 130,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "From above: four guns swing from Johan to Walter. Meter: JOHAN 75%.",
+   "mech": "Guards turn 120° over 8 frames.",
+   "fx": [
+    "meter swing"
+   ],
+   "sfx": [
+    "gun clicks x4"
+   ],
+   "handoff": "",
+   "bg": "Floor bay lines, the ring of guards from above.",
+   "t": [
+    38.9,
+    40.5
+   ]
+  },
+  {
+   "id": "K28",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.5,
+   "set": "warehouse",
+   "size": "CU",
+   "caption": "of the armed guards / standing inches away",
+   "cam": {
+    "target": "walter.head",
+    "az": 0,
+    "el": 10,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "hands_up",
+       "walter_shock"
+      ]
+     ]
+    },
+    {
+     "c": "h1",
+     "at": "wh.g1",
+     "yaw": -125,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h2",
+     "at": "wh.g2",
+     "yaw": -55,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h3",
+     "at": "wh.g3",
+     "yaw": 50,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h4",
+     "at": "wh.g4",
+     "yaw": 130,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "Walter raises his hands, ringed by his own guns; sweat. Meter: JOHAN 85%.",
+   "mech": "Hands up in 6 frames.",
+   "fx": [
+    "sweat drop"
+   ],
+   "sfx": [
+    "heartbeat fast"
+   ],
+   "handoff": "SILENCE → GUNFIRE: one shot breaks the ring",
+   "bg": "Four gun barrels around him.",
+   "t": [
+    40.5,
+    42.0
+   ]
+  },
+  {
+   "id": "K29",
+   "clip": 5,
+   "line": 8,
+   "dur": 1.4,
+   "set": "warehouse",
+   "size": "WIDE",
+   "caption": "gunfire erupts",
+   "cam": {
+    "target": "wh.center",
+    "az": -30,
+    "el": 6,
+    "dist": 6.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_glare"
+      ]
+     ]
+    },
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    },
+    {
+     "c": "h1",
+     "at": "wh.g1",
+     "yaw": -125,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    },
+    {
+     "c": "h2",
+     "at": "wh.g2",
+     "yaw": -55,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    },
+    {
+     "c": "h3",
+     "at": "wh.g3",
+     "yaw": 50,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    },
+    {
+     "c": "h4",
+     "at": "wh.g4",
+     "yaw": 130,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "thug_angry"
+      ]
+     ]
+    }
+   ],
+   "action": "Chaos: muzzle flashes, sparks, smoke starts rolling.",
+   "mech": "Lamps swing harder.",
+   "fx": [
+    "muzzle flashes",
+    "sparks",
+    "smoke"
+   ],
+   "sfx": [
+    "gunfire",
+    "ricochets",
+    "glass"
+   ],
+   "handoff": "",
+   "bg": "Muzzle flashes, sparks, rolling smoke.",
+   "t": [
+    42.0,
+    43.4
+   ]
+  },
+  {
+   "id": "K30",
+   "clip": 5,
+   "line": 8,
+   "dur": 1.5,
+   "set": "warehouse",
+   "size": "MS",
+   "caption": "walter dives / behind cover",
+   "cam": {
+    "target": "wh.coverM",
+    "az": 50,
+    "el": 6,
+    "dist": 3.4,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_shock"
+      ],
+      [
+       6,
+       "dive",
+       "walter_yell"
+      ]
+     ]
+    }
+   ],
+   "action": "Walter dives toward the oil drums.",
+   "mech": "Dive 6 frames, travel 1.6 m.",
+   "fx": [
+    "smoke",
+    "sparks"
+   ],
+   "sfx": [
+    "whoosh",
+    "drum thud"
+   ],
+   "handoff": "",
+   "bg": "Oil drums, sparks.",
+   "t": [
+    43.4,
+    44.9
+   ]
+  },
+  {
+   "id": "K31",
+   "clip": 5,
+   "line": 8,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "INSERT",
+   "caption": "with a homemade / chemical charge",
+   "cam": {
+    "target": "walter.hand_r",
+    "az": 35,
+    "el": 18,
+    "dist": 1.0,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.cover",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "crouch_cover",
+       "walter_smug"
+      ]
+     ]
+    }
+   ],
+   "action": "His hand: a glowing green flask, rag fuse. Hg(CNO)₂ label.",
+   "mech": "Fuse flickers.",
+   "fx": [
+    "green glow",
+    "label"
+   ],
+   "sfx": [
+    "fizz"
+   ],
+   "handoff": "",
+   "bg": "Drum steel, smoke.",
+   "t": [
+    44.9,
+    46.5
+   ]
+  },
+  {
+   "id": "K32",
+   "clip": 5,
+   "line": 8,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "MS",
+   "caption": "and for a split second / it looks like",
+   "cam": {
+    "target": "walter.chest",
+    "az": 140,
+    "el": 6,
+    "dist": 3.0,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.cover",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "crouch_cover",
+       "walter_smug"
+      ],
+      [
+       6,
+       "throw_flask",
+       "walter_yell"
+      ]
+     ]
+    },
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Walter rises to throw; Johan stands alone in the open. Meter: WALTER 75%.",
+   "mech": "Wind-up 6 frames.",
+   "fx": [
+    "meter swing"
+   ],
+   "sfx": [
+    "bass swell"
+   ],
+   "handoff": "",
+   "bg": "Smoke, Johan alone in the clearing.",
+   "t": [
+    46.5,
+    48.1
+   ]
+  },
+  {
+   "id": "K33",
+   "clip": 5,
+   "line": 8,
+   "dur": 2.0,
+   "set": "warehouse",
+   "size": "SLOW-MO",
+   "caption": "his plan / will blow johan's apart",
+   "cam": {
+    "target": "wh.center",
+    "az": 90,
+    "el": 4,
+    "dist": 3.5,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Slow motion: the flask tumbles through the smoke toward Johan.",
+   "mech": "Flask travels at 30% speed.",
+   "fx": [
+    "slow-mo flask",
+    "smoke"
+   ],
+   "sfx": [
+    "slowed heartbeat"
+   ],
+   "handoff": "",
+   "bg": "Thick smoke, lamp beams through it.",
+   "t": [
+    48.1,
+    50.1
+   ]
+  },
+  {
+   "id": "K34",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.5,
+   "set": "warehouse",
+   "size": "ECU",
+   "caption": "but johan doesn't flinch",
+   "cam": {
+    "target": "johan.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.8,
+    "lens": 85,
+    "move": {
+     "push": 0.3
+    }
+   },
+   "cast": [
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_eerie"
+      ]
+     ]
+    }
+   ],
+   "action": "Hinge: a slow push into Johan's unblinking eyes. Meter: 50 / 50.",
+   "mech": "No movement at all.",
+   "fx": [
+    "meter"
+   ],
+   "sfx": [
+    "record scratch",
+    "silence"
+   ],
+   "handoff": "EYES → SMOKE: the stare cuts to the two of them face to face in the smoke",
+   "bg": "Smoke glow.",
+   "t": [
+    50.1,
+    51.6
+   ]
+  },
+  {
+   "id": "K35",
+   "clip": 6,
+   "line": 10,
+   "dur": 1.4,
+   "set": "warehouse",
+   "size": "TWO-SHOT",
+   "caption": "he feeds walter's ego / one final line",
+   "cam": {
+    "target": "wh.center",
+    "az": 10,
+    "el": 4,
+    "dist": 2.4,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_glare"
+      ]
+     ]
+    },
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "whisper_lean",
+       "johan_whisper"
+      ]
+     ]
+    }
+   ],
+   "action": "In the smoke, Johan leans in and says one line. Speech bubble.",
+   "mech": "Lean 8 frames.",
+   "fx": [
+    "smoke",
+    "speech bubble"
+   ],
+   "sfx": [
+    "whisper"
+   ],
+   "handoff": "",
+   "bg": "Smoke, lamp halo.",
+   "t": [
+    51.6,
+    53.0
+   ]
+  },
+  {
+   "id": "K36",
+   "clip": 6,
+   "line": 10,
+   "dur": 1.3,
+   "set": "warehouse",
+   "size": "CU",
+   "caption": "right before / the smoke clears",
+   "cam": {
+    "target": "walter.head",
+    "az": 20,
+    "el": 2,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_smug"
+      ],
+      [
+       12,
+       "aim_one",
+       "walter_twitch"
+      ]
+     ]
+    }
+   ],
+   "action": "Walter's pride flares — the smile twitches. Meter: JOHAN 70%.",
+   "mech": "Twitch at frame 12.",
+   "fx": [
+    "meter"
+   ],
+   "sfx": [
+    "sting"
+   ],
+   "handoff": "",
+   "bg": "Smoke.",
+   "t": [
+    53.0,
+    54.3
+   ]
+  },
+  {
+   "id": "K37",
+   "clip": 6,
+   "line": 10,
+   "dur": 1.0,
+   "set": "warehouse",
+   "size": "WIDE",
+   "caption": "",
+   "cam": {
+    "target": "wh.center",
+    "az": 0,
+    "el": 6,
+    "dist": 4.4,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_glare"
+      ]
+     ]
+    },
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    },
+    {
+     "c": "h1",
+     "at": "wh.g1",
+     "yaw": -125,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h2",
+     "at": "wh.g2",
+     "yaw": -55,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h3",
+     "at": "wh.g3",
+     "yaw": 50,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h4",
+     "at": "wh.g4",
+     "yaw": 130,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "The smoke thins: the ring, the gun, the calm.",
+   "mech": "Smoke drifts.",
+   "fx": [
+    "smoke clearing"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "handoff": "",
+   "bg": "Smoke clearing.",
+   "t": [
+    54.3,
+    55.3
+   ]
+  },
+  {
+   "id": "K38",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.4,
+   "set": "warehouse",
+   "size": "WIDE",
+   "caption": "so could johan / outsmart him?",
+   "cam": {
+    "target": "wh.center",
+    "az": 0,
+    "el": 8,
+    "dist": 4.2,
+    "lens": 28,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_glare"
+      ]
+     ]
+    },
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    },
+    {
+     "c": "h1",
+     "at": "wh.g1",
+     "yaw": -125,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h2",
+     "at": "wh.g2",
+     "yaw": -55,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h3",
+     "at": "wh.g3",
+     "yaw": 50,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "h4",
+     "at": "wh.g4",
+     "yaw": 130,
+     "keys": [
+      [
+       0,
+       "aim_gun",
+       "hench_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "The question over the standoff.",
+   "mech": "Push in.",
+   "fx": [],
+   "sfx": [
+    "drone"
+   ],
+   "handoff": "",
+   "bg": "The full standoff.",
+   "t": [
+    55.3,
+    56.7
+   ]
+  },
+  {
+   "id": "K39",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.4,
+   "set": "warehouse",
+   "size": "ECU",
+   "caption": "yes / the second walter pulls the trigger",
+   "cam": {
+    "target": "walter.hand_r",
+    "az": 75,
+    "el": 4,
+    "dist": 0.95,
+    "lens": 50,
+    "move": {
+     "push": 0.1
+    }
+   },
+   "cast": [
+    {
+     "c": "walter",
+     "at": "wh.walter",
+     "yaw": -90,
+     "keys": [
+      [
+       0,
+       "aim_one",
+       "walter_twitch"
+      ]
+     ]
+    }
+   ],
+   "action": "Walter's finger on the trigger. Meter: JOHAN 90%.",
+   "mech": "Finger curls 3 mm.",
+   "fx": [
+    "meter"
+   ],
+   "sfx": [
+    "trigger creak"
+   ],
+   "handoff": "",
+   "bg": "Gun steel close-up.",
+   "t": [
+    56.7,
+    58.1
+   ]
+  },
+  {
+   "id": "K40",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.4,
+   "set": "warehouse",
+   "size": "ECU",
+   "caption": "out of",
+   "cam": {
+    "target": "johan.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 55,
+    "move": {
+     "push": 0.12
+    }
+   },
+   "cast": [
+    {
+     "c": "johan",
+     "at": "wh.johan",
+     "yaw": 90,
+     "keys": [
+      [
+       0,
+       "pockets",
+       "johan_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Freeze on Johan's faint smile — cut on 'out of…'. Loops to K01.",
+   "mech": "Freeze at 50%.",
+   "fx": [
+    "freeze",
+    "…"
+   ],
+   "sfx": [
+    "record stop"
+   ],
+   "handoff": "LOOP → K01: the standoff",
+   "bg": "Smoke and lamp bloom behind his face.",
+   "t": [
+    58.1,
+    59.5
+   ]
+  }
+ ]
+}

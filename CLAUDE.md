@@ -54,3 +54,13 @@ overlay, captions) and follow `docs/alcatraz-reference-analysis.md`.
 - `npm run lint` (eslint + tsc) must pass.
 - Preview: `npm run dev`. Render: `npx remotion render <CompositionId> out/<name>.mp4`.
 - On a machine without a GPU (CI, cloud containers), add `--gl=swangle`.
+
+## Character wardrobe and acting (strict, since EP06)
+
+- Never paint clothes on a character's body. Characters wear garments: give the look a
+  `wear` value (`coat`, `shirt`, `tactical`, `jacket`, `hazmat`) so `src/Lps/Wardrobe.tsx`
+  draws separate shells with lining, hems, cuffs, collars, buttons, pockets, belts and
+  coat panels that swing with the legs. Add a new `wear` type there for new outfits.
+- In serious beats, give characters head twitches synced to their face (a sharp 3-frame
+  jerk that decays, with a lid squint/brow snap); calm characters get a slow tilt plus a
+  micro-twitch instead. See `TWITCH` / `twitchAt` in `src/LpsEp06/Episode.tsx`.

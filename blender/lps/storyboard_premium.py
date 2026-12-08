@@ -35,6 +35,23 @@ def chips(items, cls):
     return "".join(f'<span class="chip {cls}">{esc(x)}</span>' for x in items if x)
 
 
+def move_words(cam):
+    mv = cam["move"]
+    out = []
+    if mv.get("push"):
+        out.append(f"slow push-in {round(mv['push'] * 100)}%" if mv["push"] > 0 else f"pull-out {round(-mv['push'] * 100)}%")
+    if mv.get("orbit"):
+        out.append(f"orbit {mv['orbit']}°")
+    if mv.get("crane"):
+        out.append(f"crane {'up' if mv['crane'] > 0 else 'down'} {abs(mv['crane'])} m")
+    if mv.get("pan"):
+        out.append(f"pan {mv['pan']}°")
+    lens = cam["lens"]
+    feel = "ultra-wide, room-scale" if lens <= 26 else "wide" if lens <= 32 else "normal" if lens <= 45 else "tele, compressed" if lens <= 70 else "macro-tight"
+    high = "high angle" if cam["el"] >= 30 else "low angle" if cam["el"] < 3 else "eye level"
+    return (", ".join(out) or "locked-off (the action moves, the camera doesn't)") + f" · {lens} mm {feel} · {high}"
+
+
 shots = sb["shots"]
 clips = sorted({s["clip"] for s in shots})
 mean = sum((SH[s["id"]][1] - SH[s["id"]][0]) for s in shots) / len(shots) / FPS
@@ -60,8 +77,18 @@ cover = f"""
   <img class="sheet" src="{img64(os.path.join(REPO, SHEET), 'image/png')}"/>
   <div class="cols">
     <div><h3>Story spine (one VO line per beat)</h3><table class="spine">{spine}</table></div>
-    <div><h3>JoJo storytelling devices used</h3><ul class="dev">{devices}</ul></div>
+    <div><h3>{esc(meta.get('devices_title', 'JoJo storytelling devices used'))}</h3><ul class="dev">{devices}</ul></div>
   </div>
+</section>"""
+
+design_page = ""
+if meta.get("design"):
+    rows = "".join(f"<tr><td class='ln'>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in meta["design"])
+    design_page = f"""
+<section class="page">
+  <div class="clipbar" style="background:#20242C"><b>DESIGN</b> Characters, wardrobe, expressions and acting <span>quality bible</span></div>
+  <img class="sheet" src="{img64(os.path.join(REPO, SHEET), 'image/png')}"/>
+  <table class="spine design">{rows}</table>
 </section>"""
 
 # ---------------------------------------------------------------- clip sections
@@ -75,6 +102,12 @@ for c in clips:
         a, b = SH[s["id"]]
         cam = s["cam"]
         mv = ", ".join(f"{k} {v}" for k, v in cam["move"].items()) or "locked"
+        mvw = move_words(cam)
+        exprs = " · ".join(
+            f"<b>{esc(x['c'])}</b> " + " → ".join(esc(f"{k[1]} / {k[2].split('_')[-1]}") for k in x["keys"]) for x in s["cast"]
+        ) or "—"
+        sfxf = meta.get("sfx_focus", {}).get(s["id"])
+        tw = meta.get("twitch", {}).get(s["id"])
         cast = ", ".join(sorted({x["c"] for x in s["cast"]})) or "—"
         cards.append(f"""
 <div class="card">
@@ -84,8 +117,12 @@ for c in clips:
     <div class="cap">“{esc(s['caption'] or '—')}”</div>
     <div class="act">{esc(s['action'])}</div>
     <div class="cam">🎥 {cam['lens']} mm · on <code>{esc(cam['target'])}</code> · az {cam['az']}° el {cam['el']}° · {cam['dist']} m · {esc(mv)}</div>
-    <div class="cast">👥 {esc(cast)} · <i>{esc(s.get('mech', '') if 'mech' in s else '')}</i></div>
+    {f'<div class="mvw">↔ <b>Camera move:</b> {esc(mvw)}</div>' if 'sfx_focus' in meta else ''}
+    {f'<div class="cast">🎭 {exprs}</div>' if 'sfx_focus' in meta else f'<div class="cast">👥 {esc(cast)} · <i>{esc(s.get("mech", ""))}</i></div>'}
+    {f'<div class="mech">🏃 <b>Motion:</b> {esc(s.get("mech", ""))}' + (f' · <b>head twitch</b> {esc(tw)}' if tw else '') + '</div>' if 'sfx_focus' in meta else ''}
+    {f'<div class="bg">🏚 <b>BG:</b> {esc(s["bg"])}</div>' if s.get('bg') else ''}
     <div class="chips">{chips(s['fx'], 'fx')}{chips(s['sfx'], 'sfx')}</div>
+    {f'<div class="sfxf">🔊 <b>SFX focus:</b> {esc(sfxf)}</div>' if sfxf else ''}
     {f'<div class="handoff">↪ {esc(s["handoff"])}</div>' if s.get('handoff') else ''}
   </div>
 </div>""")
@@ -133,9 +170,13 @@ h3 { margin: 0 0 10px; font-size: 24px; }
 .act { margin-bottom: 6px; } .cam, .cast { color: #4A5060; font-size: 12.5px; margin-bottom: 4px; } code { font-size: 12px; }
 .chip { display: inline-block; font-size: 11.5px; padding: 2px 7px; border-radius: 20px; margin: 2px 3px 0 0; font-weight: 700; }
 .fx { background: #EFE4FF; color: #5A2FB0; } .sfx { background: #E2F4EC; color: #1E6A50; }
+.mvw, .mech, .bg { color: #3A4050; font-size: 12.5px; margin-bottom: 4px; }
+.bg { background: #EEF0F4; border-radius: 6px; padding: 4px 7px; }
+.sfxf { margin-top: 6px; background: #FFF4D6; border-left: 4px solid #E0A020; color: #4A3A10; font-size: 12.5px; padding: 5px 8px; border-radius: 6px; }
+.design td { padding: 8px 10px; font-size: 14px; vertical-align: top; } .design .ln { white-space: nowrap; font-weight: 800; }
 .handoff { margin-top: 8px; background: #1E2230; color: #FFE45C; font-weight: 800; font-size: 13px; padding: 6px 8px; border-radius: 8px; }
 """
-doc = f"<!doctype html><html><head><meta charset='utf-8'><title>{esc(meta['title'])} · storyboard</title><style>{CSS}</style></head><body>{cover}{''.join(pages)}</body></html>"
+doc = f"<!doctype html><html><head><meta charset='utf-8'><title>{esc(meta['title'])} · storyboard</title><style>{CSS}</style></head><body>{cover}{design_page}{''.join(pages)}</body></html>"
 out = os.path.join(REPO, "out", OUT + ".html")
 open(out, "w").write(doc)
 print(out)
