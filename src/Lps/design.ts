@@ -4,7 +4,7 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -36,11 +36,11 @@ export type Look = {
   nose: string;
   silhouette?: boolean;
   mask?: boolean;
-  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "neat" | "none";
+  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "neat" | "braid" | "none";
   eyeBags?: boolean; // L's insomnia rings
   barefoot?: boolean;
   tie?: string;
-  cap?: "flat" | "police" | "porkpie";
+  cap?: "flat" | "police" | "porkpie" | "helmet";
   coat?: string; // knee-length coat colour
   badge?: boolean; // gold star on the chest (the sheriff)
   glasses?: boolean;
@@ -66,7 +66,12 @@ export type Look = {
   // ---- EP06 "Could Johan Liebert Outsmart Walter White?"
   goatee?: string; // moustache + chin beard drawn on the face
   // worn wardrobe (rule since EP06): separate garment shells over the body, never painted on
-  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat";
+  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit";
+  // ---- EP07 "Could Batman Outsmart Makima?"
+  cowl?: string; // Batman's cowl: a separate 3D mask shell with ears + white lenses (value = cowl colour)
+  ringEyes?: string; // Makima's ringed eyes (value = ring colour)
+  glove?: string; // hand colour when gloved
+  neckRing?: string; // a worn metal collar (EP07 stasis collar); value = core light colour
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -174,6 +179,24 @@ export const LOOKS: Record<CharId, Look> = {
     id: "henchman", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#2E3440", top2: "#3A4250",
     sleeve: "#2E3440", pants: "#25262C", shoes: "#111", nose: "#C98E78", hairStyle: "short", wear: "tactical",
   },
+  batman: {
+    id: "batman", height: 1.9, skin: "#E2B998", hair: "#1A1A1E", brow: "#1A1A1E", top: "#3A3D46", top2: "#26282E",
+    sleeve: "#3A3D46", pants: "#3A3D46", shoes: "#141416", nose: "#D69E86", hairStyle: "none", wear: "batsuit",
+    cowl: "#1C1D22", glove: "#17181C", cape: "#15161B", belt: "#C9A23A",
+  },
+  makima: {
+    id: "makima", height: 1.7, skin: "#F2DCCB", hair: "#B5513C", brow: "#A2463A", top: "#F4F2EC", top2: "#E4E0D6",
+    sleeve: "#F4F2EC", pants: "#1C1D24", shoes: "#141418", nose: "#EBB4A4", hairStyle: "braid", wear: "shirt",
+    tie: "#141418", ringEyes: "#E2B83A",
+  },
+  swat: {
+    id: "swat", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#1E2430", top2: "#2A3140",
+    sleeve: "#1E2430", pants: "#1E2430", shoes: "#0E0E10", nose: "#C98E78", hairStyle: "none", wear: "tactical", cap: "helmet", glove: "#15171B",
+  },
+  citizen: {
+    id: "citizen", height: 1.76, skin: "#E8C2A0", hair: "#3A2C24", brow: "#3A2C24", top: "#5A6A7A", top2: "#46525E",
+    sleeve: "#5A6A7A", pants: "#3A3E48", shoes: "#2A2420", nose: "#D9A08C", hairStyle: "short", wear: "jacket",
+  },
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
     sleeve: "#7A2E2E", pants: "#2E2E34", shoes: "#111", nose: "#C98E78", hairStyle: "short",
@@ -197,6 +220,20 @@ export type Expr = {
 };
 
 export const EXPRESSIONS: Record<string, Expr> = {
+  // ---- EP07
+  bat_stern: { lidL: 0.35, lidR: 0.35, mouth: "flat", browAng: 0.3 },
+  bat_grit: { lidL: 0.5, lidR: 0.5, mouth: "tch", browAng: 0.45 },
+  bat_strain: { lidL: 0.6, lidR: 0.45, mouth: "open", browAng: 0.5 },
+  bat_smirk: { lidL: 0.4, lidR: 0.4, mouth: "smirk", browAng: 0.25 },
+  mak_calm: { lidL: 0.42, lidR: 0.42, mouth: "smile", pupil: 0.9, browAng: -0.05 },
+  mak_order: { lidL: 0.55, lidR: 0.55, mouth: "flat", pupil: 0.8, browAng: 0.05 },
+  mak_crack: { lidL: 0.0, lidR: 0.0, mouth: "o", pupil: 0.65, browY: 0.006, browAng: -0.15 },
+  mak_rage: { lidL: 0.3, lidR: 0.3, mouth: "open", pupil: 0.7, browAng: 0.5 },
+  mak_frozen: { lidL: 0.05, lidR: 0.05, mouth: "o", pupil: 0.55, browY: 0.005, browAng: -0.1 },
+  swat_hollow: { lidL: 0.3, lidR: 0.3, pupil: 0.3, mouth: "flat", browY: 0.003 },
+  swat_alarm: { lidL: 0.0, lidR: 0.0, pupil: 0.8, mouth: "o", browY: 0.006, browAng: -0.1 },
+  swat_ko: { lidL: 1, lidR: 1, mouth: "o" },
+  cit_hollow: { lidL: 0.25, lidR: 0.25, pupil: 0.3, mouth: "flat" },
   default_bored: { lidL: 0.55, lidR: 0.55, mouth: "flat", browY: -0.002, browAng: 0.05 },
   smirk: { lidL: 0.45, lidR: 0.45, mouth: "smirk", browY: 0.0, browAng: 0.0 },
   tch: { lidL: 0.62, lidR: 0.45, mouth: "tch", browY: -0.004, browAng: 0.25, gaze: [-0.5, 0] },
@@ -266,6 +303,8 @@ export type Pose = {
   headRoll?: number;
   hipDrop?: number; // m
   breathe?: number; // 0..1
+  cape?: number[]; // physics: cape panel angles (rad, + = swung back), from physkit.capeChain
+  braid?: number; // physics: braid swing (rad), from physkit.braidSwing
 };
 
 const relaxedArm: Arm = { lift: 0.06, out: 0.1, elbow: 0.16, curl: 0.35, thumb: 0.2 };

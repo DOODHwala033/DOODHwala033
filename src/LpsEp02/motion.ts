@@ -111,6 +111,41 @@ Object.assign(EXTRA_POSES, {
   hands_up: { ...standLegs, armL: { lift: 2.7, out: 0.55, elbow: 1.3, curl: 0.2 }, armR: { lift: 2.7, out: 0.55, elbow: 1.3, curl: 0.2 }, spine: -0.02, headPitch: -0.05 },
   dive: { legL: { lift: 1.2, out: 0.2, knee: 1.4 }, legR: { lift: 0.4, out: 0.15, knee: 1.9 }, armL: { lift: 1.6, out: 0.2, elbow: 0.4, curl: 0.4 }, armR: { lift: 1.2, out: -0.2, elbow: 1.6, curl: 0.85 }, spine: 0.7, hipDrop: 0.45, headPitch: -0.3 },
 });
+// ---- EP07 "Could Batman Outsmart Makima?" (keyed from real body mechanics; biokit springs between them)
+const fist = (lift: number, out: number, elbow: number) => ({ lift, out, elbow, curl: 1.0, thumb: 0.9 });
+Object.assign(EXTRA_POSES, {
+  // gargoyle crouch: deep hip flexion, knees folded, forearms on the knees, head up over the city
+  bat_ledge: { legL: { lift: 1.45, out: 0.22, knee: 2.3, foot: 0.3 }, legR: { lift: 1.35, out: 0.2, knee: 2.35, foot: 0.3 }, hipDrop: 0.6, armL: { lift: 0.75, out: 0.15, elbow: 0.9, curl: 0.85 }, armR: { lift: 0.75, out: 0.15, elbow: 0.9, curl: 0.85 }, spine: 0.55, headPitch: -0.35 },
+  // free fall through the skylight: arms spread to open the cape, knees drawn up, eyes on the floor
+  bat_drop: { legL: { lift: 0.7, out: 0.18, knee: 1.1 }, legR: { lift: 0.35, out: 0.15, knee: 0.8 }, armL: { lift: 1.25, out: 1.15, elbow: 0.25, curl: 0.6 }, armR: { lift: 1.25, out: 1.15, elbow: 0.25, curl: 0.6 }, spine: 0.15, headPitch: 0.45 },
+  // three-point landing: front leg folded, back knee near the floor, one fist on the ground
+  bat_land: { legL: { lift: 1.3, out: 0.18, knee: 2.2, foot: 0.2 }, legR: { lift: -0.35, out: 0.14, knee: 1.95, foot: -0.4 }, hipDrop: 0.55, armL: { lift: 1.0, out: 0.7, elbow: 0.45, curl: 0.5 }, armR: fist(0.55, 0.12, 0.08), spine: 0.6, headPitch: -0.5 },
+  bat_guard: { legL: { lift: 0.25, out: 0.16, knee: 0.38 }, legR: { lift: -0.2, out: 0.14, knee: 0.3 }, hipDrop: 0.07, armL: fist(1.15, -0.2, 1.95), armR: fist(1.0, -0.15, 2.05), spine: 0.12, twist: 0.15 },
+  bat_elbow: { legL: { lift: 0.35, out: 0.16, knee: 0.45 }, legR: { lift: -0.3, out: 0.12, knee: 0.2 }, hipDrop: 0.08, armL: fist(1.0, -0.1, 2.0), armR: { ...fist(1.6, -0.55, 2.35), twist: 0.5 }, spine: 0.1, twist: -0.45 },
+  bat_kick: { legL: { lift: -0.1, out: 0.12, knee: 0.25 }, legR: { lift: 1.55, out: 0.05, knee: 0.2, foot: 0.4 }, armL: fist(1.2, -0.2, 2.0), armR: fist(0.6, 0.35, 1.2), spine: -0.18, twist: 0.2 },
+  bat_stand: { legL: { lift: 0.03, out: 0.12, knee: 0.05 }, legR: { lift: -0.03, out: 0.11, knee: 0.04 }, armL: fist(0.1, 0.16, 0.25), armR: fist(0.1, 0.16, 0.25), spine: 0.03, headPitch: 0.06 },
+  // the fake kneel: sinks deep, head bowed, right hand slides to the belt
+  bat_kneel_fake: { legL: { lift: 1.15, out: 0.16, knee: 2.05, foot: 0.25 }, legR: { lift: 0.35, out: 0.14, knee: 2.2, foot: -0.3 }, hipDrop: 0.56, armL: { lift: 0.55, out: 0.12, elbow: 0.35, curl: 0.4 }, armR: { lift: 0.15, out: 0.28, elbow: 1.2, curl: 0.7 }, spine: 0.42, headPitch: 0.4 },
+  // slams the sonic charge into the floor, eyes up at her
+  bat_flash: { legL: { lift: 1.15, out: 0.16, knee: 2.05, foot: 0.25 }, legR: { lift: 0.35, out: 0.14, knee: 2.2, foot: -0.3 }, hipDrop: 0.56, armL: { lift: 0.9, out: 0.55, elbow: 0.4, curl: 0.6 }, armR: fist(0.35, 0.1, 0.15), spine: 0.5, headPitch: -0.35 },
+  bat_blasted: { legL: { lift: 0.9, out: 0.22, knee: 0.85 }, legR: { lift: 0.5, out: 0.2, knee: 1.25 }, armL: { lift: 1.85, out: 0.95, elbow: 0.35, curl: 0.4 }, armR: { lift: 1.6, out: 0.8, elbow: 0.5, curl: 0.4 }, spine: -0.6, headPitch: 0.45 },
+  // both hands forward at her throat height: the collar snap
+  bat_collar: { legL: { lift: 0.65, out: 0.14, knee: 0.75 }, legR: { lift: -0.45, out: 0.12, knee: 0.2 }, hipDrop: 0.1, armL: { lift: 1.45, out: -0.28, elbow: 0.75, curl: 0.55, twist: 0.4 }, armR: { lift: 1.45, out: -0.28, elbow: 0.75, curl: 0.55, twist: 0.4 }, spine: 0.22, headPitch: 0.1 },
+  bat_rise: { legL: { lift: 0.5, out: 0.14, knee: 0.9 }, legR: { lift: -0.1, out: 0.12, knee: 0.5 }, hipDrop: 0.2, armL: fist(0.3, 0.2, 0.5), armR: fist(0.3, 0.2, 0.5), spine: 0.25, headPitch: -0.1 },
+  // Makima
+  mak_stand: { ...standLegs, armL: { lift: 0.38, out: -0.36, elbow: 0.95, curl: 0.4, thumb: 0.3 }, armR: { lift: 0.38, out: -0.4, elbow: 0.9, curl: 0.4, thumb: 0.3 }, spine: -0.01, headPitch: -0.03, headRoll: 0.07 },
+  mak_point_down: { ...standLegs, armL: { lift: 0.38, out: -0.36, elbow: 0.95, curl: 0.4 }, armR: { lift: 0.85, out: -0.05, elbow: 0.12, curl: 0.75, thumb: 0.6, wrist: -0.45 }, spine: -0.04, headPitch: 0.16, headRoll: 0.05 },
+  mak_chains: { ...standLegs, armL: { lift: 0.9, out: 0.75, elbow: 0.25, curl: 0.15 }, armR: { lift: 0.9, out: 0.75, elbow: 0.25, curl: 0.15 }, spine: -0.05, headPitch: -0.02 },
+  mak_recoil: { legL: { lift: -0.3, out: 0.09, knee: 0.22 }, legR: { lift: 0.2, out: 0.08, knee: 0.3 }, armL: { lift: 2.15, out: 0.32, elbow: 2.25, curl: 0.5 }, armR: { lift: 1.3, out: 0.45, elbow: 1.3, curl: 0.3 }, spine: -0.25, headPitch: -0.25, headYaw: 0.3 },
+  mak_blast: { legL: { lift: 0.45, out: 0.1, knee: 0.4 }, legR: { lift: -0.3, out: 0.09, knee: 0.15 }, armL: { lift: 0.2, out: 0.3, elbow: 0.4, curl: 0.4 }, armR: { lift: 1.55, out: 0.0, elbow: 0.03, curl: 0.0, thumb: 0.0, wrist: -0.6 }, spine: 0.12, twist: 0.25 },
+  mak_throat: { ...standLegs, armL: { lift: 0.4, out: 0.25, elbow: 0.6, curl: 0.3 }, armR: { lift: 1.0, out: -0.35, elbow: 2.2, curl: 0.4, twist: 0.3 }, spine: -0.06, headPitch: -0.22 },
+  mak_frozen: { ...standLegs, armL: { lift: 0.55, out: 0.3, elbow: 0.7, curl: 0.3 }, armR: { lift: 1.0, out: -0.32, elbow: 2.15, curl: 0.4, twist: 0.3 }, spine: -0.08, headPitch: -0.24 },
+  // controlled people
+  cit_kneel: { ...kneelLegs, armL: { lift: 0.08, out: 0.12, elbow: 0.2, curl: 0.3 }, armR: { lift: 0.08, out: 0.12, elbow: 0.2, curl: 0.3 }, spine: 0.4, headPitch: 0.5 },
+  cit_hang: { ...standLegs, armL: { lift: 0.02, out: 0.08, elbow: 0.08, curl: 0.25 }, armR: { lift: 0.02, out: 0.08, elbow: 0.08, curl: 0.25 }, spine: 0.06, headPitch: 0.18 },
+  swat_aim: { legL: { lift: 0.25, out: 0.14, knee: 0.35 }, legR: { lift: -0.2, out: 0.12, knee: 0.22 }, hipDrop: 0.05, armL: { lift: 1.4, out: -0.3, elbow: 0.45, curl: 0.85 }, armR: { lift: 1.35, out: -0.15, elbow: 0.55, curl: 0.95, thumb: 0.8 }, spine: 0.1, headPitch: 0.05 },
+  swat_low: { ...standLegs, armL: { lift: 0.6, out: -0.3, elbow: 1.0, curl: 0.85 }, armR: { lift: 0.55, out: -0.12, elbow: 0.9, curl: 0.95, thumb: 0.8 }, spine: 0.04 },
+});
 export const poseOf = (name: string): Pose => EXTRA_POSES[name] ?? POSES[name] ?? POSES.stand_idle;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));

@@ -1,0 +1,1579 @@
+[
+{
+"text": "could",
+"startMs": 225,
+"endMs": 338,
+"timestampMs": 225,
+"confidence": null
+},
+{
+"text": " batman",
+"startMs": 338,
+"endMs": 575,
+"timestampMs": 338,
+"confidence": null
+},
+{
+"text": " outsmart",
+"startMs": 575,
+"endMs": 950,
+"timestampMs": 575,
+"confidence": null
+},
+{
+"text": " makima",
+"startMs": 950,
+"endMs": 1288,
+"timestampMs": 950,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "from",
+"startMs": 1288,
+"endMs": 1425,
+"timestampMs": 1288,
+"confidence": null
+},
+{
+"text": " chainsaw",
+"startMs": 1425,
+"endMs": 1762,
+"timestampMs": 1425,
+"confidence": null
+},
+{
+"text": " man",
+"startMs": 1762,
+"endMs": 2250,
+"timestampMs": 1762,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "makima",
+"startMs": 2530,
+"endMs": 2905,
+"timestampMs": 2530,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 2905,
+"endMs": 2993,
+"timestampMs": 2905,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 2993,
+"endMs": 3068,
+"timestampMs": 2993,
+"confidence": null
+},
+{
+"text": " control",
+"startMs": 3068,
+"endMs": 3392,
+"timestampMs": 3068,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "devil",
+"startMs": 3392,
+"endMs": 3805,
+"timestampMs": 3392,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 3905,
+"endMs": 4018,
+"timestampMs": 3905,
+"confidence": null
+},
+{
+"text": " she",
+"startMs": 4018,
+"endMs": 4105,
+"timestampMs": 4018,
+"confidence": null
+},
+{
+"text": " plays",
+"startMs": 4105,
+"endMs": 4392,
+"timestampMs": 4105,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "by",
+"startMs": 4392,
+"endMs": 4542,
+"timestampMs": 4392,
+"confidence": null
+},
+{
+"text": " two",
+"startMs": 4542,
+"endMs": 4805,
+"timestampMs": 4542,
+"confidence": null
+},
+{
+"text": " impossible",
+"startMs": 4805,
+"endMs": 5255,
+"timestampMs": 4805,
+"confidence": null
+},
+{
+"text": " rules",
+"startMs": 5255,
+"endMs": 5855,
+"timestampMs": 5255,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "first",
+"startMs": 6135,
+"endMs": 6435,
+"timestampMs": 6135,
+"confidence": null
+},
+{
+"text": " she",
+"startMs": 6485,
+"endMs": 6572,
+"timestampMs": 6485,
+"confidence": null
+},
+{
+"text": " can",
+"startMs": 6572,
+"endMs": 6672,
+"timestampMs": 6572,
+"confidence": null
+},
+{
+"text": " enslave",
+"startMs": 6672,
+"endMs": 7085,
+"timestampMs": 6672,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "anyone",
+"startMs": 7085,
+"endMs": 7385,
+"timestampMs": 7085,
+"confidence": null
+},
+{
+"text": " she",
+"startMs": 7385,
+"endMs": 7472,
+"timestampMs": 7385,
+"confidence": null
+},
+{
+"text": " believes",
+"startMs": 7472,
+"endMs": 7872,
+"timestampMs": 7472,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 7872,
+"endMs": 7948,
+"timestampMs": 7872,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "beneath",
+"startMs": 7948,
+"endMs": 8222,
+"timestampMs": 7948,
+"confidence": null
+},
+{
+"text": " her",
+"startMs": 8222,
+"endMs": 8635,
+"timestampMs": 8222,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "second",
+"startMs": 8915,
+"endMs": 9190,
+"timestampMs": 8915,
+"confidence": null
+},
+{
+"text": " if",
+"startMs": 9227,
+"endMs": 9302,
+"timestampMs": 9227,
+"confidence": null
+},
+{
+"text": " you",
+"startMs": 9302,
+"endMs": 9390,
+"timestampMs": 9302,
+"confidence": null
+},
+{
+"text": " kill",
+"startMs": 9390,
+"endMs": 9552,
+"timestampMs": 9390,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "her",
+"startMs": 9552,
+"endMs": 9915,
+"timestampMs": 9552,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 10003,
+"endMs": 10102,
+"timestampMs": 10003,
+"confidence": null
+},
+{
+"text": " fatal",
+"startMs": 10102,
+"endMs": 10340,
+"timestampMs": 10102,
+"confidence": null
+},
+{
+"text": " wound",
+"startMs": 10340,
+"endMs": 10615,
+"timestampMs": 10340,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "transfers",
+"startMs": 10615,
+"endMs": 11040,
+"timestampMs": 10615,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 11040,
+"endMs": 11140,
+"timestampMs": 11040,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 11140,
+"endMs": 11253,
+"timestampMs": 11140,
+"confidence": null
+},
+{
+"text": " random",
+"startMs": 11253,
+"endMs": 11640,
+"timestampMs": 11253,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "innocent",
+"startMs": 11640,
+"endMs": 11965,
+"timestampMs": 11640,
+"confidence": null
+},
+{
+"text": " citizen",
+"startMs": 11965,
+"endMs": 12565,
+"timestampMs": 11965,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "so",
+"startMs": 12845,
+"endMs": 12932,
+"timestampMs": 12845,
+"confidence": null
+},
+{
+"text": " when",
+"startMs": 12932,
+"endMs": 13070,
+"timestampMs": 12932,
+"confidence": null
+},
+{
+"text": " gotham",
+"startMs": 13070,
+"endMs": 13357,
+"timestampMs": 13070,
+"confidence": null
+},
+{
+"text": " goes",
+"startMs": 13357,
+"endMs": 13570,
+"timestampMs": 13357,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "dead",
+"startMs": 13570,
+"endMs": 13807,
+"timestampMs": 13570,
+"confidence": null
+},
+{
+"text": " silent",
+"startMs": 13807,
+"endMs": 14270,
+"timestampMs": 13807,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 14270,
+"endMs": 14382,
+"timestampMs": 14270,
+"confidence": null
+},
+{
+"text": " its",
+"startMs": 14382,
+"endMs": 14495,
+"timestampMs": 14382,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "own",
+"startMs": 14495,
+"endMs": 14745,
+"timestampMs": 14495,
+"confidence": null
+},
+{
+"text": " swat",
+"startMs": 14745,
+"endMs": 14995,
+"timestampMs": 14745,
+"confidence": null
+},
+{
+"text": " teams",
+"startMs": 14995,
+"endMs": 15295,
+"timestampMs": 14995,
+"confidence": null
+},
+{
+"text": " aim",
+"startMs": 15295,
+"endMs": 15483,
+"timestampMs": 15295,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "at",
+"startMs": 15483,
+"endMs": 15570,
+"timestampMs": 15483,
+"confidence": null
+},
+{
+"text": " batman",
+"startMs": 15570,
+"endMs": 16145,
+"timestampMs": 15570,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 16245,
+"endMs": 16345,
+"timestampMs": 16245,
+"confidence": null
+},
+{
+"text": " knows",
+"startMs": 16345,
+"endMs": 16557,
+"timestampMs": 16345,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "it's",
+"startMs": 16557,
+"endMs": 16657,
+"timestampMs": 16557,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 16657,
+"endMs": 16720,
+"timestampMs": 16657,
+"confidence": null
+},
+{
+"text": " trap",
+"startMs": 16720,
+"endMs": 17270,
+"timestampMs": 16720,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 17550,
+"endMs": 17650,
+"timestampMs": 17550,
+"confidence": null
+},
+{
+"text": " can't",
+"startMs": 17650,
+"endMs": 17850,
+"timestampMs": 17650,
+"confidence": null
+},
+{
+"text": " kill",
+"startMs": 17850,
+"endMs": 18037,
+"timestampMs": 17850,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 18037,
+"endMs": 18125,
+"timestampMs": 18037,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "brainwashed",
+"startMs": 18125,
+"endMs": 18575,
+"timestampMs": 18125,
+"confidence": null
+},
+{
+"text": " guards",
+"startMs": 18575,
+"endMs": 19150,
+"timestampMs": 18575,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 19225,
+"endMs": 19337,
+"timestampMs": 19225,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 19337,
+"endMs": 19425,
+"timestampMs": 19337,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "can't",
+"startMs": 19425,
+"endMs": 19625,
+"timestampMs": 19425,
+"confidence": null
+},
+{
+"text": " kill",
+"startMs": 19625,
+"endMs": 19825,
+"timestampMs": 19625,
+"confidence": null
+},
+{
+"text": " makima",
+"startMs": 19825,
+"endMs": 20475,
+"timestampMs": 19825,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "batman",
+"startMs": 20755,
+"endMs": 21030,
+"timestampMs": 20755,
+"confidence": null
+},
+{
+"text": " drops",
+"startMs": 21030,
+"endMs": 21292,
+"timestampMs": 21030,
+"confidence": null
+},
+{
+"text": " through",
+"startMs": 21292,
+"endMs": 21392,
+"timestampMs": 21292,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 21392,
+"endMs": 21480,
+"timestampMs": 21392,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "skylight",
+"startMs": 21480,
+"endMs": 21892,
+"timestampMs": 21480,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 21892,
+"endMs": 21980,
+"timestampMs": 21892,
+"confidence": null
+},
+{
+"text": " smoke",
+"startMs": 21980,
+"endMs": 22480,
+"timestampMs": 21980,
+"confidence": null
+},
+{
+"text": " takes",
+"startMs": 22580,
+"endMs": 22792,
+"timestampMs": 22580,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "down",
+"startMs": 22792,
+"endMs": 23005,
+"timestampMs": 22792,
+"confidence": null
+},
+{
+"text": " twenty",
+"startMs": 23005,
+"endMs": 23318,
+"timestampMs": 23005,
+"confidence": null
+},
+{
+"text": " armed",
+"startMs": 23318,
+"endMs": 23605,
+"timestampMs": 23318,
+"confidence": null
+},
+{
+"text": " men",
+"startMs": 23605,
+"endMs": 23842,
+"timestampMs": 23605,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "without",
+"startMs": 23842,
+"endMs": 24042,
+"timestampMs": 23842,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 24042,
+"endMs": 24105,
+"timestampMs": 24042,
+"confidence": null
+},
+{
+"text": " lethal",
+"startMs": 24105,
+"endMs": 24380,
+"timestampMs": 24105,
+"confidence": null
+},
+{
+"text": " blow",
+"startMs": 24380,
+"endMs": 24880,
+"timestampMs": 24380,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 24980,
+"endMs": 25105,
+"timestampMs": 24980,
+"confidence": null
+},
+{
+"text": " corners",
+"startMs": 25105,
+"endMs": 25468,
+"timestampMs": 25105,
+"confidence": null
+},
+{
+"text": " her",
+"startMs": 25468,
+"endMs": 25592,
+"timestampMs": 25468,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 25592,
+"endMs": 25668,
+"timestampMs": 25592,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 25668,
+"endMs": 25755,
+"timestampMs": 25668,
+"confidence": null
+},
+{
+"text": " vault",
+"startMs": 25755,
+"endMs": 26305,
+"timestampMs": 25755,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "makima",
+"startMs": 26585,
+"endMs": 26910,
+"timestampMs": 26585,
+"confidence": null
+},
+{
+"text": " doesn't",
+"startMs": 26910,
+"endMs": 27160,
+"timestampMs": 26910,
+"confidence": null
+},
+{
+"text": " flinch",
+"startMs": 27160,
+"endMs": 27735,
+"timestampMs": 27160,
+"confidence": null
+},
+{
+"text": " she",
+"startMs": 27860,
+"endMs": 27973,
+"timestampMs": 27860,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "looks",
+"startMs": 27973,
+"endMs": 28123,
+"timestampMs": 27973,
+"confidence": null
+},
+{
+"text": " at",
+"startMs": 28123,
+"endMs": 28198,
+"timestampMs": 28123,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 28198,
+"endMs": 28260,
+"timestampMs": 28198,
+"confidence": null
+},
+{
+"text": " mortal",
+"startMs": 28260,
+"endMs": 28498,
+"timestampMs": 28260,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "man",
+"startMs": 28498,
+"endMs": 28723,
+"timestampMs": 28498,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 28723,
+"endMs": 28798,
+"timestampMs": 28723,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 28798,
+"endMs": 28873,
+"timestampMs": 28798,
+"confidence": null
+},
+{
+"text": " suit",
+"startMs": 28873,
+"endMs": 29098,
+"timestampMs": 28873,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 29098,
+"endMs": 29198,
+"timestampMs": 29098,
+"confidence": null
+},
+{
+"text": " gives",
+"startMs": 29198,
+"endMs": 29360,
+"timestampMs": 29198,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 29360,
+"endMs": 29535,
+"timestampMs": 29360,
+"confidence": null
+},
+{
+"text": " quiet",
+"startMs": 29535,
+"endMs": 29835,
+"timestampMs": 29535,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "order",
+"startMs": 29835,
+"endMs": 30285,
+"timestampMs": 29835,
+"confidence": null
+},
+{
+"text": " kneel",
+"startMs": 30398,
+"endMs": 30960,
+"timestampMs": 30398,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "for",
+"startMs": 31580,
+"endMs": 31693,
+"timestampMs": 31580,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 31693,
+"endMs": 31755,
+"timestampMs": 31693,
+"confidence": null
+},
+{
+"text": " split",
+"startMs": 31755,
+"endMs": 31980,
+"timestampMs": 31755,
+"confidence": null
+},
+{
+"text": " second",
+"startMs": 31980,
+"endMs": 32305,
+"timestampMs": 31980,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "batman's",
+"startMs": 32380,
+"endMs": 32730,
+"timestampMs": 32380,
+"confidence": null
+},
+{
+"text": " boots",
+"startMs": 32730,
+"endMs": 32955,
+"timestampMs": 32730,
+"confidence": null
+},
+{
+"text": " scrape",
+"startMs": 32955,
+"endMs": 33193,
+"timestampMs": 32955,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 33193,
+"endMs": 33280,
+"timestampMs": 33193,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "concrete",
+"startMs": 33280,
+"endMs": 34005,
+"timestampMs": 33280,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 34093,
+"endMs": 34193,
+"timestampMs": 34093,
+"confidence": null
+},
+{
+"text": " looks",
+"startMs": 34193,
+"endMs": 34343,
+"timestampMs": 34193,
+"confidence": null
+},
+{
+"text": " like",
+"startMs": 34343,
+"endMs": 34505,
+"timestampMs": 34343,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "she's",
+"startMs": 34505,
+"endMs": 34680,
+"timestampMs": 34505,
+"confidence": null
+},
+{
+"text": " already",
+"startMs": 34680,
+"endMs": 35005,
+"timestampMs": 34680,
+"confidence": null
+},
+{
+"text": " won",
+"startMs": 35005,
+"endMs": 35505,
+"timestampMs": 35005,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 36125,
+"endMs": 36237,
+"timestampMs": 36125,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 36237,
+"endMs": 36350,
+"timestampMs": 36237,
+"confidence": null
+},
+{
+"text": " isn't",
+"startMs": 36350,
+"endMs": 36575,
+"timestampMs": 36350,
+"confidence": null
+},
+{
+"text": " kneeling",
+"startMs": 36575,
+"endMs": 37200,
+"timestampMs": 36575,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 37480,
+"endMs": 37580,
+"timestampMs": 37480,
+"confidence": null
+},
+{
+"text": " dropped",
+"startMs": 37580,
+"endMs": 37855,
+"timestampMs": 37580,
+"confidence": null
+},
+{
+"text": " low",
+"startMs": 37855,
+"endMs": 38067,
+"timestampMs": 37855,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 38067,
+"endMs": 38155,
+"timestampMs": 38067,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "trigger",
+"startMs": 38155,
+"endMs": 38405,
+"timestampMs": 38155,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 38405,
+"endMs": 38492,
+"timestampMs": 38405,
+"confidence": null
+},
+{
+"text": " sonic",
+"startMs": 38492,
+"endMs": 38755,
+"timestampMs": 38492,
+"confidence": null
+},
+{
+"text": " flash",
+"startMs": 38755,
+"endMs": 39405,
+"timestampMs": 38755,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 39505,
+"endMs": 39617,
+"timestampMs": 39505,
+"confidence": null
+},
+{
+"text": " second",
+"startMs": 39617,
+"endMs": 39892,
+"timestampMs": 39617,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 39892,
+"endMs": 39955,
+"timestampMs": 39892,
+"confidence": null
+},
+{
+"text": " human",
+"startMs": 39955,
+"endMs": 40305,
+"timestampMs": 39955,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "outsmarts",
+"startMs": 40305,
+"endMs": 40767,
+"timestampMs": 40305,
+"confidence": null
+},
+{
+"text": " her",
+"startMs": 40767,
+"endMs": 41055,
+"timestampMs": 40767,
+"confidence": null
+},
+{
+"text": " her",
+"startMs": 41117,
+"endMs": 41230,
+"timestampMs": 41117,
+"confidence": null
+},
+{
+"text": " superiority",
+"startMs": 41230,
+"endMs": 41830,
+"timestampMs": 41230,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "cracks",
+"startMs": 41830,
+"endMs": 42180,
+"timestampMs": 41830,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 42217,
+"endMs": 42330,
+"timestampMs": 42217,
+"confidence": null
+},
+{
+"text": " so",
+"startMs": 42330,
+"endMs": 42505,
+"timestampMs": 42330,
+"confidence": null
+},
+{
+"text": " does",
+"startMs": 42505,
+"endMs": 42642,
+"timestampMs": 42505,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "her",
+"startMs": 42642,
+"endMs": 42742,
+"timestampMs": 42642,
+"confidence": null
+},
+{
+"text": " control",
+"startMs": 42742,
+"endMs": 43455,
+"timestampMs": 42742,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "enraged",
+"startMs": 43735,
+"endMs": 44210,
+"timestampMs": 43735,
+"confidence": null
+},
+{
+"text": " she",
+"startMs": 44247,
+"endMs": 44335,
+"timestampMs": 44247,
+"confidence": null
+},
+{
+"text": " blasts",
+"startMs": 44335,
+"endMs": 44647,
+"timestampMs": 44335,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 44647,
+"endMs": 44785,
+"timestampMs": 44647,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "through",
+"startMs": 44785,
+"endMs": 44897,
+"timestampMs": 44785,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 44897,
+"endMs": 44960,
+"timestampMs": 44897,
+"confidence": null
+},
+{
+"text": " steel",
+"startMs": 44960,
+"endMs": 45260,
+"timestampMs": 44960,
+"confidence": null
+},
+{
+"text": " wall",
+"startMs": 45260,
+"endMs": 45835,
+"timestampMs": 45260,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "it",
+"startMs": 45935,
+"endMs": 46047,
+"timestampMs": 45935,
+"confidence": null
+},
+{
+"text": " looks",
+"startMs": 46047,
+"endMs": 46197,
+"timestampMs": 46047,
+"confidence": null
+},
+{
+"text": " like",
+"startMs": 46197,
+"endMs": 46322,
+"timestampMs": 46197,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 46322,
+"endMs": 46447,
+"timestampMs": 46322,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "end",
+"startMs": 46447,
+"endMs": 46935,
+"timestampMs": 46447,
+"confidence": null
+},
+{
+"text": " until",
+"startMs": 46997,
+"endMs": 47235,
+"timestampMs": 46997,
+"confidence": null
+},
+{
+"text": " cold",
+"startMs": 47235,
+"endMs": 47560,
+"timestampMs": 47235,
+"confidence": null
+},
+{
+"text": " metal",
+"startMs": 47560,
+"endMs": 47760,
+"timestampMs": 47560,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "locks",
+"startMs": 47760,
+"endMs": 48022,
+"timestampMs": 47760,
+"confidence": null
+},
+{
+"text": " around",
+"startMs": 48022,
+"endMs": 48247,
+"timestampMs": 48022,
+"confidence": null
+},
+{
+"text": " her",
+"startMs": 48247,
+"endMs": 48372,
+"timestampMs": 48247,
+"confidence": null
+},
+{
+"text": " throat",
+"startMs": 48372,
+"endMs": 48910,
+"timestampMs": 48372,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 49190,
+"endMs": 49290,
+"timestampMs": 49190,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 49290,
+"endMs": 49490,
+"timestampMs": 49290,
+"confidence": null
+},
+{
+"text": " tried",
+"startMs": 49490,
+"endMs": 49752,
+"timestampMs": 49490,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 49752,
+"endMs": 49840,
+"timestampMs": 49752,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "kill",
+"startMs": 49840,
+"endMs": 50002,
+"timestampMs": 49840,
+"confidence": null
+},
+{
+"text": " her",
+"startMs": 50002,
+"endMs": 50415,
+"timestampMs": 50002,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 50515,
+"endMs": 50640,
+"timestampMs": 50515,
+"confidence": null
+},
+{
+"text": " snapped",
+"startMs": 50640,
+"endMs": 50877,
+"timestampMs": 50640,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 50877,
+"endMs": 50940,
+"timestampMs": 50877,
+"confidence": null
+},
+{
+"text": " cryogenic",
+"startMs": 50940,
+"endMs": 51465,
+"timestampMs": 50940,
+"confidence": null
+},
+{
+"text": " collar",
+"startMs": 51465,
+"endMs": 51777,
+"timestampMs": 51465,
+"confidence": null
+},
+{
+"text": " onto",
+"startMs": 51777,
+"endMs": 51977,
+"timestampMs": 51777,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "her",
+"startMs": 51977,
+"endMs": 52090,
+"timestampMs": 51977,
+"confidence": null
+},
+{
+"text": " neck",
+"startMs": 52090,
+"endMs": 52440,
+"timestampMs": 52090,
+"confidence": null
+},
+{
+"text": " freezing",
+"startMs": 52552,
+"endMs": 52852,
+"timestampMs": 52552,
+"confidence": null
+},
+{
+"text": " her",
+"startMs": 52852,
+"endMs": 52965,
+"timestampMs": 52852,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "alive",
+"startMs": 52965,
+"endMs": 53565,
+"timestampMs": 52965,
+"confidence": null
+},
+{
+"text": " so",
+"startMs": 53665,
+"endMs": 53777,
+"timestampMs": 53665,
+"confidence": null
+},
+{
+"text": " her",
+"startMs": 53777,
+"endMs": 53890,
+"timestampMs": 53777,
+"confidence": null
+},
+{
+"text": " death",
+"startMs": 53890,
+"endMs": 54115,
+"timestampMs": 53890,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "contract",
+"startMs": 54115,
+"endMs": 54515,
+"timestampMs": 54115,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 54515,
+"endMs": 54715,
+"timestampMs": 54515,
+"confidence": null
+},
+{
+"text": " triggers",
+"startMs": 54715,
+"endMs": 55390,
+"timestampMs": 54715,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "so",
+"startMs": 55670,
+"endMs": 55757,
+"timestampMs": 55670,
+"confidence": null
+},
+{
+"text": " could",
+"startMs": 55757,
+"endMs": 55857,
+"timestampMs": 55757,
+"confidence": null
+},
+{
+"text": " batman",
+"startMs": 55857,
+"endMs": 56095,
+"timestampMs": 55857,
+"confidence": null
+},
+{
+"text": " outsmart",
+"startMs": 56095,
+"endMs": 56470,
+"timestampMs": 56095,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "makima",
+"startMs": 56470,
+"endMs": 57095,
+"timestampMs": 56470,
+"confidence": null
+},
+{
+"text": " yes",
+"startMs": 57257,
+"endMs": 57695,
+"timestampMs": 57257,
+"confidence": null
+},
+{
+"text": " because",
+"startMs": 57770,
+"endMs": 57982,
+"timestampMs": 57770,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 57982,
+"endMs": 58070,
+"timestampMs": 57982,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 58070,
+"endMs": 58295,
+"timestampMs": 58070,
+"confidence": null
+},
+{
+"text": " thing",
+"startMs": 58295,
+"endMs": 58432,
+"timestampMs": 58295,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 58432,
+"endMs": 58507,
+"timestampMs": 58432,
+"confidence": null
+},
+{
+"text": " devil",
+"startMs": 58507,
+"endMs": 58732,
+"timestampMs": 58507,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "who",
+"startMs": 58732,
+"endMs": 58882,
+"timestampMs": 58732,
+"confidence": null
+},
+{
+"text": " rules",
+"startMs": 58882,
+"endMs": 59170,
+"timestampMs": 58882,
+"confidence": null
+},
+{
+"text": " through",
+"startMs": 59170,
+"endMs": 59345,
+"timestampMs": 59170,
+"confidence": null
+},
+{
+"text": " fear",
+"startMs": 59345,
+"endMs": 59645,
+"timestampMs": 59345,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "can",
+"startMs": 59645,
+"endMs": 59770,
+"timestampMs": 59645,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 59770,
+"endMs": 59957,
+"timestampMs": 59770,
+"confidence": null
+},
+{
+"text": " control",
+"startMs": 59957,
+"endMs": 60395,
+"timestampMs": 59957,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 60395,
+"endMs": 60945,
+"timestampMs": 60395,
+"confidence": null,
+"pageBreakAfter": true
+}
+]

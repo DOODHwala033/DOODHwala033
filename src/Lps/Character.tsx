@@ -8,7 +8,7 @@ import {
   EGG_Y, FOREARM, HEAD_CY, HEAD_R, HIP_X, HIP_Y, NECK_BASE, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM,
   type Arm, type Expr, type Leg, type Look, type Pose,
 } from "./design";
-import { ElbowSleeve, ForeSleeve, KneeWear, ShinWear, SkirtWear, ThighWear, TorsoWear, underColours, UpperSleeve, WaistWear } from "./Wardrobe";
+import { CapeWear, ElbowSleeve, ForeSleeve, KneeWear, ShinWear, SkirtWear, ThighWear, TorsoWear, underColours, UpperSleeve, WaistWear } from "./Wardrobe";
 import { drawFace, drawIronMask, drawMask, drawSymbolMask, EYE_DU, EYE_V, FACE_PATCH, FW, NOSE_V, sph } from "./face";
 
 type V3 = [number, number, number];
@@ -104,7 +104,7 @@ export const DeathNoteBook: React.FC<{ p: V3; rot?: V3; s?: number }> = ({ p, ro
 );
 
 // ---------------------------------------------------------------- hands
-export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | undefined;
+export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | undefined;
 const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ sx, arm, skin, prop }) => {
   const curl = arm.curl;
   const fingers = [0.03, 0.01, -0.01, -0.029];
@@ -212,6 +212,30 @@ const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ s
           <Box s={[0.026, 0.035, 0.15]} c="#2A2C32" p={[0, 0.045, 0.05]} rough={0.3} />
         </group>
       ) : null}
+      {prop === "rifle" ? (
+        // carbine: grip in the hand, stock back along the forearm, barrel + magazine forward
+        <group position={[-sx * 0.01, -0.08, 0.03]} rotation={[-1.5, 0, 0]}>
+          <Box s={[0.03, 0.07, 0.04]} c="#1A1B20" rough={0.4} />
+          <Box s={[0.036, 0.055, 0.42]} c="#24262C" p={[0, 0.05, 0.08]} rough={0.35} />
+          <Cyl r={0.009} h={0.2} c="#111214" p={[0, 0.06, 0.38]} rot={[Math.PI / 2, 0, 0]} rough={0.3} />
+          <Box s={[0.026, 0.1, 0.035]} c="#1A1B20" p={[0, -0.03, 0.14]} rot={[0.25, 0, 0]} rough={0.4} />
+          <Box s={[0.03, 0.06, 0.16]} c="#1A1B20" p={[0, 0.03, -0.2]} rough={0.4} />
+          <Box s={[0.02, 0.025, 0.06]} c="#0E0F12" p={[0, 0.09, 0.08]} rough={0.3} />
+        </group>
+      ) : null}
+      {prop === "collar" ? (
+        // cryogenic stasis collar, open, frost-blue core light
+        <group position={[-sx * 0.01, -0.09, 0.04]} rotation={[0.3, 0, 0]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.06, 0.014, 10, 28, Math.PI * 1.6]} />
+            <meshStandardMaterial color="#B9C4D0" roughness={0.25} metalness={0.8} />
+          </mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.06, 0.006, 8, 28, Math.PI * 1.6]} />
+            <meshStandardMaterial color="#7FE3FF" emissive="#5FD6FF" emissiveIntensity={1.4} />
+          </mesh>
+        </group>
+      ) : null}
       {prop === "knife" ? (
         <group position={[0, -0.09, 0.0]} rotation={[-1.2, 0, 0]}>
           <Cyl r={0.012} h={0.09} c="#2B2B2B" />
@@ -234,10 +258,10 @@ const ArmChain: React.FC<{ sx: number; arm: Arm; look: Look; prop?: Prop; plate?
       <Ball r={0.043} c={sl} />
       <Cap r={0.041} len={FOREARM - 0.06} c={sl} p={[0, -FOREARM / 2, 0]} />
       <ElbowSleeve look={look} arm={arm} />
-      <ForeSleeve look={look} />
+      <ForeSleeve look={look} sx={sx} />
       {look.id === "shika" ? <Cyl r={0.044} h={0.035} c="#3A4258" p={[0, -FOREARM + 0.03, 0]} /> : null}
       <group position={[0, -FOREARM, 0]} scale={[1.15, 1.15, 1.15]}>
-        <Hand sx={sx} arm={arm} skin={look.skin} prop={prop} />
+        <Hand sx={sx} arm={arm} skin={look.glove ?? look.skin} prop={prop} />
       </group>
     </group>
   </group>
@@ -381,11 +405,11 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
           </>
         ) : null}
       </group>
-      {/* ears */}
-      {[-1, 1].map((s) => (
+      {/* ears (hidden under a cowl or helmet) */}
+      {(look.cowl || look.cap === "helmet" ? [] : [-1, 1]).map((s) => (
         <Ball key={s} r={0.034} c={look.skin} p={[s * R * 0.99, -0.012, -0.004]} s={[0.4, 1, 0.75]} />
       ))}
-      {showFace && !masked && !iron ? (
+      {showFace && !masked && !iron && !look.cowl ? (
         <>
           {/* nose bump + pink tip */}
           {(() => {
@@ -481,6 +505,97 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
           <Cyl r={R * 1.02} r2={R * 1.1} h={0.07} c={look.top} p={[0, R * EGG_Y * 0.7, 0]} />
           <Box s={[R * 1.3, 0.012, R * 0.55]} c="#111111" p={[0, R * EGG_Y * 0.55, R * 0.85]} rot={[0.2, 0, 0]} rough={0.3} />
           <Ball r={0.016} c="#D9B54A" p={[0, R * EGG_Y * 0.72, R * 1.08]} s={[1, 1, 0.4]} />
+        </>
+      ) : null}
+      {look.cowl ? (
+        <>
+          {/* Batman's cowl: a separate hard shell over the skull (top cap + side/back band down to the
+              jaw) with a front mask plate down past the nose; mouth and chin stay bare skin */}
+          <group scale={[1, EGG_Y, 0.96]}>
+            <mesh castShadow>
+              <sphereGeometry args={[R * 1.045, 48, 24, 0, Math.PI * 2, 0, 1.25]} />
+              <meshStandardMaterial color={look.cowl} roughness={0.42} metalness={0.15} />
+            </mesh>
+            <mesh castShadow>
+              <sphereGeometry args={[R * 1.045, 48, 24, Math.PI / 2 + 0.85, Math.PI * 2 - 1.7, 1.24, 0.82]} />
+              <meshStandardMaterial color={look.cowl} roughness={0.42} metalness={0.15} side={2} />
+            </mesh>
+            <mesh castShadow>
+              <sphereGeometry args={[R * 1.05, 40, 16, Math.PI / 2 - 0.86, 1.72, 1.24, 0.56]} />
+              <meshStandardMaterial color={look.cowl} roughness={0.38} metalness={0.15} side={2} />
+            </mesh>
+          </group>
+          {/* white lenses: narrow with the lids, slant with the brows */}
+          {[-1, 1].map((s) => {
+            const p = egg(sph(0.5 + s * EYE_DU * 0.92, EYE_V, R * 1.075));
+            const lid = s > 0 ? (expr.lidL ?? 0) : (expr.lidR ?? 0);
+            return (
+              <mesh key={s} position={p} rotation={[0, s * 0.36, s * (0.3 + (expr.browAng ?? 0) * 0.6)]} scale={[0.034, 0.012 * (1.15 - 0.75 * lid), 0.008]}>
+                <sphereGeometry args={[1, 20, 12]} />
+                <meshStandardMaterial color="#F4F6F8" emissive="#DDE6F0" emissiveIntensity={0.35} roughness={0.2} />
+              </mesh>
+            );
+          })}
+          {/* pointed ears */}
+          {[-1, 1].map((s) => (
+            <mesh key={s} position={[s * R * 0.55, R * EGG_Y * 0.9, -R * 0.08]} rotation={[0, 0, -s * 0.12]} castShadow>
+              <coneGeometry args={[0.03, 0.12, 4]} />
+              <meshStandardMaterial color={look.cowl} roughness={0.42} metalness={0.15} />
+            </mesh>
+          ))}
+        </>
+      ) : null}
+      {look.cap === "helmet" ? (
+        <>
+          {/* ballistic helmet: shell, rim, rail, NVG mount, chin strap */}
+          <group scale={[1, EGG_Y, 0.96]}>
+            <mesh castShadow>
+              <sphereGeometry args={[R * 1.13, 40, 20, 0, Math.PI * 2, 0, 1.38]} />
+              <meshStandardMaterial color={look.top2} roughness={0.6} metalness={0.1} />
+            </mesh>
+          </group>
+          <Ring r={R * 1.12} t={0.008} c={look.top} p={[0, R * EGG_Y * 0.2, 0]} rot={[Math.PI / 2, 0, 0]} s={[1, 0.96, 1]} />
+          {[-1, 1].map((s) => (
+            <Box key={s} s={[0.012, 0.03, 0.09]} c="#15171B" p={[s * R * 1.1, R * EGG_Y * 0.35, 0]} />
+          ))}
+          <Box s={[0.05, 0.035, 0.03]} c="#15171B" p={[0, R * EGG_Y * 0.75, R * 0.9]} rot={[0.5, 0, 0]} />
+          {[-1, 1].map((s) => (
+            <Box key={s} s={[0.006, R * 1.2, 0.01]} c="#15171B" p={[s * R * 0.86, -R * 0.25, 0.03]} rot={[0, 0, s * 0.18]} />
+          ))}
+        </>
+      ) : null}
+      {look.hairStyle === "braid" ? (
+        <>
+          {/* Makima: auburn cap of hair, centre-parted straight fringe to the brows, long side locks;
+              the braid itself hangs from the back of the head (rendered with the body, it swings) */}
+          <group scale={[1, EGG_Y, 0.96]}>
+            <mesh rotation={[-0.08, 0, 0]}>
+              <sphereGeometry args={[R * 1.07, 40, 24, 0, Math.PI * 2, 0, 1.25]} />
+              <M c={hairDark} r={0.55} />
+            </mesh>
+            <mesh>
+              <sphereGeometry args={[R * 1.1, 40, 24, Math.PI * 0.9, Math.PI * 1.2, 0.3, 1.95]} />
+              <M c={hairDark} r={0.55} />
+            </mesh>
+          </group>
+          {[-0.62, -0.42, -0.2, 0.2, 0.42, 0.62].map((x, i) => {
+            const b = new Vector3(x * 0.9, 0.78, 0.55).normalize();
+            const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(x * 0.25, -1, 0.42).normalize());
+            return (
+              <group key={i} position={[b.x * R, b.y * R * EGG_Y, b.z * R * 0.97]} quaternion={q}>
+                <mesh position={[0, 0.045, 0]} scale={[1.35, 1, 0.45]} castShadow>
+                  <coneGeometry args={[0.024, 0.1, 8]} />
+                  <M c={hairDark} r={0.55} />
+                </mesh>
+              </group>
+            );
+          })}
+          {[-1, 1].map((s) => (
+            <mesh key={s} position={[s * R * 0.97, -R * 0.55, R * 0.05]} rotation={[0.1, 0, -s * 0.05]} scale={[0.32, 1, 0.5]} castShadow>
+              <capsuleGeometry args={[0.03, 0.26, 6, 12]} />
+              <M c={hairDark} r={0.55} />
+            </mesh>
+          ))}
         </>
       ) : null}
       {look.glasses
@@ -657,6 +772,21 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
   );
 };
 
+// Makima's braid: a chain of plaited lobes from the nape down the back; swing from physkit.braidSwing
+const Braid: React.FC<{ c: string; swing: number }> = ({ c, swing }) => {
+  const n = 8;
+  const seg = (i: number): React.ReactNode => (
+    <group position={[0, i === 0 ? 0 : -0.042, 0]} rotation={[i === 0 ? 0.5 : 0.04 + swing * 0.04, 0, i === 0 ? swing * 0.4 : swing * 0.06]}>
+      <mesh position={[0, -0.021, 0]} rotation={[0, 0, i % 2 ? 0.35 : -0.35]} scale={[1, 1.25, 0.85]} castShadow>
+        <sphereGeometry args={[0.028 - i * 0.0018, 14, 10]} />
+        <M c={c} r={0.55} />
+      </mesh>
+      {i < n - 1 ? seg(i + 1) : <Cyl r={0.012} h={0.02} c="#141418" p={[0, -0.05, 0]} />}
+    </group>
+  );
+  return <group position={[0, -HEAD_R * EGG_Y * 0.55, -HEAD_R * 0.92]}>{seg(0)}</group>;
+};
+
 // ---------------------------------------------------------------- full body
 export const LpsCharacter: React.FC<{
   look: Look;
@@ -696,6 +826,21 @@ export const LpsCharacter: React.FC<{
             <TorsoWear look={look} />
           </group>
           <WaistWear look={look} />
+          <CapeWear look={look} pose={pose} />
+          {look.neckRing ? (
+            // the cryo stasis collar: a steel band round the neck with a glowing core line and a lock block
+            <group position={[0, NECK_BASE - HIP_Y + 0.075, 0.004]}>
+              <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
+                <torusGeometry args={[0.05, 0.014, 10, 32]} />
+                <meshStandardMaterial color="#B9C4D0" roughness={0.22} metalness={0.85} />
+              </mesh>
+              <mesh rotation={[Math.PI / 2, 0, 0]}>
+                <torusGeometry args={[0.052, 0.005, 8, 32]} />
+                <meshStandardMaterial color={look.neckRing} emissive={look.neckRing} emissiveIntensity={1.6} />
+              </mesh>
+              <Box s={[0.03, 0.03, 0.02]} c="#8A949E" p={[0, 0, 0.058]} rough={0.3} />
+            </group>
+          ) : null}
           {shika ? (
             <>
               <Ring r={0.062} t={0.026} c={look.top} p={[0, NECK_BASE - HIP_Y + 0.005, 0]} s={[1, 1, 0.9]} />
@@ -742,7 +887,7 @@ export const LpsCharacter: React.FC<{
           {look.collar ? <Cyl r={0.062} r2={0.07} h={0.13} c={look.collar} p={[0, NECK_BASE - HIP_Y + 0.05, 0]} open rough={0.6} /> : null}
           {look.collar ? <Box s={[0.006, 0.3, 0.01]} c="#C9A43A" p={[0, 0.33, 0.1]} rough={0.3} /> : null}
           {look.hood ? <Cyl r={0.075} r2={0.205} h={0.15} c={look.hood} p={[0, NECK_BASE - HIP_Y - 0.02, -0.005]} s={[1, 1, 0.8]} rough={0.85} /> : null}
-          {look.cape ? (
+          {look.cape && look.wear !== "batsuit" ? (
             <mesh position={[0, -0.2, -0.02]} scale={[1, 1, 0.7]} castShadow>
               <cylinderGeometry args={[0.2, 0.36, 1.25, 24, 1, true, Math.PI * 0.55, Math.PI * 0.9]} />
               <meshStandardMaterial color={look.cape} roughness={0.85} side={2} />
@@ -769,7 +914,7 @@ export const LpsCharacter: React.FC<{
                 </mesh>
               ))
             : null}
-          {look.belt ? (
+          {look.belt && !look.wear ? (
             <>
               <Cyl r={0.135} h={0.035} c={look.belt} p={[0, 0.07, 0]} s={[1.18, 1, 0.8]} rough={0.3} />
               <Box s={[0.05, 0.05, 0.02]} c={look.belt} p={[0, 0.07, 0.11]} rough={0.25} />
@@ -783,6 +928,7 @@ export const LpsCharacter: React.FC<{
           <group position={[0, headPivot, 0]} rotation={[pose.headPitch ?? 0, pose.headYaw ?? 0, pose.headRoll ?? 0]} rotation-order="YXZ">
             <group position={[0, headC, 0]}>
               <LpsHead look={look} expr={expr} masked={masked} />
+              {look.hairStyle === "braid" ? <Braid c={look.hair} swing={pose.braid ?? 0} /> : null}
             </group>
           </group>
         </group>

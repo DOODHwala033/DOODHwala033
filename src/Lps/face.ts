@@ -58,6 +58,21 @@ const eye = (g: CanvasRenderingContext2D, cx: number, cy: number, lid: number, e
     g.arc(px, py, pr * 0.9, 0, Math.PI * 2);
     g.fill();
   } else {
+    if (look.ringEyes) {
+      // Makima: a gold iris with concentric darker rings and a small pupil
+      const ir = pr * 2.1;
+      g.fillStyle = look.ringEyes;
+      g.beginPath();
+      g.arc(px, py, ir, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = "rgba(120,80,10,0.85)";
+      for (const [k, wdt] of [[0.97, 5], [0.74, 4], [0.52, 4]] as const) {
+        g.lineWidth = wdt;
+        g.beginPath();
+        g.arc(px, py, ir * k, 0, Math.PI * 2);
+        g.stroke();
+      }
+    }
     if (look.iris) {
       // Six Eyes: a big bright iris ring with a pale inner ring, a small pupil
       const ir = pr * 2.05;
@@ -72,7 +87,7 @@ const eye = (g: CanvasRenderingContext2D, cx: number, cy: number, lid: number, e
     }
     g.fillStyle = "#151517";
     g.beginPath();
-    g.arc(px, py, look.iris ? pr * 0.55 : pr, 0, Math.PI * 2);
+    g.arc(px, py, look.iris || look.ringEyes ? pr * 0.5 : pr, 0, Math.PI * 2);
     g.fill();
     g.fillStyle = "#FFFFFF";
     g.beginPath();

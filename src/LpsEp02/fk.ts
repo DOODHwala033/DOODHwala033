@@ -17,6 +17,8 @@ export const partWorld = (pose: Pose, look: Look, at: [number, number, number], 
   };
   if (part === "hips") return pt(hips);
   if (part === "chest") return pt(torso, [0, 0.31, 0.04]);
+  if (part === "neck") return pt(torso, [0, NECK_BASE - HIP_Y + 0.06, 0.04]);
+  if (part === "feet") return pt(root, [0, 0.08, 0.12]);
   const headPivot = NECK_BASE + 0.14 - HIP_Y;
   const headC = HEAD_CY - (NECK_BASE + 0.14);
   const head = torso

@@ -64,3 +64,8 @@ overlay, captions) and follow `docs/alcatraz-reference-analysis.md`.
 - In serious beats, give characters head twitches synced to their face (a sharp 3-frame
   jerk that decays, with a lid squint/brow snap); calm characters get a slow tilt plus a
   micro-twitch instead. See `TWITCH` / `twitchAt` in `src/LpsEp06/Episode.tsx`.
+- Character motion goes through the physics + bio kits (since EP07): run keyed poses through
+  `bioPose()` from `src/Lps/biokit.ts` (spring-mass joints, head stabilisation, counter-balance,
+  anatomical joint limits) and drive secondary motion and events with `src/Lps/physkit.ts`
+  (cape chain, braid, topple, knockback, debris/shards with bounces, smoke, frost, shockwave).
+  Both are deterministic (integrated from the shot's first frame). See `src/LpsEp07/Episode.tsx`.

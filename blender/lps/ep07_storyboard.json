@@ -1,0 +1,2706 @@
+{
+ "fps": 30,
+ "title": "Could Batman Outsmart Makima?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "B01",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.1,
+   "set": "vault",
+   "size": "WIDE-LOW",
+   "caption": "could batman outsmart",
+   "cam": {
+    "target": "v.center",
+    "az": 75,
+    "el": 5,
+    "dist": 3.8,
+    "lens": 26,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "v.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_stand",
+       "bat_stern"
+      ]
+     ]
+    },
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_stand",
+       "mak_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Cold open in the vault: Batman and Makima face each other across the floor, the vault door open behind her. Claim: BATMAN vs MAKIMA.",
+   "mech": "Cape settles (physics), Makima's braid sways; slow push.",
+   "fx": [
+    "frame-0 claim",
+    "cape settle"
+   ],
+   "sfx": [
+    "bass hit"
+   ],
+   "handoff": "",
+   "bg": "Bank vault: walls of steel deposit boxes, a round 3 m vault door standing open behind Makima, cage lamps, steel floor plates.",
+   "t": [
+    0.0,
+    1.1
+   ]
+  },
+  {
+   "id": "B02",
+   "clip": 1,
+   "line": 1,
+   "dur": 0.9,
+   "set": "vault",
+   "size": "ECU",
+   "caption": "makima from chainsaw man?",
+   "cam": {
+    "target": "makima.eyes",
+    "az": 0,
+    "el": 2,
+    "dist": 0.6,
+    "lens": 70,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_stand",
+       "mak_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Makima's ringed gold eyes, a faint smile.",
+   "mech": "Pupils tighten; head tilt.",
+   "fx": [
+    "ring eyes"
+   ],
+   "sfx": [
+    "low hum (short)"
+   ],
+   "handoff": "",
+   "bg": "Vault door bolts out of focus, warm lamp bloom.",
+   "t": [
+    1.1,
+    2.0
+   ]
+  },
+  {
+   "id": "B03",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.7,
+   "set": "ctrl",
+   "size": "MS",
+   "caption": "makima is the control devil",
+   "cam": {
+    "target": "makima.chest",
+    "az": 15,
+    "el": 4,
+    "dist": 3.0,
+    "lens": 32,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "c.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_stand",
+       "mak_calm"
+      ],
+      [
+       20,
+       "mak_chains",
+       "mak_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Her void: red dark, chains rise out of the floor toward her open hands.",
+   "mech": "Arms open (spring joints overshoot and settle).",
+   "fx": [
+    "chains rise",
+    "red void"
+   ],
+   "sfx": [
+    "chain rattle"
+   ],
+   "handoff": "",
+   "bg": "Red-black void, floor of dark glass, chains rising from below, faint ring of light under her.",
+   "t": [
+    2.0,
+    3.7
+   ]
+  },
+  {
+   "id": "B04",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.6,
+   "set": "ctrl",
+   "size": "CU",
+   "caption": "two impossible rules",
+   "cam": {
+    "target": "makima.head",
+    "az": -20,
+    "el": 6,
+    "dist": 1.4,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "c.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_chains",
+       "mak_order"
+      ]
+     ]
+    }
+   ],
+   "action": "Two rule tags snap in beside her: RULE 1 / RULE 2.",
+   "mech": "Head micro-tilt, slow blink.",
+   "fx": [
+    "rule tags"
+   ],
+   "sfx": [
+    "two ticks"
+   ],
+   "handoff": "",
+   "bg": "Red void, chain links soft behind.",
+   "t": [
+    3.7,
+    5.3
+   ]
+  },
+  {
+   "id": "B05",
+   "clip": 1,
+   "line": 3,
+   "dur": 1.3,
+   "set": "ctrl",
+   "size": "WIDE",
+   "caption": "first she can enslave anyone",
+   "cam": {
+    "target": "c.center",
+    "az": 0,
+    "el": 22,
+    "dist": 6.2,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "c.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_chains",
+       "mak_calm"
+      ]
+     ]
+    },
+    {
+     "c": "c1",
+     "at": "c.k1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       7,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c2",
+     "at": "c.k2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       10,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c3",
+     "at": "c.k3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       13,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c4",
+     "at": "c.k4",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       16,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c5",
+     "at": "c.k5",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       19,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c6",
+     "at": "c.k6",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       22,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "Six citizens ringed around her drop to their knees one after another.",
+   "mech": "Each kneel is a spring step (weight lands, settles).",
+   "fx": [
+    "RULE 1 label",
+    "chains to necks"
+   ],
+   "sfx": [
+    "thuds x6"
+   ],
+   "handoff": "",
+   "bg": "Red void from above: the kneeling ring, chains to their necks.",
+   "t": [
+    5.3,
+    6.6
+   ]
+  },
+  {
+   "id": "B06",
+   "clip": 1,
+   "line": 3,
+   "dur": 1.2,
+   "set": "ctrl",
+   "size": "CU",
+   "caption": "she believes is beneath her",
+   "cam": {
+    "target": "c1.head",
+    "az": 10,
+    "el": 8,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "c1",
+     "at": "c.k1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "A kneeling citizen: hollow eyes, a chain at his throat.",
+   "mech": "Head hangs, then a twitch.",
+   "fx": [
+    "chain glint"
+   ],
+   "sfx": [
+    "chain clink"
+   ],
+   "handoff": "",
+   "bg": "Void, other kneelers soft behind.",
+   "t": [
+    6.6,
+    7.8
+   ]
+  },
+  {
+   "id": "B07",
+   "clip": 1,
+   "line": 4,
+   "dur": 1.3,
+   "set": "ctrl",
+   "size": "MS",
+   "caption": "second if you kill her",
+   "cam": {
+    "target": "makima.chest",
+    "az": 30,
+    "el": 4,
+    "dist": 2.6,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "c.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_stand",
+       "mak_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "A bullet streak hits Makima; instead of blood a red thread shoots out of her, away into the dark.",
+   "mech": "Recoil 2 frames (kick), then nothing.",
+   "fx": [
+    "bullet streak",
+    "red thread"
+   ],
+   "sfx": [
+    "gunshot",
+    "whoosh"
+   ],
+   "handoff": "",
+   "bg": "Void; a red thread leaving into darkness.",
+   "t": [
+    7.8,
+    9.1
+   ]
+  },
+  {
+   "id": "B08",
+   "clip": 1,
+   "line": 4,
+   "dur": 1.2,
+   "set": "gstreet",
+   "size": "WIDE",
+   "caption": "the fatal wound transfers",
+   "cam": {
+    "target": "cv.chest",
+    "az": 20,
+    "el": 8,
+    "dist": 3.6,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "cv",
+     "at": "s.cv",
+     "yaw": -30,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "Across the city a random citizen on the street topples (pendulum fall) as the red thread hits him.",
+   "mech": "Topple: inverted-pendulum physics, small floor bounce.",
+   "fx": [
+    "red thread",
+    "topple"
+   ],
+   "sfx": [
+    "body thud"
+   ],
+   "handoff": "",
+   "bg": "Gotham street at night: gothic facades, dark windows, a stopped car, a dead traffic light, mist.",
+   "t": [
+    9.1,
+    10.3
+   ]
+  },
+  {
+   "id": "B09",
+   "clip": 1,
+   "line": 4,
+   "dur": 1.1,
+   "set": "ctrl",
+   "size": "CU",
+   "caption": "to a random innocent citizen",
+   "cam": {
+    "target": "makima.head",
+    "az": 0,
+    "el": 3,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "c.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_stand",
+       "mak_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Makima, untouched, smiling. RULE 2 label.",
+   "mech": "Smile widens 2 frames.",
+   "fx": [
+    "RULE 2 label"
+   ],
+   "sfx": [
+    "soft sting"
+   ],
+   "handoff": "",
+   "bg": "Void, chains.",
+   "t": [
+    10.3,
+    11.4
+   ]
+  },
+  {
+   "id": "B10",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.5,
+   "set": "groof",
+   "size": "WIDE",
+   "caption": "so when gotham goes dead silent",
+   "cam": {
+    "target": "r.center",
+    "az": 150,
+    "el": 6,
+    "dist": 3.0,
+    "lens": 26,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "r.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_ledge",
+       "bat_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman crouched on a gargoyle ledge over Gotham; every window dark, streets empty, moon behind.",
+   "mech": "Cape lifts in the updraft (physics); breathing.",
+   "fx": [
+    "dead city",
+    "moon"
+   ],
+   "sfx": [
+    "cape flap"
+   ],
+   "handoff": "",
+   "bg": "Gotham skyline: towers, gargoyles, a full moon, no lights moving below.",
+   "t": [
+    11.4,
+    12.9
+   ]
+  },
+  {
+   "id": "B11",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.5,
+   "set": "gstreet",
+   "size": "WIDE",
+   "caption": "and its own swat teams aim at batman",
+   "cam": {
+    "target": "s.center",
+    "az": 0,
+    "el": 6,
+    "dist": 4.6,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "s1",
+     "at": "s.w1",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_low",
+       "swat_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "s2",
+     "at": "s.w2",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_low",
+       "swat_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "s3",
+     "at": "s.w3",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_low",
+       "swat_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "s4",
+     "at": "s.w4",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_low",
+       "swat_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "s5",
+     "at": "s.w5",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_low",
+       "swat_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "Five SWAT officers in the empty street; red-blue lights; rifles swing up together toward camera.",
+   "mech": "Rifles rise on springs, staggered 2 frames each.",
+   "fx": [
+    "police lights",
+    "aim sync"
+   ],
+   "sfx": [
+    "rifle clacks x5"
+   ],
+   "handoff": "",
+   "bg": "Street: SWAT van with red-blue light bar, gothic facades, wet asphalt reflections.",
+   "t": [
+    12.9,
+    14.4
+   ]
+  },
+  {
+   "id": "B12",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.4,
+   "set": "groof",
+   "size": "CU",
+   "caption": "he knows it's a trap",
+   "cam": {
+    "target": "batman.head",
+    "az": 10,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "r.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_ledge",
+       "bat_grit"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman's lenses narrow.",
+   "mech": "Head twitch, lenses narrow.",
+   "fx": [
+    "lens narrow"
+   ],
+   "sfx": [
+    "low hit"
+   ],
+   "handoff": "",
+   "bg": "Moonlit skyline behind his cowl.",
+   "t": [
+    14.4,
+    15.8
+   ]
+  },
+  {
+   "id": "B13",
+   "clip": 2,
+   "line": 6,
+   "dur": 1.4,
+   "set": "gstreet",
+   "size": "CU",
+   "caption": "he can't kill the brainwashed guards",
+   "cam": {
+    "target": "s3.head",
+    "az": 0,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "s1",
+     "at": "s.w1",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "s2",
+     "at": "s.w2",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "s3",
+     "at": "s.w3",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "s4",
+     "at": "s.w4",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "s5",
+     "at": "s.w5",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "A SWAT officer's hollow eyes behind the rifle; a thin chain glints at his neck. X stamp: CAN'T KILL.",
+   "mech": "Eyes dart, head jerks (controlled).",
+   "fx": [
+    "X stamp",
+    "chain glint"
+   ],
+   "sfx": [
+    "stamp"
+   ],
+   "handoff": "",
+   "bg": "Street lights, van lights, other officers soft.",
+   "t": [
+    15.8,
+    17.2
+   ]
+  },
+  {
+   "id": "B14",
+   "clip": 2,
+   "line": 6,
+   "dur": 1.5,
+   "set": "ctrl",
+   "size": "WIDE",
+   "caption": "and he can't kill makima",
+   "cam": {
+    "target": "c.center",
+    "az": 180,
+    "el": 14,
+    "dist": 5.6,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "c.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_chains",
+       "mak_calm"
+      ]
+     ]
+    },
+    {
+     "c": "c1",
+     "at": "c.k1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -27,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c2",
+     "at": "c.k2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -24,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c3",
+     "at": "c.k3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -21,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c4",
+     "at": "c.k4",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -18,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c5",
+     "at": "c.k5",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -15,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c6",
+     "at": "c.k6",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -12,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "Makima from behind; red threads run from her to every kneeling citizen: kill her and one of them dies. X stamp: CAN'T KILL.",
+   "mech": "Threads pulse.",
+   "fx": [
+    "red threads",
+    "X stamp"
+   ],
+   "sfx": [
+    "stamp"
+   ],
+   "handoff": "",
+   "bg": "Void from behind her: threads to the kneeling ring.",
+   "t": [
+    17.2,
+    18.7
+   ]
+  },
+  {
+   "id": "B15",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.4,
+   "set": "lobby",
+   "size": "LOW",
+   "caption": "batman drops through the skylight",
+   "cam": {
+    "target": "l.sky",
+    "az": 0,
+    "el": -75,
+    "dist": 3.8,
+    "lens": 20,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "l.bat",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "bat_drop",
+       "bat_stern"
+      ]
+     ]
+    },
+    {
+     "c": "s1",
+     "at": "l.g1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_low",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s2",
+     "at": "l.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_low",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s3",
+     "at": "l.g3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_low",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s4",
+     "at": "l.g4",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_low",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s5",
+     "at": "l.g5",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_low",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s6",
+     "at": "l.g6",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_low",
+       "swat_alarm"
+      ]
+     ]
+    }
+   ],
+   "action": "The skylight shatters; Batman falls through a cloud of glass and smoke into the lobby.",
+   "mech": "Fall: ballistic with drag; cape billows up (physics); glass shards bounce.",
+   "fx": [
+    "glass shards",
+    "smoke"
+   ],
+   "sfx": [
+    "glass smash",
+    "whoosh"
+   ],
+   "handoff": "",
+   "bg": "Bank lobby from below: the glass skylight exploding, marble columns, chandeliers.",
+   "t": [
+    18.7,
+    20.1
+   ]
+  },
+  {
+   "id": "B16",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.2,
+   "set": "lobby",
+   "size": "WIDE",
+   "caption": "in smoke",
+   "cam": {
+    "target": "l.center",
+    "az": 0,
+    "el": 24,
+    "dist": 4.4,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "l.bat",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "bat_land",
+       "bat_grit"
+      ]
+     ]
+    },
+    {
+     "c": "s1",
+     "at": "l.g1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s2",
+     "at": "l.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s3",
+     "at": "l.g3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s4",
+     "at": "l.g4",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s5",
+     "at": "l.g5",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s6",
+     "at": "l.g6",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    }
+   ],
+   "action": "Three-point landing; a smoke ring bursts out across the marble; guards raise rifles.",
+   "mech": "Landing compresses (spring), cape slaps down.",
+   "fx": [
+    "smoke ring"
+   ],
+   "sfx": [
+    "landing thud"
+   ],
+   "handoff": "",
+   "bg": "Lobby: marble floor, teller counters, columns, smoke ring.",
+   "t": [
+    20.1,
+    21.3
+   ]
+  },
+  {
+   "id": "B17",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.6,
+   "set": "lobby",
+   "size": "WIDE",
+   "caption": "takes down twenty armed men without a lethal blow",
+   "cam": {
+    "target": "l.center",
+    "az": 45,
+    "el": 14,
+    "dist": 5.5,
+    "lens": 26,
+    "move": {
+     "orbit": 25
+    }
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "l.bat",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "bat_guard",
+       "bat_grit"
+      ],
+      [
+       12,
+       "bat_elbow",
+       "bat_grit"
+      ],
+      [
+       26,
+       "bat_kick",
+       "bat_grit"
+      ],
+      [
+       40,
+       "bat_guard",
+       "bat_grit"
+      ]
+     ]
+    },
+    {
+     "c": "s1",
+     "at": "l.g1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s2",
+     "at": "l.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s3",
+     "at": "l.g3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s4",
+     "at": "l.g4",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s5",
+     "at": "l.g5",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s6",
+     "at": "l.g6",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman moves through the guards: elbow, kick, sweep; each guard topples (non-lethal). Counter 0 → 20.",
+   "mech": "Toppling bodies are inverted pendulums; rifles fly and bounce.",
+   "fx": [
+    "takedown counter",
+    "topples",
+    "rifles fly"
+   ],
+   "sfx": [
+    "hits x6",
+    "thuds",
+    "rifle clatters"
+   ],
+   "handoff": "",
+   "bg": "Lobby circling: columns, counters, falling guards.",
+   "t": [
+    21.3,
+    22.9
+   ]
+  },
+  {
+   "id": "B18",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.3,
+   "set": "vault",
+   "size": "WIDE",
+   "caption": "and corners her in the vault",
+   "cam": {
+    "target": "v.center",
+    "az": 100,
+    "el": 8,
+    "dist": 3.6,
+    "lens": 24,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "v.batIn",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "bat_stern"
+      ]
+     ]
+    },
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_stand",
+       "mak_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman walks into the vault; Makima waits by the open vault door.",
+   "mech": "Walk cycle with cape trailing (physics).",
+   "fx": [
+    "vault lights"
+   ],
+   "sfx": [
+    "footsteps",
+    "cape rustle"
+   ],
+   "handoff": "",
+   "bg": "Vault: deposit-box walls, the open vault door far end.",
+   "t": [
+    22.9,
+    24.2
+   ]
+  },
+  {
+   "id": "B19",
+   "clip": 3,
+   "line": 8,
+   "dur": 1.2,
+   "set": "vault",
+   "size": "CU",
+   "caption": "makima doesn't flinch",
+   "cam": {
+    "target": "makima.head",
+    "az": 0,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_stand",
+       "mak_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Makima, perfectly calm.",
+   "mech": "No motion but breath and one slow blink.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Vault door behind her.",
+   "t": [
+    24.2,
+    25.4
+   ]
+  },
+  {
+   "id": "B20",
+   "clip": 3,
+   "line": 8,
+   "dur": 1.4,
+   "set": "vault",
+   "size": "OTS",
+   "caption": "she looks at a mortal man in a suit",
+   "cam": {
+    "target": "makima.head",
+    "az": 165,
+    "el": 8,
+    "dist": 1.6,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "v.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_stand",
+       "bat_stern"
+      ]
+     ]
+    },
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_stand",
+       "mak_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Over Makima's shoulder: Batman small in frame. MORTAL label.",
+   "mech": "Her braid sways as her head tilts.",
+   "fx": [
+    "MORTAL label"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Vault from behind Makima: Batman small in the middle of the floor.",
+   "t": [
+    25.4,
+    26.8
+   ]
+  },
+  {
+   "id": "B21",
+   "clip": 3,
+   "line": 8,
+   "dur": 1.8,
+   "set": "vault",
+   "size": "ECU",
+   "caption": "and gives one quiet order: kneel",
+   "cam": {
+    "target": "makima.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.55,
+    "lens": 75,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_stand",
+       "mak_order"
+      ],
+      [
+       20,
+       "mak_point_down",
+       "mak_order"
+      ]
+     ]
+    }
+   ],
+   "action": "Her eyes and mouth: \"Kneel.\" Rings in her eyes glow. KNEEL text.",
+   "mech": "Finger points down; ring pulse.",
+   "fx": [
+    "KNEEL text",
+    "ring pulse"
+   ],
+   "sfx": [
+    "whisper sting",
+    "silence"
+   ],
+   "handoff": "",
+   "bg": "Black falloff; lamp glints in her eyes.",
+   "t": [
+    26.8,
+    28.6
+   ]
+  },
+  {
+   "id": "B22",
+   "clip": 4,
+   "line": 9,
+   "dur": 1.3,
+   "set": "vault",
+   "size": "INSERT",
+   "caption": "for a split second batman's boots scrape",
+   "cam": {
+    "target": "batman.feet",
+    "az": 70,
+    "el": 12,
+    "dist": 1.4,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "v.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_stand",
+       "bat_strain"
+      ],
+      [
+       8,
+       "bat_kneel_fake",
+       "bat_strain"
+      ]
+     ]
+    }
+   ],
+   "action": "Boots grind on the concrete; dust and sparks kick out.",
+   "mech": "Knees fold under load (spring, heavy feel).",
+   "fx": [
+    "dust",
+    "sparks"
+   ],
+   "sfx": [
+    "boot scrape"
+   ],
+   "handoff": "",
+   "bg": "Steel floor plates close; dust.",
+   "t": [
+    28.6,
+    29.9
+   ]
+  },
+  {
+   "id": "B23",
+   "clip": 4,
+   "line": 9,
+   "dur": 1.3,
+   "set": "vault",
+   "size": "WIDE",
+   "caption": "the concrete",
+   "cam": {
+    "target": "v.center",
+    "az": 90,
+    "el": 6,
+    "dist": 5.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "v.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_kneel_fake",
+       "bat_strain"
+      ]
+     ]
+    },
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_point_down",
+       "mak_order"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman sinks low, head bowed; Makima points down at him.",
+   "mech": "Cape pools on the floor; head bows.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Vault side view: deposit boxes, lamps.",
+   "t": [
+    29.9,
+    31.2
+   ]
+  },
+  {
+   "id": "B24",
+   "clip": 4,
+   "line": 9,
+   "dur": 1.3,
+   "set": "vault",
+   "size": "CU",
+   "caption": "it looks like she's already won",
+   "cam": {
+    "target": "makima.head",
+    "az": -15,
+    "el": 3,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_point_down",
+       "mak_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Makima's satisfied smile.",
+   "mech": "Smile widens.",
+   "fx": [],
+   "sfx": [
+    "soft sting"
+   ],
+   "handoff": "",
+   "bg": "Vault door behind her.",
+   "t": [
+    31.2,
+    32.5
+   ]
+  },
+  {
+   "id": "B25",
+   "clip": 4,
+   "line": 10,
+   "dur": 1.1,
+   "set": "vault",
+   "size": "ECU",
+   "caption": "but he isn't kneeling",
+   "cam": {
+    "target": "batman.eyes",
+    "az": 0,
+    "el": -6,
+    "dist": 0.7,
+    "lens": 70,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "v.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_kneel_fake",
+       "bat_grit"
+      ],
+      [
+       10,
+       "bat_flash",
+       "bat_grit"
+      ]
+     ]
+    }
+   ],
+   "action": "Low under his bowed head: the lenses snap up to her.",
+   "mech": "Head whips up (head spring overshoots).",
+   "fx": [
+    "lens glint"
+   ],
+   "sfx": [
+    "silence",
+    "click"
+   ],
+   "handoff": "",
+   "bg": "Floor plates, darkness.",
+   "t": [
+    32.5,
+    33.6
+   ]
+  },
+  {
+   "id": "B26",
+   "clip": 5,
+   "line": 11,
+   "dur": 1.2,
+   "set": "vault",
+   "size": "INSERT",
+   "caption": "he dropped low to trigger",
+   "cam": {
+    "target": "batman.feet",
+    "az": 30,
+    "el": 35,
+    "dist": 1.3,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "v.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_flash",
+       "bat_grit"
+      ]
+     ]
+    }
+   ],
+   "action": "His glove slams a sonic disc into the floor.",
+   "mech": "Arm drives down; disc lights.",
+   "fx": [
+    "disc light"
+   ],
+   "sfx": [
+    "clank"
+   ],
+   "handoff": "",
+   "bg": "Floor plates, the disc's light.",
+   "t": [
+    33.6,
+    34.8
+   ]
+  },
+  {
+   "id": "B27",
+   "clip": 5,
+   "line": 11,
+   "dur": 1.4,
+   "set": "vault",
+   "size": "WIDE",
+   "caption": "a sonic flash",
+   "cam": {
+    "target": "v.center",
+    "az": 70,
+    "el": 8,
+    "dist": 5.4,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "v.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_flash",
+       "bat_grit"
+      ]
+     ]
+    },
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_point_down",
+       "mak_order"
+      ],
+      [
+       6,
+       "mak_recoil",
+       "mak_crack"
+      ]
+     ]
+    }
+   ],
+   "action": "A white shockwave ring bursts across the vault; Makima is thrown off balance.",
+   "mech": "Shockwave expands at 6 m/s; her recoil is a spring kick.",
+   "fx": [
+    "shockwave ring",
+    "white flash"
+   ],
+   "sfx": [
+    "sonic boom",
+    "ring"
+   ],
+   "handoff": "",
+   "bg": "Vault lit white by the flash.",
+   "t": [
+    34.8,
+    36.2
+   ]
+  },
+  {
+   "id": "B28",
+   "clip": 5,
+   "line": 11,
+   "dur": 1.6,
+   "set": "vault",
+   "size": "CU",
+   "caption": "the second a human outsmarts her her superiority cracks",
+   "cam": {
+    "target": "makima.head",
+    "az": 10,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_recoil",
+       "mak_crack"
+      ]
+     ]
+    }
+   ],
+   "action": "Makima's ringed eyes shrink, a crack runs across the frame. CRACK.",
+   "mech": "Head jerks back, eyes dart.",
+   "fx": [
+    "glass crack overlay"
+   ],
+   "sfx": [
+    "glass crack"
+   ],
+   "handoff": "",
+   "bg": "Vault door, white afterglow.",
+   "t": [
+    36.2,
+    37.8
+   ]
+  },
+  {
+   "id": "B29",
+   "clip": 5,
+   "line": 11,
+   "dur": 1.8,
+   "set": "gstreet",
+   "size": "WIDE",
+   "caption": "and so does her control",
+   "cam": {
+    "target": "s.center",
+    "az": 0,
+    "el": 8,
+    "dist": 6.0,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "s1",
+     "at": "s.w1",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s2",
+     "at": "s.w2",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s3",
+     "at": "s.w3",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s4",
+     "at": "s.w4",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    },
+    {
+     "c": "s5",
+     "at": "s.w5",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "swat_aim",
+       "swat_alarm"
+      ]
+     ]
+    }
+   ],
+   "action": "In the street the SWAT officers snap awake: chains shatter, rifles drop.",
+   "mech": "Rifles lower on springs; heads jerk awake.",
+   "fx": [
+    "chains shatter"
+   ],
+   "sfx": [
+    "chain snap",
+    "rifle drops"
+   ],
+   "handoff": "",
+   "bg": "Street: van lights, broken chain links falling.",
+   "t": [
+    37.8,
+    39.6
+   ]
+  },
+  {
+   "id": "B30",
+   "clip": 5,
+   "line": 12,
+   "dur": 1.0,
+   "set": "vault",
+   "size": "CU",
+   "caption": "enraged",
+   "cam": {
+    "target": "makima.head",
+    "az": -10,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_recoil",
+       "mak_rage"
+      ],
+      [
+       8,
+       "mak_blast",
+       "mak_rage"
+      ]
+     ]
+    }
+   ],
+   "action": "Makima's face turns to rage.",
+   "mech": "Head snaps forward.",
+   "fx": [],
+   "sfx": [
+    "low growl swell"
+   ],
+   "handoff": "",
+   "bg": "Vault door behind her.",
+   "t": [
+    39.6,
+    40.6
+   ]
+  },
+  {
+   "id": "B31",
+   "clip": 5,
+   "line": 12,
+   "dur": 1.6,
+   "set": "vault",
+   "size": "WIDE",
+   "caption": "she blasts him through a steel wall",
+   "cam": {
+    "target": "v.side",
+    "az": 90,
+    "el": 6,
+    "dist": 5.6,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_blast",
+       "mak_rage"
+      ]
+     ]
+    },
+    {
+     "c": "batman",
+     "at": "v.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_rise",
+       "bat_grit"
+      ],
+      [
+       6,
+       "bat_blasted",
+       "bat_strain"
+      ]
+     ]
+    }
+   ],
+   "action": "An invisible force hits Batman: he flies back and smashes through the reinforced steel wall.",
+   "mech": "Knockback: launch, arc, wall impact; debris chunks ballistic with bounces.",
+   "fx": [
+    "force ripple",
+    "wall breach",
+    "debris"
+   ],
+   "sfx": [
+    "force whump",
+    "steel crash",
+    "debris rain"
+   ],
+   "handoff": "",
+   "bg": "Vault side: the reinforced steel wall bursting outward.",
+   "t": [
+    40.6,
+    42.2
+   ]
+  },
+  {
+   "id": "B32",
+   "clip": 5,
+   "line": 12,
+   "dur": 1.2,
+   "set": "vault",
+   "size": "WIDE",
+   "caption": "it looks like the end",
+   "cam": {
+    "target": "v.hole",
+    "az": 0,
+    "el": 4,
+    "dist": 4.0,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_blast",
+       "mak_rage"
+      ]
+     ]
+    }
+   ],
+   "action": "The hole in the steel wall, dust settling, darkness beyond.",
+   "mech": "Dust plume decays; one chunk rolls.",
+   "fx": [
+    "dust plume"
+   ],
+   "sfx": [
+    "debris settle"
+   ],
+   "handoff": "",
+   "bg": "Torn steel wall, darkness beyond, dust in the lamp beams.",
+   "t": [
+    42.2,
+    43.4
+   ]
+  },
+  {
+   "id": "B33",
+   "clip": 5,
+   "line": 12,
+   "dur": 1.4,
+   "set": "vault",
+   "size": "ECU",
+   "caption": "until cold metal locks around her throat",
+   "cam": {
+    "target": "makima.neck",
+    "az": 10,
+    "el": 10,
+    "dist": 0.8,
+    "lens": 55,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_throat",
+       "mak_crack"
+      ]
+     ]
+    }
+   ],
+   "action": "A steel collar on her throat clicks shut; a frost-blue light comes on.",
+   "mech": "Click, then the light pulses.",
+   "fx": [
+    "collar light",
+    "frost"
+   ],
+   "sfx": [
+    "metal click",
+    "hiss"
+   ],
+   "handoff": "",
+   "bg": "Her collar, shirt collar, braid.",
+   "t": [
+    43.4,
+    44.8
+   ]
+  },
+  {
+   "id": "B34",
+   "clip": 6,
+   "line": 13,
+   "dur": 1.3,
+   "set": "vault",
+   "size": "MS",
+   "caption": "he never tried to kill her",
+   "cam": {
+    "target": "makima.chest",
+    "az": 20,
+    "el": 4,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_throat",
+       "mak_crack"
+      ]
+     ]
+    }
+   ],
+   "action": "Makima clutches the collar; frost creeps up her jaw.",
+   "mech": "Hand trembles (twitch).",
+   "fx": [
+    "frost creep"
+   ],
+   "sfx": [
+    "crackle"
+   ],
+   "handoff": "",
+   "bg": "Vault door behind her, frost on the floor.",
+   "t": [
+    44.8,
+    46.1
+   ]
+  },
+  {
+   "id": "B35",
+   "clip": 6,
+   "line": 13,
+   "dur": 1.8,
+   "set": "vault",
+   "size": "SLOW-MO",
+   "caption": "he snapped a cryogenic collar onto her neck",
+   "cam": {
+    "target": "v.center",
+    "az": 60,
+    "el": 6,
+    "dist": 3.0,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_blast",
+       "mak_rage"
+      ]
+     ]
+    },
+    {
+     "c": "batman",
+     "at": "v.batNear",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_collar",
+       "bat_grit"
+      ]
+     ]
+    }
+   ],
+   "action": "Replay at the moment of impact: his hands snap the collar onto her neck as the blast throws him. Letterbox.",
+   "mech": "Slow-motion (time 0.25x).",
+   "fx": [
+    "letterbox",
+    "REPLAY label"
+   ],
+   "sfx": [
+    "slowed whoosh",
+    "click"
+   ],
+   "handoff": "",
+   "bg": "Vault, letterbox, slow dust.",
+   "t": [
+    46.1,
+    47.9
+   ]
+  },
+  {
+   "id": "B36",
+   "clip": 6,
+   "line": 13,
+   "dur": 1.7,
+   "set": "vault",
+   "size": "WIDE",
+   "caption": "freezing her alive",
+   "cam": {
+    "target": "makima.chest",
+    "az": 30,
+    "el": 8,
+    "dist": 3.2,
+    "lens": 30,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_frozen",
+       "mak_frozen"
+      ]
+     ]
+    }
+   ],
+   "action": "Ice grows over Makima from the collar down until she is sealed in a block of frost. -196°C.",
+   "mech": "Frost front grows like sqrt(t).",
+   "fx": [
+    "ice growth",
+    "-196 label"
+   ],
+   "sfx": [
+    "ice crackle"
+   ],
+   "handoff": "",
+   "bg": "Vault lit blue by the frost.",
+   "t": [
+    47.9,
+    49.6
+   ]
+  },
+  {
+   "id": "B37",
+   "clip": 6,
+   "line": 13,
+   "dur": 1.4,
+   "set": "ctrl",
+   "size": "WIDE",
+   "caption": "so her death contract never triggers",
+   "cam": {
+    "target": "c.center",
+    "az": 180,
+    "el": 14,
+    "dist": 5.6,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "c.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_frozen",
+       "mak_frozen"
+      ]
+     ]
+    },
+    {
+     "c": "c1",
+     "at": "c.k1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -27,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c2",
+     "at": "c.k2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -24,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c3",
+     "at": "c.k3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -21,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c4",
+     "at": "c.k4",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -18,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c5",
+     "at": "c.k5",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -15,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    },
+    {
+     "c": "c6",
+     "at": "c.k6",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cit_hang",
+       "cit_hollow"
+      ],
+      [
+       -12,
+       "cit_kneel",
+       "cit_hollow"
+      ]
+     ]
+    }
+   ],
+   "action": "The void: the red threads to the citizens go dark one by one. CONTRACT: NOT TRIGGERED.",
+   "mech": "Threads fade in order.",
+   "fx": [
+    "threads fade",
+    "stamp"
+   ],
+   "sfx": [
+    "stamp"
+   ],
+   "handoff": "",
+   "bg": "Void from behind: threads going dark.",
+   "t": [
+    49.6,
+    51.0
+   ]
+  },
+  {
+   "id": "B38",
+   "clip": 6,
+   "line": 14,
+   "dur": 1.4,
+   "set": "vault",
+   "size": "WIDE",
+   "caption": "so could batman outsmart makima?",
+   "cam": {
+    "target": "v.hole",
+    "az": 0,
+    "el": 6,
+    "dist": 4.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "v.batOut",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "bat_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman steps back in through the hole in the steel wall, dust around him.",
+   "mech": "Walk; cape drags (physics).",
+   "fx": [
+    "dust"
+   ],
+   "sfx": [
+    "footsteps"
+   ],
+   "handoff": "",
+   "bg": "The torn steel wall, dust, lamp beams.",
+   "t": [
+    51.0,
+    52.4
+   ]
+  },
+  {
+   "id": "B39",
+   "clip": 6,
+   "line": 14,
+   "dur": 1.2,
+   "set": "vault",
+   "size": "CU",
+   "caption": "yes",
+   "cam": {
+    "target": "batman.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "v.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_stand",
+       "bat_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman, calm.",
+   "mech": "Breath.",
+   "fx": [],
+   "sfx": [
+    "low sting"
+   ],
+   "handoff": "",
+   "bg": "Deposit boxes soft behind.",
+   "t": [
+    52.4,
+    53.6
+   ]
+  },
+  {
+   "id": "B40",
+   "clip": 6,
+   "line": 14,
+   "dur": 1.3,
+   "set": "vault",
+   "size": "CU",
+   "caption": "the one thing a devil who rules through fear",
+   "cam": {
+    "target": "makima.head",
+    "az": 15,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "makima",
+     "at": "v.mak",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "mak_frozen",
+       "mak_frozen"
+      ]
+     ]
+    }
+   ],
+   "action": "Makima frozen in the ice; only her ringed eyes still move.",
+   "mech": "Eyes dart inside the ice.",
+   "fx": [
+    "ice"
+   ],
+   "sfx": [
+    "ice creak"
+   ],
+   "handoff": "",
+   "bg": "Ice crystals, blue light.",
+   "t": [
+    53.6,
+    54.9
+   ]
+  },
+  {
+   "id": "B41",
+   "clip": 6,
+   "line": 14,
+   "dur": 1.4,
+   "set": "vault",
+   "size": "ECU",
+   "caption": "can never control is",
+   "cam": {
+    "target": "batman.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.6,
+    "lens": 75,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "v.bat",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "bat_stand",
+       "bat_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman's lenses; cut to black mid-sentence. Freeze + ‘…’.",
+   "mech": "Freeze at 50%.",
+   "fx": [
+    "freeze",
+    "‘…’"
+   ],
+   "sfx": [
+    "cut"
+   ],
+   "handoff": "LOOP → B01: the stand-off",
+   "bg": "Black.",
+   "t": [
+    54.9,
+    56.3
+   ]
+  }
+ ]
+}

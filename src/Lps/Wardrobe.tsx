@@ -4,11 +4,11 @@
 // pivot at the waist and swing with the legs, sleeves end above the wrist so the shirt cuff shows,
 // trousers break over the shoe. The body underneath is drawn in the undershirt / sock colours.
 import { useMemo } from "react";
-import { BackSide, Color, FrontSide, Vector2 } from "three";
+import { BackSide, Color, FrontSide, Shape, Vector2 } from "three";
 import { FOREARM, NECK_BASE, HIP_Y, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM, type Arm, type Leg, type Look, type Pose } from "./design";
 
 type V3 = [number, number, number];
-export type Wear = "coat" | "shirt" | "tactical" | "jacket" | "hazmat";
+export type Wear = "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit";
 
 export const shade = (hex: string, f: number) => {
   const c = new Color(hex);
@@ -20,6 +20,7 @@ export const shade = (hex: string, f: number) => {
 // colours of what is drawn UNDER the clothes (what peeks out at the gaps)
 export const underColours = (look: Look) => {
   const w = look.wear;
+  if (w === "batsuit") return { torso: shade(look.top, 0.85), arm: shade(look.top, 0.85), leg: shade(look.pants, 0.85), pelvis: look.pants };
   const shirt = w === "coat" || w === "jacket" ? look.top2 : shade(look.top, 0.8);
   return { torso: shirt, arm: shirt, leg: "#1C1C20", pelvis: look.pants };
 };
@@ -98,14 +99,14 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
   if (!w) return null;
   const c = w === "coat" ? (look.coat ?? look.top) : look.top;
   const seam = shade(c, 0.78);
-  const loose = w === "hazmat" ? 1.14 : w === "jacket" ? 1.07 : w === "tactical" ? 1.03 : 1.04;
+  const loose = w === "hazmat" ? 1.14 : w === "jacket" ? 1.07 : w === "tactical" ? 1.03 : w === "batsuit" ? 1.05 : 1.04;
   const open = w === "coat";
   const gap = 0.36; // half-angle of the open front (radians)
   const upper = torsoProf(loose).filter(([, y]) => y >= 0.2);
   const lower = torsoProf(loose).filter(([, y]) => y <= 0.24);
   const shoulderPads = [-1, 1].map((s) => (
-    <mesh key={s} position={[s * SHOULDER_X, SHY + 0.016, 0]} scale={[1.12, 0.84, 1.06]} castShadow>
-      <sphereGeometry args={[0.07 * (w === "hazmat" ? 1.12 : 1), 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
+    <mesh key={s} position={[s * SHOULDER_X, SHY + 0.016, 0]} scale={w === "shirt" || w === "jacket" ? [1.04, 0.7, 1.0] : [1.12, 0.84, 1.06]} castShadow>
+      <sphereGeometry args={[(w === "hazmat" ? 0.078 : w === "batsuit" || w === "tactical" ? 0.07 : 0.064), 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
       <Fab c={c} />
     </mesh>
   ));
@@ -178,10 +179,21 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
           {[-1, 1].map((s) => (
             <Blk key={s} s={[0.045, 0.06, 0.008]} c={c} p={[s * 0.03, NECK - 0.012, 0.075]} rot={[-0.55, 0, s * 0.7]} />
           ))}
+          {look.tie ? (
+            <>
+              {/* a real tie: knot at the collar, blade over the placket */}
+              <Blk s={[0.03, 0.028, 0.02]} c={look.tie} p={[0, NECK - 0.03, 0.083]} rot={[-0.3, 0, 0]} />
+              <mesh position={[0.002, 0.3, frontZ(0.3, loose) + 0.008]} rotation={[-0.06, 0, 0]} castShadow>
+                <boxGeometry args={[0.036, 0.25, 0.008]} />
+                <Fab c={look.tie} rough={0.45} />
+              </mesh>
+            </>
+          ) : null}
           {/* the shirt tail bloused over the belt */}
           <Band r={0.124} t={0.008} c={shade(c, 0.92)} p={[0, 0.012, 0]} s={[SX * 1.04, SZ * 1.18, 1]} />
         </>
       ) : null}
+      {w === "batsuit" ? <BatTorso look={look} loose={loose} /> : null}
       {w === "tactical" ? (
         <>
           {/* plate carrier: a separate rigid vest, straps over the shoulders, three mag pouches */}
@@ -279,7 +291,7 @@ export const ElbowSleeve: React.FC<{ look: Look; arm: Arm }> = ({ look, arm }) =
     </>
   );
 };
-export const ForeSleeve: React.FC<{ look: Look }> = ({ look }) => {
+export const ForeSleeve: React.FC<{ look: Look; sx?: number }> = ({ look, sx = 1 }) => {
   const w = look.wear;
   if (!w) return null;
   const c = w === "coat" ? (look.coat ?? look.top) : look.top;
@@ -293,6 +305,19 @@ export const ForeSleeve: React.FC<{ look: Look }> = ({ look }) => {
       {w === "coat" ? <Tube r={0.046} h={0.03} c={look.top2} p={[0, -h - 0.018, 0]} /> : null}
       {w === "jacket" || w === "hazmat" ? <Band r={0.05 * k} t={0.014} c={w === "hazmat" ? "#2A2A2A" : shade(c, 0.7)} p={[0, -h - 0.006, 0]} /> : null}
       {w === "tactical" ? <Band r={0.058} t={0.01} c={shade(c, 0.75)} p={[0, -h + 0.01, 0]} /> : null}
+      {w === "batsuit" ? (
+        <>
+          {/* gauntlet: a rigid black shell over the sleeve, flared cuff, three scalloped fins on the outside */}
+          <Tube r={0.06} r2={0.066} h={h * 0.62} c={look.glove ?? "#17181C"} p={[0, -h * 0.66, 0]} />
+          <Band r={0.064} t={0.006} c={shade(look.glove ?? "#17181C", 1.15)} p={[0, -h * 0.35, 0]} />
+          {[0, 1, 2].map((i) => (
+            <mesh key={i} position={[sx * 0.068, -h * 0.48 - i * 0.045, -0.01]} rotation={[0, 0, sx * -0.5]} castShadow>
+              <coneGeometry args={[0.018, 0.06, 3]} />
+              <meshStandardMaterial color={look.glove ?? "#17181C"} roughness={0.4} metalness={0.3} />
+            </mesh>
+          ))}
+        </>
+      ) : null}
     </>
   );
 };
@@ -343,13 +368,41 @@ export const ShinWear: React.FC<{ look: Look }> = ({ look }) => {
       <Tube r={0.07 * k} r2={0.076 * k} h={h} c={c} p={[0, -h / 2, 0]} />
       <Blk s={[0.006, h - 0.04, 0.006]} c={shade(c, 1.1)} p={[0, -h / 2, 0.073 * k]} />
       {/* hem: a turned-up band with a slight break over the shoe */}
-      <Band r={0.075 * k} t={0.007} c={w === "hazmat" ? "#2A2A2A" : shade(c, 0.75)} p={[0, -h + 0.004, 0.004]} rot={[Math.PI / 2 + 0.12, 0, 0]} />
+      {w === "batsuit" ? (
+        <>
+          {/* armoured boots to mid-shin with a turned cuff, the suit tucked in */}
+          <Tube r={0.082} r2={0.079} h={h * 0.5} c={look.shoes} p={[0, -h * 0.75, 0]} />
+          <Band r={0.083} t={0.009} c={shade(look.shoes, 1.25)} p={[0, -h * 0.5, 0]} />
+          <Blk s={[0.05, 0.12, 0.012]} c={shade(look.pants, 0.8)} p={[0, -0.02, 0.078]} />
+        </>
+      ) : (
+        <Band r={0.075 * k} t={0.007} c={w === "hazmat" ? "#2A2A2A" : shade(c, 0.75)} p={[0, -h + 0.004, 0.004]} rot={[Math.PI / 2 + 0.12, 0, 0]} />
+      )}
     </>
   );
 };
 export const WaistWear: React.FC<{ look: Look }> = ({ look }) => {
   const w = look.wear;
   if (!w || w === "hazmat" || w === "coat") return null;
+  if (w === "batsuit") {
+    const g = look.belt ?? "#C9A23A";
+    return (
+      <group position={[0, 0.06, 0]}>
+        {/* utility belt: a gold band, oval buckle, seven capsule pouches round the hips */}
+        <Band r={0.124} t={0.02} c={g} s={[1.42, 1.0, 1]} rot={[Math.PI / 2, 0, 0]} />
+        <mesh position={[0, 0, 0.126]} rotation={[Math.PI / 2, 0, 0]} scale={[1.4, 1, 1]}>
+          <cylinderGeometry args={[0.024, 0.024, 0.014, 20]} />
+          <meshStandardMaterial color={shade(g, 1.2)} roughness={0.25} metalness={0.75} />
+        </mesh>
+        {[-2.4, -1.7, -1.05, 1.05, 1.7, 2.4, 3.14].map((a) => (
+          <group key={a} position={[Math.sin(a) * 0.18, -0.005, Math.cos(a) * 0.128]} rotation={[0, a, 0]}>
+            <Blk s={[0.04, 0.05, 0.026]} c={shade(g, 0.92)} rough={0.4} metal={0.4} />
+            <Blk s={[0.042, 0.014, 0.028]} c={shade(g, 0.75)} p={[0, 0.022, 0.002]} rough={0.4} metal={0.4} />
+          </group>
+        ))}
+      </group>
+    );
+  }
   const belt = w === "tactical" ? "#15171B" : "#241A14";
   return (
     <group position={[0, 0.06, 0]}>
@@ -360,4 +413,81 @@ export const WaistWear: React.FC<{ look: Look }> = ({ look }) => {
       ))}
     </group>
   );
+};
+
+// ---------------------------------------------------------------- batsuit torso + physics cape
+// the bat emblem as a flat shape (outline drawn once)
+const batShape = (() => {
+  const sh = new Shape();
+  const pts: [number, number][] = [
+    [0, 0.2], [0.06, 0.32], [0.1, 0.22], [0.36, 0.36], [0.62, 0.3], [0.9, 0.42], [1, 0.2], [0.86, 0.02], [0.7, 0.12], [0.6, -0.04],
+    [0.46, 0.05], [0.3, -0.12], [0.16, -0.06], [0, -0.3],
+  ];
+  sh.moveTo(0, 0.2);
+  for (const [x, y] of pts.slice(1)) sh.lineTo(x, y);
+  for (const [x, y] of pts.slice(0, -1).reverse()) sh.lineTo(-x, y);
+  return sh;
+})();
+export const BatTorso: React.FC<{ look: Look; loose: number }> = ({ look, loose }) => {
+  const c = look.top;
+  const plate = shade(c, 0.82);
+  return (
+    <group>
+      {/* moulded chest armour: a second, harder shell over the suit */}
+      <Shell prof={[[0.13 * loose, 0.26], [0.149 * loose, 0.33], [0.149 * loose, 0.42], [0.122 * loose, 0.47]]} c={plate} s={[SX * 1.04, 1, SZ * 1.08]} phi0={-1.5} phiLen={3.0} />
+      {/* raised emblem on the plate */}
+      <mesh position={[0, 0.37, frontZ(0.37, loose) * 1.08 + 0.006]} scale={[0.09, 0.09, 1]} castShadow>
+        <extrudeGeometry args={[batShape, { depth: 0.006, bevelEnabled: false }]} />
+        <meshStandardMaterial color="#0C0C0E" roughness={0.35} metalness={0.2} />
+      </mesh>
+      {/* segmented abdominal armour */}
+      {[0.12, 0.17, 0.22].map((y) => (
+        <Band key={y} r={0.118 * loose} t={0.005} c={shade(c, 0.7)} p={[0, y, 0.01]} s={[SX * 1.02, SZ * 1.1, 1]} arc={Math.PI} rot={[Math.PI / 2, 0, Math.PI]} />
+      ))}
+      <Blk s={[0.006, 0.16, 0.006]} c={shade(c, 0.7)} p={[0, 0.17, frontZ(0.17, loose) + 0.002]} />
+      {/* armoured collar the cape clips to */}
+      <Shell prof={[[0.06, NECK - 0.03], [0.066, NECK + 0.04]]} c={plate} />
+      {[-1, 1].map((s) => (
+        <mesh key={s} position={[s * 0.085, NECK - 0.02, 0.05]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.014, 0.014, 0.01, 14]} />
+          <meshStandardMaterial color="#6A6E78" roughness={0.3} metalness={0.8} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+// cape: n hinged panels hanging from the collar, each turned by the physics angles in pose.cape
+export const CapeWear: React.FC<{ look: Look; pose: Pose }> = ({ look, pose }) => {
+  if (look.wear !== "batsuit" || !look.cape) return null;
+  const ang = pose.cape ?? [0.05, 0.06, 0.07, 0.08];
+  const n = ang.length;
+  const total = 1.22; // collar to just above the ankles
+  const h = total / n;
+  const c = look.cape;
+  const lining = shade(c, 1.1);
+  const seg = (i: number): React.ReactNode => {
+    const r0 = 0.17 + i * 0.045;
+    const r1 = 0.17 + (i + 1) * 0.045;
+    const rel = ang[i] - (i ? ang[i - 1] : 0);
+    return (
+      <group rotation={[rel, 0, 0]}>
+        <group position={[0, -h / 2, 0]}>
+          <Shell prof={[[r1, -h / 2], [r0, h / 2 + 0.004]]} c={c} lining={lining} s={[1.3, 1, 0.8]} phi0={Math.PI / 2 - 0.15} phiLen={Math.PI + 0.3} />
+        </group>
+        <group position={[0, -h, 0]}>
+          {i < n - 1 ? seg(i + 1) : (
+            // scalloped hem: points along the bottom edge
+            [-1.05, -0.55, 0, 0.55, 1.05].map((a) => (
+              <mesh key={a} position={[Math.sin(a + Math.PI) * r1 * 1.3, -0.03, Math.cos(a + Math.PI) * r1 * 0.8]} rotation={[Math.PI, 0, 0]}>
+                <coneGeometry args={[0.04, 0.07, 3]} />
+                <meshStandardMaterial color={c} roughness={0.85} side={2} />
+              </mesh>
+            ))
+          )}
+        </group>
+      </group>
+    );
+  };
+  return <group position={[0, NECK - 0.01, -0.02]}>{seg(0)}</group>;
 };

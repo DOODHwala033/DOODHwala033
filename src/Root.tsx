@@ -7,12 +7,14 @@ import { LpsSheetEp03, SHEET3_W, SHEET3_H } from "./Lps/SheetEp03";
 import { LpsThumbEp04 } from "./Lps/ThumbEp04";
 import { LpsSheetEp05, SHEET5_W, SHEET5_H } from "./Lps/SheetEp05";
 import { LpsSheetEp06, SHEET6_W, SHEET6_H } from "./Lps/SheetEp06";
+import { LpsSheetEp07, SHEET7_W, SHEET7_H } from "./Lps/SheetEp07";
 import { LpsEp02, LPS02_DURATION, LPS02_FPS, lps02Schema } from "./LpsEp02/Episode";
 import { LpsEp01, LPS01_DURATION, LPS01_FPS, lps01Schema } from "./LpsEp01/Episode";
 import { LpsEp03, LPS03_DURATION, LPS03_FPS, lps03Schema } from "./LpsEp03/Episode";
 import { LpsEp04, LPS04_DURATION, LPS04_FPS, lps04Schema } from "./LpsEp04/Episode";
 import { LpsEp05, LPS05_DURATION, LPS05_FPS, lps05Schema } from "./LpsEp05/Episode";
 import { LpsEp06, LPS06_DURATION, LPS06_FPS, lps06Schema } from "./LpsEp06/Episode";
+import { LpsEp07, LPS07_DURATION, LPS07_FPS, lps07Schema } from "./LpsEp07/Episode";
 import { Gk01, GK01_DURATION, GK01_FPS, gk01Schema } from "./Gk01/Episode";
 import { Ep43, EP43_DURATION, EP43_FPS, ep43Schema } from "./Ep43/Episode";
 import { Ep44, EP44_DURATION, EP44_FPS, ep44Schema } from "./Ep44/Episode";
@@ -282,12 +284,14 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="LpsEp04" component={LpsEp04} durationInFrames={LPS04_DURATION} fps={LPS04_FPS} width={1080} height={1920} schema={lps04Schema} defaultProps={{ audioFile: "lps04/mix.mp3" }} />
         <Composition id="LpsEp05" component={LpsEp05} durationInFrames={LPS05_DURATION} fps={LPS05_FPS} width={1080} height={1920} schema={lps05Schema} defaultProps={{ audioFile: "lps05/mix.mp3" }} />
         <Composition id="LpsEp06" component={LpsEp06} durationInFrames={LPS06_DURATION} fps={LPS06_FPS} width={1080} height={1920} schema={lps06Schema} defaultProps={{ audioFile: "lps06/voice.mp3" }} />
+        <Composition id="LpsEp07" component={LpsEp07} durationInFrames={LPS07_DURATION} fps={LPS07_FPS} width={1080} height={1920} schema={lps07Schema} defaultProps={{ audioFile: "lps07/voice.mp3" }} />
         <Composition id="LpsEp01" component={LpsEp01} durationInFrames={LPS01_DURATION} fps={LPS01_FPS} width={1080} height={1920} schema={lps01Schema} defaultProps={{ audioFile: "lps01/mix.mp3" }} />
         <Composition id="LpsEp02" component={LpsEp02} durationInFrames={LPS02_DURATION} fps={LPS02_FPS} width={1080} height={1920} schema={lps02Schema} defaultProps={{ audioFile: "lps02/mix.mp3" }} />
         <Still id="LpsSheetEp02" component={LpsSheetEp02} width={SHEET2_W} height={SHEET2_H} />
         <Still id="LpsSheetEp03" component={LpsSheetEp03} width={SHEET3_W} height={SHEET3_H} />
         <Still id="LpsSheetEp05" component={LpsSheetEp05} width={SHEET5_W} height={SHEET5_H} />
         <Still id="LpsSheetEp06" component={LpsSheetEp06} width={SHEET6_W} height={SHEET6_H} />
+        <Still id="LpsSheetEp07" component={LpsSheetEp07} width={SHEET7_W} height={SHEET7_H} />
         <Still id="LpsThumbEp04" component={LpsThumbEp04} width={1080} height={1920} defaultProps={{ wide: false }} />
         <Still id="LpsThumbEp04Wide" component={LpsThumbEp04} width={1280} height={720} defaultProps={{ wide: true }} />
         <Composition id="Gk01Lab" component={Gk01Lab} durationInFrames={6} fps={30} width={1080} height={1920} />
