@@ -747,7 +747,10 @@ export const SHOTS: Shot[] = [
    "el": 14,
    "dist": 5.6,
    "lens": 26,
-   "move": {}
+   "move": {
+    "push": 0.1,
+    "orbit": 8
+   }
   },
   "cast": [
    {
@@ -1467,7 +1470,9 @@ export const SHOTS: Shot[] = [
    "el": 6,
    "dist": 5,
    "lens": 28,
-   "move": {}
+   "move": {
+    "push": 0.1
+   }
   },
   "cast": [
    {

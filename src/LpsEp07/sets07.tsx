@@ -602,7 +602,7 @@ const Street: React.FC<SetProps> = ({ shot, lf }) => {
         </mesh>
       ))}
       <directionalLight position={[3, 10, 6]} intensity={0.6} color="#9AB0E0" />
-      <hemisphereLight args={["#4A5A80", "#141218", 0.55]} />
+      <hemisphereLight args={["#7A8AB8", "#202028", 0.95]} />
     </group>
   );
 };
@@ -656,7 +656,7 @@ const Roof: React.FC<SetProps> = ({ lf }) => {
         </mesh>
       ))}
       <directionalLight position={[-6, 9, -10]} intensity={1.2} color="#C8D4F4" castShadow />
-      <hemisphereLight args={["#5A6A98", "#141218", 0.6]} />
+      <hemisphereLight args={["#7A8AC0", "#202028", 0.95]} />
     </group>
   );
 };
@@ -670,11 +670,11 @@ const Ctrl: React.FC<SetProps> = ({ shot, lf }) => {
   const threads = shot === "B14" || shot === "B37";
   return (
     <group>
-      <color attach="background" args={["#1A0608"]} />
-      <fog attach="fog" args={["#1A0608", 5, 16]} />
+      <color attach="background" args={["#3A1014"]} />
+      <fog attach="fog" args={["#3A1014", 7, 20]} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[30, 30]} />
-        <meshStandardMaterial color="#0C0606" roughness={0.15} metalness={0.6} />
+        <meshStandardMaterial color="#2A1416" roughness={0.2} metalness={0.45} />
       </mesh>
       <mesh position={[0, 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[0.6, 0.66, 64]} />
@@ -701,7 +701,7 @@ const Ctrl: React.FC<SetProps> = ({ shot, lf }) => {
       ) : null}
       <spotLight position={[0, 6, 2]} angle={0.5} penumbra={0.7} intensity={26} distance={12} color="#FF9A9A" castShadow />
       <pointLight position={[0, 0.4, 0]} intensity={4 + Math.sin(lf / 8) * 0.5} distance={5} color="#FF3A4A" />
-      <hemisphereLight args={["#8A3A40", "#100404", 0.45]} />
+      <hemisphereLight args={["#E09098", "#301014", 0.95]} />
     </group>
   );
 };
@@ -710,9 +710,9 @@ export const SET_VIEWS: Record<string, React.FC<SetProps>> = { vault: Vault, lob
 export const SET_LIGHT: Record<string, { k: number; rim: string; bg: string; fill?: number }> = {
   vault: { k: 0.7, rim: "#FFD9A8", bg: "#1A1C22", fill: 0.6 },
   lobby: { k: 0.85, rim: "#AFC6FF", bg: "#2A2A30", fill: 0.5 },
-  gstreet: { k: 0.55, rim: "#9AB0E0", bg: "#1A2030", fill: 0.7 },
-  groof: { k: 0.6, rim: "#C8D4F4", bg: "#0E1424", fill: 0.7 },
-  ctrl: { k: 0.5, rim: "#FF7A80", bg: "#1A0608", fill: 0.5 },
+  gstreet: { k: 0.85, rim: "#9AB0E0", bg: "#1A2030", fill: 1.15 },
+  groof: { k: 0.85, rim: "#C8D4F4", bg: "#0E1424", fill: 1.05 },
+  ctrl: { k: 0.9, rim: "#FF7A80", bg: "#2A0C10", fill: 1.0 },
 };
 // wind (m/s, along the character's facing) per set: drives the cape and braid physics
 export const SET_WIND: Record<string, number> = { groof: 2.2, gstreet: 0.6, lobby: 0, vault: 0, ctrl: 0.3 };

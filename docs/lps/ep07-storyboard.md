@@ -156,7 +156,7 @@
 - **Line:** He can't kill the brainwashed guards, and he can't kill Makima.
 - **Caption:** and he can't kill makima
 - **Picture:** Makima from behind; red threads run from her to every kneeling citizen: kill her and one of them dies. X stamp: CAN'T KILL.
-- **Camera:** 26 mm on `c.center`, az 180°, el 14°, 5.6 m · move: locked
+- **Camera:** 26 mm on `c.center`, az 180°, el 14°, 5.6 m · move: push 0.1, orbit 8
 - **Animation keys:** **makima** @ c.mak: f0 mak_chains (mak_calm); **c1** @ c.k1: f0 cit_hang (cit_hollow) → f-27 cit_kneel (cit_hollow); **c2** @ c.k2: f0 cit_hang (cit_hollow) → f-24 cit_kneel (cit_hollow); **c3** @ c.k3: f0 cit_hang (cit_hollow) → f-21 cit_kneel (cit_hollow); **c4** @ c.k4: f0 cit_hang (cit_hollow) → f-18 cit_kneel (cit_hollow); **c5** @ c.k5: f0 cit_hang (cit_hollow) → f-15 cit_kneel (cit_hollow); **c6** @ c.k6: f0 cit_hang (cit_hollow) → f-12 cit_kneel (cit_hollow)
 - **Body mechanics:** Threads pulse.
 - **Effects:** red threads; X stamp
@@ -261,7 +261,7 @@
 - **Line:** For a split second, Batman's boots scrape the concrete. It looks like she's already won.
 - **Caption:** the concrete
 - **Picture:** Batman sinks low, head bowed; Makima points down at him.
-- **Camera:** 28 mm on `v.center`, az 90°, el 6°, 5.0 m · move: locked
+- **Camera:** 28 mm on `v.center`, az 90°, el 6°, 5.0 m · move: push 0.1
 - **Animation keys:** **batman** @ v.bat: f0 bat_kneel_fake (bat_strain); **makima** @ v.mak: f0 mak_point_down (mak_order)
 - **Body mechanics:** Cape pools on the floor; head bows.
 - **Effects:** —

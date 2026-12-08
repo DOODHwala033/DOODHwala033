@@ -75,7 +75,7 @@ SHOTS = [
  S("B13", 2, 6, 1.4, "gstreet", "CU", "he can't kill the brainwashed guards", C("s3.head", 0, 4, 1.1, 45),
    SWAT5("swat_aim", "swat_hollow"),
    "A SWAT officer's hollow eyes behind the rifle; a thin chain glints at his neck. X stamp: CAN'T KILL.", "Eyes dart, head jerks (controlled).", ["X stamp", "chain glint"], ["stamp"]),
- S("B14", 2, 6, 1.5, "ctrl", "WIDE", "and he can't kill makima", C("c.center", 180, 14, 5.6, 26),
+ S("B14", 2, 6, 1.5, "ctrl", "WIDE", "and he can't kill makima", C("c.center", 180, 14, 5.6, 26, push=0.1, orbit=8),
    [MK_("c.mak", (0, "mak_chains", "mak_calm"))] + KNEEL6(-30),
    "Makima from behind; red threads run from her to every kneeling citizen: kill her and one of them dies. X stamp: CAN'T KILL.", "Threads pulse.", ["red threads", "X stamp"], ["stamp"]),
  # ================================================================ C3 · the drop, twenty takedowns, the vault (L7-L8)
@@ -104,7 +104,7 @@ SHOTS = [
  S("B22", 4, 9, 1.3, "vault", "INSERT", "for a split second batman's boots scrape", C("batman.feet", 70, 12, 1.4, 35),
    [BA_("v.bat", (0, "bat_stand", "bat_strain"), (8, "bat_kneel_fake", "bat_strain"))],
    "Boots grind on the concrete; dust and sparks kick out.", "Knees fold under load (spring, heavy feel).", ["dust", "sparks"], ["boot scrape"]),
- S("B23", 4, 9, 1.3, "vault", "WIDE", "the concrete", C("v.center", 90, 6, 5.0, 28),
+ S("B23", 4, 9, 1.3, "vault", "WIDE", "the concrete", C("v.center", 90, 6, 5.0, 28, push=0.1),
    [BA_("v.bat", (0, "bat_kneel_fake", "bat_strain")), MK_("v.mak", (0, "mak_point_down", "mak_order"))],
    "Batman sinks low, head bowed; Makima points down at him.", "Cape pools on the floor; head bows.", [], []),
  S("B24", 4, 9, 1.3, "vault", "CU", "it looks like she's already won", C("makima.head", -15, 3, 1.0, 50, push=0.05),
