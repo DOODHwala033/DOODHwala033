@@ -136,7 +136,7 @@ export const Overlays: React.FC<{ shot: string; lf: number; len: number; w: numb
       case "K26":
         return <Bubble text="…" lf={lf} x={w * 0.68} y={h * 0.3} s={64} />;
       case "K31":
-        return <Label text="Hg(CNO)₂" x={w * 0.5} y={h * 0.2} k={popK(lf, 4)} bg="#5CFF7A" rot={-4} s={84} />;
+        return <Label text="Hg(CNO)₂" x={w * 0.7} y={h * 0.33} k={popK(lf, 4)} bg="#5CFF7A" rot={-4} s={84} />;
       case "K33":
         return (
           <>

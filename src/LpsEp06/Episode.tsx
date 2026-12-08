@@ -93,10 +93,12 @@ const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act 
 // face (one lid squints, brows snap). Walter twitches hard (stress), guards jerk while being turned,
 // Johan barely moves: a slow eerie tilt with one micro-twitch.
 const TWITCH: Record<string, Record<string, number>> = {
-  K01: { walter: 0.5 }, K02: { johan: 0.5 }, K06: { walter: 0.6 }, K10: { walter: 0.8 }, K13: { johan: 0.4 },
-  K14: { hT: 0.9, h1: 0.9, h2: 0.9, h3: 0.9, h4: 0.9 }, K15: { hT: 0.7 }, K17: { walter: 0.5 }, K19: { walter: 1 }, K20: { walter: 1 },
-  K21: { johan: 0.4 }, K23: { walter: 0.6 }, K24: { walter: 0.7 }, K26: { johan: 0.5, hT: 0.8 }, K27: { walter: 1, h1: 0.6, h2: 0.6, h3: 0.6, h4: 0.6 },
-  K28: { walter: 1 }, K34: { johan: 0.6 }, K36: { walter: 0.8 }, K39: { walter: 1 }, K40: { johan: 0.5 },
+  K01: { walter: 0.5 }, K02: { johan: 0.5 }, K06: { walter: 0.6 }, K10: { walter: 0.8 }, K13: { johan: 0.4, hT: 0.5 },
+  K14: { hT: 0.9, h1: 0.9, h2: 0.9, h3: 0.9, h4: 0.9 }, K15: { hT: 0.7 }, K16: { r1: 0.7, r2: 0.7 }, K17: { walter: 0.6 }, K19: { walter: 1 }, K20: { walter: 1 },
+  K21: { johan: 0.4 }, K23: { walter: 0.7, h1: 0.5, h2: 0.5, h3: 0.5, h4: 0.5 }, K24: { walter: 0.7 }, K25: { walter: 0.8 }, K26: { johan: 0.5, hT: 0.8 },
+  K27: { walter: 1, h1: 0.6, h2: 0.6, h3: 0.6, h4: 0.6 }, K28: { walter: 1 }, K29: { walter: 1, h1: 0.8, h2: 0.8, h3: 0.8, h4: 0.8 }, K30: { walter: 1 },
+  K32: { walter: 0.9 }, K33: { johan: 0.3 }, K34: { johan: 0.6 }, K35: { walter: 0.6, johan: 0.3 }, K36: { walter: 0.8 },
+  K37: { walter: 0.7 }, K38: { walter: 0.7 }, K39: { walter: 1 }, K40: { johan: 0.5 },
 };
 const hash = (x: number) => {
   const v = Math.sin(x * 12.9898) * 43758.5453;
@@ -114,7 +116,12 @@ const twitchAt = (shot: string, c: string, lf: number, seed: number) => {
   const r1 = hash(n + seed) - 0.5;
   const r2 = hash(n * 3.1 + seed) - 0.5;
   const tilt = calm ? 0.09 * ease(lf / 24) : 0; // Johan's slow head-tilt
+  // eyes: stressed characters' gaze snaps between points (saccades, held ~9 frames); Johan's never moves
+  const m = Math.floor((lf + seed * 5) / 9);
+  const gaze: [number, number] = calm ? [0, 0] : [(hash(m + seed * 2) - 0.5) * 0.55 * amp, (hash(m * 1.7 + 9) - 0.5) * 0.25 * amp];
   return {
+    gaze,
+    calm,
     yaw: amp * jerk * r1 * (calm ? 0.08 : 0.26),
     roll: tilt + amp * jerk * r2 * (calm ? 0.06 : 0.2),
     pitch: amp * jerk * (calm ? 0.02 : 0.06),
@@ -257,7 +264,12 @@ export const LpsEp06: React.FC<z.infer<typeof lps06Schema>> = ({ audioFile }) =>
           let expr: Expr = { ...sampleExpr(keys, lf, scale), ...(a.expr ?? {}) };
           if (tw && tw.spike > 0.05) {
             // the face flickers with the jerk: one lid squints, the brows snap down
-            expr = { ...expr, lidL: Math.min(0.9, (expr.lidL ?? 0) + 0.35 * tw.spike), browAng: (expr.browAng ?? 0) + 0.18 * tw.spike };
+            expr = { ...expr, lidL: Math.min(0.9, (expr.lidL ?? 0) + 0.35 * tw.spike), browAng: (expr.browAng ?? 0) + 0.18 * tw.spike, pupil: (expr.pupil ?? 1) * (1 - 0.15 * tw.spike) };
+          }
+          if (tw) {
+            const g0 = expr.gaze ?? [0, 0];
+            // Johan: locked stare, pupils slowly tighten; everyone else: eyes dart
+            expr = tw.calm ? { ...expr, gaze: [g0[0] * 0.3, g0[1] * 0.3], pupil: (expr.pupil ?? 1) * (1 - 0.12 * ease(lf / 30)) } : { ...expr, gaze: [g0[0] + tw.gaze[0], g0[1] + tw.gaze[1]] };
           }
           if (!robot && !look.silhouette && !look.ironMask) {
             const b = blinkLid(f, i * 3 + c.c.length);

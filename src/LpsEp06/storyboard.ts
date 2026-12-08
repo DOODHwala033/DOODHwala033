@@ -1610,9 +1610,9 @@ export const SHOTS: Shot[] = [
   "size": "MS",
   "cam": {
    "target": "wh.coverM",
-   "az": 50,
-   "el": 6,
-   "dist": 3.4,
+   "az": 70,
+   "el": 8,
+   "dist": 2.8,
    "lens": 28,
    "move": {}
   },
@@ -1655,10 +1655,10 @@ export const SHOTS: Shot[] = [
   "size": "INSERT",
   "cam": {
    "target": "walter.hand_r",
-   "az": 35,
-   "el": 18,
-   "dist": 1,
-   "lens": 45,
+   "az": -30,
+   "el": 8,
+   "dist": 1.1,
+   "lens": 40,
    "move": {}
   },
   "cast": [
@@ -1669,7 +1669,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "crouch_cover",
+      "hold_flask",
       "walter_smug"
      ]
     ]

@@ -179,7 +179,7 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
             <Blk key={s} s={[0.045, 0.06, 0.008]} c={c} p={[s * 0.03, NECK - 0.012, 0.075]} rot={[-0.55, 0, s * 0.7]} />
           ))}
           {/* the shirt tail bloused over the belt */}
-          <Band r={0.118} t={0.016} c={shade(c, 0.9)} p={[0, 0.005, 0]} s={[SX * 1.04, SZ * 1.18, 1]} />
+          <Band r={0.124} t={0.008} c={shade(c, 0.92)} p={[0, 0.012, 0]} s={[SX * 1.04, SZ * 1.18, 1]} />
         </>
       ) : null}
       {w === "tactical" ? (
@@ -274,7 +274,7 @@ export const ElbowSleeve: React.FC<{ look: Look; arm: Arm }> = ({ look, arm }) =
       </mesh>
       {/* bunched folds in the crook of the elbow, deeper as it bends */}
       {[0.03, 0.06].map((y, i) => (
-        <Band key={y} r={0.053 * k} t={0.004 + 0.004 * bend} c={shade(c, 0.8)} p={[0, -y, 0.004]} rot={[Math.PI / 2 + 0.25 * (i ? -1 : 1), 0, 0]} />
+        <Band key={y} r={0.053 * k} t={0.0015 + 0.003 * bend} c={shade(c, 0.85)} p={[0, -y, 0.004]} rot={[Math.PI / 2 + 0.25 * (i ? -1 : 1), 0, 0]} />
       ))}
     </>
   );
@@ -328,7 +328,7 @@ export const KneeWear: React.FC<{ look: Look; leg: Leg }> = ({ look, leg }) => {
         <sphereGeometry args={[0.073 * k, 18, 12]} />
         <Fab c={look.pants} />
       </mesh>
-      <Band r={0.07 * k} t={0.004 + 0.005 * bend} c={shade(look.pants, 0.78)} p={[0, -0.03, -0.006]} rot={[Math.PI / 2 - 0.3, 0, 0]} />
+      <Band r={0.07 * k} t={0.002 + 0.003 * bend} c={shade(look.pants, 0.85)} p={[0, -0.03, -0.006]} rot={[Math.PI / 2 - 0.3, 0, 0]} />
     </>
   );
 };
@@ -353,7 +353,7 @@ export const WaistWear: React.FC<{ look: Look }> = ({ look }) => {
   const belt = w === "tactical" ? "#15171B" : "#241A14";
   return (
     <group position={[0, 0.06, 0]}>
-      <Band r={0.118} t={0.022} c={belt} s={[1.42, 1.06, 1]} rot={[Math.PI / 2, 0, 0]} />
+      <Band r={0.122} t={0.014} c={belt} s={[1.42, 1.0, 1]} rot={[Math.PI / 2, 0, 0]} />
       <Blk s={[0.05, 0.036, 0.014]} c="#B9B39E" p={[0, 0, 0.116 * 1.06 + 0.004]} rough={0.3} metal={0.7} />
       {[-0.11, 0.11, -0.16, 0.16].map((x) => (
         <Blk key={x} s={[0.012, 0.05, 0.01]} c={shade(look.pants, 0.85)} p={[x, 0, Math.sqrt(Math.max(0, 1 - (x / 0.17) ** 2)) * 0.12 + 0.006]} />

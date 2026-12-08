@@ -111,10 +111,10 @@ SHOTS = [
  # ================================================================ C5 · the firefight and the charge (L8-L9)
  S("K29", 5, 8, 1.4, "warehouse", "WIDE", "gunfire erupts", C("wh.center", -30, 6, 6.0, 24),
    STAND() + RING("aim_gun", "thug_angry"), "Chaos: muzzle flashes, sparks, smoke starts rolling.", "Lamps swing harder.", ["muzzle flashes", "sparks", "smoke"], ["gunfire", "ricochets", "glass"]),
- S("K30", 5, 8, 1.5, "warehouse", "MS", "walter dives / behind cover", C("wh.coverM", 50, 6, 3.4, 28),
+ S("K30", 5, 8, 1.5, "warehouse", "MS", "walter dives / behind cover", C("wh.coverM", 70, 8, 2.8, 28),
    [WA_("wh.walter", (0, "aim_one", "walter_shock"), (6, "dive", "walter_yell"))], "Walter dives toward the oil drums.", "Dive 6 frames, travel 1.6 m.", ["smoke", "sparks"], ["whoosh", "drum thud"]),
- S("K31", 5, 8, 1.6, "warehouse", "INSERT", "with a homemade / chemical charge", C("walter.hand_r", 35, 18, 1.0, 45),
-   [WA_("wh.cover", (0, "crouch_cover", "walter_smug"))], "His hand: a glowing green flask, rag fuse. Hg(CNO)₂ label.", "Fuse flickers.", ["green glow", "label"], ["fizz"]),
+ S("K31", 5, 8, 1.6, "warehouse", "INSERT", "with a homemade / chemical charge", C("walter.hand_r", -30, 8, 1.1, 40),
+   [WA_("wh.cover", (0, "hold_flask", "walter_smug"))], "His hand: a glowing green flask, rag fuse. Hg(CNO)₂ label.", "Fuse flickers.", ["green glow", "label"], ["fizz"]),
  S("K32", 5, 8, 1.6, "warehouse", "MS", "and for a split second / it looks like", C("walter.chest", 140, 6, 3.0, 30),
    [WA_("wh.cover", (0, "crouch_cover", "walter_smug"), (6, "throw_flask", "walter_yell")), JO_("wh.johan", (0, "pockets", "johan_calm"))],
    "Walter rises to throw; Johan stands alone in the open. Meter: WALTER 75%.", "Wind-up 6 frames.", ["meter swing"], ["bass swell"]),

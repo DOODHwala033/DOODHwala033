@@ -345,7 +345,7 @@
 - **Line:** Gunfire erupts, Walter dives behind cover with a homemade chemical charge, and for a split second it looks like his plan will blow Johan's apart.
 - **Caption:** walter dives / behind cover
 - **Picture:** Walter dives toward the oil drums.
-- **Camera:** 28 mm on `wh.coverM`, az 50°, el 6°, 3.4 m · move: locked
+- **Camera:** 28 mm on `wh.coverM`, az 70°, el 8°, 2.8 m · move: locked
 - **Animation keys:** **walter** @ wh.walter: f0 aim_one (walter_shock) → f6 dive (walter_yell)
 - **Body mechanics:** Dive 6 frames, travel 1.6 m.
 - **Effects:** smoke; sparks
@@ -356,8 +356,8 @@
 - **Line:** Gunfire erupts, Walter dives behind cover with a homemade chemical charge, and for a split second it looks like his plan will blow Johan's apart.
 - **Caption:** with a homemade / chemical charge
 - **Picture:** His hand: a glowing green flask, rag fuse. Hg(CNO)₂ label.
-- **Camera:** 45 mm on `walter.hand_r`, az 35°, el 18°, 1.0 m · move: locked
-- **Animation keys:** **walter** @ wh.cover: f0 crouch_cover (walter_smug)
+- **Camera:** 40 mm on `walter.hand_r`, az -30°, el 8°, 1.1 m · move: locked
+- **Animation keys:** **walter** @ wh.cover: f0 hold_flask (walter_smug)
 - **Body mechanics:** Fuse flickers.
 - **Effects:** green glow; label
 - **Sound:** fizz
