@@ -104,7 +104,7 @@ export const DeathNoteBook: React.FC<{ p: V3; rot?: V3; s?: number }> = ({ p, ro
 );
 
 // ---------------------------------------------------------------- hands
-export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | undefined;
+export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | "teacup" | "donutbox" | "vial" | "cuffs" | undefined;
 const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ sx, arm, skin, prop }) => {
   const curl = arm.curl;
   const fingers = [0.03, 0.01, -0.01, -0.029];
@@ -236,6 +236,37 @@ const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ s
           </mesh>
         </group>
       ) : null}
+      {prop === "teacup" ? (
+        // Jane's tea: white china cup with a handle, on its saucer
+        <group position={[-sx * 0.02, -0.07, 0.07]}>
+          <Cyl r={0.055} r2={0.05} h={0.008} c="#F4F2EC" rough={0.25} />
+          <Cyl r={0.032} r2={0.024} h={0.05} c="#F4F2EC" p={[0, 0.03, 0]} rough={0.25} />
+          <Cyl r={0.029} h={0.004} c="#8A5A2A" p={[0, 0.052, 0]} rough={0.2} />
+          <Ring r={0.012} t={0.004} c="#F4F2EC" p={[sx * 0.036, 0.032, 0]} rot={[0, 0, 0]} />
+        </group>
+      ) : null}
+      {prop === "donutbox" ? (
+        // a dozen glazed donuts in an open pink box, carried flat
+        <group position={[-sx * 0.12, -0.08, 0.14]} rotation={[-1.15, 0, 0]}>
+          <Box s={[0.36, 0.06, 0.26]} c="#F2C8D4" p={[0, 0, 0]} rough={0.7} />
+          <Box s={[0.36, 0.12, 0.01]} c="#F2C8D4" p={[0, 0.05, -0.15]} rot={[-0.75, 0, 0]} rough={0.7} />
+          {[-0.12, 0, 0.12].flatMap((x) =>
+            [-0.06, 0.06].map((z) => (
+              <mesh key={`${x}${z}`} position={[x, 0.04, z]} rotation={[Math.PI / 2, 0, 0]}>
+                <torusGeometry args={[0.035, 0.018, 8, 16]} />
+                <meshStandardMaterial color={["#E8A860", "#7A4A2A", "#F2D8E0"][Math.round((x + 0.12) / 0.12)]} roughness={0.5} />
+              </mesh>
+            )),
+          )}
+        </group>
+      ) : null}
+      {prop === "vial" ? (
+        <group position={[-sx * 0.01, -0.08, 0.03]} rotation={[0.2, 0, 0]}>
+          <Cyl r={0.009} h={0.08} c="#E8F0F4" rough={0.05} />
+          <Cyl r={0.0075} h={0.05} c="#8A0A14" p={[0, -0.012, 0]} rough={0.2} />
+          <Cyl r={0.011} h={0.014} c="#3A4A5A" p={[0, 0.045, 0]} />
+        </group>
+      ) : null}
       {prop === "knife" ? (
         <group position={[0, -0.09, 0.0]} rotation={[-1.2, 0, 0]}>
           <Cyl r={0.012} h={0.09} c="#2B2B2B" />
@@ -255,8 +286,8 @@ const ArmChain: React.FC<{ sx: number; arm: Arm; look: Look; prop?: Prop; plate?
     <UpperSleeve look={look} />
     {plate ? <Box s={[0.012, 0.07, 0.07]} c="#B8BEC7" p={[sx * 0.036, -0.09, 0]} rough={0.3} /> : null}
     <group position={[0, -UPPER_ARM, 0]} rotation={[-arm.elbow, 0, 0]}>
-      <Ball r={0.043} c={sl} />
-      <Cap r={0.041} len={FOREARM - 0.06} c={sl} p={[0, -FOREARM / 2, 0]} />
+      <Ball r={0.043} c={look.shortSleeve ? look.skin : sl} />
+      <Cap r={0.041} len={FOREARM - 0.06} c={look.shortSleeve ? look.skin : sl} p={[0, -FOREARM / 2, 0]} />
       <ElbowSleeve look={look} arm={arm} />
       <ForeSleeve look={look} sx={sx} />
       {look.id === "shika" ? <Cyl r={0.044} h={0.035} c="#3A4258" p={[0, -FOREARM + 0.03, 0]} /> : null}
@@ -349,6 +380,12 @@ const NEAT: [number, number, number, number, number, number, number, number][] =
   [-0.45, 0.78, 0.4, 0.4, -0.45, 0.8, 0.12, 0.032], [0.45, 0.75, 0.45, 0.5, -0.7, 0.45, 0.1, 0.03],
 ];
 
+// a slightly darker/lighter strand tone for curls (hex in, hex out)
+const shade2 = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * 0.82)));
+  return `#${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, "0")).join("")}`;
+};
 // convert a point on the unit-scaled sphere to the egg head
 const egg = (p: V3): V3 => [p[0], p[1] * EGG_Y, p[2] * 0.96];
 
@@ -525,6 +562,44 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
               );
             }),
           )}
+        </>
+      ) : null}
+      {look.hairStyle === "curly" ? (
+        <>
+          {/* Jane: a full cap of wavy blond curls; a soft fringe falls over the forehead, sides cover the ears' tops */}
+          <group scale={[1, EGG_Y, 0.96]}>
+            <mesh>
+              <sphereGeometry args={[R * 1.06, 40, 24, 0, Math.PI * 2, 0, 1.32]} />
+              <M c={hairDark} r={0.6} />
+            </mesh>
+            <mesh>
+              <sphereGeometry args={[R * 1.06, 40, 24, Math.PI * 0.75, Math.PI * 1.5, 0.3, 1.95]} />
+              <M c={hairDark} r={0.6} />
+            </mesh>
+          </group>
+          {Array.from({ length: 110 }).map((_, i) => {
+            // fibonacci points over the scalp; skip the face window (small, varied curls read as wavy hair)
+            const y = 1 - (i + 0.5) / 110 * 1.25;
+            const r = Math.sqrt(Math.max(0, 1 - y * y));
+            const a = i * 2.39996;
+            const x = Math.cos(a) * r;
+            const z = Math.sin(a) * r;
+            if (z > 0.45 && y < 0.5) return null;
+            if (y < -0.2) return null;
+            const k = 0.014 + ((i * 7) % 5) * 0.0025;
+            return (
+              <mesh key={i} position={[x * R * 1.075, y * R * EGG_Y * 1.05, z * R * 1.04]} scale={[1.3, 0.8, 1.0]} rotation={[0, a, 0.4]} castShadow>
+                <sphereGeometry args={[k, 10, 8]} />
+                <M c={i % 3 ? hairDark : shade2(hairDark)} r={0.55} />
+              </mesh>
+            );
+          })}
+          {[-0.5, -0.2, 0.15, 0.45].map((x, i) => (
+            <mesh key={`f${i}`} position={[x * R, R * EGG_Y * 0.62, R * 0.86]} rotation={[0.5, 0, x * 0.6]} scale={[1.3, 0.8, 0.7]} castShadow>
+              <sphereGeometry args={[0.028, 10, 8]} />
+              <M c={hairDark} r={0.55} />
+            </mesh>
+          ))}
         </>
       ) : null}
       {look.cowl ? (

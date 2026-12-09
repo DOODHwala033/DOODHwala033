@@ -8,7 +8,7 @@ import { BackSide, Color, FrontSide, Quaternion, Shape, Vector2, Vector3 } from 
 import { FOREARM, NECK_BASE, HIP_Y, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM, type Arm, type Leg, type Look, type Pose } from "./design";
 
 type V3 = [number, number, number];
-export type Wear = "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama";
+export type Wear = "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama" | "suit3";
 
 export const shade = (hex: string, f: number) => {
   const c = new Color(hex);
@@ -23,7 +23,7 @@ export const underColours = (look: Look) => {
   if (w === "doomarmor") return { torso: shade(look.sleeve, 0.7), arm: shade(look.sleeve, 0.7), leg: shade(look.pants, 0.7), pelvis: look.top2 };
   if (w === "hakama") return { torso: look.skin, arm: look.skin, leg: shade(look.pants, 0.7), pelvis: look.pants };
   if (w === "batsuit") return { torso: shade(look.top, 0.85), arm: shade(look.top, 0.85), leg: shade(look.pants, 0.85), pelvis: look.pants };
-  const shirt = w === "coat" || w === "jacket" ? look.top2 : shade(look.top, 0.8);
+  const shirt = w === "coat" || w === "jacket" || w === "suit3" ? look.top2 : shade(look.top, 0.8);
   return { torso: shirt, arm: shirt, leg: "#1C1C20", pelvis: look.pants };
 };
 
@@ -101,10 +101,10 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
   if (!w) return null;
   if (w === "doomarmor") return <DoomTorso look={look} />;
   if (w === "hakama") return <MuscleTorso look={look} />;
-  const c = w === "coat" ? (look.coat ?? look.top) : look.top;
+  const c = w === "coat" || w === "suit3" ? (look.coat ?? look.top) : look.top;
   const seam = shade(c, 0.78);
   const loose = w === "hazmat" ? 1.14 : w === "jacket" ? 1.07 : w === "tactical" ? 1.03 : w === "batsuit" ? 1.05 : 1.04;
-  const open = w === "coat";
+  const open = w === "coat" || w === "suit3";
   const gap = 0.36; // half-angle of the open front (radians)
   const upper = torsoProf(loose).filter(([, y]) => y >= 0.2);
   const lower = torsoProf(loose).filter(([, y]) => y <= 0.24);
@@ -136,6 +136,22 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
             <Blk key={s} s={[0.085, 0.026, 0.01]} c={seam} p={[s * 0.115, 0.08, frontZ(0.08, loose) - 0.004]} rot={[0, s * 0.35, 0]} />
           ))}
           <Blk s={[0.06, 0.012, 0.008]} c={seam} p={[-0.1, 0.39, frontZ(0.39, loose) - 0.01]} rot={[0, -0.3, 0]} />
+          {w === "suit3" ? (
+            <>
+              {/* the waistcoat: its own buttoned shell inside the open jacket, a shallower V */}
+              <Shell prof={torsoProf(1.035).filter(([, y]) => y >= 0.02 && y <= 0.43)} c={look.vest ?? shade(c, 0.9)} s={[SX, 1, SZ]} phi0={0.2} phiLen={Math.PI * 2 - 0.4} lining={shade(look.vest ?? c, 0.6)} />
+              {[0.13, 0.2, 0.27, 0.34].map((y) => (
+                <Btn key={y} p={[0, y, frontZ(y, 1.035) + 0.003]} c="#2A2420" r={0.007} />
+              ))}
+              {[-1, 1].map((s2) => (
+                <Blk key={s2} s={[0.05, 0.012, 0.008]} c={shade(look.vest ?? c, 0.7)} p={[s2 * 0.085, 0.24, frontZ(0.24, 1.035)]} rot={[0, s2 * 0.4, 0]} />
+              ))}
+              {/* open-collar shirt: two collar points spread over the jacket lapels, no tie */}
+              {[-1, 1].map((s2) => (
+                <Blk key={`c${s2}`} s={[0.05, 0.065, 0.008]} c={look.top2} p={[s2 * 0.045, NECK - 0.02, 0.08]} rot={[-0.45, s2 * 0.3, s2 * 0.95]} />
+              ))}
+            </>
+          ) : null}
           {/* shirt + tie in the V (separate cloth, not paint) */}
           <group position={[0, 0, 0]}>
             <Blk s={[0.07, 0.04, 0.02]} c={look.top2} p={[0, NECK - 0.005, 0.07]} rot={[-0.35, 0, 0]} />
@@ -157,7 +173,7 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
           <Shell prof={torsoProf(loose)} c={c} s={[SX, 1, SZ]} />
           {/* side seams */}
           {[-1, 1].map((s) => (
-            <Blk key={s} s={[0.006, 0.44, 0.012]} c={seam} p={[s * 0.205 * loose, 0.22, 0]} />
+            <Blk key={s} s={[0.006, 0.3, 0.012]} c={seam} p={[s * 0.19 * loose, 0.17, 0]} />
           ))}
         </>
       )}
@@ -244,9 +260,9 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
 // ---------------------------------------------------------------- coat skirt panels (hip group, follow the legs)
 export const SkirtWear: React.FC<{ look: Look; pose: Pose }> = ({ look, pose }) => {
   if (look.wear === "hakama" || look.wear === "doomarmor") return <PanelSkirt look={look} pose={pose} />;
-  if (look.wear !== "coat" && look.wear !== "hazmat") return null;
-  const c = look.wear === "coat" ? (look.coat ?? look.top) : look.top;
-  const len = look.wear === "coat" ? 0.56 : 0.16;
+  if (look.wear !== "coat" && look.wear !== "hazmat" && look.wear !== "suit3") return null;
+  const c = look.wear === "coat" || look.wear === "suit3" ? (look.coat ?? look.top) : look.top;
+  const len = look.wear === "coat" ? 0.56 : look.wear === "suit3" ? 0.2 : 0.16; // suit jacket: hip length
   const prof: [number, number][] = [
     [0.124, 0.02],
     [0.14, -len * 0.35],
@@ -274,17 +290,27 @@ export const UpperSleeve: React.FC<{ look: Look }> = ({ look }) => {
   const w = look.wear;
   if (!w) return null;
   if (w === "hakama") return null;
+  if (look.shortSleeve) {
+    // short sleeve: ends at mid upper-arm with a turned hem; the arm below is bare skin
+    const h = UPPER_ARM * 0.5;
+    return (
+      <>
+        <Tube r={0.06} r2={0.064} h={h} c={look.top} p={[0, -h / 2 + 0.01, 0]} />
+        <Band r={0.064} t={0.006} c={shade(look.top, 0.78)} p={[0, -h + 0.012, 0]} />
+      </>
+    );
+  }
   if (w === "doomarmor") return <DoomArmPiece look={look} part={"upper"} bend={0} />;
-  const c = w === "coat" ? (look.coat ?? look.top) : look.top;
+  const c = w === "coat" || w === "suit3" ? (look.coat ?? look.top) : look.top;
   const k = w === "hazmat" ? 1.22 : w === "jacket" ? 1.1 : 1;
   return <Tube r={0.058 * k} r2={0.056 * k} h={UPPER_ARM - 0.01} c={c} p={[0, -UPPER_ARM / 2 + 0.01, 0]} />;
 };
 export const ElbowSleeve: React.FC<{ look: Look; arm: Arm }> = ({ look, arm }) => {
   const w = look.wear;
   if (!w) return null;
-  if (w === "hakama") return null;
+  if (w === "hakama" || look.shortSleeve) return null;
   if (w === "doomarmor") return <DoomArmPiece look={look} part={"elbow"} bend={arm.elbow} />;
-  const c = w === "coat" ? (look.coat ?? look.top) : look.top;
+  const c = w === "coat" || w === "suit3" ? (look.coat ?? look.top) : look.top;
   const k = w === "hazmat" ? 1.22 : w === "jacket" ? 1.1 : 1;
   const bend = Math.min(1, Math.max(0, arm.elbow / 1.6));
   return (
@@ -304,16 +330,17 @@ export const ForeSleeve: React.FC<{ look: Look; sx?: number }> = ({ look, sx = 1
   const w = look.wear;
   if (!w) return null;
   if (w === "hakama") return sx < 0 && look.bladeArm ? <BladeArm c={look.bladeArm} /> : null;
+  if (look.shortSleeve) return null;
   if (w === "doomarmor") return <DoomArmPiece look={look} part="fore" bend={0} />;
-  const c = w === "coat" ? (look.coat ?? look.top) : look.top;
+  const c = w === "coat" || w === "suit3" ? (look.coat ?? look.top) : look.top;
   const k = w === "hazmat" ? 1.22 : w === "jacket" ? 1.1 : 1;
   const h = FOREARM - 0.055;
   return (
     <>
       {/* ends 4 cm above the wrist and flares, so the shirt cuff / wrist shows under it */}
       <Tube r={0.055 * k} r2={0.062 * k} h={h} c={c} p={[0, -h / 2 - 0.005, 0]} />
-      {w === "coat" || w === "shirt" ? <Band r={0.061 * k} t={0.006} c={shade(c, 0.78)} p={[0, -h + 0.012, 0]} /> : null}
-      {w === "coat" ? <Tube r={0.046} h={0.03} c={look.top2} p={[0, -h - 0.018, 0]} /> : null}
+      {w === "coat" || w === "shirt" || w === "suit3" ? <Band r={0.061 * k} t={0.006} c={shade(c, 0.78)} p={[0, -h + 0.012, 0]} /> : null}
+      {w === "coat" || w === "suit3" ? <Tube r={0.046} h={0.03} c={look.top2} p={[0, -h - 0.018, 0]} /> : null}
       {w === "jacket" || w === "hazmat" ? <Band r={0.05 * k} t={0.014} c={w === "hazmat" ? "#2A2A2A" : shade(c, 0.7)} p={[0, -h - 0.006, 0]} /> : null}
       {w === "tactical" ? <Band r={0.058} t={0.01} c={shade(c, 0.75)} p={[0, -h + 0.01, 0]} /> : null}
       {w === "batsuit" ? (
@@ -421,6 +448,28 @@ export const WaistWear: React.FC<{ look: Look }> = ({ look }) => {
     );
   }
   const belt = w === "tactical" ? "#15171B" : "#241A14";
+  const kit = (
+    <>
+      {look.beltBadge ? (
+        // detective's shield clipped on the belt, front left
+        <group position={[0.11, 0, 0.125]} rotation={[0, 0.5, 0]}>
+          <Blk s={[0.04, 0.05, 0.006]} c="#2A1E14" rough={0.6} />
+          <mesh position={[0, 0.004, 0.006]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.017, 0.017, 0.004, 7]} />
+            <meshStandardMaterial color="#D8B44A" roughness={0.25} metalness={0.85} />
+          </mesh>
+        </group>
+      ) : null}
+      {look.holster ? (
+        // hip holster on the right, pistol grip showing
+        <group position={[-0.19, -0.05, 0.02]} rotation={[0, 0, 0.05]}>
+          <Blk s={[0.04, 0.13, 0.07]} c="#1A1410" rough={0.55} />
+          <Blk s={[0.035, 0.06, 0.035]} c="#202226" p={[0, 0.085, -0.012]} rot={[0.3, 0, 0]} rough={0.4} metal={0.4} />
+          <Blk s={[0.044, 0.02, 0.074]} c="#2A1E14" p={[0, 0.055, 0]} />
+        </group>
+      ) : null}
+    </>
+  );
   return (
     <group position={[0, 0.06, 0]}>
       <Band r={0.122} t={0.014} c={belt} s={[1.42, 1.0, 1]} rot={[Math.PI / 2, 0, 0]} />
@@ -428,6 +477,7 @@ export const WaistWear: React.FC<{ look: Look }> = ({ look }) => {
       {[-0.11, 0.11, -0.16, 0.16].map((x) => (
         <Blk key={x} s={[0.012, 0.05, 0.01]} c={shade(look.pants, 0.85)} p={[x, 0, Math.sqrt(Math.max(0, 1 - (x / 0.17) ** 2)) * 0.12 + 0.006]} />
       ))}
+      {kit}
     </group>
   );
 };

@@ -159,6 +159,22 @@ Object.assign(EXTRA_POSES, {
   maho_down: { legL: { lift: 0.05, out: 0.14, knee: 0.1 }, legR: { lift: -0.05, out: 0.14, knee: 0.1 }, armL: { lift: 0.3, out: 0.35, elbow: 0.4, curl: 0.5 }, armR: { lift: 0.35, out: 0.35, elbow: 0.3, curl: 0.9 }, spine: 0.3, headPitch: 0.6 },
   maho_search: { legL: { lift: 0.15, out: 0.15, knee: 0.2 }, legR: { lift: -0.1, out: 0.14, knee: 0.12 }, armL: { lift: 0.5, out: 0.4, elbow: 0.6, curl: 0.7 }, armR: { lift: 0.7, out: 0.3, elbow: 0.5, curl: 1.0 }, spine: 0.1, headYaw: 0.5 },
 });
+// ---- EP54 "Could Patrick Jane Catch Dexter Without His Lab?"
+Object.assign(EXTRA_POSES, {
+  // Jane sprawled on the couch, one arm along the back, legs crossed, eyes up
+  jane_couch: { legL: { lift: 1.25, out: -0.25, knee: 1.1 }, legR: { lift: 1.6, out: 0.18, knee: 1.55 }, hipDrop: 0.43, armL: { lift: 0.5, out: 1.15, elbow: 0.4, curl: 0.3 }, armR: { lift: 0.3, out: 0.2, elbow: 1.3, curl: 0.4 }, spine: -0.32, headPitch: -0.15, headRoll: 0.06 },
+  jane_tea_sit: { ...seatLegs(0.4), armL: { lift: 0.55, out: -0.12, elbow: 1.35, curl: 0.4 }, armR: { lift: 0.75, out: -0.15, elbow: 1.55, curl: 0.85, thumb: 0.7 }, spine: -0.05, headPitch: 0.04 },
+  jane_lean: { ...seatLegs(0.4), armL: { lift: 0.95, out: 0.0, elbow: 1.5, curl: 0.4, twist: -0.3 }, armR: { lift: 0.9, out: -0.05, elbow: 1.55, curl: 0.4, twist: -0.3 }, spine: 0.3, headPitch: -0.12 },
+  jane_tea_stand: { legL: { lift: 0.04, out: 0.08, knee: 0.05 }, legR: { lift: -0.04, out: 0.07, knee: 0.04 }, armL: { lift: 0.6, out: -0.1, elbow: 1.4, curl: 0.4 }, armR: { lift: 0.85, out: -0.12, elbow: 1.6, curl: 0.85, thumb: 0.7 }, spine: 0.02, headPitch: 0.06, headRoll: 0.05 },
+  jane_set_chair: { legL: { lift: 0.55, out: 0.1, knee: 0.8 }, legR: { lift: -0.1, out: 0.1, knee: 0.5 }, hipDrop: 0.14, armL: { lift: 0.75, out: 0.15, elbow: 0.5, curl: 0.8 }, armR: { lift: 0.75, out: 0.15, elbow: 0.5, curl: 0.8 }, spine: 0.45, headPitch: 0.1 },
+  dex_carry: { legL: { lift: 0.05, out: 0.08, knee: 0.06 }, legR: { lift: -0.05, out: 0.08, knee: 0.05 }, armL: { lift: 0.45, out: -0.2, elbow: 1.35, curl: 0.6 }, armR: { lift: 0.45, out: -0.2, elbow: 1.35, curl: 0.6 }, spine: -0.05, headPitch: 0.02 },
+  dex_sit: { ...seatLegs(0.4), armL: { lift: 0.85, out: -0.15, elbow: 1.45, curl: 0.6, twist: -0.3 }, armR: { lift: 0.85, out: -0.15, elbow: 1.45, curl: 0.6, twist: -0.3 }, spine: 0.08, headPitch: 0.0 },
+  dex_board: { legL: { lift: 0.06, out: 0.1, knee: 0.06 }, legR: { lift: -0.06, out: 0.1, knee: 0.06 }, armL: { lift: 0.15, out: 0.15, elbow: 0.3, curl: 0.6 }, armR: { lift: 2.1, out: 0.2, elbow: 0.5, curl: 0.4, thumb: 0.5 }, spine: -0.04, headPitch: -0.15 },
+  dex_bench: { legL: { lift: 0.08, out: 0.1, knee: 0.1 }, legR: { lift: -0.04, out: 0.1, knee: 0.06 }, armL: { lift: 0.9, out: 0.05, elbow: 1.0, curl: 0.5 }, armR: { lift: 0.95, out: 0.0, elbow: 1.05, curl: 0.7 }, spine: 0.38, headPitch: 0.3 },
+  dex_sink: { legL: { lift: 0.05, out: 0.1, knee: 0.08 }, legR: { lift: -0.05, out: 0.1, knee: 0.06 }, armL: { lift: 0.8, out: 0.25, elbow: 0.45, curl: 0.7 }, armR: { lift: 0.8, out: 0.25, elbow: 0.45, curl: 0.7 }, spine: 0.25, headPitch: -0.1 },
+  cop_cuffed: { legL: { lift: 0.05, out: 0.08, knee: 0.06 }, legR: { lift: -0.05, out: 0.08, knee: 0.05 }, armL: { lift: -0.55, out: -0.1, elbow: 0.6, curl: 0.8, twist: 0.6 }, armR: { lift: -0.55, out: -0.1, elbow: 0.6, curl: 0.8, twist: 0.6 }, spine: 0.12, headPitch: 0.2 },
+  cop_escort: { legL: { lift: 0.25, out: 0.1, knee: 0.3 }, legR: { lift: -0.2, out: 0.1, knee: 0.15 }, armL: { lift: 0.7, out: -0.35, elbow: 0.5, curl: 0.9 }, armR: { lift: 0.2, out: 0.15, elbow: 0.3, curl: 0.6 }, spine: 0.06 },
+});
 export const poseOf = (name: string): Pose => EXTRA_POSES[name] ?? POSES[name] ?? POSES.stand_idle;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));

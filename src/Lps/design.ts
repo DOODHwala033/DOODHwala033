@@ -4,7 +4,7 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster" | "jane" | "dexter" | "detective";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -36,7 +36,7 @@ export type Look = {
   nose: string;
   silhouette?: boolean;
   mask?: boolean;
-  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "neat" | "braid" | "none";
+  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "neat" | "braid" | "curly" | "none";
   eyeBags?: boolean; // L's insomnia rings
   barefoot?: boolean;
   tie?: string;
@@ -66,7 +66,7 @@ export type Look = {
   // ---- EP06 "Could Johan Liebert Outsmart Walter White?"
   goatee?: string; // moustache + chin beard drawn on the face
   // worn wardrobe (rule since EP06): separate garment shells over the body, never painted on
-  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama";
+  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama" | "suit3";
   // ---- EP07 "Could Batman Outsmart Makima?"
   cowl?: string; // Batman's cowl: a separate 3D mask shell with ears + white lenses (value = cowl colour)
   ringEyes?: string; // Makima's ringed eyes (value = ring colour)
@@ -77,6 +77,11 @@ export type Look = {
   bladeArm?: string; // Mahoraga's Sword of Extermination on the right forearm (value = steel colour)
   wheel?: string; // the eight-handled Dharma wheel floating above the head (value = colour); turned by pose.wheel
   headWings?: string; // Mahoraga's four head wings where the eyes would be (value = feather colour)
+  // ---- EP54 "Could Patrick Jane Catch Dexter Without His Lab?"
+  shortSleeve?: boolean; // short sleeves: bare forearms
+  vest?: string; // waistcoat colour under an open suit jacket (wear "suit3")
+  beltBadge?: boolean; // detective's gold badge clipped on the belt
+  holster?: boolean; // hip holster with a pistol grip
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -216,6 +221,19 @@ export const LOOKS: Record<CharId, Look> = {
     id: "tsmaster", height: 1.78, skin: "#E2BC98", hair: "#1A1A1E", brow: "#1A1A1E", top: "#2A2E44", top2: "#E8E2D2",
     sleeve: "#2A2E44", pants: "#3A3648", shoes: "#1A1A1E", nose: "#D69E86", hairStyle: "short", wear: "coat", coat: "#2A2E44",
   },
+  jane: {
+    id: "jane", height: 1.82, skin: "#F0D2B8", hair: "#D8B06A", brow: "#B8904E", top: "#F2EEE4", top2: "#F2EEE4",
+    sleeve: "#6A5E52", pants: "#6A5E52", shoes: "#3A2A20", nose: "#E2A894", hairStyle: "curly", wear: "suit3", coat: "#6A5E52", vest: "#5E5448",
+    iris: "#7AA8D8", irisRim: "#3A5E8A",
+  },
+  dexter: {
+    id: "dexter", height: 1.8, skin: "#E2B896", hair: "#3A2A20", brow: "#3A2A20", top: "#5A7A94", top2: "#4A6A82",
+    sleeve: "#5A7A94", pants: "#B8A888", shoes: "#3A2E26", nose: "#D69E86", hairStyle: "short", wear: "shirt", shortSleeve: true,
+  },
+  detective: {
+    id: "detective", height: 1.84, skin: "#7A5440", hair: "#141414", brow: "#141414", top: "#E6E2DA", top2: "#D6D2C8",
+    sleeve: "#E6E2DA", pants: "#2E3038", shoes: "#141414", nose: "#6A4434", hairStyle: "none", wear: "shirt", beltBadge: true, holster: true, tie: "#3A2A4A",
+  },
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
     sleeve: "#7A2E2E", pants: "#2E2E34", shoes: "#111", nose: "#C98E78", hairStyle: "short",
@@ -239,6 +257,17 @@ export type Expr = {
 };
 
 export const EXPRESSIONS: Record<string, Expr> = {
+  jane_calm: { lidL: 0.35, lidR: 0.35, mouth: "smile", browAng: -0.05 },
+  jane_smirk: { lidL: 0.42, lidR: 0.3, mouth: "smirk", browY: 0.003, browAng: -0.1 },
+  jane_closed: { lidL: 1, lidR: 1, mouth: "smile" },
+  jane_read: { lidL: 0.45, lidR: 0.45, mouth: "flat", gaze: [0.15, 0], browAng: 0.1 },
+  dex_smile: { lidL: 0.15, lidR: 0.15, mouth: "grin", browY: 0.004 },
+  dex_blank: { lidL: 0.3, lidR: 0.3, mouth: "flat" },
+  dex_cold: { lidL: 0.45, lidR: 0.45, mouth: "flat", browAng: 0.2 },
+  dex_alert: { lidL: 0.0, lidR: 0.0, mouth: "o", pupil: 0.8, browY: 0.005 },
+  dex_glance: { lidL: 0.1, lidR: 0.1, mouth: "flat", gaze: [0.85, 0.15], pupil: 0.85 },
+  cop_hard: { lidL: 0.35, lidR: 0.35, mouth: "frown", browAng: 0.3 },
+  cop_shock: { lidL: 0, lidR: 0, mouth: "o", browY: 0.005 },
   doom_still: { mouth: "none" },
   maho_idle: { mouth: "flat" },
   maho_roar: { mouth: "open" },

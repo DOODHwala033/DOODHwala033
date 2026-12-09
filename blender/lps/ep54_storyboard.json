@@ -1,0 +1,1898 @@
+{
+ "fps": 30,
+ "title": "Could Patrick Jane Catch Dexter Without His Lab?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "D01",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.2,
+   "set": "interview",
+   "size": "WIDE",
+   "caption": "could patrick jane catch",
+   "cam": {
+    "target": "i.center",
+    "az": 40,
+    "el": 16,
+    "dist": 2.7,
+    "lens": 22,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "i.jane",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_lean",
+       "jane_calm"
+      ]
+     ]
+    },
+    {
+     "c": "dexter",
+     "at": "i.dex",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sit",
+       "dex_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Frame 0: the interview room. Jane and Dexter face each other across the steel table; Dexter mid-smile. Text: WITHOUT HIS LAB (LAB struck through).",
+   "mech": "Fluorescent flickers once; Dexter's smile holds a beat too long.",
+   "fx": [
+    "frame-0 hook text",
+    "troffer flicker"
+   ],
+   "sfx": [
+    "tube buzz (short)",
+    "chair creak"
+   ],
+   "handoff": "",
+   "bg": "Interview room: cinder-block walls, worn linoleum, a flickering fluorescent troffer, the two-way mirror, wire-glass door, wall clock.",
+   "t": [
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "id": "D02",
+   "clip": 1,
+   "line": 1,
+   "dur": 0.9,
+   "set": "interview",
+   "size": "CU",
+   "caption": "dexter without his lab?",
+   "cam": {
+    "target": "dexter.head",
+    "az": 0,
+    "el": 3,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "i.dex",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sit",
+       "dex_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Dexter's practised smile, cold light on it.",
+   "mech": "Smile is perfectly still.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Cinder block soft behind, troffer glow.",
+   "t": [
+    1.2,
+    2.1
+   ]
+  },
+  {
+   "id": "D03",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.5,
+   "set": "lab",
+   "size": "WIDE",
+   "caption": "dexter morgan has killed over a hundred people",
+   "cam": {
+    "target": "l.center",
+    "az": 30,
+    "el": 10,
+    "dist": 4.6,
+    "lens": 24,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "l.dex",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_bench",
+       "dex_blank"
+      ]
+     ]
+    }
+   ],
+   "action": "The bright Miami lab: Dexter at the stainless bench, sun stripes on the terrazzo.",
+   "mech": "Leans into the microscope.",
+   "fx": [
+    "sun stripes"
+   ],
+   "sfx": [
+    "lab hum (short)"
+   ],
+   "handoff": "",
+   "bg": "Lab: glass partition, stainless benches, vial racks, sun stripes through the blinds on terrazzo.",
+   "t": [
+    2.1,
+    3.6
+   ]
+  },
+  {
+   "id": "D04",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.4,
+   "set": "lab",
+   "size": "INSERT",
+   "caption": "the lab hunting him is his office",
+   "cam": {
+    "target": "l.door",
+    "az": 0,
+    "el": 2,
+    "dist": 1.5,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [],
+   "action": "His nameplate on the lab door glass: DEXTER MORGAN · BLOOD SPATTER ANALYST.",
+   "mech": "Slow push on the name.",
+   "fx": [
+    "nameplate"
+   ],
+   "sfx": [
+    "glass tap"
+   ],
+   "handoff": "",
+   "bg": "Lab door glass, nameplate, the lab blurred behind.",
+   "t": [
+    3.6,
+    5.0
+   ]
+  },
+  {
+   "id": "D05",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.7,
+   "set": "lab",
+   "size": "INSERT",
+   "caption": "every blood sample lands",
+   "cam": {
+    "target": "l.desk",
+    "az": 20,
+    "el": 30,
+    "dist": 1.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [],
+   "action": "A blood vial drops onto his desk, bounces once and rolls against the photo frame.",
+   "mech": "Vial: gravity + bounce + rolling friction (physkit).",
+   "fx": [
+    "vial drop"
+   ],
+   "sfx": [
+    "glass clink",
+    "roll"
+   ],
+   "handoff": "",
+   "bg": "His desk: family photo, mug, keyboard, spatter monitor.",
+   "t": [
+    5.0,
+    6.7
+   ]
+  },
+  {
+   "id": "D06",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.6,
+   "set": "lab",
+   "size": "CU",
+   "caption": "on the killer's desk",
+   "cam": {
+    "target": "dexter.head",
+    "az": 25,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "l.dex",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_bench",
+       "dex_blank"
+      ],
+      [
+       16,
+       "dex_bench",
+       "dex_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Dexter glances at the vial; the faintest smile.",
+   "mech": "Head turn (spring), smile lands late.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Light box with evidence bags behind.",
+   "t": [
+    6.7,
+    8.3
+   ]
+  },
+  {
+   "id": "D07",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "bullpen",
+   "size": "WIDE",
+   "caption": "patrick jane catches murderers for a living",
+   "cam": {
+    "target": "jane.chest",
+    "az": 15,
+    "el": 16,
+    "dist": 3.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "b.jane",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_couch",
+       "jane_closed"
+      ]
+     ]
+    }
+   ],
+   "action": "Homicide bullpen, warm afternoon: Jane stretched on his leather couch, eyes closed, tea on the side table.",
+   "mech": "Slow breathing.",
+   "fx": [
+    "window light"
+   ],
+   "sfx": [
+    "leather creak"
+   ],
+   "handoff": "",
+   "bg": "Bullpen: desks, glowing monitors, case board, windows with blinds and palms, the leather couch.",
+   "t": [
+    8.3,
+    9.6
+   ]
+  },
+  {
+   "id": "D08",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.0,
+   "set": "bullpen",
+   "size": "CU",
+   "caption": "no lab",
+   "cam": {
+    "target": "jane.head",
+    "az": 10,
+    "el": 8,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "b.jane",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_couch",
+       "jane_closed"
+      ],
+      [
+       12,
+       "jane_couch",
+       "jane_read"
+      ]
+     ]
+    }
+   ],
+   "action": "His eyes open.",
+   "mech": "Lids lift, gaze sharpens.",
+   "fx": [
+    "NO LAB"
+   ],
+   "sfx": [
+    "soft hit"
+   ],
+   "handoff": "",
+   "bg": "Couch leather, window light.",
+   "t": [
+    9.6,
+    10.6
+   ]
+  },
+  {
+   "id": "D09",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.1,
+   "set": "bullpen",
+   "size": "MS",
+   "caption": "no evidence",
+   "cam": {
+    "target": "jane.chest",
+    "az": 20,
+    "el": 6,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "b.jane",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_couch",
+       "jane_read"
+      ],
+      [
+       8,
+       "jane_tea_sit",
+       "jane_smirk"
+      ]
+     ]
+    }
+   ],
+   "action": "He sits up in one easy motion. NO EVIDENCE.",
+   "mech": "Spine rises through the spring; legs uncross.",
+   "fx": [
+    "NO EVIDENCE"
+   ],
+   "sfx": [
+    "soft hit"
+   ],
+   "handoff": "",
+   "bg": "Side table with the tea set.",
+   "t": [
+    10.6,
+    11.7
+   ]
+  },
+  {
+   "id": "D10",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.6,
+   "set": "bullpen",
+   "size": "MS",
+   "caption": "he reads people",
+   "cam": {
+    "target": "jane.chest",
+    "az": -25,
+    "el": 6,
+    "dist": 2.6,
+    "lens": 32,
+    "move": {
+     "orbit": 10
+    }
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "b.janeStand",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_tea_stand",
+       "jane_read"
+      ]
+     ]
+    },
+    {
+     "c": "d1",
+     "at": "b.d1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "cop_hard"
+      ]
+     ]
+    },
+    {
+     "c": "d2",
+     "at": "b.d2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "cop_hard"
+      ]
+     ]
+    },
+    {
+     "c": "d3",
+     "at": "b.d3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "cop_hard"
+      ]
+     ]
+    }
+   ],
+   "action": "Jane among the detectives, tea in hand, reading each of them.",
+   "mech": "Head turns person to person.",
+   "fx": [
+    "read lines"
+   ],
+   "sfx": [
+    "spoon tink"
+   ],
+   "handoff": "",
+   "bg": "Desks, detectives, afternoon light.",
+   "t": [
+    11.7,
+    13.3
+   ]
+  },
+  {
+   "id": "D11",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.5,
+   "set": "bullpen",
+   "size": "CU",
+   "caption": "one conversation is all the trap he needs",
+   "cam": {
+    "target": "jane.head",
+    "az": 0,
+    "el": 3,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "b.janeStand",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_tea_stand",
+       "jane_smirk"
+      ]
+     ]
+    }
+   ],
+   "action": "Jane's small smile.",
+   "mech": "Calm tilt.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Blinds bokeh.",
+   "t": [
+    13.3,
+    14.8
+   ]
+  },
+  {
+   "id": "D12",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.6,
+   "set": "dexapt",
+   "size": "MS",
+   "caption": "because dexter survives by controlling every scene",
+   "cam": {
+    "target": "dexter.chest",
+    "az": 90,
+    "el": 6,
+    "dist": 2.2,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "a.mirror",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sink",
+       "dex_blank"
+      ]
+     ]
+    }
+   ],
+   "action": "Night, Dexter's bathroom: he leans on the sink, facing the mirror, subway tile, cold light.",
+   "mech": "Weight on both arms.",
+   "fx": [
+    "mirror"
+   ],
+   "sfx": [
+    "tap drip"
+   ],
+   "handoff": "",
+   "bg": "Night bathroom: subway tile, sink, the mirror, cold light.",
+   "t": [
+    14.8,
+    16.4
+   ]
+  },
+  {
+   "id": "D13",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.4,
+   "set": "dexapt",
+   "size": "CU",
+   "caption": "every smile rehearsed",
+   "cam": {
+    "target": "dexter.head",
+    "az": 0,
+    "el": 2,
+    "dist": 0.9,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "a.mirror",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sink",
+       "dex_blank"
+      ],
+      [
+       10,
+       "dex_sink",
+       "dex_smile"
+      ],
+      [
+       28,
+       "dex_sink",
+       "dex_blank"
+      ]
+     ]
+    }
+   ],
+   "action": "From the mirror: he tries the smile on, then takes it off. MIRROR frame.",
+   "mech": "Smile on, smile off.",
+   "fx": [
+    "mirror frame"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Mirror frame, tile behind him.",
+   "t": [
+    16.4,
+    17.8
+   ]
+  },
+  {
+   "id": "D14",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.6,
+   "set": "interview",
+   "size": "MS",
+   "caption": "so jane builds him a scene",
+   "cam": {
+    "target": "jane.chest",
+    "az": 40,
+    "el": 10,
+    "dist": 2.6,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "i.janeStand",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_set_chair",
+       "jane_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Jane, alone in the interview room, squares a chair to the table.",
+   "mech": "Bends, places, straightens.",
+   "fx": [],
+   "sfx": [
+    "chair scrape"
+   ],
+   "handoff": "",
+   "bg": "Interview room, empty, folder on the table.",
+   "t": [
+    17.8,
+    19.4
+   ]
+  },
+  {
+   "id": "D15",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.6,
+   "set": "interview",
+   "size": "INSERT",
+   "caption": "he doesn't know he's in",
+   "cam": {
+    "target": "i.table",
+    "az": 30,
+    "el": 35,
+    "dist": 1.1,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [],
+   "action": "His tea set down at his place; the case folder squared beside it.",
+   "mech": "Cup settles on the saucer.",
+   "fx": [],
+   "sfx": [
+    "cup on saucer"
+   ],
+   "handoff": "",
+   "bg": "The table: folder, legal pad, pen, styrofoam cup, his tea.",
+   "t": [
+    19.4,
+    21.0
+   ]
+  },
+  {
+   "id": "D16",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.4,
+   "set": "interview",
+   "size": "WIDE",
+   "caption": "jane interviews the department",
+   "cam": {
+    "target": "i.center",
+    "az": 120,
+    "el": 12,
+    "dist": 3.6,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "i.jane",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_lean",
+       "jane_read"
+      ]
+     ]
+    },
+    {
+     "c": "d2",
+     "at": "i.det",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sit",
+       "cop_hard"
+      ]
+     ]
+    }
+   ],
+   "action": "A detective in Dexter's chair; Jane leaning in.",
+   "mech": "Small nods.",
+   "fx": [],
+   "sfx": [
+    "pen click"
+   ],
+   "handoff": "",
+   "bg": "Interview room, two-way mirror.",
+   "t": [
+    21.0,
+    22.4
+   ]
+  },
+  {
+   "id": "D17",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.4,
+   "set": "bullpen",
+   "size": "MS",
+   "caption": "dexter brings donuts",
+   "cam": {
+    "target": "dexter.chest",
+    "az": 25,
+    "el": 18,
+    "dist": 2.8,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "b.dexIn",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_carry",
+       "dex_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Dexter arrives with a pink box of donuts, the model colleague.",
+   "mech": "Walk-in settle.",
+   "fx": [],
+   "sfx": [
+    "box shuffle"
+   ],
+   "handoff": "",
+   "bg": "Bullpen, desks, windows.",
+   "t": [
+    22.4,
+    23.8
+   ]
+  },
+  {
+   "id": "D18",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.4,
+   "set": "bullpen",
+   "size": "CU",
+   "caption": "smiles right on cue",
+   "cam": {
+    "target": "dexter.head",
+    "az": 5,
+    "el": 3,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "b.dexIn",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_carry",
+       "dex_blank"
+      ],
+      [
+       6,
+       "dex_carry",
+       "dex_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "The smile clicks on, exactly on time. A clock ticks beside his head.",
+   "mech": "Smile snaps on at the tick.",
+   "fx": [
+    "clock graphic"
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "handoff": "",
+   "bg": "Window blinds behind his head.",
+   "t": [
+    23.8,
+    25.2
+   ]
+  },
+  {
+   "id": "D19",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.2,
+   "set": "bullpen",
+   "size": "MS",
+   "caption": "grief perfectly on schedule",
+   "cam": {
+    "target": "jane.head",
+    "az": 30,
+    "el": 4,
+    "dist": 1.6,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "b.jane",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_tea_sit",
+       "jane_read"
+      ]
+     ]
+    }
+   ],
+   "action": "From the couch, Jane watches over his cup.",
+   "mech": "Sip, eyes over the rim.",
+   "fx": [],
+   "sfx": [
+    "sip"
+   ],
+   "handoff": "",
+   "bg": "Couch, side table.",
+   "t": [
+    25.2,
+    26.4
+   ]
+  },
+  {
+   "id": "D20",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.0,
+   "set": "bullpen",
+   "size": "CU",
+   "caption": "then jane plants three little details",
+   "cam": {
+    "target": "d1.head",
+    "az": 30,
+    "el": 4,
+    "dist": 1.4,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "d1",
+     "at": "b.d1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "cop_hard"
+      ]
+     ]
+    },
+    {
+     "c": "jane",
+     "at": "b.janeStand",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_tea_stand",
+       "jane_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Whisper 1: Jane at one detective's ear.",
+   "mech": "Lean in (spring).",
+   "fx": [
+    "whisper 1"
+   ],
+   "sfx": [
+    "whisper"
+   ],
+   "handoff": "",
+   "bg": "Desks blurred.",
+   "t": [
+    26.4,
+    27.4
+   ]
+  },
+  {
+   "id": "D21",
+   "clip": 3,
+   "line": 7,
+   "dur": 0.9,
+   "set": "bullpen",
+   "size": "CU",
+   "caption": "three different",
+   "cam": {
+    "target": "d2.head",
+    "az": -30,
+    "el": 4,
+    "dist": 1.4,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "d2",
+     "at": "b.d2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "cop_hard"
+      ]
+     ]
+    }
+   ],
+   "action": "Whisper 2.",
+   "mech": "Head turn.",
+   "fx": [
+    "whisper 2"
+   ],
+   "sfx": [
+    "whisper"
+   ],
+   "handoff": "",
+   "bg": "Filing cabinets.",
+   "t": [
+    27.4,
+    28.3
+   ]
+  },
+  {
+   "id": "D22",
+   "clip": 3,
+   "line": 7,
+   "dur": 0.9,
+   "set": "bullpen",
+   "size": "CU",
+   "caption": "ears",
+   "cam": {
+    "target": "d3.head",
+    "az": 20,
+    "el": 4,
+    "dist": 1.4,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "d3",
+     "at": "b.d3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "cop_hard"
+      ]
+     ]
+    }
+   ],
+   "action": "Whisper 3.",
+   "mech": "Head turn.",
+   "fx": [
+    "whisper 3"
+   ],
+   "sfx": [
+    "whisper"
+   ],
+   "handoff": "",
+   "bg": "Water cooler.",
+   "t": [
+    28.3,
+    29.2
+   ]
+  },
+  {
+   "id": "D23",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.8,
+   "set": "bullpen",
+   "size": "INSERT",
+   "caption": "by morning one of them has travelled",
+   "cam": {
+    "target": "b.phone",
+    "az": 20,
+    "el": 30,
+    "dist": 1.3,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Dawn in the empty office: a desk phone's light starts blinking.",
+   "mech": "Blink every 6 frames.",
+   "fx": [
+    "dawn light",
+    "phone blink"
+   ],
+   "sfx": [
+    "phone buzz"
+   ],
+   "handoff": "",
+   "bg": "Dawn: purple light, empty desks, a blinking phone.",
+   "t": [
+    29.2,
+    31.0
+   ]
+  },
+  {
+   "id": "D24",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.4,
+   "set": "bullpen",
+   "size": "MS",
+   "caption": "here's the problem",
+   "cam": {
+    "target": "dexter.chest",
+    "az": 160,
+    "el": 6,
+    "dist": 2.6,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "b.board",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_board",
+       "dex_blank"
+      ]
+     ]
+    }
+   ],
+   "action": "Dexter calm at the case board, pinning a photo.",
+   "mech": "Arm up, pin pressed.",
+   "fx": [],
+   "sfx": [
+    "pin push"
+   ],
+   "handoff": "",
+   "bg": "The case board: photos, red string.",
+   "t": [
+    31.0,
+    32.4
+   ]
+  },
+  {
+   "id": "D25",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.2,
+   "set": "bullpen",
+   "size": "CU",
+   "caption": "dexter reads people too",
+   "cam": {
+    "target": "dexter.head",
+    "az": 25,
+    "el": 4,
+    "dist": 0.95,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "b.board",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_board",
+       "dex_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "He looks back over his shoulder: the same reading eyes.",
+   "mech": "Head turn back (spring).",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Case board behind.",
+   "t": [
+    32.4,
+    33.6
+   ]
+  },
+  {
+   "id": "D26",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.3,
+   "set": "bullpen",
+   "size": "INSERT",
+   "caption": "and builds jane a better suspect",
+   "cam": {
+    "target": "b.boardC",
+    "az": 0,
+    "el": 0,
+    "dist": 1.6,
+    "lens": 35,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [],
+   "action": "The wrong man's photo, pinned dead centre, circled in red.",
+   "mech": "Push in.",
+   "fx": [
+    "red circle"
+   ],
+   "sfx": [
+    "marker squeak"
+   ],
+   "handoff": "",
+   "bg": "The board: the wrong man's photo circled.",
+   "t": [
+    33.6,
+    34.9
+   ]
+  },
+  {
+   "id": "D27",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.4,
+   "set": "bullpen",
+   "size": "WIDE",
+   "caption": "wrong man",
+   "cam": {
+    "target": "b.center",
+    "az": 30,
+    "el": 12,
+    "dist": 4.2,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "d1",
+     "at": "b.cuffed",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_cuffed",
+       "cop_shock"
+      ]
+     ]
+    },
+    {
+     "c": "d2",
+     "at": "b.escort",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_escort",
+       "cop_hard"
+      ]
+     ]
+    }
+   ],
+   "action": "Cuffs on the wrong wrists: the detective is led away.",
+   "mech": "Cuffed walk, head down.",
+   "fx": [
+    "cuffs"
+   ],
+   "sfx": [
+    "cuffs click"
+   ],
+   "handoff": "",
+   "bg": "Bullpen, detectives watching.",
+   "t": [
+    34.9,
+    36.3
+   ]
+  },
+  {
+   "id": "D28",
+   "clip": 4,
+   "line": 8,
+   "dur": 0.9,
+   "set": "bullpen",
+   "size": "CU",
+   "caption": "wrong arrest",
+   "cam": {
+    "target": "jane.head",
+    "az": 20,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "b.janeStand",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_tea_stand",
+       "jane_read"
+      ]
+     ]
+    }
+   ],
+   "action": "Jane watches. Not surprised.",
+   "mech": "Still.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Blinds.",
+   "t": [
+    36.3,
+    37.2
+   ]
+  },
+  {
+   "id": "D29",
+   "clip": 4,
+   "line": 9,
+   "dur": 1.9,
+   "set": "interview",
+   "size": "MS",
+   "caption": "but that detail had one listener",
+   "cam": {
+    "target": "jane.chest",
+    "az": 30,
+    "el": 8,
+    "dist": 2.4,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "i.janeStand",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_tea_stand",
+       "jane_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "HINGE. Jane alone; he sets the tea down. One line.",
+   "mech": "Cup lowers to the table (slow).",
+   "fx": [],
+   "sfx": [
+    "silence",
+    "cup"
+   ],
+   "handoff": "",
+   "bg": "Interview room, alone, the troffer humming.",
+   "t": [
+    37.2,
+    39.1
+   ]
+  },
+  {
+   "id": "D30",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.6,
+   "set": "interview",
+   "size": "INSERT",
+   "caption": "the frame was built from a fourth detail",
+   "cam": {
+    "target": "i.table",
+    "az": 0,
+    "el": 60,
+    "dist": 1.4,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [],
+   "action": "A card flips on the table: DETAIL 4.",
+   "mech": "Card flip.",
+   "fx": [
+    "card flip"
+   ],
+   "sfx": [
+    "card flip"
+   ],
+   "handoff": "",
+   "bg": "Table top, folder.",
+   "t": [
+    39.1,
+    40.7
+   ]
+  },
+  {
+   "id": "D31",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.6,
+   "set": "lab",
+   "size": "MS",
+   "caption": "one told to a single man alone",
+   "cam": {
+    "target": "l.center",
+    "az": 60,
+    "el": 8,
+    "dist": 3.2,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "l.jane",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_tea_stand",
+       "jane_calm"
+      ]
+     ]
+    },
+    {
+     "c": "dexter",
+     "at": "l.dex2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "dex_blank"
+      ]
+     ]
+    }
+   ],
+   "action": "Days earlier, in the lab: Jane tells Dexter something, just the two of them. (cooler grade)",
+   "mech": "Lean in, pull back.",
+   "fx": [
+    "flashback grade"
+   ],
+   "sfx": [
+    "lab hum (short)"
+   ],
+   "handoff": "",
+   "bg": "Lab, cooler flashback grade.",
+   "t": [
+    40.7,
+    42.3
+   ]
+  },
+  {
+   "id": "D32",
+   "clip": 5,
+   "line": 11,
+   "dur": 1.4,
+   "set": "interview",
+   "size": "CU",
+   "caption": "so jane says it calmly",
+   "cam": {
+    "target": "jane.head",
+    "az": 15,
+    "el": 3,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "i.jane",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_lean",
+       "jane_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Jane, gentle, at the table.",
+   "mech": "Calm tilt.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Cinder block.",
+   "t": [
+    42.3,
+    43.7
+   ]
+  },
+  {
+   "id": "D33",
+   "clip": 5,
+   "line": 11,
+   "dur": 1.8,
+   "set": "dexapt",
+   "size": "INSERT",
+   "caption": "a hundred victims a hundred blood slides",
+   "cam": {
+    "target": "a.ac",
+    "az": 18,
+    "el": 14,
+    "dist": 0.95,
+    "lens": 36,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Cutaway: behind the AC grille, a wooden box of glass slides, a drop of blood on each.",
+   "mech": "Grille fades to show the box.",
+   "fx": [
+    "cutaway"
+   ],
+   "sfx": [
+    "glass tick"
+   ],
+   "handoff": "",
+   "bg": "Inside the wall: the slide box.",
+   "t": [
+    43.7,
+    45.5
+   ]
+  },
+  {
+   "id": "D34",
+   "clip": 5,
+   "line": 11,
+   "dur": 1.8,
+   "set": "dexapt",
+   "size": "WIDE",
+   "caption": "one little box behind the air conditioner",
+   "cam": {
+    "target": "a.ac",
+    "az": 0,
+    "el": 4,
+    "dist": 2.6,
+    "lens": 30,
+    "move": {
+     "push": 0.12
+    }
+   },
+   "cast": [],
+   "action": "Dexter's dark apartment: neon through the blinds, the window AC unit humming. Slow push.",
+   "mech": "Push in on the unit.",
+   "fx": [
+    "neon"
+   ],
+   "sfx": [
+    "AC hum (short)"
+   ],
+   "handoff": "",
+   "bg": "Apartment at night: neon through blinds, couch, lamp, ceiling fan, the AC unit.",
+   "t": [
+    45.5,
+    47.3
+   ]
+  },
+  {
+   "id": "D35",
+   "clip": 5,
+   "line": 11,
+   "dur": 1.4,
+   "set": "interview",
+   "size": "CU",
+   "caption": "in dexter's apartment",
+   "cam": {
+    "target": "dexter.head",
+    "az": 0,
+    "el": 3,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "i.dex",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sit",
+       "dex_blank"
+      ]
+     ]
+    }
+   ],
+   "action": "Dexter's face does not move.",
+   "mech": "Nothing.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Cinder block.",
+   "t": [
+    47.3,
+    48.7
+   ]
+  },
+  {
+   "id": "D36",
+   "clip": 6,
+   "line": 12,
+   "dur": 1.4,
+   "set": "interview",
+   "size": "MS",
+   "caption": "jane never found a single slide",
+   "cam": {
+    "target": "jane.chest",
+    "az": 25,
+    "el": 6,
+    "dist": 2.4,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "jane",
+     "at": "i.jane",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "jane_lean",
+       "jane_calm"
+      ],
+      [
+       12,
+       "jane_tea_sit",
+       "jane_smirk"
+      ]
+     ]
+    }
+   ],
+   "action": "Jane sits back.",
+   "mech": "Spine back (spring).",
+   "fx": [],
+   "sfx": [
+    "chair creak"
+   ],
+   "handoff": "",
+   "bg": "Interview room.",
+   "t": [
+    48.7,
+    50.1
+   ]
+  },
+  {
+   "id": "D37",
+   "clip": 6,
+   "line": 12,
+   "dur": 1.2,
+   "set": "interview",
+   "size": "ECU",
+   "caption": "he just watches dexter's eyes",
+   "cam": {
+    "target": "dexter.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.55,
+    "lens": 75,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "i.dex",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sit",
+       "dex_blank"
+      ]
+     ]
+    }
+   ],
+   "action": "Dexter's eyes, perfectly still.",
+   "mech": "Still.",
+   "fx": [],
+   "sfx": [
+    "heartbeat"
+   ],
+   "handoff": "",
+   "bg": "Black.",
+   "t": [
+    50.1,
+    51.3
+   ]
+  },
+  {
+   "id": "D38",
+   "clip": 6,
+   "line": 12,
+   "dur": 1.2,
+   "set": "interview",
+   "size": "ECU",
+   "caption": "they move",
+   "cam": {
+    "target": "dexter.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.55,
+    "lens": 75,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "i.dex",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sit",
+       "dex_blank"
+      ],
+      [
+       12,
+       "dex_sit",
+       "dex_glance"
+      ]
+     ]
+    }
+   ],
+   "action": "His eyes flick sideways.",
+   "mech": "Saccade (3 frames).",
+   "fx": [
+    "eye flick"
+   ],
+   "sfx": [
+    "tiny tick"
+   ],
+   "handoff": "",
+   "bg": "Black.",
+   "t": [
+    51.3,
+    52.5
+   ]
+  },
+  {
+   "id": "D39",
+   "clip": 6,
+   "line": 12,
+   "dur": 1.3,
+   "set": "dexapt",
+   "size": "INSERT",
+   "caption": "to the vent",
+   "cam": {
+    "target": "a.ac",
+    "az": 0,
+    "el": 0,
+    "dist": 0.8,
+    "lens": 50,
+    "move": {
+     "push": 0.1
+    }
+   },
+   "cast": [],
+   "action": "The AC vent grille.",
+   "mech": "Push in.",
+   "fx": [],
+   "sfx": [
+    "AC rattle"
+   ],
+   "handoff": "",
+   "bg": "The AC grille.",
+   "t": [
+    52.5,
+    53.8
+   ]
+  },
+  {
+   "id": "D40",
+   "clip": 6,
+   "line": 13,
+   "dur": 1.4,
+   "set": "interview",
+   "size": "CU",
+   "caption": "dexter hid that secret for twenty years",
+   "cam": {
+    "target": "dexter.head",
+    "az": 20,
+    "el": 3,
+    "dist": 1.1,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "i.dex",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sit",
+       "dex_glance"
+      ],
+      [
+       10,
+       "dex_sit",
+       "dex_blank"
+      ]
+     ]
+    }
+   ],
+   "action": "Dexter's eyes come back; the smile tries to return.",
+   "mech": "Smile re-engages, too late.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Interview room.",
+   "t": [
+    53.8,
+    55.2
+   ]
+  },
+  {
+   "id": "D41",
+   "clip": 6,
+   "line": 13,
+   "dur": 1.6,
+   "set": "door",
+   "size": "WIDE",
+   "caption": "and the first thing he did",
+   "cam": {
+    "target": "x.center",
+    "az": 20,
+    "el": 6,
+    "dist": 3.6,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "x.dex",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "walk_a",
+       "dex_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "Night, his front door: porch light, moths, wet concrete. Dexter walks up fast.",
+   "mech": "Walk; keys.",
+   "fx": [
+    "porch light"
+   ],
+   "sfx": [
+    "footsteps",
+    "keys"
+   ],
+   "handoff": "",
+   "bg": "Exterior: stucco, porch light, wet concrete, stair rail, potted palm, neon far off.",
+   "t": [
+    55.2,
+    56.8
+   ]
+  },
+  {
+   "id": "D42",
+   "clip": 6,
+   "line": 13,
+   "dur": 1.6,
+   "set": "door",
+   "size": "MS",
+   "caption": "the second he got home was",
+   "cam": {
+    "target": "x.door",
+    "az": 0,
+    "el": 4,
+    "dist": 2.2,
+    "lens": 32,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "dexter",
+     "at": "x.dex",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "dex_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "The door swings open into the dark; cut mid-word.",
+   "mech": "Door opens on its hinge.",
+   "fx": [
+    "freeze",
+    "‘…’"
+   ],
+   "sfx": [
+    "lock click",
+    "cut"
+   ],
+   "handoff": "LOOP → D01: the interview table",
+   "bg": "The dark doorway.",
+   "t": [
+    56.8,
+    58.4
+   ]
+  }
+ ]
+}

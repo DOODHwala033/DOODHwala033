@@ -1,0 +1,1535 @@
+[
+{
+"text": "could",
+"startMs": 225,
+"endMs": 350,
+"timestampMs": 225,
+"confidence": null
+},
+{
+"text": " patrick",
+"startMs": 350,
+"endMs": 650,
+"timestampMs": 350,
+"confidence": null
+},
+{
+"text": " jane",
+"startMs": 650,
+"endMs": 950,
+"timestampMs": 650,
+"confidence": null
+},
+{
+"text": " catch",
+"startMs": 950,
+"endMs": 1175,
+"timestampMs": 950,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "dexter",
+"startMs": 1175,
+"endMs": 1488,
+"timestampMs": 1175,
+"confidence": null
+},
+{
+"text": " without",
+"startMs": 1488,
+"endMs": 1688,
+"timestampMs": 1488,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 1688,
+"endMs": 1800,
+"timestampMs": 1688,
+"confidence": null
+},
+{
+"text": " lab",
+"startMs": 1800,
+"endMs": 2350,
+"timestampMs": 1800,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "dexter",
+"startMs": 2630,
+"endMs": 2930,
+"timestampMs": 2630,
+"confidence": null
+},
+{
+"text": " morgan",
+"startMs": 2930,
+"endMs": 3243,
+"timestampMs": 2930,
+"confidence": null
+},
+{
+"text": " has",
+"startMs": 3243,
+"endMs": 3392,
+"timestampMs": 3243,
+"confidence": null
+},
+{
+"text": " killed",
+"startMs": 3392,
+"endMs": 3693,
+"timestampMs": 3392,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "over",
+"startMs": 3693,
+"endMs": 3842,
+"timestampMs": 3693,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 3842,
+"endMs": 3905,
+"timestampMs": 3842,
+"confidence": null
+},
+{
+"text": " hundred",
+"startMs": 3905,
+"endMs": 4180,
+"timestampMs": 3905,
+"confidence": null
+},
+{
+"text": " people",
+"startMs": 4180,
+"endMs": 4730,
+"timestampMs": 4180,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 4830,
+"endMs": 4930,
+"timestampMs": 4830,
+"confidence": null
+},
+{
+"text": " lab",
+"startMs": 4930,
+"endMs": 5205,
+"timestampMs": 4930,
+"confidence": null
+},
+{
+"text": " hunting",
+"startMs": 5205,
+"endMs": 5492,
+"timestampMs": 5205,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 5492,
+"endMs": 5705,
+"timestampMs": 5492,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "is",
+"startMs": 5705,
+"endMs": 5792,
+"timestampMs": 5705,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 5792,
+"endMs": 5942,
+"timestampMs": 5792,
+"confidence": null
+},
+{
+"text": " office",
+"startMs": 5942,
+"endMs": 6605,
+"timestampMs": 5942,
+"confidence": null
+},
+{
+"text": " every",
+"startMs": 6705,
+"endMs": 6930,
+"timestampMs": 6705,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "blood",
+"startMs": 6930,
+"endMs": 7268,
+"timestampMs": 6930,
+"confidence": null
+},
+{
+"text": " sample",
+"startMs": 7268,
+"endMs": 7555,
+"timestampMs": 7268,
+"confidence": null
+},
+{
+"text": " lands",
+"startMs": 7555,
+"endMs": 7842,
+"timestampMs": 7555,
+"confidence": null
+},
+{
+"text": " on",
+"startMs": 7842,
+"endMs": 7942,
+"timestampMs": 7842,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 7942,
+"endMs": 8030,
+"timestampMs": 7942,
+"confidence": null
+},
+{
+"text": " killer's",
+"startMs": 8030,
+"endMs": 8305,
+"timestampMs": 8030,
+"confidence": null
+},
+{
+"text": " desk",
+"startMs": 8305,
+"endMs": 8830,
+"timestampMs": 8305,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "patrick",
+"startMs": 9110,
+"endMs": 9385,
+"timestampMs": 9110,
+"confidence": null
+},
+{
+"text": " jane",
+"startMs": 9385,
+"endMs": 9710,
+"timestampMs": 9385,
+"confidence": null
+},
+{
+"text": " catches",
+"startMs": 9710,
+"endMs": 9985,
+"timestampMs": 9710,
+"confidence": null
+},
+{
+"text": " murderers",
+"startMs": 9985,
+"endMs": 10298,
+"timestampMs": 9985,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "for",
+"startMs": 10298,
+"endMs": 10398,
+"timestampMs": 10298,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 10398,
+"endMs": 10460,
+"timestampMs": 10398,
+"confidence": null
+},
+{
+"text": " living",
+"startMs": 10460,
+"endMs": 10935,
+"timestampMs": 10460,
+"confidence": null
+},
+{
+"text": " no",
+"startMs": 11048,
+"endMs": 11235,
+"timestampMs": 11048,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "lab",
+"startMs": 11235,
+"endMs": 11635,
+"timestampMs": 11235,
+"confidence": null
+},
+{
+"text": " no",
+"startMs": 11735,
+"endMs": 11910,
+"timestampMs": 11735,
+"confidence": null
+},
+{
+"text": " evidence",
+"startMs": 11910,
+"endMs": 12535,
+"timestampMs": 11910,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 12815,
+"endMs": 12915,
+"timestampMs": 12815,
+"confidence": null
+},
+{
+"text": " reads",
+"startMs": 12915,
+"endMs": 13140,
+"timestampMs": 12915,
+"confidence": null
+},
+{
+"text": " people",
+"startMs": 13140,
+"endMs": 13640,
+"timestampMs": 13140,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 13740,
+"endMs": 13865,
+"timestampMs": 13740,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 13865,
+"endMs": 14065,
+"timestampMs": 13865,
+"confidence": null
+},
+{
+"text": " conversation",
+"startMs": 14065,
+"endMs": 14640,
+"timestampMs": 14065,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 14640,
+"endMs": 14765,
+"timestampMs": 14640,
+"confidence": null
+},
+{
+"text": " all",
+"startMs": 14765,
+"endMs": 14927,
+"timestampMs": 14765,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 14927,
+"endMs": 15015,
+"timestampMs": 14927,
+"confidence": null
+},
+{
+"text": " trap",
+"startMs": 15015,
+"endMs": 15277,
+"timestampMs": 15015,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 15277,
+"endMs": 15365,
+"timestampMs": 15277,
+"confidence": null
+},
+{
+"text": " needs",
+"startMs": 15365,
+"endMs": 15965,
+"timestampMs": 15365,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "because",
+"startMs": 16245,
+"endMs": 16470,
+"timestampMs": 16245,
+"confidence": null
+},
+{
+"text": " dexter",
+"startMs": 16470,
+"endMs": 16745,
+"timestampMs": 16470,
+"confidence": null
+},
+{
+"text": " survives",
+"startMs": 16745,
+"endMs": 17183,
+"timestampMs": 16745,
+"confidence": null
+},
+{
+"text": " by",
+"startMs": 17183,
+"endMs": 17320,
+"timestampMs": 17183,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "controlling",
+"startMs": 17320,
+"endMs": 17770,
+"timestampMs": 17320,
+"confidence": null
+},
+{
+"text": " every",
+"startMs": 17770,
+"endMs": 17995,
+"timestampMs": 17770,
+"confidence": null
+},
+{
+"text": " scene",
+"startMs": 17995,
+"endMs": 18183,
+"timestampMs": 17995,
+"confidence": null
+},
+{
+"text": " he's",
+"startMs": 18183,
+"endMs": 18308,
+"timestampMs": 18183,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "in",
+"startMs": 18308,
+"endMs": 18745,
+"timestampMs": 18308,
+"confidence": null
+},
+{
+"text": " every",
+"startMs": 18845,
+"endMs": 19083,
+"timestampMs": 18845,
+"confidence": null
+},
+{
+"text": " smile",
+"startMs": 19083,
+"endMs": 19495,
+"timestampMs": 19083,
+"confidence": null
+},
+{
+"text": " rehearsed",
+"startMs": 19495,
+"endMs": 20220,
+"timestampMs": 19495,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "so",
+"startMs": 20333,
+"endMs": 20495,
+"timestampMs": 20333,
+"confidence": null
+},
+{
+"text": " jane",
+"startMs": 20495,
+"endMs": 20770,
+"timestampMs": 20495,
+"confidence": null
+},
+{
+"text": " builds",
+"startMs": 20770,
+"endMs": 21007,
+"timestampMs": 20770,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 21007,
+"endMs": 21133,
+"timestampMs": 21007,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 21133,
+"endMs": 21207,
+"timestampMs": 21133,
+"confidence": null
+},
+{
+"text": " scene",
+"startMs": 21207,
+"endMs": 21457,
+"timestampMs": 21207,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 21457,
+"endMs": 21533,
+"timestampMs": 21457,
+"confidence": null
+},
+{
+"text": " doesn't",
+"startMs": 21533,
+"endMs": 21733,
+"timestampMs": 21533,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "know",
+"startMs": 21733,
+"endMs": 21907,
+"timestampMs": 21733,
+"confidence": null
+},
+{
+"text": " he's",
+"startMs": 21907,
+"endMs": 22045,
+"timestampMs": 21907,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 22045,
+"endMs": 22520,
+"timestampMs": 22045,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "jane",
+"startMs": 22800,
+"endMs": 23075,
+"timestampMs": 22800,
+"confidence": null
+},
+{
+"text": " interviews",
+"startMs": 23075,
+"endMs": 23462,
+"timestampMs": 23075,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 23462,
+"endMs": 23538,
+"timestampMs": 23462,
+"confidence": null
+},
+{
+"text": " department",
+"startMs": 23538,
+"endMs": 24200,
+"timestampMs": 23538,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "dexter",
+"startMs": 24312,
+"endMs": 24612,
+"timestampMs": 24312,
+"confidence": null
+},
+{
+"text": " brings",
+"startMs": 24612,
+"endMs": 24850,
+"timestampMs": 24612,
+"confidence": null
+},
+{
+"text": " donuts",
+"startMs": 24850,
+"endMs": 25475,
+"timestampMs": 24850,
+"confidence": null
+},
+{
+"text": " smiles",
+"startMs": 25587,
+"endMs": 25975,
+"timestampMs": 25587,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "right",
+"startMs": 25975,
+"endMs": 26162,
+"timestampMs": 25975,
+"confidence": null
+},
+{
+"text": " on",
+"startMs": 26162,
+"endMs": 26312,
+"timestampMs": 26162,
+"confidence": null
+},
+{
+"text": " cue",
+"startMs": 26312,
+"endMs": 26600,
+"timestampMs": 26312,
+"confidence": null
+},
+{
+"text": " grief",
+"startMs": 26650,
+"endMs": 26950,
+"timestampMs": 26650,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "perfectly",
+"startMs": 27000,
+"endMs": 27388,
+"timestampMs": 27000,
+"confidence": null
+},
+{
+"text": " on",
+"startMs": 27388,
+"endMs": 27500,
+"timestampMs": 27388,
+"confidence": null
+},
+{
+"text": " schedule",
+"startMs": 27500,
+"endMs": 28175,
+"timestampMs": 27500,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "then",
+"startMs": 28455,
+"endMs": 28605,
+"timestampMs": 28455,
+"confidence": null
+},
+{
+"text": " jane",
+"startMs": 28605,
+"endMs": 28880,
+"timestampMs": 28605,
+"confidence": null
+},
+{
+"text": " plants",
+"startMs": 28880,
+"endMs": 29155,
+"timestampMs": 28880,
+"confidence": null
+},
+{
+"text": " three",
+"startMs": 29155,
+"endMs": 29368,
+"timestampMs": 29155,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "little",
+"startMs": 29368,
+"endMs": 29555,
+"timestampMs": 29368,
+"confidence": null
+},
+{
+"text": " details",
+"startMs": 29555,
+"endMs": 30230,
+"timestampMs": 29555,
+"confidence": null
+},
+{
+"text": " three",
+"startMs": 30342,
+"endMs": 30580,
+"timestampMs": 30342,
+"confidence": null
+},
+{
+"text": " different",
+"startMs": 30580,
+"endMs": 30855,
+"timestampMs": 30580,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "ears",
+"startMs": 30855,
+"endMs": 31430,
+"timestampMs": 30855,
+"confidence": null
+},
+{
+"text": " by",
+"startMs": 31530,
+"endMs": 31705,
+"timestampMs": 31530,
+"confidence": null
+},
+{
+"text": " morning",
+"startMs": 31705,
+"endMs": 31980,
+"timestampMs": 31705,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 32018,
+"endMs": 32143,
+"timestampMs": 32018,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "of",
+"startMs": 32143,
+"endMs": 32218,
+"timestampMs": 32143,
+"confidence": null
+},
+{
+"text": " them",
+"startMs": 32218,
+"endMs": 32342,
+"timestampMs": 32218,
+"confidence": null
+},
+{
+"text": " has",
+"startMs": 32342,
+"endMs": 32455,
+"timestampMs": 32342,
+"confidence": null
+},
+{
+"text": " travelled",
+"startMs": 32455,
+"endMs": 33105,
+"timestampMs": 32455,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "here's",
+"startMs": 33385,
+"endMs": 33547,
+"timestampMs": 33385,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 33547,
+"endMs": 33635,
+"timestampMs": 33547,
+"confidence": null
+},
+{
+"text": " problem",
+"startMs": 33635,
+"endMs": 34185,
+"timestampMs": 33635,
+"confidence": null
+},
+{
+"text": " dexter",
+"startMs": 34260,
+"endMs": 34560,
+"timestampMs": 34260,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "reads",
+"startMs": 34560,
+"endMs": 34773,
+"timestampMs": 34560,
+"confidence": null
+},
+{
+"text": " people",
+"startMs": 34773,
+"endMs": 35023,
+"timestampMs": 34773,
+"confidence": null
+},
+{
+"text": " too",
+"startMs": 35023,
+"endMs": 35485,
+"timestampMs": 35023,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 35573,
+"endMs": 35697,
+"timestampMs": 35573,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "smells",
+"startMs": 35697,
+"endMs": 35997,
+"timestampMs": 35697,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 35997,
+"endMs": 36085,
+"timestampMs": 35997,
+"confidence": null
+},
+{
+"text": " trap",
+"startMs": 36085,
+"endMs": 36335,
+"timestampMs": 36085,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 36373,
+"endMs": 36485,
+"timestampMs": 36373,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "builds",
+"startMs": 36485,
+"endMs": 36735,
+"timestampMs": 36485,
+"confidence": null
+},
+{
+"text": " jane",
+"startMs": 36735,
+"endMs": 36997,
+"timestampMs": 36735,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 36997,
+"endMs": 37060,
+"timestampMs": 36997,
+"confidence": null
+},
+{
+"text": " better",
+"startMs": 37060,
+"endMs": 37260,
+"timestampMs": 37060,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "suspect",
+"startMs": 37260,
+"endMs": 37860,
+"timestampMs": 37260,
+"confidence": null
+},
+{
+"text": " wrong",
+"startMs": 37973,
+"endMs": 38235,
+"timestampMs": 37973,
+"confidence": null
+},
+{
+"text": " man",
+"startMs": 38235,
+"endMs": 38585,
+"timestampMs": 38235,
+"confidence": null
+},
+{
+"text": " wrong",
+"startMs": 38660,
+"endMs": 38873,
+"timestampMs": 38660,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "arrest",
+"startMs": 38873,
+"endMs": 39485,
+"timestampMs": 38873,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 40205,
+"endMs": 40317,
+"timestampMs": 40205,
+"confidence": null
+},
+{
+"text": " that",
+"startMs": 40317,
+"endMs": 40480,
+"timestampMs": 40317,
+"confidence": null
+},
+{
+"text": " detail",
+"startMs": 40480,
+"endMs": 40855,
+"timestampMs": 40480,
+"confidence": null
+},
+{
+"text": " had",
+"startMs": 40855,
+"endMs": 41055,
+"timestampMs": 40855,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 41055,
+"endMs": 41230,
+"timestampMs": 41055,
+"confidence": null
+},
+{
+"text": " listener",
+"startMs": 41230,
+"endMs": 41805,
+"timestampMs": 41230,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 42255,
+"endMs": 42343,
+"timestampMs": 42255,
+"confidence": null
+},
+{
+"text": " frame",
+"startMs": 42343,
+"endMs": 42593,
+"timestampMs": 42343,
+"confidence": null
+},
+{
+"text": " was",
+"startMs": 42593,
+"endMs": 42705,
+"timestampMs": 42593,
+"confidence": null
+},
+{
+"text": " built",
+"startMs": 42705,
+"endMs": 42867,
+"timestampMs": 42705,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "from",
+"startMs": 42867,
+"endMs": 42993,
+"timestampMs": 42867,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 42993,
+"endMs": 43055,
+"timestampMs": 42993,
+"confidence": null
+},
+{
+"text": " fourth",
+"startMs": 43055,
+"endMs": 43293,
+"timestampMs": 43055,
+"confidence": null
+},
+{
+"text": " detail",
+"startMs": 43293,
+"endMs": 43830,
+"timestampMs": 43293,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 43930,
+"endMs": 44080,
+"timestampMs": 43930,
+"confidence": null
+},
+{
+"text": " told",
+"startMs": 44080,
+"endMs": 44405,
+"timestampMs": 44080,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 44405,
+"endMs": 44493,
+"timestampMs": 44405,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 44493,
+"endMs": 44555,
+"timestampMs": 44493,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "single",
+"startMs": 44555,
+"endMs": 44768,
+"timestampMs": 44555,
+"confidence": null
+},
+{
+"text": " man",
+"startMs": 44768,
+"endMs": 45230,
+"timestampMs": 44768,
+"confidence": null
+},
+{
+"text": " alone",
+"startMs": 45343,
+"endMs": 46030,
+"timestampMs": 45343,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "so",
+"startMs": 46310,
+"endMs": 46423,
+"timestampMs": 46310,
+"confidence": null
+},
+{
+"text": " jane",
+"startMs": 46423,
+"endMs": 46735,
+"timestampMs": 46423,
+"confidence": null
+},
+{
+"text": " says",
+"startMs": 46735,
+"endMs": 46873,
+"timestampMs": 46735,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 46873,
+"endMs": 46960,
+"timestampMs": 46873,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "calmly",
+"startMs": 46960,
+"endMs": 47560,
+"timestampMs": 46960,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 47660,
+"endMs": 47735,
+"timestampMs": 47660,
+"confidence": null
+},
+{
+"text": " hundred",
+"startMs": 47735,
+"endMs": 48010,
+"timestampMs": 47735,
+"confidence": null
+},
+{
+"text": " victims",
+"startMs": 48010,
+"endMs": 48585,
+"timestampMs": 48010,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 48660,
+"endMs": 48735,
+"timestampMs": 48660,
+"confidence": null
+},
+{
+"text": " hundred",
+"startMs": 48735,
+"endMs": 49010,
+"timestampMs": 48735,
+"confidence": null
+},
+{
+"text": " blood",
+"startMs": 49010,
+"endMs": 49285,
+"timestampMs": 49010,
+"confidence": null
+},
+{
+"text": " slides",
+"startMs": 49285,
+"endMs": 49910,
+"timestampMs": 49285,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 50023,
+"endMs": 50197,
+"timestampMs": 50023,
+"confidence": null
+},
+{
+"text": " little",
+"startMs": 50197,
+"endMs": 50385,
+"timestampMs": 50197,
+"confidence": null
+},
+{
+"text": " box",
+"startMs": 50385,
+"endMs": 50760,
+"timestampMs": 50385,
+"confidence": null
+},
+{
+"text": " behind",
+"startMs": 50797,
+"endMs": 51097,
+"timestampMs": 50797,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 51097,
+"endMs": 51210,
+"timestampMs": 51097,
+"confidence": null
+},
+{
+"text": " air",
+"startMs": 51210,
+"endMs": 51385,
+"timestampMs": 51210,
+"confidence": null
+},
+{
+"text": " conditioner",
+"startMs": 51385,
+"endMs": 51773,
+"timestampMs": 51385,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 51773,
+"endMs": 51860,
+"timestampMs": 51773,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "dexter's",
+"startMs": 51860,
+"endMs": 52173,
+"timestampMs": 51860,
+"confidence": null
+},
+{
+"text": " apartment",
+"startMs": 52173,
+"endMs": 52860,
+"timestampMs": 52173,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "jane",
+"startMs": 53140,
+"endMs": 53365,
+"timestampMs": 53140,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 53365,
+"endMs": 53565,
+"timestampMs": 53365,
+"confidence": null
+},
+{
+"text": " found",
+"startMs": 53565,
+"endMs": 53777,
+"timestampMs": 53565,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 53777,
+"endMs": 53852,
+"timestampMs": 53777,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "single",
+"startMs": 53852,
+"endMs": 54102,
+"timestampMs": 53852,
+"confidence": null
+},
+{
+"text": " slide",
+"startMs": 54102,
+"endMs": 54665,
+"timestampMs": 54102,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 54728,
+"endMs": 54840,
+"timestampMs": 54728,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 54840,
+"endMs": 55040,
+"timestampMs": 54840,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "had",
+"startMs": 55040,
+"endMs": 55265,
+"timestampMs": 55040,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 55265,
+"endMs": 55440,
+"timestampMs": 55265,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 55527,
+"endMs": 55627,
+"timestampMs": 55527,
+"confidence": null
+},
+{
+"text": " just",
+"startMs": 55627,
+"endMs": 55790,
+"timestampMs": 55627,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "watches",
+"startMs": 55790,
+"endMs": 56115,
+"timestampMs": 55790,
+"confidence": null
+},
+{
+"text": " dexter's",
+"startMs": 56115,
+"endMs": 56478,
+"timestampMs": 56115,
+"confidence": null
+},
+{
+"text": " eyes",
+"startMs": 56478,
+"endMs": 56990,
+"timestampMs": 56478,
+"confidence": null
+},
+{
+"text": " they",
+"startMs": 57065,
+"endMs": 57190,
+"timestampMs": 57065,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "move",
+"startMs": 57190,
+"endMs": 57490,
+"timestampMs": 57190,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 57540,
+"endMs": 57627,
+"timestampMs": 57540,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 57627,
+"endMs": 57715,
+"timestampMs": 57627,
+"confidence": null
+},
+{
+"text": " vent",
+"startMs": 57715,
+"endMs": 58240,
+"timestampMs": 57715,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "dexter",
+"startMs": 58520,
+"endMs": 58782,
+"timestampMs": 58520,
+"confidence": null
+},
+{
+"text": " hid",
+"startMs": 58782,
+"endMs": 58907,
+"timestampMs": 58782,
+"confidence": null
+},
+{
+"text": " that",
+"startMs": 58907,
+"endMs": 59070,
+"timestampMs": 58907,
+"confidence": null
+},
+{
+"text": " secret",
+"startMs": 59070,
+"endMs": 59332,
+"timestampMs": 59070,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "for",
+"startMs": 59332,
+"endMs": 59445,
+"timestampMs": 59332,
+"confidence": null
+},
+{
+"text": " twenty",
+"startMs": 59445,
+"endMs": 59745,
+"timestampMs": 59445,
+"confidence": null
+},
+{
+"text": " years",
+"startMs": 59745,
+"endMs": 60320,
+"timestampMs": 59745,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 60382,
+"endMs": 60507,
+"timestampMs": 60382,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 60507,
+"endMs": 60595,
+"timestampMs": 60507,
+"confidence": null
+},
+{
+"text": " first",
+"startMs": 60595,
+"endMs": 60807,
+"timestampMs": 60595,
+"confidence": null
+},
+{
+"text": " thing",
+"startMs": 60807,
+"endMs": 60933,
+"timestampMs": 60807,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 60933,
+"endMs": 61045,
+"timestampMs": 60933,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "did",
+"startMs": 61045,
+"endMs": 61445,
+"timestampMs": 61045,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 61507,
+"endMs": 61607,
+"timestampMs": 61507,
+"confidence": null
+},
+{
+"text": " second",
+"startMs": 61607,
+"endMs": 61857,
+"timestampMs": 61607,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 61857,
+"endMs": 61945,
+"timestampMs": 61857,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "got",
+"startMs": 61945,
+"endMs": 62120,
+"timestampMs": 61945,
+"confidence": null
+},
+{
+"text": " home",
+"startMs": 62120,
+"endMs": 62395,
+"timestampMs": 62120,
+"confidence": null
+},
+{
+"text": " was",
+"startMs": 62445,
+"endMs": 63095,
+"timestampMs": 62445,
+"confidence": null,
+"pageBreakAfter": true
+}
+]
