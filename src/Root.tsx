@@ -5,6 +5,7 @@ import { LpsTurntable, LPS_TT_FRAMES } from "./Lps/Turntable";
 import { LpsSheetEp02, SHEET2_W, SHEET2_H } from "./Lps/SheetEp02";
 import { LpsSheetEp03, SHEET3_W, SHEET3_H } from "./Lps/SheetEp03";
 import { LpsThumbEp04 } from "./Lps/ThumbEp04";
+import { LpsThumbEp53 } from "./Lps/ThumbEp53";
 import { LpsSheetEp05, SHEET5_W, SHEET5_H } from "./Lps/SheetEp05";
 import { LpsSheetEp06, SHEET6_W, SHEET6_H } from "./Lps/SheetEp06";
 import { LpsSheetEp07, SHEET7_W, SHEET7_H } from "./Lps/SheetEp07";
@@ -300,6 +301,8 @@ export const RemotionRoot: React.FC = () => {
         <Still id="LpsSheetEp53" component={LpsSheetEp53} width={SHEET53_W} height={SHEET53_H} />
         <Still id="LpsThumbEp04" component={LpsThumbEp04} width={1080} height={1920} defaultProps={{ wide: false }} />
         <Still id="LpsThumbEp04Wide" component={LpsThumbEp04} width={1280} height={720} defaultProps={{ wide: true }} />
+        <Still id="LpsThumbEp53" component={LpsThumbEp53} width={1080} height={1920} defaultProps={{ wide: false }} />
+        <Still id="LpsThumbEp53Wide" component={LpsThumbEp53} width={1280} height={720} defaultProps={{ wide: true }} />
         <Composition id="Gk01Lab" component={Gk01Lab} durationInFrames={6} fps={30} width={1080} height={1920} />
         <Composition
           id="Gk01SaikiPoker"
