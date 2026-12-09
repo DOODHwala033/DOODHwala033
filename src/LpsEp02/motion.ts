@@ -341,6 +341,8 @@ Object.assign(EXTRA_POSES, {
   // the smiling men: a knife held loose at the side; reaching for the knife block; balanced on a bridge rail
   vic_knife: { legL: { lift: 0.0, out: 0.07, knee: 0.04 }, legR: { lift: 0.0, out: 0.07, knee: 0.04 }, armL: { lift: 0.04, out: 0.1, elbow: 0.25, curl: 0.4 }, armR: { lift: 0.08, out: 0.12, elbow: 0.3, curl: 0.75, thumb: 0.7 }, spine: 0.0, headPitch: -0.06, headRoll: 0.08 },
   vic_reach: { legL: { lift: 0.05, out: 0.07, knee: 0.06 }, legR: { lift: -0.02, out: 0.07, knee: 0.04 }, armL: { lift: 0.04, out: 0.1, elbow: 0.25, curl: 0.4 }, armR: { lift: 0.95, out: -0.02, elbow: 0.75, curl: 0.15, twist: -0.3 }, spine: 0.18, headPitch: 0.15 },
+  // the hand closed on the knife at the block, lifting it out (the blade slides free)
+  vic_reach_grip: { legL: { lift: 0.05, out: 0.07, knee: 0.06 }, legR: { lift: -0.02, out: 0.07, knee: 0.04 }, armL: { lift: 0.04, out: 0.1, elbow: 0.25, curl: 0.4 }, armR: { lift: 1.08, out: -0.02, elbow: 0.62, curl: 0.85, twist: -0.3 }, spine: 0.14, headPitch: 0.12 },
   vic_rail: { legL: { lift: 0.0, out: 0.06, knee: 0.03 }, legR: { lift: 0.0, out: 0.06, knee: 0.03 }, armL: { lift: 0.25, out: 0.55, elbow: 0.25, curl: 0.3 }, armR: { lift: 0.25, out: 0.55, elbow: 0.25, curl: 0.3 }, spine: -0.05, headPitch: -0.2 },
   vic_wade: { legL: { lift: 0.0, out: 0.07, knee: 0.05 }, legR: { lift: 0.0, out: 0.07, knee: 0.05 }, armL: { lift: 0.15, out: 0.25, elbow: 0.3, curl: 0.3 }, armR: { lift: 0.15, out: 0.25, elbow: 0.3, curl: 0.3 }, spine: 0.04, headPitch: -0.15 },
 });

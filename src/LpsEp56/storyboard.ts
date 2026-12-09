@@ -190,8 +190,8 @@ export const SHOTS: Shot[] = [
       "vic_smile"
      ],
      [
-      16,
-      "vic_knife",
+      15,
+      "vic_reach_grip",
       "vic_smile"
      ]
     ]

@@ -60,7 +60,7 @@
 - **Picture:** Night kitchen: his hand reaches the knife block, fingers close round a handle, the knife slides out.
 - **Background:** Night kitchen: subway tile, knife block on a stone counter, cutting board, sink with a dripping tap, moonlit blinds.
 - **Camera:** 45 mm on `vic1.hand_r`, az 60°, el 15°, 0.75 m · move: locked
-- **Animation keys:** **vic1** @ k.vic: f0 vic_reach (vic_smile) → f16 vic_knife (vic_smile)
+- **Animation keys:** **vic1** @ k.vic: f0 vic_reach (vic_smile) → f15 vic_reach_grip (vic_smile)
 - **Body + hand mechanics:** Reach → fingers wrap (power grip rolls closed) → lift; the knife lags the hand.
 - **Effects:** dripping tap
 - **Sound:** knife slide; tap drip

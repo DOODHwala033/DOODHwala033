@@ -38,7 +38,7 @@ SHOTS = [
    [J_("w.johan", (0, "johan_explain", "johan_soft")), P_("vic1", "w.vic", (0, "stand_idle", "vic_smile"))],
    "Johan talking to an ordinary man; the man's smile goes empty.", "Talking hand waves softly; the man nods.", [], []),
  S("F05", 1, 2, 1.4, "kitchen", "INSERT", "a man picks up a knife", C("vic1.hand_r", 60, 15, 0.75, 45),
-   [P_("vic1", "k.vic", (0, "vic_reach", "vic_smile"), (16, "vic_knife", "vic_smile"))],
+   [P_("vic1", "k.vic", (0, "vic_reach", "vic_smile"), (15, "vic_reach_grip", "vic_smile"))],
    "Night kitchen: his hand reaches the knife block, fingers close round a handle, the knife slides out.", "Reach → fingers wrap (power grip rolls closed) → lift; the knife lags the hand.", ["dripping tap"], ["knife slide", "tap drip"]),
  S("F06", 1, 2, 1.1, "kitchen", "MS", "a man picks up a knife", C("vic1.chest", 20, 4, 1.8, 40),
    [P_("vic1", "k.vic", (0, "vic_knife", "vic_smile"), yaw=0)],

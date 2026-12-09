@@ -42,7 +42,7 @@ const propsFor = (shot: string, c: string, pose: string): { L?: Prop; R?: Prop }
   if (c === "l56" && pose === "l_file") return { R: "file" };
   if (c === "johan56" && pose === "johan_read") return shot === "F22" ? { L: "letter" } : { R: "letter" };
   if (c === "johan56" && pose === "dex_bench") return { R: "pen" };
-  if (c === "vic1" && pose === "vic_knife") return { R: "knife" };
+  if (c === "vic1" && (pose === "vic_knife" || pose === "vic_reach_grip")) return { R: "knife" };
   if (c === "watari" && pose === "alf_tray") return { R: "tray" };
   return {};
 };
@@ -63,6 +63,7 @@ const POSE_GRIPS: Record<string, { L?: Grip; R?: Grip; talkR?: number }> = {
   dex_bench: { L: "flat", R: "pen" },
   vic_knife: { L: "relaxed", R: "power" },
   vic_reach: { L: "relaxed", R: "open" },
+  vic_reach_grip: { L: "relaxed", R: "power" },
   vic_rail: { L: "open", R: "open" },
   vic_wade: { L: "relaxed", R: "relaxed" },
   alf_tray: { L: "flat", R: "flat" },
