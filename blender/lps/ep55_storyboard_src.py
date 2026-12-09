@@ -121,7 +121,7 @@ SHOTS = [
    [],
    "The old telephone rings: the handset rattles on its cradle.", "Bell vibration (handset jitter).", ["ringing"], ["old phone bell"]),
  S("E30", 6, 7, 1.2, "study", "MS", "alfred picks it up", C("alfred.chest", 35, 4, 2.0, 35),
-   [ALF("s.alfPhone", (0, "alf_phone", "alf_resolve"))],
+   [ALF("s.alfPhone", (0, "alf_stand", "alf_resolve"), (9, "alf_phone", "alf_resolve"))],
    "Alfred lifts the handset to his ear.", "Arm rises to the ear (spring).", [], ["handset lift"]),
  S("E31", 6, 7, 1.0, "lightroom", "CU", "light is listening", C("light55.head", -20, 2, 0.95, 55),
    [LIT((0, "light_phone", "light_listen"))],

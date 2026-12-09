@@ -480,7 +480,7 @@ const Study: React.FC<SetProps> = ({ shot, lf, len, f }) => {
   const flashAt = shot === "E06" ? 18 : shot === "E28" ? 8 : -99;
   const flash = lf >= flashAt && lf < flashAt + 6 ? (lf - flashAt < 2 ? 1 : Math.exp(-(lf - flashAt - 2) * 0.9)) : 0;
   const ring = shot === "E29" ? (Math.floor(lf / 9) % 2 === 0 ? 1 : 0) : 0;
-  const lifted = ["E30", "E33", "E34", "E39"].includes(shot) || (shot === "E31");
+  const lifted = (shot === "E30" && lf > 9) || ["E33", "E34", "E39"].includes(shot);
   const fallen = shot === "E39" ? lf - len * 0.45 : shot === "E40" || shot === "E41" ? 60 + lf : -1;
   const smashT = shot === "E24" ? (lf - len * 0.45) / 30 : -1;
   const shards = smashT > 0 ? burst(smashT, { seed: 5, n: 18, origin: [1.85, 0.95, -0.6], dir: [0, 0.6, 0.4], speed: 2.2, spread: 1.6, size: [0.015, 0.04], floorY: 0.0 }) : [];

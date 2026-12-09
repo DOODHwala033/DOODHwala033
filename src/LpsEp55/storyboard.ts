@@ -1153,6 +1153,11 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
+      "alf_stand",
+      "alf_resolve"
+     ],
+     [
+      9,
       "alf_phone",
       "alf_resolve"
      ]

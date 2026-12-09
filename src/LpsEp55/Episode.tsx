@@ -76,7 +76,20 @@ const walk = (base: Pose, move: (ff: number) => number, lf: number): Act => {
   const g = gait(base, Math.abs(m - move(0)), v);
   return { move: m, pose: g.pose, lift: g.lift };
 };
+// speech: the jaw opens on syllables (~7 Hz), with small irregularities so it never looks mechanical
+const talk = (lf: number) => (Math.sin(lf * 1.45) + 0.4 * Math.sin(lf * 2.9 + 1) > 0.35 ? "open" : "flat");
+const SPEAK: Record<string, string> = { E10: "alfred", E33: "alfred", E34: "alfred" };
 const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act => {
+  const a0 = actBody(shot, c, lf, len, base);
+  if (SPEAK[shot] === c) return { ...a0, expr: { ...(a0.expr ?? {}), mouth: talk(lf) as Expr["mouth"] } };
+  // writing: the pen hand makes small strokes (wrist + elbow), the head follows the line
+  if (c === "light55" && base.armR && ["E14", "E15", "E16", "E17", "E18", "E36"].includes(shot)) {
+    const st = Math.sin(lf * 0.9) * 0.06 + Math.sin(lf * 2.3) * 0.025;
+    return { ...a0, pose: { ...(a0.pose ?? {}), armR: { ...base.armR, elbow: base.armR.elbow + st, twist: (base.armR.twist ?? 0) + st * 1.5 }, headYaw: (base.headYaw ?? 0) + Math.sin(lf * 0.12) * 0.06 } };
+  }
+  return a0;
+};
+const actBody = (shot: string, c: string, lf: number, len: number, base: Pose): Act => {
   if (c === "alfred") {
     if (shot === "E06") return walk(base, (ff) => ease(Math.min(1, ff / (len * 0.8))) * 0.7 - 0.7, lf); // walks in with the tray
     // the fall at midnight: knees give, he sinks (the episode cuts to him in Batman's arms)
@@ -87,6 +100,14 @@ const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act 
     if (shot === "E40" || shot === "E41") return { recline: -1.42, off: [0.78, 0.56, 0.42], spin: 90 }; // across Batman's arms, head on his left
   }
   if (c === "batman" && shot === "E20") return { turn: springTo(lf, (ff) => (ff > 10 ? -25 : 0), 1.6, 0.7) };
+  // grief: his head sinks over Alfred through the shot
+  if (c === "batman" && shot === "E41") return { pose: { headPitch: (base.headPitch ?? 0) + 0.25 * ease(lf / len) } };
+  // the cave draft stirs the cape while he stands still
+  if (c === "batman" && (shot === "E01" || shot === "E44")) return { wind: 0.5 + 0.3 * Math.sin(lf * 0.07) };
+  // nothing to find: a slow head shake
+  if (c === "doc2" && shot === "E23") return { pose: { headYaw: Math.sin(lf * 0.28) * 0.22 * Math.min(1, lf / 8) } };
+  // the glass lifts a little toward the cameras
+  if (c === "bruce" && shot === "E09") return { pose: { armR: { ...base.armR, lift: base.armR.lift + 0.12 * ease(lf / len) } } };
   if (c === "puppet") {
     // the man on strings sways like a pendulum; in E05 the strings release and he drops under gravity
     const sway = Math.sin(lf * 0.12) * 4;
@@ -169,7 +190,8 @@ const camFor = (s: Shot, lf: number, len: number) => {
     yaw = a.yaw;
   }
   const k = ease(lf / Math.max(1, len - 1));
-  const mv = cam.move;
+  // every locked shot drifts a little (a slow 3% push), so no frame is ever a dead still
+  const mv = Object.keys(cam.move).length ? cam.move : { push: 0.03 };
   const az = cam.az + (mv.orbit ?? 0) * k;
   const dist = cam.dist * (1 - (mv.push ?? 0) * k);
   const el = (Math.min(cam.el, 89) * Math.PI) / 180;

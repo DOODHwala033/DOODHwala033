@@ -375,7 +375,7 @@
 - **Picture:** Alfred lifts the handset to his ear.
 - **Background:** Bookcase.
 - **Camera:** 35 mm on `alfred.chest`, az 35°, el 4°, 2.0 m · move: locked
-- **Animation keys:** **alfred** @ s.alfPhone: f0 alf_phone (alf_resolve)
+- **Animation keys:** **alfred** @ s.alfPhone: f0 alf_stand (alf_resolve) → f9 alf_phone (alf_resolve)
 - **Body mechanics:** Arm rises to the ear (spring).
 - **Effects:** —
 - **Sound:** handset lift
