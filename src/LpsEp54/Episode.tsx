@@ -50,18 +50,43 @@ const propsFor = (shot: string, c: string, pose: string): { L?: Prop; R?: Prop }
 
 // ---------------------------------------------------------------- shot acting (pure functions of the local frame)
 type Act = { pose?: Partial<Pose>; expr?: Partial<Expr>; move?: number; lift?: number; turn?: number; fall?: number; hide?: boolean; wind?: number };
+// walking gait, phase-locked to the distance travelled (no foot sliding): legs swing in antiphase, the swing knee
+// folds, the arms counter-swing (unless they carry something), and the pelvis bobs twice per stride
+const STRIDE = 1.1;
+const gait = (base: Pose, dist: number, speed: number, carry = false): { pose: Partial<Pose>; lift: number } => {
+  const ph = (dist / STRIDE) * Math.PI * 2;
+  const a = Math.min(1, speed * 1.6);
+  const sw = Math.sin(ph) * 0.42 * a;
+  const kn = (x: number) => Math.max(0, x) * 0.7 * a + 0.06;
+  const pose: Partial<Pose> = {
+    legL: { ...base.legL, lift: (base.legL?.lift ?? 0) * (1 - a) + sw, knee: kn(Math.cos(ph)) },
+    legR: { ...base.legR, lift: (base.legR?.lift ?? 0) * (1 - a) - sw, knee: kn(-Math.cos(ph)) },
+    twist: (base.twist ?? 0) + Math.sin(ph) * 0.06 * a,
+  };
+  if (!carry) {
+    pose.armL = { ...base.armL, lift: (base.armL?.lift ?? 0) - sw * 0.55 };
+    pose.armR = { ...base.armR, lift: (base.armR?.lift ?? 0) + sw * 0.55 };
+  }
+  return { pose, lift: Math.abs(Math.cos(ph)) * 0.018 * a };
+};
+const walk = (base: Pose, move: (ff: number) => number, lf: number, carry = false): Act => {
+  const m = move(lf);
+  const v = Math.abs(move(lf + 1) - move(Math.max(0, lf - 1))) / 2 * 30;
+  const g = gait(base, Math.abs(m - move(0)), v, carry);
+  return { move: m, pose: g.pose, lift: g.lift };
+};
 const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act => {
   if (c === "dexter") {
-    if (shot === "D17") return { move: Math.min(1, lf / (len * 0.6)) * 0.6 - 0.6 };
-    if (shot === "D41") return { move: (lf / 16) * 0.55 };
+    if (shot === "D17") return walk(base, (ff) => ease(Math.min(1, ff / (len * 0.6))) * 0.6 - 0.6, lf, true);
+    if (shot === "D41") return walk(base, (ff) => (ff / 16) * 0.55, lf);
   }
   if (c === "jane") {
     if (shot === "D10") return { turn: Math.sin(lf / 9) * 18 }; // reading the room, person to person
     if (shot === "D20") return { pose: { spine: (base.spine ?? 0) + 0.25 * ease(lf / 8), headRoll: 0.15 * ease(lf / 8) } }; // leans in to whisper
     if (shot === "D29") return { pose: { armR: { ...base.armR, lift: base.armR.lift - 0.5 * ease((lf - 6) / 14), elbow: base.armR.elbow - 0.6 * ease((lf - 6) / 14) } } }; // sets the tea down
   }
-  if (c === "d1" && shot === "D27") return { move: -(lf / 16) * 0.4 };
-  if (c === "d2" && shot === "D27") return { move: -(lf / 16) * 0.4 };
+  if (c === "d1" && shot === "D27") return walk(base, (ff) => -(ff / 16) * 0.4, lf, true); // cuffed: hands locked behind
+  if (c === "d2" && shot === "D27") return walk(base, (ff) => -(ff / 16) * 0.4, lf, true); // hand on his arm
   return {};
 };
 

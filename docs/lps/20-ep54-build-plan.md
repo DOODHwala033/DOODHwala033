@@ -53,6 +53,17 @@ Grades: the D31 flashback is desaturated and warm (`saturate 0.5, sepia 0.18`). 
 - Bio kit on every body (Jane `FEEL_LIGHT`, Dexter `FEEL_HUMAN`): spring joints, head stabilisation,
   counter-balance and joint limits.
 - Physics: the vial drop (`bounceBody`), Jane's turn and lean through springs, the D27 escort with a camera kick.
+- Walks (D17, D27, D41): a gait phase-locked to the distance travelled, so feet never slide. Legs swing in
+  antiphase, the swing knee folds, the arms counter-swing (unless carrying or cuffed), and the pelvis bobs twice
+  per stride. All of it is smoothed by the bio kit's springs.
+- Atmosphere, all driven by the frame number:
+  - **Tea steam:** wisps rise by buoyancy, curl on convection, then spread and fade. It rises from the interview cup
+    (and follows the cup down in D29) and from the bullpen tea set.
+  - **Dust motes:** drift and glint in the lab sun stripes, the bullpen window light (lilac at dawn), the
+    interview tube light and the apartment's neon beam.
+- The phone in D23 rattles on the desk while it buzzes.
+- The front door in D42 swings on a damped spring: it overshoots, rebounds and settles. It opens onto the dark
+  flat, with the AC unit's green pilot light glowing deep inside.
 - Twitch table: Dexter gets calm tilts while performing (D02, D13, D18, D35), then sharp twitches in D25 and D40.
   Jane stays calm (D11, D32). D38 is the eye flick to the vent.
 

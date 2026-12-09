@@ -292,7 +292,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="LpsEp06" component={LpsEp06} durationInFrames={LPS06_DURATION} fps={LPS06_FPS} width={1080} height={1920} schema={lps06Schema} defaultProps={{ audioFile: "lps06/voice.mp3" }} />
         <Composition id="LpsEp07" component={LpsEp07} durationInFrames={LPS07_DURATION} fps={LPS07_FPS} width={1080} height={1920} schema={lps07Schema} defaultProps={{ audioFile: "lps07/voice.mp3" }} />
         <Composition id="LpsEp53" component={LpsEp53} durationInFrames={LPS53_DURATION} fps={LPS53_FPS} width={1080} height={1920} schema={lps53Schema} defaultProps={{ audioFile: "lps53/voice.mp3", captionStyle: "pop" as const }} />
-        <Composition id="LpsEp54" component={LpsEp54} durationInFrames={LPS54_DURATION} fps={LPS54_FPS} width={1080} height={1920} schema={lps54Schema} defaultProps={{ audioFile: "lps54/voice.mp3", captionStyle: "pop" as const }} />
+        <Composition id="LpsEp54" component={LpsEp54} durationInFrames={LPS54_DURATION} fps={LPS54_FPS} width={1080} height={1920} schema={lps54Schema} defaultProps={{ audioFile: "lps54/mix.mp3", captionStyle: "pop" as const }} />
         <Composition id="LpsEp53CaptionReel" component={LpsEp53CaptionReel} durationInFrames={REEL_DURATION} fps={30} width={1080} height={1920} />
         <Composition id="LpsEp01" component={LpsEp01} durationInFrames={LPS01_DURATION} fps={LPS01_FPS} width={1080} height={1920} schema={lps01Schema} defaultProps={{ audioFile: "lps01/mix.mp3" }} />
         <Composition id="LpsEp02" component={LpsEp02} durationInFrames={LPS02_DURATION} fps={LPS02_FPS} width={1080} height={1920} schema={lps02Schema} defaultProps={{ audioFile: "lps02/mix.mp3" }} />

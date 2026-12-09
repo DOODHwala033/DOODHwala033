@@ -8,7 +8,7 @@
 import { AdditiveBlending, BackSide } from "three";
 import type { Anchor, SetProps } from "../LpsEp03/sets";
 import { useCanvas, useSurface, type Surface } from "../Lps/textures";
-import { bounceBody, clamp01 } from "../Lps/physkit";
+import { bounceBody, clamp01, springTo } from "../Lps/physkit";
 
 type V3 = [number, number, number];
 export const ANCHORS: Record<string, Anchor> = {
@@ -76,6 +76,59 @@ const hash = (x: number) => {
   const v = Math.sin(x * 91.17 + 7.3) * 43758.5453;
   return v - Math.floor(v);
 };
+// ---------------------------------------------------------------- atmosphere (deterministic from the frame)
+const drawPuff = (g: CanvasRenderingContext2D) => {
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, "rgba(255,255,255,0.9)");
+  gr.addColorStop(0.45, "rgba(255,255,255,0.35)");
+  gr.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 128, 128);
+};
+// steam off hot tea: each wisp is born at the cup, rises (buoyancy), curls on a sine (convection) and fades as it spreads
+const Steam: React.FC<{ f: number; p: V3; n?: number; life?: number; o?: number; seed?: number }> = ({ f, p, n = 7, life = 70, o = 0.32, seed = 1 }) => {
+  const tex = useCanvas(128, 128, drawPuff, "puff");
+  return (
+    <>
+      {Array.from({ length: n }).map((_, i) => {
+        const age = (f + (i * life) / n + seed * 13) % life;
+        const k = age / life;
+        const ph = hash(seed * 7 + Math.floor((f + (i * life) / n + seed * 13) / life) * 3 + i);
+        const y = 0.24 * k + 0.05 * k * k;
+        const x = Math.sin(k * 5 + ph * 6) * 0.03 * k + (ph - 0.5) * 0.02;
+        const z = Math.cos(k * 4 + ph * 5) * 0.02 * k;
+        const r = 0.018 + 0.05 * k;
+        const a = o * Math.min(1, k * 6) * (1 - k) ** 1.4;
+        return (
+          <sprite key={i} position={[p[0] + x, p[1] + y, p[2] + z]} scale={[r * 2.4, r * 3.2, 1]}>
+            <spriteMaterial map={tex} color="#FFFFFF" transparent opacity={a} depthWrite={false} />
+          </sprite>
+        );
+      })}
+    </>
+  );
+};
+// dust motes hanging in a beam of light: slow drift + Brownian wobble, each wraps inside its box (any frame is valid)
+const Motes: React.FC<{ f: number; n: number; seed: number; box: [V3, V3]; vel?: V3; r?: number; c?: string; o?: number }> = ({ f, n, seed, box, vel = [0.02, -0.015, 0.01], r = 0.006, c = "#FFF2D8", o = 0.7 }) => {
+  const [lo, hi] = box;
+  const t = f / 30;
+  const wrap = (x: number, a: number, b: number) => a + ((((x - a) % (b - a)) + (b - a)) % (b - a));
+  return (
+    <>
+      {Array.from({ length: n }).map((_, i) => {
+        const h = (k: number) => hash(seed * 31 + i * 7 + k);
+        const q: V3 = [
+          wrap(lo[0] + h(1) * (hi[0] - lo[0]) + vel[0] * t + Math.sin(t * (0.7 + h(6)) + i) * 0.05, lo[0], hi[0]),
+          wrap(lo[1] + h(2) * (hi[1] - lo[1]) + vel[1] * t + Math.sin(t * (0.5 + h(7)) + i * 2) * 0.04, lo[1], hi[1]),
+          wrap(lo[2] + h(3) * (hi[2] - lo[2]) + vel[2] * t + Math.cos(t * (0.6 + h(8)) + i) * 0.05, lo[2], hi[2]),
+        ];
+        const tw = 0.6 + 0.4 * Math.sin(t * (1 + h(9) * 2) + i); // glints as they turn in the light
+        return <Glow key={i} p={q} r={r * (0.6 + h(4) * 0.9)} c={c} o={o * tw * (0.4 + 0.6 * h(5))} />;
+      })}
+    </>
+  );
+};
+
 // a textured surface plane (floor / wall / ceiling), front side only
 const Surf: React.FC<{ kind: Surface; tint: string; size: [number, number]; rep: [number, number]; p: V3; rot: V3; rough?: number; bump?: number; m?: number }> = ({ kind, tint, size, rep, p, rot, rough = 0.85, bump = 0.012, m = 0 }) => {
   const { map, bump: bm } = useSurface(kind, rep, tint);
@@ -237,6 +290,8 @@ const Interview: React.FC<SetProps> = ({ shot, lf, f }) => {
         <Cy p={[0, 0.035, 0]} r={0.034} r2={0.026} h={0.05} c="#F4F2EC" rough={0.25} />
         <Cy p={[0, 0.058, 0]} r={0.031} h={0.003} c="#8A5A2A" rough={0.2} />
       </group>
+      <Steam f={f} p={[0.1, 0.84 + 0.18 * (1 - teaDown), 0.28]} seed={2} />
+      <Motes f={f} n={40} seed={4} box={[[-1.6, 0.6, -1.4], [1.6, 2.4, 1.4]]} c="#E0F4EC" o={0.45} r={0.005} />
       {shot === "D16" || shot === "D17" ? <Bx p={[-0.5, 0.82, -0.2]} s={[0.36, 0.07, 0.26]} c="#F2C8D4" /> : null}
       <Chair p={[0, 0, 0.98]} ry={Math.PI} />
       <Chair p={[0, 0, -0.98]} ry={0} />
@@ -288,7 +343,7 @@ const drawPhoto = (g: CanvasRenderingContext2D) => {
     g.fillRect(x - 8, 46, 16, 20);
   }
 };
-const Lab: React.FC<SetProps> = ({ shot, lf }) => {
+const Lab: React.FC<SetProps> = ({ shot, lf, f }) => {
   const spatter = useCanvas(320, 200, drawSpatter);
   const plate = useCanvas(512, 160, drawPlate);
   const photo = useCanvas(128, 100, drawPhoto);
@@ -307,6 +362,8 @@ const Lab: React.FC<SetProps> = ({ shot, lf }) => {
         <Bx p={[0, 1.5, 0.02]} s={[6.8, 2.9, 0.01]} c="#D8ECF0" o={0.18} r={0.05} />
         <Bx p={[0, 1.3, 0.03]} s={[6.8, 0.35, 0.01]} c="#F4F8FA" o={0.6} />
       </group>
+      {/* dust turning in the sun stripes */}
+      <Motes f={f} n={90} seed={9} box={[[-0.5, 0.2, -2.2], [3.2, 2.6, 2.2]]} vel={[-0.03, -0.01, 0.01]} c="#FFE8B8" o={0.75} r={0.006} />
       {/* window wall (right) with blinds; Miami sun cuts stripes across the floor */}
       <group position={[3.48, 1.7, 0]}>
         <Bx p={[0, 0, 0]} s={[0.02, 1.6, 3.0]} c="#FFF2D8" e="#FFE2B0" ei={0.9} />
@@ -481,7 +538,7 @@ const Couch: React.FC<{ p: V3; ry: number }> = ({ p, ry }) => (
     {[[-0.85, -0.35], [0.85, -0.35], [-0.85, 0.35], [0.85, 0.35]].map(([x, z], i) => <Cy key={i} p={[x, 0.08, z]} r={0.03} h={0.16} c="#3A2416" />)}
   </group>
 );
-const Bullpen: React.FC<SetProps> = ({ shot, lf }) => {
+const Bullpen: React.FC<SetProps> = ({ shot, lf, f }) => {
   const board = useCanvas(640, 360, (g) => drawBoard(g, false), "b0");
   const boardWrong = useCanvas(640, 360, (g) => drawBoard(g, true), "b1");
   const screen = useCanvas(160, 100, drawScreen);
@@ -521,6 +578,10 @@ const Bullpen: React.FC<SetProps> = ({ shot, lf }) => {
         </group>
       ))}
       {/* the desk phone that lights up at dawn (D23) */}
+      <group position={phoneOn ? [0.9 + (hash(lf * 1.3) - 0.5) * 0.008, 0.79, 0.62 + (hash(lf * 2.1) - 0.5) * 0.008] : [0.9, 0.79, 0.62]} rotation={[0, phoneOn ? (hash(lf * 3.7) - 0.5) * 0.06 : 0, 0]}>
+        <Bx p={[0, 0, 0]} s={[0.07, 0.012, 0.14]} c="#16181C" r={0.3} />
+        <Bx p={[0, 0.007, 0]} s={[0.062, 0.002, 0.13]} c={phoneOn ? "#3A8A5A" : "#0A0C10"} e={phoneOn ? "#5CFF7A" : undefined} ei={phoneOn ? 0.8 : 0} r={0.1} />
+      </group>
       <Glow p={[0.9, 0.84, 0.55]} r={0.03} c="#5CFF7A" o={phoneOn ? 1 : 0.1} />
       {phoneOn ? <pointLight position={[0.9, 0.95, 0.55]} intensity={2} distance={1.5} color="#5CFF7A" /> : null}
       {/* case board with photos + red string (the wrong man's photo pinned from D26) */}
@@ -563,6 +624,9 @@ const Bullpen: React.FC<SetProps> = ({ shot, lf }) => {
         <Cy p={[0, 0.36, 0]} r={0.07} r2={0.06} h={0.12} c="#F4F2EC" rough={0.25} />
         <Cy p={[0.12, 0.33, 0.05]} r={0.03} r2={0.025} h={0.05} c="#F4F2EC" rough={0.25} />
       </group>
+      <Steam f={f} p={[-1.4, 0.44, -2.2]} seed={5} n={6} o={0.28} />
+      <Steam f={f} p={[-1.28, 0.37, -2.15]} seed={8} n={5} o={0.22} />
+      <Motes f={f} n={60} seed={12} box={[[-3.5, 0.4, -2.6], [3.5, 2.4, 0.5]]} c={dawn ? "#E0C8FF" : "#FFE8C0"} o={0.55} />
       {/* dawn: long purple shadows, the office empty and still (D23) */}
       <hemisphereLight args={[dawn ? "#8A8AC0" : "#FFF0D8", "#5A4A3A", dawn ? 0.4 : 0.75]} />
     </group>
@@ -595,6 +659,7 @@ const Apartment: React.FC<SetProps> = ({ shot, f }) => {
         <Bx p={[0, 0, -0.03]} s={[2.2, 1.4, 0.02]} c="#2A2A5A" e="#5A4AC8" ei={0.8 * neon} />
         <Blinds p={[0, 0, 0]} w={2.2} h={1.4} tilt={0.8} c="#B8B0A8" />
       </group>
+      <Motes f={f} n={50} seed={21} box={[[-1.2, 0.5, -2.5], [1.2, 2.4, 0.5]]} vel={[0.01, -0.01, 0.02]} c="#B8A8FF" o={0.6} />
       <spotLight position={[0, 1.6, -4]} angle={0.55} penumbra={0.4} intensity={14 * neon} distance={9} color="#7A6AFF" castShadow />
       <pointLight position={[-2.5, 1.4, -2.0]} intensity={4 * neon} distance={5} color="#FF4AA8" />
       {/* THE AC UNIT: a window unit in the wall, louvered vent grille, control knobs (hero prop) */}
@@ -695,7 +760,8 @@ const drawNumber = (g: CanvasRenderingContext2D) => {
 };
 const Door: React.FC<SetProps> = ({ shot, lf, len, f }) => {
   const num = useCanvas(160, 90, drawNumber);
-  const open = shot === "D42" ? clamp01((lf - len * 0.25) / (len * 0.4)) : 0;
+  // the door swings on its hinge like a mass on a spring: it overshoots, rebounds and settles (physkit springTo)
+  const open = shot === "D42" ? springTo(lf, (ff) => (ff > len * 0.22 ? 0.75 : 0), 1.6, 0.32) : 0;
   const { map, bump } = useSurface("stucco", [3, 2], "#C8B8A0");
   return (
     <group>
@@ -708,7 +774,10 @@ const Door: React.FC<SetProps> = ({ shot, lf, len, f }) => {
       </mesh>
       {/* the door: painted panels, peephole, brass knob + number, frame */}
       <group position={[-0.5, 0, -1.0]}>
-        <Bx p={[0.5, 1.07, 0]} s={[1.08, 2.18, 0.06]} c="#E8E0D0" />
+        {/* frame: jambs + head only, so the dark room shows through when the door opens */}
+        <Bx p={[0.0, 1.07, 0]} s={[0.08, 2.18, 0.08]} c="#E8E0D0" />
+        <Bx p={[1.0, 1.07, 0]} s={[0.08, 2.18, 0.08]} c="#E8E0D0" />
+        <Bx p={[0.5, 2.13, 0]} s={[1.08, 0.08, 0.08]} c="#E8E0D0" />
         <group position={[0.02, 0, 0.04]} rotation={[0, -open * 1.4, 0]}>
           <group position={[0.48, 0, 0]}>
             <Bx p={[0, 1.05, 0]} s={[0.94, 2.08, 0.05]} c="#2E4A5A" r={0.5} />
@@ -719,7 +788,9 @@ const Door: React.FC<SetProps> = ({ shot, lf, len, f }) => {
           </group>
         </group>
         {/* a slice of the dark room beyond the door */}
-        <Bx p={[0.5, 1.05, -0.2]} s={[0.94, 2.08, 0.02]} c="#050608" />
+        <mesh position={[0.5, 1.05, -0.035]}><planeGeometry args={[0.94, 2.1]} /><meshBasicMaterial color="#040507" /></mesh>
+        {/* a sliver of the AC unit's pilot light, deep inside the dark flat */}
+        <Glow p={[0.78, 1.4, -0.03]} r={0.01} c="#5CFF7A" o={0.9} />
       </group>
       {/* porch light: sconce, glow halo, moths circling */}
       <group position={[0.85, 2.05, -0.98]}>
