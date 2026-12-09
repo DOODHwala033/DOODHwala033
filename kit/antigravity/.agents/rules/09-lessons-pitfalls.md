@@ -1,0 +1,64 @@
+---
+trigger: model_decision
+description: "Apply when debugging or QA-ing anything (visual glitches, framing misses, lighting, lint errors, voice mispronunciations, audio masking), and before every full render as a checklist."
+---
+
+# Lessons and pitfalls: every one of these happened in a real build
+
+## Picture
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Blank or flashing frames on a board or screen | A texture map swapped mid-render; parallel tabs load the new map late | Mount both versions and toggle `visible`, or draw both states into one canvas |
+| A frame jumps in an otherwise smooth shot (QA spike) | A pose or prop switched without a spring; the yaw snapped; a key landed on the cut | Route through `bioPose` and `springTo`; put keys at least 3 frames inside the shot |
+| Dead hold (20+ identical frames) | Locked camera + no idle life | The default 3% push; `withLife`, `lifeHands`, blinks, atmosphere flicker |
+| Character missing from frame | Target offsets guessed against the wrong facing | A dedicated anchor + camera anchor pair (EP57 `c.ddWall`/`c.ddWallC`), az −35 |
+| Camera inside a body or prop | `hand_r`/`chest` target with a small `dist` | Raise `el`, change `az`, increase `dist`, or aim at a custom point in front ("file" target, EP56) |
+| Close-up blown out | A practical point light right next to the face or screen | Move the light, or cut its intensity for that shot; check the p95 L* |
+| A creature's hands at its chin, not over its face | Arms not lifted far enough for a long-armed body | A dedicated `coverArms` (lift 1.62, elbow 2.3) and the head bowed (`headPitch` 0.6) |
+| Horns, ears or accessories inside the cowl | Mounted on the head radius, not the cowl shell | Offset them outward to the shell surface |
+| A held file or tray faces the wrong way, or floats | The prop was mounted on the hand when it should hang from the body | Body-mount it (tray, file) with an explicit position and rotation (`[0.96, π, 0]` for the EP56 file) |
+| A pen or prop at the wrong scale or place | Copied from another hand size | Check it on the hand sheet; scale it to the hand, then fit the grip |
+| A tee showed a belt, or the hem clipped | The wardrobe type assumed a belt | `tee` gets a hem shell and no belt |
+| The pick-up beat read wrong | The reach and grip happened at the same time | Stage it: reach (pose) → close the grip (springs) → lift (`vic_reach_grip`, EP56) |
+| Lying characters floated or faced the wrong way | Laid down about the wrong axis | Poses starting `lie_` rotate −π/2 about X, raised 0.13 m; head toward −Z |
+| Premium PDF panels didn't match the stills | `round()` in one script, `int()` in the other | Both use `round(a + (b - a) * 0.62)` |
+| PDF cover spilled onto a blank page | A story spine of 17 lines | The builder switches to a dense table above 13 lines |
+| A clip header was unreadable | A near-white clip colour under white text | Pick dark clip colours |
+
+## Code and lint
+
+- An unused helper fails `noUnusedLocals`. Delete it; don't comment it out.
+- `useMemo` dependencies must be complete (`react-hooks/exhaustive-deps`). For canvas textures keyed by content, pass a
+  `key` string.
+- `Math.random` breaks determinism and the lint review. Use a seeded hash.
+- Duplicate keys in a pose or expression object literal fail the TypeScript build. Search before adding `l_stare`.
+- A recursive helper (`JK()` wrapping itself after a find-and-replace) blows the stack. Replace once, with care.
+- Function arity changes (a `shade2(hex, f)` call with three arguments) only show in `tsc`, so run the lint after every
+  edit batch.
+- `design.ts` has runtime assertions on anchors. If an assertion fires, the anchor name is wrong, not the assertion.
+
+## Voice
+
+- Misheard words ("innocent", "page", "SCP", "096", names): fix them with `[word](/IPA/)` overrides. Re-verify with
+  Whisper every time.
+- A double replacement (Daredevil inside Daredevil's) produced a broken token. Use a lookbehind, or replace the longest
+  form first.
+- A multi-token number ("five-eleven", "511") breaks the caption word count. Merge it into one caption word.
+
+## Sound
+
+- A scream on top of the word "screams" masked the voice (2.8 dB). Place big effects after the word ends, lower the gain,
+  and set `maxlen` to 0.6.
+- A phone bell masked the speech band. Brighten it (4.3 kHz) and lower it; the carve does the rest.
+- Line hiss or room tone gave a "background noise" complaint. No beds of any kind; floor-gate the master at −70 dBFS.
+- A long effect tail rang under the next line. Cap every cue at `MAXLEN` 0.7 s with a 30 ms fade to zero.
+
+## Process
+
+- **Render stills before the full render**, and look at every shot (`round(a + (b - a) * 0.62)`). A full render takes about
+  25 minutes on CPU; a still pass takes 2.
+- Fix a bad shot by re-rendering only its frame range (`--frames=a-b`) and splicing it in with the ffmpeg concat filter.
+  Never re-render the whole video for one shot.
+- QA spikes that are planned (a hard cut to black, a camera flash, a head snap) are listed in the plan. Everything else on
+  the spike list is a bug until proven otherwise.

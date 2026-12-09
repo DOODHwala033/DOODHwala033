@@ -1,0 +1,7 @@
+# Python 3.12 (Kokoro does not support 3.13+ yet). One venv for voice + sound:
+#   python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt      (Windows: .venv\Scripts\pip)
+kokoro>=0.9.4
+soundfile
+numpy
+scipy
+pedalboard

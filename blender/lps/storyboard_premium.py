@@ -71,12 +71,12 @@ cover = f"""
   <div class="kicker">{esc(meta['code'])} · PREMIUM STORYBOARD</div>
   <h1>{esc(meta['title'])}</h1>
   <p class="logline">{esc(meta['logline'])}</p>
-  <div class="specs"><span>{END / FPS:.1f} s</span><span>{len(shots)} shots</span><span>6 linked clips</span><span>mean shot {mean:.2f} s</span><span>{esc(meta['format'])}</span></div>
+  <div class="specs"><span>{END / FPS:.1f} s</span><span>{len(shots)} shots</span><span>{len(clips)} linked clips</span><span>mean shot {mean:.2f} s</span><span>{esc(meta['format'])}</span></div>
   <div class="timeline">{''.join(tl)}</div>
   <div class="ticks">{ticks}</div>
   <img class="sheet" src="{img64(os.path.join(REPO, SHEET), 'image/png')}"/>
   <div class="cols">
-    <div><h3>Story spine (one VO line per beat)</h3><table class="spine">{spine}</table></div>
+    <div><h3>Story spine (one VO line per beat)</h3><table class="spine{' dense' if len(LINES) > 13 else ''}">{spine}</table></div>
     <div><h3>{esc(meta.get('devices_title', 'JoJo storytelling devices used'))}</h3><ul class="dev">{devices}</ul></div>
   </div>
 </section>"""
@@ -153,6 +153,7 @@ h1 { color: #FFF; font-size: 74px; margin: 10px 0 8px; line-height: 1.02; }
 h3 { margin: 0 0 10px; font-size: 24px; }
 .spine { border-collapse: collapse; font-size: 15px; } .spine td { border-bottom: 1px solid #DDD6C8; padding: 5px 7px; vertical-align: top; }
 .spine .ln { font-weight: 800; color: #7A3FD0; } .spine .bt { font-weight: 800; width: 37%; } .spine .vo { color: #555; font-style: italic; }
+.spine.dense { font-size: 13px; } .spine.dense td { padding: 3px 6px; }
 .dev { font-size: 16px; line-height: 1.4; padding-left: 20px; } .dev b { color: #7A3FD0; }
 .clipbar { color: #FFF; font-size: 34px; font-weight: 800; padding: 16px 24px; border-radius: 16px; border: 4px solid #111; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
 .clipbar span { float: right; font-size: 22px; padding-top: 8px; }

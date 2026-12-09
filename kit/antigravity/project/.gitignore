@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+.env
+.venv
+out
+whisper.cpp
+__pycache__/
+public/*/voice.wav
