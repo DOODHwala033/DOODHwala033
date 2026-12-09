@@ -24,6 +24,8 @@ export const ANCHORS: Record<string, Anchor> = {
   "c.center": { p: [0, 1.4, 0], yaw: 0 },
   "c.dd": { p: [0, 0, 3.2], yaw: 180 },
   "c.ddMid": { p: [0, 0, 0.6], yaw: 180 },
+  "c.ddWall": { p: [0.82, 0, 0.9], yaw: 180 },
+  "c.ddWallC": { p: [0.7, 1.25, 0.45], yaw: 180 },
   "c.ddKneel": { p: [0, 0, 0.2], yaw: 180 },
   "c.m1": { p: [-1.05, 0, 1.4], yaw: 40 },
   "c.m2": { p: [1.05, 0, 0.9], yaw: -40 },
@@ -469,8 +471,8 @@ const ContourFace: React.FC<{ k: number; scp: boolean }> = ({ k, scp }) => {
         return (
           <group key={i} position={[0, y, 0]}>
             <mesh rotation={[-Math.PI / 2, 0, 0]} scale={[1, rz / rx, 1]}>
-              <ringGeometry args={[rx - 0.003, rx, 64, 1, mouth ? Math.PI * 0.62 : eyes ? Math.PI * 0.72 : 0, mouth ? Math.PI * 1.76 : eyes ? Math.PI * 1.56 : Math.PI * 2]} />
-              <meshBasicMaterial color={fresh > 0.2 ? "#CFE4FF" : RADAR} transparent opacity={0.55 + 0.45 * fresh} blending={AdditiveBlending} depthWrite={false} side={2} />
+              <ringGeometry args={[rx - 0.006, rx, 64, 1, mouth ? Math.PI * 0.62 : eyes ? Math.PI * 0.72 : 0, mouth ? Math.PI * 1.76 : eyes ? Math.PI * 1.56 : Math.PI * 2]} />
+              <meshBasicMaterial color={fresh > 0.2 ? "#E8F2FF" : "#7AB0FF"} transparent opacity={0.85 + 0.15 * fresh} blending={AdditiveBlending} depthWrite={false} side={2} />
             </mesh>
           </group>
         );

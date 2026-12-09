@@ -57,7 +57,7 @@
 - **Line:** Meet SCP 096. Eight feet tall. Pale as a corpse. And usually, completely harmless.
 - **Caption:** pale as a corpse
 - **Picture:** Its long pale fingers over its face, close: skin like candle wax.
-- **Camera:** 45 mm on `scp096.hand_r`, az 30°, el 5°, 0.75 m · move: locked
+- **Camera:** 45 mm on `scp096.hand_r`, az 140°, el 10°, 1.0 m · move: locked
 - **Animation keys:** **scp096** @ s.scpMid: f0 scp_stand (scp_none)
 - **Body + hand mechanics:** Fingers creep and settle.
 - **Effects:** —
@@ -123,8 +123,8 @@
 - **Line:** Even a single photograph is enough. Once it knows you've seen it, nothing can stop it from reaching you.
 - **Caption:** nothing can stop it
 - **Picture:** It sprints down the corridor away from us, long arms trailing.
-- **Camera:** 28 mm on `c.center`, az 180°, el 6°, 4.5 m · move: locked
-- **Animation keys:** **scp096** @ c.scpRun: f0 scp_sprint (scp_none)
+- **Camera:** 28 mm on `c.center`, az 0°, el 6°, 4.5 m · move: locked
+- **Animation keys:** **scp096** @ c.ddMid: f0 scp_sprint (scp_none)
 - **Body + hand mechanics:** Sprint gait (long strides).
 - **Effects:** red beacons
 - **Sound:** slapping feet
@@ -195,7 +195,7 @@
 - **Line:** So when 096 escapes containment, soldiers shut their eyes in terror. Matt walks straight toward it.
 - **Caption:** soldiers shut their eyes in terror
 - **Picture:** A soldier's face, eyes squeezed shut, his gloved hands shaking on the rifle.
-- **Camera:** 50 mm on `m1.head`, az 20°, el 4°, 0.9 m · move: locked
+- **Camera:** 48 mm on `m1.head`, az -40°, el -12°, 0.9 m · move: locked
 - **Animation keys:** **m1** @ c.m1: f0 mtf_cower (mtf_shut); **m2** @ c.m2: f0 mtf_cower (mtf_shut); **m3** @ c.m3: f0 mtf_cower (mtf_shut)
 - **Body + hand mechanics:** Fingers tremble on the grip (fast micro-shake).
 - **Effects:** —
@@ -239,8 +239,8 @@
 - **Line:** For the first time, being blind might be his greatest weapon.
 - **Caption:** might be his greatest weapon
 - **Picture:** His fingertips glide along the block wall as he walks, reading it.
-- **Camera:** 35 mm on `dd.chest`, az -50°, el 4°, 1.8 m · move: locked
-- **Animation keys:** **dd** @ c.ddMid: f0 dd_feel (dd_listen)
+- **Camera:** 32 mm on `c.ddWallC`, az -35°, el 4°, 2.0 m · move: locked
+- **Animation keys:** **dd** @ c.ddWall: f0 dd_feel (dd_listen)
 - **Body + hand mechanics:** Fingertips trail; the hand bumps over the joints.
 - **Effects:** —
 - **Sound:** fingertip brush
@@ -275,7 +275,7 @@
 - **Line:** The scraping claws. The trembling breath. The quiet sobbing.
 - **Caption:** the scraping claws
 - **Picture:** Its long fingers rake the floor; each scrape blooms a ring.
-- **Camera:** 45 mm on `scp096.hand_r`, az 30°, el 20°, 0.9 m · move: locked
+- **Camera:** 40 mm on `scp096.hand_r`, az 40°, el 30°, 1.5 m · move: locked
 - **Animation keys:** **scp096** @ r.scp: f0 scp_claw (scp_none)
 - **Body + hand mechanics:** Claw rakes (fingers curl, drag, release).
 - **Effects:** ripples
@@ -311,7 +311,7 @@
 - **Line:** Then someone opens their eyes. And the monster screams.
 - **Caption:** then someone opens their eyes
 - **Picture:** One soldier's eyes crack open.
-- **Camera:** 52 mm on `m3.head`, az 20°, el 4°, 0.85 m · move: locked
+- **Camera:** 48 mm on `m3.head`, az -40°, el -12°, 0.9 m · move: locked
 - **Animation keys:** **m1** @ c.m1: f0 mtf_cower (mtf_shut); **m2** @ c.m2: f0 mtf_cower (mtf_shut); **m3** @ c.m3: f0 mtf_cower (mtf_shut) → f18 mtf_cower (mtf_open)
 - **Body + hand mechanics:** Lids open slowly, then snap.
 - **Effects:** —
@@ -358,7 +358,7 @@
 - **Line:** The creature charges. Matt can barely move.
 - **Caption:** the creature charges
 - **Picture:** From behind the creature: it charges up the corridor toward the kneeling red figure.
-- **Camera:** 28 mm on `scp096.chest`, az 180°, el 10°, 3.6 m · move: locked
+- **Camera:** 26 mm on `c.center`, az 90°, el 8°, 4.8 m · move: locked
 - **Animation keys:** **scp096** @ c.scpRun: f0 scp_sprint (scp_none); **dd** @ c.ddKneel: f0 kneel_clutch (dd_pain)
 - **Body + hand mechanics:** Sprint.
 - **Effects:** beacons
@@ -380,7 +380,7 @@
 - **Line:** But then
 - **Caption:** but then
 - **Picture:** Side view, held: the creature is almost on him. Nothing moves. [silence]
-- **Camera:** 28 mm on `c.center`, az 90°, el 6°, 3.4 m · move: locked
+- **Camera:** 26 mm on `c.center`, az 90°, el 6°, 4.6 m · move: locked
 - **Animation keys:** **scp096** @ c.ddMid: f0 scp_sprint (scp_none); **dd** @ c.ddKneel: f0 kneel_clutch (dd_pain)
 - **Body + hand mechanics:** Freeze-hold.
 - **Effects:** —
@@ -394,7 +394,7 @@
 - **Line:** It runs right past him. It wasn't coming for Matt. He survives without throwing a single punch.
 - **Caption:** it runs right past him
 - **Picture:** It blurs right past him, down the corridor.
-- **Camera:** 28 mm on `c.center`, az 90°, el 6°, 3.4 m · move: locked
+- **Camera:** 26 mm on `c.center`, az 90°, el 6°, 4.6 m · move: locked
 - **Animation keys:** **scp096** @ c.ddMid: f0 scp_sprint (scp_none); **dd** @ c.ddKneel: f0 kneel_clutch (dd_pain)
 - **Body + hand mechanics:** Sprint passes.
 - **Effects:** —
@@ -452,7 +452,7 @@
 - **Line:** Daredevil's radar sense can recreate the shape of a human face without ever looking at it.
 - **Caption:** daredevil's radar sense can recreate the shape of a human face
 - **Picture:** Rings of blue light stack up into the shape of a man's face.
-- **Camera:** 45 mm on `r.face`, az 0°, el 4°, 1.1 m · move: locked
+- **Camera:** 45 mm on `r.face`, az 0°, el 4°, 0.95 m · move: locked
 - **Animation keys:** —
 - **Body + hand mechanics:** Contours build bottom to top.
 - **Effects:** contour face
@@ -485,7 +485,7 @@
 - **Line:** And if that counts as seeing, then what happens when he faces
 - **Caption:** then what happens when he faces
 - **Picture:** The rings start building another face: long, the mouth a gaping hole — CUT before it completes.
-- **Camera:** 45 mm on `r.face`, az 0°, el 4°, 1.25 m · move: locked
+- **Camera:** 45 mm on `r.face`, az 0°, el 4°, 1.05 m · move: locked
 - **Animation keys:** —
 - **Body + hand mechanics:** Contours build… cut.
 - **Effects:** cut

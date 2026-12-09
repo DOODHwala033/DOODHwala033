@@ -171,9 +171,9 @@ export const SHOTS: Shot[] = [
   "size": "INSERT",
   "cam": {
    "target": "scp096.hand_r",
-   "az": 30,
-   "el": 5,
-   "dist": 0.75,
+   "az": 140,
+   "el": 10,
+   "dist": 1,
    "lens": 45,
    "move": {}
   },
@@ -394,7 +394,7 @@ export const SHOTS: Shot[] = [
   "size": "WIDE",
   "cam": {
    "target": "c.center",
-   "az": 180,
+   "az": 0,
    "el": 6,
    "dist": 4.5,
    "lens": 28,
@@ -403,7 +403,7 @@ export const SHOTS: Shot[] = [
   "cast": [
    {
     "c": "scp096",
-    "at": "c.scpRun",
+    "at": "c.ddMid",
     "yaw": 999,
     "keys": [
      [
@@ -630,10 +630,10 @@ export const SHOTS: Shot[] = [
   "size": "CU",
   "cam": {
    "target": "m1.head",
-   "az": 20,
-   "el": 4,
+   "az": -40,
+   "el": -12,
    "dist": 0.9,
-   "lens": 50,
+   "lens": 48,
    "move": {}
   },
   "cast": [
@@ -857,17 +857,17 @@ export const SHOTS: Shot[] = [
   "set": "corridor",
   "size": "MS",
   "cam": {
-   "target": "dd.chest",
-   "az": -50,
+   "target": "c.ddWallC",
+   "az": -35,
    "el": 4,
-   "dist": 1.8,
-   "lens": 35,
+   "dist": 2,
+   "lens": 32,
    "move": {}
   },
   "cast": [
    {
     "c": "dd",
-    "at": "c.ddMid",
+    "at": "c.ddWall",
     "yaw": 999,
     "keys": [
      [
@@ -990,10 +990,10 @@ export const SHOTS: Shot[] = [
   "size": "INSERT",
   "cam": {
    "target": "scp096.hand_r",
-   "az": 30,
-   "el": 20,
-   "dist": 0.9,
-   "lens": 45,
+   "az": 40,
+   "el": 30,
+   "dist": 1.5,
+   "lens": 40,
    "move": {}
   },
   "cast": [
@@ -1104,10 +1104,10 @@ export const SHOTS: Shot[] = [
   "size": "CU",
   "cam": {
    "target": "m3.head",
-   "az": 20,
-   "el": 4,
-   "dist": 0.85,
-   "lens": 52,
+   "az": -40,
+   "el": -12,
+   "dist": 0.9,
+   "lens": 48,
    "move": {}
   },
   "cast": [
@@ -1304,11 +1304,11 @@ export const SHOTS: Shot[] = [
   "set": "corridor",
   "size": "WIDE",
   "cam": {
-   "target": "scp096.chest",
-   "az": 180,
-   "el": 10,
-   "dist": 3.6,
-   "lens": 28,
+   "target": "c.center",
+   "az": 90,
+   "el": 8,
+   "dist": 4.8,
+   "lens": 26,
    "move": {}
   },
   "cast": [
@@ -1391,8 +1391,8 @@ export const SHOTS: Shot[] = [
    "target": "c.center",
    "az": 90,
    "el": 6,
-   "dist": 3.4,
-   "lens": 28,
+   "dist": 4.6,
+   "lens": 26,
    "move": {}
   },
   "cast": [
@@ -1439,8 +1439,8 @@ export const SHOTS: Shot[] = [
    "target": "c.center",
    "az": 90,
    "el": 6,
-   "dist": 3.4,
-   "lens": 28,
+   "dist": 4.6,
+   "lens": 26,
    "move": {}
   },
   "cast": [
@@ -1660,7 +1660,7 @@ export const SHOTS: Shot[] = [
    "target": "r.face",
    "az": 0,
    "el": 4,
-   "dist": 1.1,
+   "dist": 0.95,
    "lens": 45,
    "move": {}
   },
@@ -1757,7 +1757,7 @@ export const SHOTS: Shot[] = [
    "target": "r.face",
    "az": 0,
    "el": 4,
-   "dist": 1.25,
+   "dist": 1.05,
    "lens": 45,
    "move": {}
   },
