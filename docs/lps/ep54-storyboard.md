@@ -156,7 +156,7 @@
 - **Line:** Because Dexter survives by controlling every scene he's in. Every smile rehearsed. So Jane builds him a scene he doesn't know he's in.
 - **Caption:** so jane builds him a scene
 - **Picture:** Jane, alone in the interview room, squares a chair to the table.
-- **Camera:** 30 mm on `jane.chest`, az 40°, el 10°, 2.6 m · move: locked
+- **Camera:** 30 mm on `jane.chest`, az 40°, el 10°, 2.6 m · move: push 0.07
 - **Animation keys:** **jane** @ i.janeStand: f0 jane_set_chair (jane_calm)
 - **Body mechanics:** Bends, places, straightens.
 - **Effects:** —
@@ -214,7 +214,7 @@
 - **Line:** Jane interviews the department. Dexter brings donuts. Smiles right on cue, grief, perfectly on schedule.
 - **Caption:** grief perfectly on schedule
 - **Picture:** From the couch, Jane watches over his cup.
-- **Camera:** 45 mm on `jane.head`, az 30°, el 4°, 1.6 m · move: locked
+- **Camera:** 45 mm on `jane.head`, az 30°, el 4°, 1.6 m · move: orbit 7
 - **Animation keys:** **jane** @ b.jane: f0 jane_tea_sit (jane_read)
 - **Body mechanics:** Sip, eyes over the rim.
 - **Effects:** —
@@ -316,7 +316,7 @@
 - **Line:** Here's the problem. Dexter reads people too. He smells the trap, and builds Jane a better suspect. Wrong man. Wrong arrest.
 - **Caption:** wrong arrest
 - **Picture:** Jane watches. Not surprised.
-- **Camera:** 50 mm on `jane.head`, az 20°, el 4°, 1.1 m · move: locked
+- **Camera:** 50 mm on `jane.head`, az 20°, el 4°, 1.1 m · move: push 0.09
 - **Animation keys:** **jane** @ b.janeStand: f0 jane_tea_stand (jane_read)
 - **Body mechanics:** Still.
 - **Effects:** —
@@ -352,7 +352,7 @@
 - **Line:** The frame was built from a fourth detail. One told to a single man. Alone.
 - **Caption:** one told to a single man alone
 - **Picture:** Days earlier, in the lab: Jane tells Dexter something, just the two of them. (cooler grade)
-- **Camera:** 30 mm on `l.center`, az 60°, el 8°, 3.2 m · move: locked
+- **Camera:** 30 mm on `l.center`, az 60°, el 8°, 3.2 m · move: orbit 8
 - **Animation keys:** **jane** @ l.jane: f0 jane_tea_stand (jane_calm); **dexter** @ l.dex2: f0 stand_idle (dex_blank)
 - **Body mechanics:** Lean in, pull back.
 - **Effects:** flashback grade

@@ -587,7 +587,9 @@ const Bullpen: React.FC<SetProps> = ({ shot, lf, f }) => {
       {/* case board with photos + red string (the wrong man's photo pinned from D26) */}
       <group position={[1.4, 1.5, -2.95]}>
         <Bx p={[0, 0, -0.02]} s={[2.1, 1.25, 0.04]} c="#B8BCC0" m={0.6} />
-        <mesh><planeGeometry args={[2.0, 1.15]} /><meshStandardMaterial map={pinned ? boardWrong : board} roughness={0.35} /></mesh>
+        {/* both versions stay mounted (no texture swap mid-render, which can drop a frame to blank); one is shown */}
+        <mesh visible={!pinned}><planeGeometry args={[2.0, 1.15]} /><meshStandardMaterial map={board} roughness={0.35} /></mesh>
+        <mesh visible={pinned} position={[0, 0, 0.001]}><planeGeometry args={[2.0, 1.15]} /><meshStandardMaterial map={boardWrong} roughness={0.35} /></mesh>
         <Bx p={[0, -0.64, 0.04]} s={[2.0, 0.03, 0.06]} c="#9AA0A8" m={0.6} />
       </group>
       {/* filing cabinets, water cooler, coat rack, plants */}
