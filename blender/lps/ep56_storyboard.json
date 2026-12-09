@@ -1,0 +1,1853 @@
+{
+ "fps": 30,
+ "title": "Could L Catch Johan Without Becoming His Pawn?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "F01",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.3,
+   "set": "warm",
+   "size": "MS",
+   "caption": "could l catch johan",
+   "cam": {
+    "target": "johan56.chest",
+    "az": 10,
+    "el": 4,
+    "dist": 2.4,
+    "lens": 32,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "w.johan",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_explain",
+       "johan_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Frame 0: Johan smiling in soft warm light, one hand raised as if explaining something kind. Behind him in the dark doorway, a shadow holds a knife. Title: L vs JOHAN.",
+   "mech": "Explaining hand: slow wrist turn, fingers rolling open.",
+   "fx": [
+    "frame-0 title",
+    "doorway shadow"
+   ],
+   "sfx": [
+    "low string pad hit (short)"
+   ],
+   "handoff": "",
+   "bg": "Johan's warm room: cream damask, parquet, a sheer curtain glowing, a fabric floor lamp, white flowers, a writing desk with a candle, a dark doorway with a knife shadow.",
+   "t": [
+    0.0,
+    1.3
+   ]
+  },
+  {
+   "id": "F02",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.0,
+   "set": "lroom",
+   "size": "CU",
+   "caption": "without becoming his pawn",
+   "cam": {
+    "target": "l56.head",
+    "az": 20,
+    "el": 2,
+    "dist": 0.9,
+    "lens": 55,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "l.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_thumb",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "L's eyes in the cold screen glow, thumb at his lips.",
+   "mech": "Thumb presses the lip; a slow blink.",
+   "fx": [
+    "screen glow"
+   ],
+   "sfx": [
+    "screen hum (short)"
+   ],
+   "handoff": "",
+   "bg": "L's dark room, screen glow.",
+   "t": [
+    1.3,
+    2.3
+   ]
+  },
+  {
+   "id": "F03",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.4,
+   "set": "warm",
+   "size": "INSERT",
+   "caption": "johan liebert never touches a weapon",
+   "cam": {
+    "target": "johan56.hand_r",
+    "az": 40,
+    "el": 0,
+    "dist": 0.6,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "w.johan",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_explain",
+       "johan_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan's open hand, close: clean, relaxed fingers that never hold anything.",
+   "mech": "Fingers roll open one by one (cascade), wrist turns.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Warm bokeh, the lamp.",
+   "t": [
+    2.3,
+    3.7
+   ]
+  },
+  {
+   "id": "F04",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.3,
+   "set": "warm",
+   "size": "MS",
+   "caption": "one conversation",
+   "cam": {
+    "target": "johan56.chest",
+    "az": -40,
+    "el": 4,
+    "dist": 2.6,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "w.johan",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_explain",
+       "johan_soft"
+      ]
+     ]
+    },
+    {
+     "c": "vic1",
+     "at": "w.vic",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "vic_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan talking to an ordinary man; the man's smile goes empty.",
+   "mech": "Talking hand waves softly; the man nods.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Warm room, armchair, flowers.",
+   "t": [
+    3.7,
+    5.0
+   ]
+  },
+  {
+   "id": "F05",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.4,
+   "set": "kitchen",
+   "size": "INSERT",
+   "caption": "a man picks up a knife",
+   "cam": {
+    "target": "vic1.hand_r",
+    "az": 60,
+    "el": 15,
+    "dist": 0.75,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "vic1",
+     "at": "k.vic",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "vic_reach",
+       "vic_smile"
+      ],
+      [
+       16,
+       "vic_knife",
+       "vic_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Night kitchen: his hand reaches the knife block, fingers close round a handle, the knife slides out.",
+   "mech": "Reach → fingers wrap (power grip rolls closed) → lift; the knife lags the hand.",
+   "fx": [
+    "dripping tap"
+   ],
+   "sfx": [
+    "knife slide",
+    "tap drip"
+   ],
+   "handoff": "",
+   "bg": "Night kitchen: subway tile, knife block on a stone counter, cutting board, sink with a dripping tap, moonlit blinds.",
+   "t": [
+    5.0,
+    6.4
+   ]
+  },
+  {
+   "id": "F06",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.1,
+   "set": "kitchen",
+   "size": "MS",
+   "caption": "a man picks up a knife",
+   "cam": {
+    "target": "vic1.chest",
+    "az": 20,
+    "el": 4,
+    "dist": 1.8,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "vic1",
+     "at": "k.vic",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "vic_knife",
+       "vic_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "He stands holding it loose at his side, smiling at nothing.",
+   "mech": "Knife sways with his breathing.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Kitchen cabinets, the fridge light.",
+   "t": [
+    6.4,
+    7.5
+   ]
+  },
+  {
+   "id": "F07",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.2,
+   "set": "river",
+   "size": "WIDE",
+   "caption": "another smiles",
+   "cam": {
+    "target": "vic2.chest",
+    "az": 15,
+    "el": 6,
+    "dist": 4.2,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "vic2",
+     "at": "r.rail",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "vic_rail",
+       "vic_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "A stone bridge at night: a man stands on the balustrade, arms out, smiling.",
+   "mech": "Balancing sway.",
+   "fx": [
+    "fog",
+    "lamps",
+    "water"
+   ],
+   "sfx": [
+    "river (short)"
+   ],
+   "handoff": "",
+   "bg": "Stone bridge, iron lamps, fog, black river, the city far off.",
+   "t": [
+    7.5,
+    8.7
+   ]
+  },
+  {
+   "id": "F08",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.3,
+   "set": "river",
+   "size": "MS",
+   "caption": "and steps off a bridge",
+   "cam": {
+    "target": "vic2.chest",
+    "az": 30,
+    "el": -10,
+    "dist": 3.2,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "vic2",
+     "at": "r.rail",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "vic_rail",
+       "vic_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "He tips forward off the rail and drops out of frame; rings spread on the water.",
+   "mech": "Topple + gravity drop.",
+   "fx": [
+    "ripples"
+   ],
+   "sfx": [
+    "cloth whoosh",
+    "distant splash"
+   ],
+   "handoff": "",
+   "bg": "Bridge piers, water below.",
+   "t": [
+    8.7,
+    10.0
+   ]
+  },
+  {
+   "id": "F09",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.2,
+   "set": "warm",
+   "size": "MS",
+   "caption": "johan cannot reach l",
+   "cam": {
+    "target": "johan56.chest",
+    "az": 0,
+    "el": 4,
+    "dist": 2.0,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "w.johan",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_stand",
+       "johan_soft"
+      ],
+      [
+       10,
+       "johan_explain",
+       "johan_soft"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan's hand rises, palm out, toward the lens; it stops short.",
+   "mech": "Arm lifts through the spring; fingers open.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Warm room.",
+   "t": [
+    10.0,
+    11.2
+   ]
+  },
+  {
+   "id": "F10",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "lroom",
+   "size": "WIDE",
+   "caption": "no face no name",
+   "cam": {
+    "target": "l.center",
+    "az": 165,
+    "el": 12,
+    "dist": 3.4,
+    "lens": 26,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "l.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_thumb",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "L's room in the dark: one glowing screen; L crouched on his chair, back to us.",
+   "mech": "Still; screen flicker.",
+   "fx": [
+    "screen glow"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "L's suite: closed drapes, the desk of screens, a sofa in the dark.",
+   "t": [
+    11.2,
+    12.5
+   ]
+  },
+  {
+   "id": "F11",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "lroom",
+   "size": "INSERT",
+   "caption": "just a dark room and one screen",
+   "cam": {
+    "target": "l.screen",
+    "az": 0,
+    "el": 2,
+    "dist": 1.4,
+    "lens": 40,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [],
+   "action": "The screen: a white field with one black gothic L.",
+   "mech": "Slow push.",
+   "fx": [],
+   "sfx": [
+    "screen hum"
+   ],
+   "handoff": "",
+   "bg": "The screen.",
+   "t": [
+    12.5,
+    13.8
+   ]
+  },
+  {
+   "id": "F12",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.5,
+   "set": "lroom",
+   "size": "MS",
+   "caption": "twenty years and nobody has pointed at l",
+   "cam": {
+    "target": "l56.head",
+    "az": 30,
+    "el": 18,
+    "dist": 0.95,
+    "lens": 42,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "l.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_thumb",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "L crouched on the chair, thumb at his lips, face lit cold by the screen; sugar towers on the desk.",
+   "mech": "Thumb taps the lip twice.",
+   "fx": [
+    "counter: 20 YEARS"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Desk: sugar towers, cake, tea.",
+   "t": [
+    13.8,
+    15.3
+   ]
+  },
+  {
+   "id": "F13",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "lroom",
+   "size": "MS",
+   "caption": "nobody has pointed at l",
+   "cam": {
+    "target": "l56.hand_r",
+    "az": -30,
+    "el": 12,
+    "dist": 0.7,
+    "lens": 42,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "l.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_thumb",
+       "l_think"
+      ],
+      [
+       14,
+       "l_cube",
+       "l_stare"
+      ]
+     ]
+    },
+    {
+     "c": "watari",
+     "at": "l.watari",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_tray",
+       "watari_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Watari sets down tea; L lifts a sugar cube between thumb and forefinger, the other fingers splayed.",
+   "mech": "L-pinch grip forms (index + thumb meet, three fingers lift).",
+   "fx": [],
+   "sfx": [
+    "china clink"
+   ],
+   "handoff": "",
+   "bg": "Desk, Watari's tray.",
+   "t": [
+    15.3,
+    16.6
+   ]
+  },
+  {
+   "id": "F14",
+   "clip": 3,
+   "line": 4,
+   "dur": 1.4,
+   "set": "plaza",
+   "size": "WIDE",
+   "caption": "one rule decides this fight",
+   "cam": {
+    "target": "p.center",
+    "az": 0,
+    "el": 10,
+    "dist": 7.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [],
+   "action": "A cobbled square at night: a crowd stares at a wall; on it stands a tall monster's shadow. Card: ONE RULE.",
+   "mech": "Crowd still; shadow breathes.",
+   "fx": [
+    "monster shadow"
+   ],
+   "sfx": [
+    "low drone hit (short)"
+   ],
+   "handoff": "",
+   "bg": "Cobbled square, lit facades, a lamp post, the wall with the shadow.",
+   "t": [
+    16.6,
+    18.0
+   ]
+  },
+  {
+   "id": "F15",
+   "clip": 3,
+   "line": 4,
+   "dur": 1.6,
+   "set": "plaza",
+   "size": "MS",
+   "caption": "johan's power needs people who believe in the monster",
+   "cam": {
+    "target": "p.wall",
+    "az": 0,
+    "el": -12,
+    "dist": 4.2,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Faces in shadow staring up; the shadow towers over them.",
+   "mech": "Slow push up the shadow.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "The wall.",
+   "t": [
+    18.0,
+    19.6
+   ]
+  },
+  {
+   "id": "F16",
+   "clip": 3,
+   "line": 4,
+   "dur": 1.5,
+   "set": "plaza",
+   "size": "WIDE",
+   "caption": "no belief no monster",
+   "cam": {
+    "target": "p.center",
+    "az": 20,
+    "el": 10,
+    "dist": 6.5,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [],
+   "action": "They look away, one by one; the shadow fades to nothing.",
+   "mech": "Crowd turns (staggered); shadow opacity falls.",
+   "fx": [
+    "shadow fade"
+   ],
+   "sfx": [
+    "breath out"
+   ],
+   "handoff": "",
+   "bg": "The square.",
+   "t": [
+    19.6,
+    21.1
+   ]
+  },
+  {
+   "id": "F17",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.2,
+   "set": "lroom",
+   "size": "INSERT",
+   "caption": "so johan sends him cases",
+   "cam": {
+    "target": "l.screen",
+    "az": 0,
+    "el": 2,
+    "dist": 1.3,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The screen: the first case file drops in, sealed like a letter.",
+   "mech": "Card lands with an ease-out.",
+   "fx": [],
+   "sfx": [
+    "letter thump"
+   ],
+   "handoff": "",
+   "bg": "The screen.",
+   "t": [
+    21.1,
+    22.3
+   ]
+  },
+  {
+   "id": "F18",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.4,
+   "set": "lroom",
+   "size": "INSERT",
+   "caption": "three murders built for one reader",
+   "cam": {
+    "target": "l.screen",
+    "az": 8,
+    "el": 2,
+    "dist": 1.25,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Three case files land one by one, each with a red seal.",
+   "mech": "Staggered drops.",
+   "fx": [
+    "CASE 1/2/3"
+   ],
+   "sfx": [
+    "thump ×3"
+   ],
+   "handoff": "",
+   "bg": "The screen.",
+   "t": [
+    22.3,
+    23.7
+   ]
+  },
+  {
+   "id": "F19",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.0,
+   "set": "lroom",
+   "size": "MS",
+   "caption": "l solves one",
+   "cam": {
+    "target": "l56.chest",
+    "az": 150,
+    "el": 18,
+    "dist": 1.4,
+    "lens": 38,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "l.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_type",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "L types, fingers hovering and striking; the screen marks CASE 1 SOLVED.",
+   "mech": "Typing: fingers strike in sequence.",
+   "fx": [],
+   "sfx": [
+    "keys"
+   ],
+   "handoff": "",
+   "bg": "Desk, keyboard.",
+   "t": [
+    23.7,
+    24.7
+   ]
+  },
+  {
+   "id": "F20",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.2,
+   "set": "warm",
+   "size": "CU",
+   "caption": "johan learns how he thinks",
+   "cam": {
+    "target": "johan56.head",
+    "az": 15,
+    "el": 4,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "w.read",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_read",
+       "johan_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan reads L's answer by candlelight, the letter held at its corner; a pleased smile.",
+   "mech": "Letter pinched; it settles with a little lag.",
+   "fx": [],
+   "sfx": [
+    "paper"
+   ],
+   "handoff": "",
+   "bg": "Candle, letters.",
+   "t": [
+    24.7,
+    25.9
+   ]
+  },
+  {
+   "id": "F21",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.1,
+   "set": "lroom",
+   "size": "MS",
+   "caption": "solves the next",
+   "cam": {
+    "target": "l56.chest",
+    "az": 160,
+    "el": 22,
+    "dist": 1.3,
+    "lens": 38,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "l.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_type",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "L types again; CASE 2 SOLVED.",
+   "mech": "Typing.",
+   "fx": [],
+   "sfx": [
+    "keys"
+   ],
+   "handoff": "",
+   "bg": "Desk.",
+   "t": [
+    25.9,
+    27.0
+   ]
+  },
+  {
+   "id": "F22",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.0,
+   "set": "warm",
+   "size": "INSERT",
+   "caption": "learns more",
+   "cam": {
+    "target": "johan56.hand_r",
+    "az": 30,
+    "el": 25,
+    "dist": 0.5,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "w.read",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_read",
+       "johan_soft"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan's finger traces a line of L's letter.",
+   "mech": "Index extends, the others curl (point).",
+   "fx": [],
+   "sfx": [
+    "paper slide"
+   ],
+   "handoff": "",
+   "bg": "The letter.",
+   "t": [
+    27.0,
+    28.0
+   ]
+  },
+  {
+   "id": "F23",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.7,
+   "set": "river",
+   "size": "WIDE",
+   "caption": "then a man l proved innocent walks into a river smiling",
+   "cam": {
+    "target": "vic3.chest",
+    "az": 20,
+    "el": 8,
+    "dist": 4.0,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "vic3",
+     "at": "r.wade",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "vic_wade",
+       "vic_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "A man walks down the bank into black water, still smiling; the water rises round him.",
+   "mech": "Walk; the body sinks as the bank drops.",
+   "fx": [
+    "water",
+    "fog"
+   ],
+   "sfx": [
+    "water steps"
+   ],
+   "handoff": "",
+   "bg": "River bank: reeds, stones, black water, the bridge lamps.",
+   "t": [
+    28.0,
+    29.7
+   ]
+  },
+  {
+   "id": "F24",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.2,
+   "set": "river",
+   "size": "MS",
+   "caption": "and drowns",
+   "cam": {
+    "target": "r.water",
+    "az": 20,
+    "el": 15,
+    "dist": 2.6,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The surface closes; only rings spread under the lamps.",
+   "mech": "Ripples expand and fade.",
+   "fx": [
+    "rings"
+   ],
+   "sfx": [
+    "water close"
+   ],
+   "handoff": "",
+   "bg": "Water.",
+   "t": [
+    29.7,
+    30.9
+   ]
+  },
+  {
+   "id": "F25",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.2,
+   "set": "lroom",
+   "size": "CU",
+   "caption": "now l sees it",
+   "cam": {
+    "target": "l56.head",
+    "az": 15,
+    "el": 2,
+    "dist": 0.85,
+    "lens": 55,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "l.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_thumb",
+       "l_stare"
+      ],
+      [
+       10,
+       "l_thumb",
+       "l_see"
+      ]
+     ]
+    }
+   ],
+   "action": "L's eyes widen; the thumb leaves his lips.",
+   "mech": "Thumb drops away (spring); lids snap open.",
+   "fx": [],
+   "sfx": [
+    "heartbeat"
+   ],
+   "handoff": "",
+   "bg": "Screen glow.",
+   "t": [
+    30.9,
+    32.1
+   ]
+  },
+  {
+   "id": "F26",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.4,
+   "set": "warm",
+   "size": "MS",
+   "caption": "johan is not running from this hunt",
+   "cam": {
+    "target": "johan56.chest",
+    "az": 20,
+    "el": 4,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "w.johan",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_explain",
+       "johan_soft"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan, calm, mid-explanation, in his warm room.",
+   "mech": "Talking hand.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Warm room.",
+   "t": [
+    32.1,
+    33.5
+   ]
+  },
+  {
+   "id": "F27",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.3,
+   "set": "warm",
+   "size": "INSERT",
+   "caption": "he is writing it",
+   "cam": {
+    "target": "johan56.hand_r",
+    "az": 90,
+    "el": 40,
+    "dist": 0.7,
+    "lens": 42,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "w.write",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_bench",
+       "johan_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan's hand writes with a fountain pen by candlelight.",
+   "mech": "Tripod pen grip; the hand travels along the line.",
+   "fx": [
+    "candle"
+   ],
+   "sfx": [
+    "nib scratch"
+   ],
+   "handoff": "",
+   "bg": "Writing desk by candlelight.",
+   "t": [
+    33.5,
+    34.8
+   ]
+  },
+  {
+   "id": "F28",
+   "clip": 6,
+   "line": 7,
+   "dur": 1.6,
+   "set": "lroom",
+   "size": "INSERT",
+   "caption": "the last letter has no murder just an address",
+   "cam": {
+    "target": "l.screen",
+    "az": 0,
+    "el": 2,
+    "dist": 1.3,
+    "lens": 40,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [],
+   "action": "The screen: a cream letter with nothing on it but an address.",
+   "mech": "Slow push.",
+   "fx": [],
+   "sfx": [
+    "paper"
+   ],
+   "handoff": "",
+   "bg": "The screen.",
+   "t": [
+    34.8,
+    36.4
+   ]
+  },
+  {
+   "id": "F29",
+   "clip": 6,
+   "line": 7,
+   "dur": 1.4,
+   "set": "concrete",
+   "size": "WIDE",
+   "caption": "one empty room one chair",
+   "cam": {
+    "target": "c.center",
+    "az": 25,
+    "el": 18,
+    "dist": 2.6,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [],
+   "action": "A bare concrete room: one wooden chair, one hanging bulb, a steel door, cameras in the corners with red lights.",
+   "mech": "The bulb drifts on its cord.",
+   "fx": [
+    "bulb swing",
+    "motes"
+   ],
+   "sfx": [
+    "bulb hum (short)"
+   ],
+   "handoff": "",
+   "bg": "The concrete room: chair, bulb, steel door, corner cameras.",
+   "t": [
+    36.4,
+    37.8
+   ]
+  },
+  {
+   "id": "F30",
+   "clip": 6,
+   "line": 7,
+   "dur": 1.2,
+   "set": "lroom",
+   "size": "WIDE",
+   "caption": "his cameras go in first",
+   "cam": {
+    "target": "l.screen",
+    "az": 0,
+    "el": 4,
+    "dist": 1.7,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [],
+   "action": "L's screen splits into four camera feeds of the room.",
+   "mech": "Feeds flicker live.",
+   "fx": [],
+   "sfx": [
+    "camera beeps"
+   ],
+   "handoff": "",
+   "bg": "Four camera feeds.",
+   "t": [
+    37.8,
+    39.0
+   ]
+  },
+  {
+   "id": "F31",
+   "clip": 6,
+   "line": 7,
+   "dur": 1.6,
+   "set": "lroom",
+   "size": "INSERT",
+   "caption": "one by one the screens turn black",
+   "cam": {
+    "target": "l.screen",
+    "az": 0,
+    "el": 2,
+    "dist": 1.25,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The feeds die one by one: black, black, black, black.",
+   "mech": "Staggered cuts to NO SIGNAL.",
+   "fx": [
+    "NO SIGNAL"
+   ],
+   "sfx": [
+    "blip-out ×4"
+   ],
+   "handoff": "",
+   "bg": "Dead feeds.",
+   "t": [
+    39.0,
+    40.6
+   ]
+  },
+  {
+   "id": "F32",
+   "clip": 7,
+   "line": 8,
+   "dur": 1.7,
+   "set": "concrete",
+   "size": "WIDE",
+   "caption": "so l walks in",
+   "cam": {
+    "target": "c.center",
+    "az": 180,
+    "el": 8,
+    "dist": 3.0,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "c.Lin",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_hunch",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "The steel door swings open on cold light; a hunched silhouette steps in.",
+   "mech": "Door swings; L walks in, hands in pockets.",
+   "fx": [
+    "door light"
+   ],
+   "sfx": [
+    "door unlatch",
+    "door swing"
+   ],
+   "handoff": "",
+   "bg": "The open door, cold light.",
+   "t": [
+    40.6,
+    42.3
+   ]
+  },
+  {
+   "id": "F33",
+   "clip": 8,
+   "line": 9,
+   "dur": 1.4,
+   "set": "concrete",
+   "size": "MS",
+   "caption": "johan sits in the chair smiling",
+   "cam": {
+    "target": "johan56.chest",
+    "az": 15,
+    "el": 6,
+    "dist": 2.0,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "c.chair",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_sit",
+       "johan_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan seated under the bulb, perfectly at ease, smiling.",
+   "mech": "Hands rest on his thighs; one finger taps.",
+   "fx": [
+    "bulb"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Under the bulb.",
+   "t": [
+    42.3,
+    43.7
+   ]
+  },
+  {
+   "id": "F34",
+   "clip": 8,
+   "line": 9,
+   "dur": 1.2,
+   "set": "concrete",
+   "size": "CU",
+   "caption": "this is what he wanted",
+   "cam": {
+    "target": "johan56.head",
+    "az": 10,
+    "el": 3,
+    "dist": 0.95,
+    "lens": 52,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "c.chair",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_sit_open",
+       "johan_soft"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan's soft smile: this was the plan.",
+   "mech": "Calm tilt.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Concrete.",
+   "t": [
+    43.7,
+    44.9
+   ]
+  },
+  {
+   "id": "F35",
+   "clip": 8,
+   "line": 9,
+   "dur": 1.3,
+   "set": "concrete",
+   "size": "MS",
+   "caption": "but l holds a thick file",
+   "cam": {
+    "target": "l56.chest",
+    "az": 30,
+    "el": 6,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "c.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_file",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "L stands hunched before him, a thick file open in both hands.",
+   "mech": "Left hand flat under the file, right fingers on the page edge.",
+   "fx": [
+    "the file"
+   ],
+   "sfx": [
+    "file open"
+   ],
+   "handoff": "",
+   "bg": "Concrete, the chair behind.",
+   "t": [
+    44.9,
+    46.2
+   ]
+  },
+  {
+   "id": "F36",
+   "clip": 8,
+   "line": 9,
+   "dur": 1.6,
+   "set": "concrete",
+   "size": "INSERT",
+   "caption": "page by page l reads johan his life",
+   "cam": {
+    "target": "l56.file",
+    "az": 105,
+    "el": 72,
+    "dist": 0.8,
+    "lens": 42,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "c.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_file",
+       "l_read"
+      ]
+     ]
+    }
+   ],
+   "action": "Over his shoulder: his fingers pinch a page corner and turn it; the sheet curls over.",
+   "mech": "Pinch → carry → release; the page lags and curls.",
+   "fx": [
+    "page turn"
+   ],
+   "sfx": [
+    "page turn"
+   ],
+   "handoff": "",
+   "bg": "The file.",
+   "t": [
+    46.2,
+    47.8
+   ]
+  },
+  {
+   "id": "F37",
+   "clip": 8,
+   "line": 10,
+   "dur": 1.3,
+   "set": "concrete",
+   "size": "INSERT",
+   "caption": "the burned orphanage",
+   "cam": {
+    "target": "l56.file",
+    "az": 110,
+    "el": 74,
+    "dist": 0.72,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "c.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_file",
+       "l_read"
+      ]
+     ]
+    }
+   ],
+   "action": "The page: a burned-out building.",
+   "mech": "Page settles.",
+   "fx": [],
+   "sfx": [
+    "page turn"
+   ],
+   "handoff": "",
+   "bg": "The file.",
+   "t": [
+    47.8,
+    49.1
+   ]
+  },
+  {
+   "id": "F38",
+   "clip": 8,
+   "line": 10,
+   "dur": 1.3,
+   "set": "concrete",
+   "size": "INSERT",
+   "caption": "kinderheim five eleven",
+   "cam": {
+    "target": "l56.file",
+    "az": 100,
+    "el": 72,
+    "dist": 0.72,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "c.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_file",
+       "l_read"
+      ]
+     ]
+    }
+   ],
+   "action": "The next page: a gatepost with 511.",
+   "mech": "Page turn.",
+   "fx": [],
+   "sfx": [
+    "page turn"
+   ],
+   "handoff": "",
+   "bg": "The file.",
+   "t": [
+    49.1,
+    50.4
+   ]
+  },
+  {
+   "id": "F39",
+   "clip": 8,
+   "line": 10,
+   "dur": 1.1,
+   "set": "concrete",
+   "size": "INSERT",
+   "caption": "his sister",
+   "cam": {
+    "target": "l56.file",
+    "az": 115,
+    "el": 74,
+    "dist": 0.72,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "c.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_file",
+       "l_read"
+      ]
+     ]
+    }
+   ],
+   "action": "An old photo of two small children.",
+   "mech": "Page turn.",
+   "fx": [],
+   "sfx": [
+    "page turn"
+   ],
+   "handoff": "",
+   "bg": "The file.",
+   "t": [
+    50.4,
+    51.5
+   ]
+  },
+  {
+   "id": "F40",
+   "clip": 8,
+   "line": 10,
+   "dur": 1.2,
+   "set": "concrete",
+   "size": "CU",
+   "caption": "his real name",
+   "cam": {
+    "target": "johan56.head",
+    "az": 0,
+    "el": 3,
+    "dist": 0.9,
+    "lens": 55,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "c.chair",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_sit",
+       "johan_less"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan's smile thins.",
+   "mech": "Fingers stop tapping; grip on the thigh tightens.",
+   "fx": [],
+   "sfx": [
+    "page turn"
+   ],
+   "handoff": "",
+   "bg": "Concrete.",
+   "t": [
+    51.5,
+    52.7
+   ]
+  },
+  {
+   "id": "F41",
+   "clip": 8,
+   "line": 10,
+   "dur": 1.6,
+   "set": "concrete",
+   "size": "CU",
+   "caption": "with each page the smile shrinks",
+   "cam": {
+    "target": "johan56.head",
+    "az": -10,
+    "el": 3,
+    "dist": 0.85,
+    "lens": 58,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "c.chair",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_sit",
+       "johan_less"
+      ],
+      [
+       20,
+       "johan_sit",
+       "johan_still"
+      ]
+     ]
+    }
+   ],
+   "action": "The smile shrinks to nothing.",
+   "mech": "Mouth flattens; lids lift.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Concrete.",
+   "t": [
+    52.7,
+    54.3
+   ]
+  },
+  {
+   "id": "F42",
+   "clip": 9,
+   "line": 11,
+   "dur": 1.4,
+   "set": "concrete",
+   "size": "MS",
+   "caption": "a monster lives on mystery",
+   "cam": {
+    "target": "c.center",
+    "az": 90,
+    "el": 8,
+    "dist": 2.6,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "c.chair",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_sit",
+       "johan_still"
+      ]
+     ]
+    },
+    {
+     "c": "l56",
+     "at": "c.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_file",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "Two-shot from the side: L with the file, Johan perfectly still under the bulb.",
+   "mech": "Neither moves; the bulb drifts.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "The room from the side.",
+   "t": [
+    54.3,
+    55.7
+   ]
+  },
+  {
+   "id": "F43",
+   "clip": 9,
+   "line": 11,
+   "dur": 1.5,
+   "set": "concrete",
+   "size": "CU",
+   "caption": "a man with a name and a past",
+   "cam": {
+    "target": "johan56.head",
+    "az": 15,
+    "el": 4,
+    "dist": 0.9,
+    "lens": 55,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "johan56",
+     "at": "c.chair",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "johan_sit",
+       "johan_still"
+      ]
+     ]
+    }
+   ],
+   "action": "Johan's face: just a man, very still.",
+   "mech": "Stillness; one blink.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Concrete.",
+   "t": [
+    55.7,
+    57.2
+   ]
+  },
+  {
+   "id": "F44",
+   "clip": 9,
+   "line": 11,
+   "dur": 1.1,
+   "set": "concrete",
+   "size": "INSERT",
+   "caption": "the police can",
+   "cam": {
+    "target": "l56.file",
+    "az": 40,
+    "el": 30,
+    "dist": 1.0,
+    "lens": 42,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "l56",
+     "at": "c.L",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "l_file",
+       "l_stare"
+      ]
+     ]
+    }
+   ],
+   "action": "L snaps the file shut. Cut.",
+   "mech": "Cover slams (fast swing + settle); hands clap it closed.",
+   "fx": [
+    "cut"
+   ],
+   "sfx": [
+    "file slam",
+    "cut"
+   ],
+   "handoff": "LOOP → F01: Johan's smile, full size again",
+   "bg": "The file.",
+   "t": [
+    57.2,
+    58.3
+   ]
+  }
+ ]
+}

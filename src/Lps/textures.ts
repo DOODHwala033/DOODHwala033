@@ -6,7 +6,9 @@ import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from "three";
 
 export type Surface = "cinder" | "lino" | "terrazzo" | "wood" | "subway" | "ceiling" | "carpet" | "stucco" | "drywall" | "concrete"
   // EP55: Wayne Manor, the cave, the gala
-  | "parquet" | "panel" | "damask" | "rock" | "grate" | "marble" | "books" | "brick";
+  | "parquet" | "panel" | "damask" | "rock" | "grate" | "marble" | "books" | "brick"
+  // EP56: the plaza and the stone bridge
+  | "cobble" | "stoneblock";
 const H = (x: number) => {
   const v = Math.sin(x * 127.1 + 311.7) * 43758.5453;
   return v - Math.floor(v);
@@ -583,6 +585,87 @@ const DRAW: Record<Surface, { size: number; draw: (g: Ctx, b: Ctx, S: number, ti
       g.fillStyle = soot;
       g.fillRect(0, 0, S, S);
       speckle(g, 1500, S, (i) => `rgba(0,0,0,${0.08 + H(i) * 0.15})`, 2, 3);
+    },
+  },
+  cobble: {
+    // wet cobblestones: rounded setts in staggered rows, dark gaps, a sheen on each crown, puddle patches
+    size: 512,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = "#1A1A1C";
+      g.fillRect(0, 0, S, S);
+      b.fillStyle = "#202020";
+      b.fillRect(0, 0, S, S);
+      const rows = 10;
+      const rh = S / rows;
+      for (let r = 0; r < rows; r++) {
+        let x = (r % 2) * rh * 0.5 - rh * 0.5;
+        let k = r * 50;
+        while (x < S + rh) {
+          const w = rh * (0.8 + H(k) * 0.4);
+          const cx = x + w / 2;
+          const cy = r * rh + rh / 2;
+          const v = H(k * 3.3);
+          g.fillStyle = tint;
+          g.beginPath();
+          g.ellipse(cx, cy, w / 2 - 3, rh / 2 - 3, (H(k * 2) - 0.5) * 0.3, 0, Math.PI * 2);
+          g.fill();
+          g.fillStyle = `rgba(${v > 0.5 ? "255,255,255" : "0,0,0"},${0.05 + v * 0.1})`;
+          g.fill();
+          const hl = g.createRadialGradient(cx - w * 0.12, cy - rh * 0.15, 1, cx, cy, w / 2);
+          hl.addColorStop(0, "rgba(255,255,255,0.18)");
+          hl.addColorStop(1, "rgba(255,255,255,0)");
+          g.fillStyle = hl;
+          g.fill();
+          const bg = b.createRadialGradient(cx, cy, 1, cx, cy, w / 2);
+          bg.addColorStop(0, "#E8E8E8");
+          bg.addColorStop(1, "#606060");
+          b.fillStyle = bg;
+          b.beginPath();
+          b.ellipse(cx, cy, w / 2 - 3, rh / 2 - 3, 0, 0, Math.PI * 2);
+          b.fill();
+          x += w;
+          k++;
+        }
+      }
+      for (let p = 0; p < 4; p++) {
+        g.fillStyle = "rgba(20,24,30,0.35)";
+        g.beginPath();
+        g.ellipse(H(p * 7) * S, H(p * 9) * S, 40 + H(p) * 60, 18 + H(p * 2) * 30, 0, 0, Math.PI * 2);
+        g.fill();
+      }
+    },
+  },
+  stoneblock: {
+    // dressed stone blocks (bridge parapet + piers): large ashlar courses, chisel texture, moss in the joints
+    size: 512,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = "#2A2A26";
+      g.fillRect(0, 0, S, S);
+      b.fillStyle = "#3A3A3A";
+      b.fillRect(0, 0, S, S);
+      const bh = S / 4;
+      for (let r = 0; r < 4; r++) {
+        let x = (r % 2) * -S * 0.18;
+        let k = r * 20;
+        while (x < S) {
+          const w = S * (0.3 + H(k) * 0.2);
+          g.fillStyle = tint;
+          g.fillRect(x + 3, r * bh + 3, w - 6, bh - 6);
+          g.fillStyle = `rgba(0,0,0,${0.05 + H(k * 3) * 0.12})`;
+          g.fillRect(x + 3, r * bh + 3, w - 6, bh - 6);
+          for (let i = 0; i < 40; i++) {
+            g.fillStyle = `rgba(0,0,0,${0.06 + H(i + k) * 0.08})`;
+            g.fillRect(x + 3 + H(i * 2 + k) * (w - 8), r * bh + 3 + H(i * 3 + k) * (bh - 8), 3, 1);
+          }
+          b.fillStyle = "#C8C8C8";
+          b.fillRect(x + 3, r * bh + 3, w - 6, bh - 6);
+          g.fillStyle = "rgba(60,80,40,0.35)";
+          g.fillRect(x, r * bh + bh - 4, w * H(k * 5), 4);
+          x += w;
+          k++;
+        }
+      }
+      speckle(g, 1500, S, (i) => `rgba(0,0,0,${0.06 + H(i) * 0.1})`, 2, 9);
     },
   },
 };

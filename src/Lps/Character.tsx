@@ -104,29 +104,91 @@ export const DeathNoteBook: React.FC<{ p: V3; rot?: V3; s?: number }> = ({ p, ro
 );
 
 // ---------------------------------------------------------------- hands
-export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | "teacup" | "donutbox" | "vial" | "cuffs" | "tray" | "teapot" | "handset" | "flute" | undefined;
-const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ sx, arm, skin, prop }) => {
-  const curl = arm.curl;
-  const fingers = [0.03, 0.01, -0.01, -0.029];
+export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | "teacup" | "donutbox" | "vial" | "cuffs" | "tray" | "teapot" | "handset" | "flute" | "sugar" | "file" | "letter" | undefined;
+// ---------------------------------------------------------------- the hand (hand kit, EP56)
+// Three phalanges per finger with knuckle balls (no gaps when bent), real proportions (middle longest, pinky short),
+// a natural curl cascade (proximal joint < middle joint > tip), fingers fanning with `spread`, a two-segment thumb
+// that swings across the palm with `thumbOp`, fingernails on bare hands, wrist flexion toward the palm, and held props
+// that lag the hand's motion (`sway`, computed from the spring velocity in the episode).
+const FINGERS = [
+  { z: 0.026, len: 1.0 },
+  { z: 0.009, len: 1.08 },
+  { z: -0.008, len: 1.0 },
+  { z: -0.024, len: 0.8 },
+];
+const CASCADE = [-0.05, 0, 0.05, 0.1];
+const nailOf = (skin: string) => {
+  const n = parseInt(skin.slice(1), 16);
+  const f = (v: number) => Math.min(255, Math.round(v * 1.06 + 18));
+  return `#${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, "0")).join("")}`;
+};
+export const LpsHand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop; gloved?: boolean }> = ({ sx, arm, skin, prop, gloved }) => {
+  const base = arm.curl;
+  const fc = (i: number) => Math.min(1.05, Math.max(-0.12, arm.fingers?.[i] ?? base + CASCADE[i] * (0.4 + base)));
+  const spread = arm.spread ?? 0.15 * (1 - base);
+  const op = arm.thumbOp ?? 0.35 + (arm.thumb ?? 0) * 0.3;
+  const tc = arm.thumb ?? 0;
+  const nail = nailOf(skin);
+  const showNails = !gloved; // bare skin only (gloves and gauntlets have none)
   return (
-    <group rotation={[arm.wrist ?? 0, 0, 0]}>
-      {/* palm: mitten block, palm faces the body (-sx X) */}
-      <mesh position={[0, -0.045, 0]} scale={[0.6, 1, 1]} castShadow>
-        <capsuleGeometry args={[0.03, 0.035, 6, 12]} />
+    <group rotation={[arm.wrist ?? 0, 0, -sx * (arm.wristFlex ?? 0)]}>
+      {/* palm: a flattened rounded block, a soft thenar pad at the thumb root, a knuckle ridge */}
+      <mesh position={[0, -0.044, 0]} scale={[0.56, 1, 1.12]} castShadow>
+        <capsuleGeometry args={[0.03, 0.034, 6, 14]} />
         <M c={skin} />
       </mesh>
-      {fingers.map((z, i) => (
-        <group key={i} position={[0, -0.085, z]} rotation={[0, 0, -sx * curl * 1.35]}>
-          <Cap r={0.0105} len={0.03 - (i === 3 ? 0.006 : 0)} c={skin} p={[0, -0.02, 0]} />
-          <group position={[0, -0.04, 0]} rotation={[0, 0, -sx * curl * 1.2]}>
-            <Cap r={0.0098} len={0.022} c={skin} p={[0, -0.016, 0]} />
+      <mesh position={[-sx * 0.006, -0.042, 0.02]} scale={[0.55, 0.9, 0.7]} castShadow>
+        <sphereGeometry args={[0.02, 12, 10]} />
+        <M c={skin} />
+      </mesh>
+      {FINGERS.map(({ z, len }, i) => {
+        const c = fc(i);
+        const fan = (i - 1.5) * spread * 0.2 * (1 - Math.max(0, c) * 0.6);
+        const L1 = 0.024 * len;
+        const L2 = 0.016 * len;
+        const L3 = 0.013 * len;
+        return (
+          <group key={i} position={[0, -0.076, z]} rotation={[fan, 0, -sx * c * 1.35]}>
+            <Ball r={0.0108} c={skin} />
+            <Cap r={0.0104} len={L1} c={skin} p={[0, -L1 / 2 - 0.004, 0]} />
+            <group position={[0, -L1 - 0.008, 0]} rotation={[0, 0, -sx * c * 1.6]}>
+              <Ball r={0.0101} c={skin} />
+              <Cap r={0.0098} len={L2} c={skin} p={[0, -L2 / 2 - 0.003, 0]} />
+              <group position={[0, -L2 - 0.006, 0]} rotation={[0, 0, -sx * c * 1.05]}>
+                <Ball r={0.0094} c={skin} />
+                <Cap r={0.009} len={L3} c={skin} p={[0, -L3 / 2 - 0.002, 0]} />
+                {showNails ? (
+                  <mesh position={[sx * 0.0072, -L3 * 0.75, 0]} scale={[0.32, 0.85, 0.85]}>
+                    <sphereGeometry args={[0.0085, 10, 8]} />
+                    <meshStandardMaterial color={nail} roughness={0.25} />
+                  </mesh>
+                ) : null}
+              </group>
+            </group>
+          </group>
+        );
+      })}
+      {/* thumb: metacarpal swings across the palm (opposition), two phalanges curl toward the fingers */}
+      <group position={[-sx * 0.012, -0.026, 0.026]} rotation={[-0.55 + op * 0.75, 0, -sx * (0.15 + op * 0.75)]}>
+        <Ball r={0.0122} c={skin} />
+        <Cap r={0.0118} len={0.02} c={skin} p={[0, -0.014, 0]} />
+        <group position={[0, -0.03, 0]} rotation={[0, 0, -sx * tc * 0.8]}>
+          <Ball r={0.0112} c={skin} />
+          <Cap r={0.0108} len={0.016} c={skin} p={[0, -0.011, 0]} />
+          <group position={[0, -0.022, 0]} rotation={[0, 0, -sx * tc * 0.7]}>
+            <Ball r={0.0104} c={skin} />
+            <Cap r={0.01} len={0.012} c={skin} p={[0, -0.008, 0]} />
+            {showNails ? (
+              <mesh position={[sx * 0.0075, -0.012, 0]} scale={[0.32, 0.8, 0.9]}>
+                <sphereGeometry args={[0.009, 10, 8]} />
+                <meshStandardMaterial color={nail} roughness={0.25} />
+              </mesh>
+            ) : null}
           </group>
         </group>
-      ))}
-      {/* thumb */}
-      <group position={[-sx * 0.012, -0.03, 0.03]} rotation={[0.5 + (arm.thumb ?? 0) * 0.5, 0, -sx * (0.4 + (arm.thumb ?? 0) * 0.6)]}>
-        <Cap r={0.0115} len={0.03} c={skin} p={[0, -0.022, 0]} />
       </group>
+      {/* held props lag the hand's motion (inertia) */}
+      <group rotation={[arm.sway ?? 0, 0, 0]}>
       {prop === "bucket" ? (
         <group position={[0, -0.2, 0]}>
           <Ring r={0.055} t={0.004} c="#C9CED6" p={[0, 0.09, 0]} rot={[0, 0, 0]} s={[1, 0.9, 1]} />
@@ -267,6 +329,20 @@ const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ s
           ))}
         </group>
       ) : null}
+      {prop === "sugar" ? (
+        // a single sugar cube held up between thumb and index (L's pinch)
+        <mesh position={[-sx * 0.012, -0.112, 0.03]} rotation={[0.3, 0.4, 0.2]} castShadow>
+          <boxGeometry args={[0.016, 0.016, 0.016]} />
+          <meshStandardMaterial color="#F8F6F0" roughness={0.95} />
+        </mesh>
+      ) : null}
+      {prop === "letter" ? (
+        // a folded letter held at a corner (pinch): cream paper, faint ruled ink lines
+        <group position={[-sx * 0.03, -0.13, 0.05]} rotation={[0.2, sx * 0.5, 0.1]}>
+          <Box s={[0.15, 0.2, 0.002]} c="#EFE8D6" rough={0.9} />
+          {Array.from({ length: 7 }).map((_, i) => <Box key={i} s={[0.1, 0.003, 0.001]} c="#3A3A44" p={[0, 0.06 - i * 0.02, 0.0016]} rough={0.9} />)}
+        </group>
+      ) : null}
       {prop === "flute" ? (
         // a champagne flute held at the stem
         <group position={[-sx * 0.02, -0.06, 0.03]}>
@@ -303,6 +379,7 @@ const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ s
           <Box s={[0.006, 0.15, 0.03]} c="#D0D5DC" p={[0, -0.12, 0]} rough={0.2} />
         </group>
       ) : null}
+      </group>
     </group>
   );
 };
@@ -322,7 +399,7 @@ const ArmChain: React.FC<{ sx: number; arm: Arm; look: Look; prop?: Prop; plate?
       <ForeSleeve look={look} sx={sx} />
       {look.id === "shika" ? <Cyl r={0.044} h={0.035} c="#3A4258" p={[0, -FOREARM + 0.03, 0]} /> : null}
       <group position={[0, -FOREARM, 0]} scale={[1.15, 1.15, 1.15]}>
-        <Hand sx={sx} arm={arm} skin={look.glove ?? look.skin} prop={prop} />
+        <LpsHand sx={sx} arm={arm} skin={look.glove ?? look.skin} prop={prop} gloved={!!look.glove || !!look.silhouette} />
       </group>
     </group>
   </group>
@@ -443,6 +520,223 @@ const TrayProp: React.FC = () => (
           <Cyl r={0.026} h={0.03} c="#E8EAEE" p={[0.12, 0.022, 0.09]} rough={0.2} />
         </group>
 );
+// ---------------------------------------------------------------- the case file (EP56): a thick manila folder held open in
+// both hands; sheets turn around the spine with a curl (the outer half lags), the cover slams shut at the end.
+// Page fronts carry the evidence photos; the backs are typed report pages.
+const grain = (g: CanvasRenderingContext2D, W: number, H: number, n = 1800) => {
+  for (let i = 0; i < n; i++) {
+    const v = Math.sin(i * 91.7) * 43758.5;
+    const r = v - Math.floor(v);
+    g.fillStyle = `rgba(${r > 0.5 ? "255,255,255" : "0,0,0"},${0.04 + r * 0.06})`;
+    g.fillRect((Math.sin(i * 12.3) * 0.5 + 0.5) * W, (Math.sin(i * 7.9) * 0.5 + 0.5) * H, 2, 2);
+  }
+};
+const typed = (g: CanvasRenderingContext2D, x: number, y: number, w: number, rows: number, seed = 1) => {
+  g.fillStyle = "rgba(30,30,36,0.75)";
+  for (let r = 0; r < rows; r++) {
+    const v = Math.sin((r + seed) * 51.3) * 43758.5;
+    g.fillRect(x, y + r * 16, w * (0.55 + (v - Math.floor(v)) * 0.45), 5);
+  }
+};
+const photo = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, draw: () => void) => {
+  g.save();
+  g.fillStyle = "#F4F2EA";
+  g.fillRect(x - 6, y - 6, w + 12, h + 12);
+  g.beginPath();
+  g.rect(x, y, w, h);
+  g.clip();
+  draw();
+  grain(g, x + w, y + h, 600);
+  g.restore();
+  g.fillStyle = "rgba(160,150,130,0.6)";
+  g.fillRect(x + w * 0.3, y - 14, w * 0.4, 16); // tape
+};
+const PAGE_DRAW: ((g: CanvasRenderingContext2D) => void)[] = [
+  // 0: the profile sheet: a soft portrait (blond, parted hair) + typed lines
+  (g) => {
+    photo(g, 30, 40, 150, 190, () => {
+      g.fillStyle = "#7A7A78";
+      g.fillRect(30, 40, 150, 190);
+      g.fillStyle = "#C8C8C4";
+      g.beginPath();
+      g.ellipse(105, 130, 42, 52, 0, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = "#E8E8E0";
+      g.beginPath();
+      g.ellipse(105, 92, 46, 24, 0, Math.PI, 0);
+      g.fill();
+      g.fillStyle = "#2A2A2C";
+      g.fillRect(55, 190, 100, 40);
+    });
+    typed(g, 200, 50, 100, 10, 2);
+    typed(g, 30, 260, 270, 8, 5);
+  },
+  // 1: the burned orphanage: a black shell of a building, empty windows, smoke
+  (g) => {
+    photo(g, 25, 30, 270, 180, () => {
+      const gr = g.createLinearGradient(0, 30, 0, 210);
+      gr.addColorStop(0, "#9A9A96");
+      gr.addColorStop(1, "#5A5A58");
+      g.fillStyle = gr;
+      g.fillRect(25, 30, 270, 180);
+      g.fillStyle = "#1A1A1A";
+      g.fillRect(60, 100, 200, 110);
+      g.beginPath();
+      g.moveTo(50, 104);
+      g.lineTo(160, 60);
+      g.lineTo(270, 104);
+      g.fill();
+      g.fillStyle = "#6A6A68";
+      for (let i = 0; i < 6; i++) g.fillRect(75 + i * 30, 125, 16, 26);
+      g.fillStyle = "rgba(40,40,40,0.5)";
+      for (let i = 0; i < 6; i++) {
+        g.beginPath();
+        g.arc(150 + i * 14, 50 - i * 6, 18 + i * 4, 0, Math.PI * 2);
+        g.fill();
+      }
+    });
+    typed(g, 30, 240, 260, 9, 7);
+  },
+  // 2: the plaque: "511" on a stone gatepost, an iron gate
+  (g) => {
+    photo(g, 25, 30, 270, 180, () => {
+      g.fillStyle = "#8A8A86";
+      g.fillRect(25, 30, 270, 180);
+      g.fillStyle = "#5A5A56";
+      g.fillRect(40, 50, 90, 160);
+      g.fillStyle = "#D8D4C8";
+      g.fillRect(55, 90, 60, 40);
+      g.fillStyle = "#2A2A28";
+      g.font = "800 26px Georgia, serif";
+      g.fillText("511", 62, 120);
+      g.strokeStyle = "#2A2A28";
+      g.lineWidth = 4;
+      for (let i = 0; i < 9; i++) {
+        g.beginPath();
+        g.moveTo(150 + i * 16, 210);
+        g.lineTo(150 + i * 16, 70);
+        g.stroke();
+      }
+    });
+    typed(g, 30, 240, 260, 9, 9);
+  },
+  // 3: his sister: two small children side by side (an old print, faded)
+  (g) => {
+    photo(g, 40, 30, 240, 190, () => {
+      g.fillStyle = "#A8A49A";
+      g.fillRect(40, 30, 240, 190);
+      for (const [x, girl] of [[120, false], [200, true]] as [number, boolean][]) {
+        g.fillStyle = "#3A3A38";
+        g.fillRect(x - 26, 140, 52, 80);
+        g.fillStyle = "#E4E0D4";
+        g.beginPath();
+        g.ellipse(x, 110, 24, 28, 0, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = "#F0ECDC";
+        g.beginPath();
+        g.ellipse(x, 92, 27, girl ? 22 : 15, 0, Math.PI, 0);
+        g.fill();
+        if (girl) g.fillRect(x - 27, 92, 10, 34);
+      }
+    });
+    typed(g, 30, 250, 260, 8, 11);
+  },
+  // 4: the record: typed lines, one name line circled in red (the real name; left illegible)
+  (g) => {
+    typed(g, 30, 40, 270, 6, 13);
+    g.fillStyle = "#1A1A20";
+    g.fillRect(40, 160, 200, 9);
+    g.strokeStyle = "#C81A24";
+    g.lineWidth = 5;
+    g.beginPath();
+    g.ellipse(140, 164, 120, 22, -0.03, 0, Math.PI * 2);
+    g.stroke();
+    typed(g, 30, 210, 270, 9, 15);
+    g.fillStyle = "rgba(200,30,40,0.7)";
+    g.fillRect(230, 340, 70, 30);
+  },
+  (g) => typed(g, 30, 40, 270, 22, 17),
+];
+const FileProp: React.FC<{ page: number; shut: number }> = ({ page, shut }) => {
+  const texs = useMemo(
+    () =>
+      [...PAGE_DRAW, (g: CanvasRenderingContext2D) => typed(g, 30, 40, 270, 22, 21)].map((d) => {
+        const c = document.createElement("canvas");
+        c.width = 320;
+        c.height = 420;
+        const g = c.getContext("2d")!;
+        g.fillStyle = "#EEE8D8";
+        g.fillRect(0, 0, 320, 420);
+        d(g);
+        grain(g, 320, 420, 900);
+        const t = new CanvasTexture(c);
+        t.colorSpace = SRGBColorSpace;
+        return t;
+      }),
+    [],
+  );
+  const W = 0.2;
+  const H = 0.27;
+  const N = PAGE_DRAW.length;
+  const back = texs[N];
+  const MAN = "#C8A868";
+  return (
+    <group>
+      {/* left cover + the read stack (it shuts over the right half at the end) */}
+      <group rotation={[0, -shut * Math.PI * 0.98, 0]}>
+        <mesh position={[-W / 2, 0, -0.004]} castShadow>
+          <boxGeometry args={[W + 0.01, H + 0.01, 0.003]} />
+          <meshStandardMaterial color={MAN} roughness={0.85} />
+        </mesh>
+        <mesh position={[-W / 2 + 0.004, 0, 0.0005 + Math.min(page, N) * 0.002]}>
+          <boxGeometry args={[W - 0.006, H - 0.008, 0.001 + Math.min(page, N) * 0.004]} />
+          <meshStandardMaterial color="#E8E2D2" roughness={0.9} />
+        </mesh>
+      </group>
+      {/* right cover + the unread stack */}
+      <mesh position={[W / 2, 0, -0.004]} castShadow>
+        <boxGeometry args={[W + 0.01, H + 0.01, 0.003]} />
+        <meshStandardMaterial color={MAN} roughness={0.85} />
+      </mesh>
+      <mesh position={[W / 2 - 0.004, 0, 0.0005 + Math.max(0, N - page) * 0.002]}>
+        <boxGeometry args={[W - 0.006, H - 0.008, 0.001 + Math.max(0, N - page) * 0.004]} />
+        <meshStandardMaterial color="#E8E2D2" roughness={0.9} />
+      </mesh>
+      {/* the sheets: sheet k turns when page passes k; the outer half curls behind the inner half while it turns */}
+      {Array.from({ length: N }).map((_, k) => {
+        const p = Math.min(1, Math.max(0, page - k));
+        if (p >= 1 && k < Math.floor(page) - 1) return null; // long turned: under the read stack
+        if (p <= 0 && k > Math.floor(page)) return null; // still under the top sheet
+        const z = 0.004 + (p > 0.5 ? (N - k) : k) * 0.0003 + Math.max(0, N - page) * 0.004;
+        const curl = Math.sin(p * Math.PI) * 0.75;
+        return (
+          <group key={k} position={[0, 0, z]} rotation={[0, -p * Math.PI, 0]}>
+            <group>
+              <mesh position={[W / 4, 0, 0]}>
+                <planeGeometry args={[W / 2, H - 0.01]} />
+                <meshStandardMaterial map={texs[k]} roughness={0.9} />
+              </mesh>
+              <mesh position={[W / 4, 0, -0.0003]} rotation={[0, Math.PI, 0]}>
+                <planeGeometry args={[W / 2, H - 0.01]} />
+                <meshStandardMaterial map={back} roughness={0.9} />
+              </mesh>
+              <group position={[W / 2, 0, 0]} rotation={[0, curl, 0]}>
+                <mesh position={[W / 4, 0, 0]}>
+                  <planeGeometry args={[W / 2, H - 0.01]} />
+                  <meshStandardMaterial map={texs[k]} roughness={0.9} />
+                </mesh>
+                <mesh position={[W / 4, 0, -0.0003]} rotation={[0, Math.PI, 0]}>
+                  <planeGeometry args={[W / 2, H - 0.01]} />
+                  <meshStandardMaterial map={back} roughness={0.9} />
+                </mesh>
+              </group>
+            </group>
+          </group>
+        );
+      })}
+    </group>
+  );
+};
 // convert a point on the unit-scaled sphere to the egg head
 const egg = (p: V3): V3 => [p[0], p[1] * EGG_Y, p[2] * 0.96];
 
@@ -1136,6 +1430,12 @@ export const LpsCharacter: React.FC<{
 
           {/* long thin tube neck */}
           <Cyl r={0.036} r2={0.04} h={0.26} c={look.skin} p={[0, NECK_BASE - HIP_Y + 0.11, 0]} rough={look.silhouette ? 0.85 : 0.6} />
+          {props.R === "file" ? (
+            // held open in both hands at the chest, tilted up toward his eyes
+            <group position={[0, 0.27, 0.31]} rotation={[0.96, Math.PI, 0]} scale={[1.25, 1.25, 1.25]}>
+              <FileProp page={pose.page ?? 0} shut={pose.fileShut ?? 0} />
+            </group>
+          ) : null}
           {props.R === "tray" ? (
             <group position={[0, 0.13, 0.3]}>
               <TrayProp />

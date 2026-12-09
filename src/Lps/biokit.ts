@@ -19,7 +19,7 @@ export const FEEL_HUMAN: Feel = { arm: [3.4, 0.62], leg: [4.2, 0.85], spine: [2.
 export const FEEL_HEAVY: Feel = { arm: [2.8, 0.7], leg: [3.6, 0.9], spine: [2.0, 0.8], head: [1.8, 0.6], hip: [2.6, 0.85] }; // armoured (Batman)
 export const FEEL_LIGHT: Feel = { arm: [3.8, 0.55], leg: [4.4, 0.8], spine: [2.8, 0.65], head: [2.4, 0.45], hip: [3.2, 0.75] };
 
-type Field = { get: (p: Pose) => number; set: (p: Pose, v: number) => void; g: Group };
+type Field = { get: (p: Pose) => number; set: (p: Pose, v: number) => void; g: Group; hz?: [number, number] };
 const armF = (side: "armL" | "armR", k: keyof Arm): Field => ({
   get: (p) => (p[side][k] as number | undefined) ?? 0,
   set: (p, v) => {
@@ -41,8 +41,24 @@ const topF = (k: "spine" | "twist" | "headYaw" | "headPitch" | "headRoll" | "hip
   },
   g,
 });
+// hand kit: the hand closes and opens through fast, slightly under-damped springs; each finger has its own
+// frequency (index quickest, pinky slowest), so a grip rolls closed finger by finger and opens with a little overlap
+const HAND_HZ: [number, number] = [5.2, 0.6];
+const handF = (side: "armL" | "armR", k: "curl" | "thumb" | "spread" | "thumbOp" | "wristFlex"): Field => ({ ...armF(side, k), hz: HAND_HZ });
+const fingerF = (side: "armL" | "armR", i: number): Field => ({
+  get: (p) => p[side].fingers?.[i] ?? p[side].curl + [-0.05, 0, 0.05, 0.1][i] * (0.4 + p[side].curl),
+  set: (p, v) => {
+    const f = [...(p[side].fingers ?? [0, 1, 2, 3].map((j) => p[side].curl + [-0.05, 0, 0.05, 0.1][j] * (0.4 + p[side].curl)))];
+    f[i] = v;
+    p[side] = { ...p[side], fingers: f };
+  },
+  g: "arm",
+  hz: [5.6 - i * 0.5, 0.55 + i * 0.03],
+});
 const FIELDS: Field[] = [
   ...(["armL", "armR"] as const).flatMap((s) => (["lift", "out", "elbow", "twist", "wrist"] as const).map((k) => armF(s, k))),
+  ...(["armL", "armR"] as const).flatMap((s) => (["curl", "thumb", "spread", "thumbOp", "wristFlex"] as const).map((k) => handF(s, k))),
+  ...(["armL", "armR"] as const).flatMap((s) => [0, 1, 2, 3].map((i) => fingerF(s, i))),
   ...(["legL", "legR"] as const).flatMap((s) => (["lift", "out", "knee", "foot"] as const).map((k) => legF(s, k))),
   topF("spine", "spine"),
   topF("twist", "spine"),
@@ -64,13 +80,13 @@ export const springPose = (lf: number, poseAt: (ff: number) => Pose, feel: Feel 
   for (let s = 1; s <= steps; s++) {
     const tgt = poseAt(s / sub);
     for (let i = 0; i < FIELDS.length; i++) {
-      const [hz, z] = feel[FIELDS[i].g];
+      const [hz, z] = FIELDS[i].hz ?? feel[FIELDS[i].g];
       const w = 2 * Math.PI * hz;
       v[i] += (w * w * (FIELDS[i].get(tgt) - x[i]) - 2 * z * w * v[i]) * dt;
       x[i] += v[i] * dt;
     }
   }
-  const out = clone(poseAt(lf)); // non-sprung fields (curl, thumb, breathe) come straight from the keys
+  const out = clone(poseAt(lf)); // non-sprung fields (breathe, cape...) come straight from the keys
   FIELDS.forEach((f, i) => f.set(out, x[i]));
   return out;
 };
@@ -96,6 +112,10 @@ const limArm = (a: Arm): Arm => ({
   curl: lim(a.curl, 0, 1)!,
   thumb: lim(a.thumb, 0, 1),
   wrist: lim(a.wrist, -0.9, 0.9),
+  fingers: a.fingers?.map((f) => Math.min(1.05, Math.max(-0.12, f))), // a finger can hyper-extend a little, never bend back
+  spread: lim(a.spread, 0, 1),
+  thumbOp: lim(a.thumbOp, 0, 1),
+  wristFlex: lim(a.wristFlex, -0.8, 1.0),
 });
 const limLeg = (l: Leg): Leg => ({ ...l, lift: lim(l.lift, -0.7, 2.3)!, out: lim(l.out, -0.25, 0.9)!, knee: lim(l.knee, 0, 2.7)!, foot: lim(l.foot, -0.6, 0.8) });
 /** Anatomical joint limits (applied last). */

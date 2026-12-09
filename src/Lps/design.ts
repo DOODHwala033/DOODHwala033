@@ -4,7 +4,7 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster" | "jane" | "dexter" | "detective" | "alfred" | "bruce" | "light55" | "doctor" | "puppet";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster" | "jane" | "dexter" | "detective" | "alfred" | "bruce" | "light55" | "doctor" | "puppet" | "l56" | "johan56" | "watari" | "vic1" | "vic2" | "vic3";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -66,7 +66,7 @@ export type Look = {
   // ---- EP06 "Could Johan Liebert Outsmart Walter White?"
   goatee?: string; // moustache + chin beard drawn on the face
   // worn wardrobe (rule since EP06): separate garment shells over the body, never painted on
-  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama" | "suit3" | "suit" | "tailcoat";
+  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama" | "suit3" | "suit" | "tailcoat" | "tee";
   // ---- EP07 "Could Batman Outsmart Makima?"
   cowl?: string; // Batman's cowl: a separate 3D mask shell with ears + white lenses (value = cowl colour)
   ringEyes?: string; // Makima's ringed eyes (value = ring colour)
@@ -87,6 +87,8 @@ export type Look = {
   moustache?: string; // thin moustache drawn on the face
   watch?: string; // wristwatch on the left wrist (value = metal colour)
   stetho?: string; // stethoscope hung round the neck (doctors)
+  // ---- EP56 "Could L Catch Johan Without Becoming His Pawn?"
+  turtleneck?: string; // a rolled turtleneck under an open jacket (Johan); value = knit colour
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -266,6 +268,35 @@ export const LOOKS: Record<CharId, Look> = {
     id: "puppet", height: 1.8, skin: "#0B0B0D", hair: "#0B0B0D", brow: "#0B0B0D", top: "#0B0B0D", top2: "#17171A",
     sleeve: "#0B0B0D", pants: "#0B0B0D", shoes: "#0B0B0D", nose: "#0B0B0D", silhouette: true, hairStyle: "none",
   },
+  // ---- EP56: L (loose long-sleeve white crew-neck, baggy jeans, barefoot), Johan (dark suit over a black turtleneck),
+  // Watari (dark suit + tie, white gloves, round glasses, white hair + moustache), the three smiling men (plain clothes)
+  l56: {
+    id: "l56", height: 1.79, skin: "#F3E7DC", hair: "#101014", brow: "#101014", top: "#F2F2EE", top2: "#E4E4DE",
+    sleeve: "#F2F2EE", pants: "#4A6A98", shoes: "#F3E7DC", nose: "#E6B3A6", hairStyle: "messy", eyeBags: true, barefoot: true, wear: "tee",
+    iris: "#1A1A1E",
+  },
+  johan56: {
+    id: "johan56", height: 1.8, skin: "#F4E0CE", hair: "#E9D59A", brow: "#D8C27E", top: "#262A36", top2: "#121216",
+    sleeve: "#262A36", pants: "#262A36", shoes: "#141416", nose: "#EDB8A8", hairStyle: "neat", iris: "#8FB4E8", irisRim: "#3A5E9A",
+    coat: "#262A36", wear: "suit", turtleneck: "#121216",
+  },
+  watari: {
+    id: "watari", height: 1.74, skin: "#EBCDB4", hair: "#ECECEE", brow: "#DCDCE0", top: "#1E1E24", top2: "#F2F2EE",
+    sleeve: "#1E1E24", pants: "#1E1E24", shoes: "#0E0E10", nose: "#E0A898", hairStyle: "slick", wear: "suit", coat: "#1E1E24",
+    tie: "#2A2A34", glove: "#F2F2EE", glasses: true, moustache: "#E4E4E8", eyeBags: true,
+  },
+  vic1: {
+    id: "vic1", height: 1.76, skin: "#E2BC9A", hair: "#4A3A2E", brow: "#4A3A2E", top: "#6A707A", top2: "#4A4E56",
+    sleeve: "#6A707A", pants: "#3A3E48", shoes: "#2A2420", nose: "#D9A08C", hairStyle: "short", wear: "jacket",
+  },
+  vic2: {
+    id: "vic2", height: 1.78, skin: "#D9B08E", hair: "#2A2420", brow: "#2A2420", top: "#B8A888", top2: "#E8E4DA",
+    sleeve: "#B8A888", pants: "#4A4A50", shoes: "#2A2420", nose: "#C9967C", hairStyle: "short", wear: "coat", coat: "#9A8A6A", tie: "#5A3A2A",
+  },
+  vic3: {
+    id: "vic3", height: 1.75, skin: "#EBCDB4", hair: "#8A6A4A", brow: "#7A5A3A", top: "#7A8A9A", top2: "#E8E8EC",
+    sleeve: "#7A8A9A", pants: "#3A3A40", shoes: "#2A2420", nose: "#E0A898", hairStyle: "short", wear: "shirt",
+  },
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
     sleeve: "#7A2E2E", pants: "#2E2E34", shoes: "#111", nose: "#C98E78", hairStyle: "short",
@@ -289,6 +320,15 @@ export type Expr = {
 };
 
 export const EXPRESSIONS: Record<string, Expr> = {
+  // EP56
+  l_read: { lidL: 0.25, lidR: 0.25, mouth: "flat", pupil: 0.72, gaze: [0, 0.45] },
+  l_see: { lidL: 0, lidR: 0, mouth: "o", pupil: 0.6, browY: 0.004 },
+  johan_smile: { lidL: 0.32, lidR: 0.32, mouth: "smile", browAng: -0.08, pupil: 0.95 },
+  johan_soft: { lidL: 0.42, lidR: 0.42, mouth: "smile", browAng: -0.12, gaze: [0.15, 0] },
+  johan_less: { lidL: 0.25, lidR: 0.25, mouth: "smirk", browAng: 0.05 },
+  johan_still: { lidL: 0.15, lidR: 0.15, mouth: "flat", browAng: 0.15, pupil: 0.85 },
+  vic_smile: { lidL: 0.3, lidR: 0.3, mouth: "smile", pupil: 0.55, gaze: [0.2, -0.35] },
+  watari_calm: { lidL: 0.4, lidR: 0.4, mouth: "flat", browAng: -0.08 },
   // EP55
   alf_warm: { lidL: 0.4, lidR: 0.4, mouth: "smile", browAng: -0.12 },
   alf_tired: { lidL: 0.55, lidR: 0.55, mouth: "flat", browAng: -0.18, pupil: 0.9 },
@@ -387,7 +427,12 @@ export const EXPRESSIONS: Record<string, Expr> = {
 };
 
 // ---------------------------------------------------------------- poses (radians)
-export type Arm = { lift: number; out: number; elbow: number; twist?: number; curl: number; thumb?: number; wrist?: number };
+export type Arm = {
+  lift: number; out: number; elbow: number; twist?: number; curl: number; thumb?: number; wrist?: number;
+  // ---- hand kit (EP56): per-finger curl [index, middle, ring, pinky] 0..1 (overrides curl), finger spread 0..1,
+  // thumb opposition 0..1 (across the palm), wrist flexion toward the palm (rad), held-prop inertia lag (rad)
+  fingers?: number[]; spread?: number; thumbOp?: number; wristFlex?: number; sway?: number;
+};
 export type Leg = { lift: number; out: number; knee: number; foot?: number };
 export type Pose = {
   armL: Arm;
@@ -402,6 +447,8 @@ export type Pose = {
   hipDrop?: number; // m
   breathe?: number; // 0..1
   cape?: number[]; // physics: cape panel angles (rad, + = swung back), from physkit.capeChain
+  page?: number; // EP56: the held case file's page count (continuous: 2.4 = third page 40% turned)
+  fileShut?: number; // EP56: 0 = file open, 1 = cover slammed shut
   braid?: number; // physics: braid swing (rad), from physkit.braidSwing
   wheel?: number; // Mahoraga's wheel angle (rad), turned in 45-degree clicks with a spring overshoot
   wheelWob?: number; // physics: the wheel's wobble/bob after a hit or click (rad)

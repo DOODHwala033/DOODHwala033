@@ -321,3 +321,26 @@ Object.assign(EXTRA_POSES, {
   // the man on strings: hung from the wrists, feet dangling, head lolling
   puppet_hang: { legL: { lift: 0.08, out: 0.06, knee: 0.25, foot: -0.6 }, legR: { lift: -0.02, out: 0.06, knee: 0.3, foot: -0.6 }, armL: { lift: 1.0, out: 0.75, elbow: 0.7, curl: 0.3 }, armR: { lift: 1.0, out: 0.75, elbow: 0.7, curl: 0.3 }, spine: 0.15, headPitch: 0.5, headRoll: 0.15 },
 });
+
+// ---- EP56 "Could L Catch Johan Without Becoming His Pawn?"
+const crouchL = { legL: { lift: 2.3, out: 0.16, knee: 2.55, foot: 0.25 }, legR: { lift: 2.3, out: 0.16, knee: 2.55, foot: 0.25 }, hipDrop: 0.21 };
+Object.assign(EXTRA_POSES, {
+  // L crouched ON the chair: thumb at the lips (the thinking pose); holding a sugar cube up to the light; typing
+  l_thumb: { ...crouchL, armL: { lift: 0.95, out: 0.05, elbow: 0.75, curl: 0.5 }, armR: { lift: 1.08, out: -0.14, elbow: 2.3, curl: 0.7, thumb: 0.05, twist: -0.35 }, spine: 0.4, headPitch: -0.24, headRoll: 0.06 },
+  l_cube: { ...crouchL, armL: { lift: 0.95, out: 0.05, elbow: 0.75, curl: 0.5 }, armR: { lift: 1.45, out: 0.05, elbow: 1.55, curl: 0.4, twist: -0.25 }, spine: 0.36, headPitch: -0.38 },
+  l_type: { ...crouchL, armL: { lift: 1.2, out: 0.0, elbow: 0.6, curl: 0.25 }, armR: { lift: 1.2, out: 0.0, elbow: 0.6, curl: 0.25 }, spine: 0.48, headPitch: -0.28 },
+  // L standing: hunched, hands in his pockets, head pushed forward; holding the open file at his chest
+  l_hunch: { legL: { lift: 0.08, out: 0.1, knee: 0.18 }, legR: { lift: -0.02, out: 0.1, knee: 0.14 }, armL: { lift: -0.1, out: 0.18, elbow: 0.5, curl: 0.85, thumb: 0.5, twist: 0.3 }, armR: { lift: -0.1, out: 0.18, elbow: 0.5, curl: 0.85, thumb: 0.5, twist: 0.3 }, spine: 0.36, headPitch: -0.3 },
+  l_file: { legL: { lift: 0.08, out: 0.1, knee: 0.18 }, legR: { lift: -0.02, out: 0.1, knee: 0.14 }, armL: { lift: 0.82, out: 0.0, elbow: 1.3, curl: 0.25, twist: -0.75 }, armR: { lift: 0.86, out: 0.04, elbow: 1.25, curl: 0.3, twist: -0.55 }, spine: 0.3, headPitch: 0.22 },
+  // Johan: upright, unhurried; the explaining hand raised palm-up; seated straight in the chair, hands on his thighs
+  johan_stand: { legL: { lift: 0.0, out: 0.06, knee: 0.02 }, legR: { lift: 0.0, out: 0.06, knee: 0.02 }, armL: { lift: 0.05, out: 0.08, elbow: 0.2, curl: 0.3 }, armR: { lift: 0.05, out: 0.08, elbow: 0.2, curl: 0.3 }, spine: -0.03, headPitch: -0.02 },
+  johan_explain: { legL: { lift: 0.0, out: 0.06, knee: 0.02 }, legR: { lift: 0.0, out: 0.06, knee: 0.02 }, armL: { lift: 0.05, out: 0.08, elbow: 0.2, curl: 0.3 }, armR: { lift: 0.62, out: 0.12, elbow: 1.35, curl: 0.15, twist: 0.65 }, spine: -0.02, headPitch: 0.02, headRoll: 0.05 },
+  johan_read: { legL: { lift: 0.0, out: 0.06, knee: 0.02 }, legR: { lift: 0.0, out: 0.06, knee: 0.02 }, armL: { lift: 0.55, out: -0.05, elbow: 1.5, curl: 0.4, twist: -0.4 }, armR: { lift: 0.6, out: -0.05, elbow: 1.45, curl: 0.4, twist: -0.4 }, spine: 0.06, headPitch: 0.3 },
+  johan_sit: { ...seatLegs(0.4), armL: { lift: 0.38, out: 0.04, elbow: 0.95, curl: 0.3, twist: -0.1 }, armR: { lift: 0.38, out: 0.04, elbow: 0.95, curl: 0.3, twist: -0.1 }, spine: -0.04, headPitch: -0.04 },
+  johan_sit_open: { ...seatLegs(0.4), armL: { lift: 0.38, out: 0.04, elbow: 0.95, curl: 0.3, twist: -0.1 }, armR: { lift: 0.62, out: 0.12, elbow: 1.3, curl: 0.15, twist: 0.6 }, spine: -0.04, headPitch: -0.04 },
+  // the smiling men: a knife held loose at the side; reaching for the knife block; balanced on a bridge rail
+  vic_knife: { legL: { lift: 0.0, out: 0.07, knee: 0.04 }, legR: { lift: 0.0, out: 0.07, knee: 0.04 }, armL: { lift: 0.04, out: 0.1, elbow: 0.25, curl: 0.4 }, armR: { lift: 0.08, out: 0.12, elbow: 0.3, curl: 0.75, thumb: 0.7 }, spine: 0.0, headPitch: -0.06, headRoll: 0.08 },
+  vic_reach: { legL: { lift: 0.05, out: 0.07, knee: 0.06 }, legR: { lift: -0.02, out: 0.07, knee: 0.04 }, armL: { lift: 0.04, out: 0.1, elbow: 0.25, curl: 0.4 }, armR: { lift: 0.95, out: -0.02, elbow: 0.75, curl: 0.15, twist: -0.3 }, spine: 0.18, headPitch: 0.15 },
+  vic_rail: { legL: { lift: 0.0, out: 0.06, knee: 0.03 }, legR: { lift: 0.0, out: 0.06, knee: 0.03 }, armL: { lift: 0.25, out: 0.55, elbow: 0.25, curl: 0.3 }, armR: { lift: 0.25, out: 0.55, elbow: 0.25, curl: 0.3 }, spine: -0.05, headPitch: -0.2 },
+  vic_wade: { legL: { lift: 0.0, out: 0.07, knee: 0.05 }, legR: { lift: 0.0, out: 0.07, knee: 0.05 }, armL: { lift: 0.15, out: 0.25, elbow: 0.3, curl: 0.3 }, armR: { lift: 0.15, out: 0.25, elbow: 0.3, curl: 0.3 }, spine: 0.04, headPitch: -0.15 },
+});
