@@ -75,5 +75,8 @@ overlay, captions) and follow `docs/alcatraz-reference-analysis.md`.
   (300 Hz-4 kHz) carved out so the voice stays clear. See `scripts/lps53_audio.py`.
 - Captions use the style system in `src/Lps/captionStyles.tsx` (`classic`, `pop`, `cinema`,
   `comic`, `hud`, `karaoke`, `impact`), chosen per render with the `captionStyle` prop.
+  **The channel style is WORD POP (`pop`, `DEFAULT_CAPTION_STYLE`), chosen by the user: use it
+  for every new episode** (white caps, the spoken word pops in a coloured box, keywords in
+  their character/category colours) unless the user asks for another.
   Keywords get colours per episode (`KEYWORDS` in the episode). Keep SFX cues short
   (`MAXLEN` 0.7 s in the mix script) so no tail rings on under the narration.

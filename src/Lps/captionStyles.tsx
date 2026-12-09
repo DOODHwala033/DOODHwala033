@@ -13,6 +13,8 @@ import "@fontsource/space-mono/700.css";
 import "@fontsource/anton/400.css";
 
 export type CaptionStyle = "classic" | "pop" | "cinema" | "comic" | "hud" | "karaoke" | "impact";
+/** The channel's caption style (chosen by the user after EP53): WORD POP. Use it for every new episode. */
+export const DEFAULT_CAPTION_STYLE: CaptionStyle = "pop";
 export const CAPTION_STYLES: { id: CaptionStyle; name: string; idea: string }[] = [
   { id: "classic", name: "CLASSIC YELLOW", idea: "The channel look: 1–3 yellow words, thick stroke." },
   { id: "pop", name: "WORD POP", idea: "White caps; the spoken word pops in a coloured box (keyword = character colour)." },
