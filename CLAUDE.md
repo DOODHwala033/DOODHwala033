@@ -73,3 +73,7 @@ overlay, captions) and follow `docs/alcatraz-reference-analysis.md`.
   compression, pitch, bitcrush; `uv pip install --python ~/.venvs/cbx/bin/python pedalboard`),
   with no beds or room tone. While words are spoken, the effects bus has the speech band
   (300 Hz-4 kHz) carved out so the voice stays clear. See `scripts/lps53_audio.py`.
+- Captions use the style system in `src/Lps/captionStyles.tsx` (`classic`, `pop`, `cinema`,
+  `comic`, `hud`, `karaoke`, `impact`), chosen per render with the `captionStyle` prop.
+  Keywords get colours per episode (`KEYWORDS` in the episode). Keep SFX cues short
+  (`MAXLEN` 0.7 s in the mix script) so no tail rings on under the narration.

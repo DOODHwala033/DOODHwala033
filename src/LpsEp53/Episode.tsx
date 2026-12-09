@@ -13,13 +13,14 @@ import { ballistic, braidSwing, capeChain, kick, springTo } from "../Lps/physkit
 import { blinkLid, ease, samplePose, sampleExpr, withLife, type Key } from "../LpsEp02/motion";
 import { partWorld } from "../LpsEp02/fk";
 import { Overlays } from "./overlays";
+import { StyledCaption } from "../Lps/captionStyles";
 import { ANCHORS, DROP_AT, HITS, SET_LIGHT, SET_VIEWS, SET_WIND, at } from "./sets53";
 import { SHOTS, type Shot } from "./storyboard";
 import { END, FPS, SHOT_FRAMES, WORDS } from "./timing";
 
 export const LPS53_DURATION = END;
 export const LPS53_FPS = FPS;
-export const lps53Schema = z.object({ audioFile: z.string() });
+export const lps53Schema = z.object({ audioFile: z.string(), captionStyle: z.enum(["classic", "pop", "cinema", "comic", "hud", "karaoke", "impact"]).default("pop") });
 
 // ---------------------------------------------------------------- cast looks (worn wardrobe: src/Lps/Wardrobe.tsx)
 const LOOK: Record<string, Look> = {
@@ -203,53 +204,17 @@ const camFor = (s: Shot, lf: number, len: number) => {
   return { p, t, fov: fovOf(cam.lens) };
 };
 
-// ---------------------------------------------------------------- captions (yellow, lowercase, accumulate 1-3 words)
-type Chunk = { words: { w: string; s: number }[]; from: number; to: number; hook: boolean };
-const CHUNKS: Chunk[] = (() => {
-  const out: Chunk[] = [];
-  let cur: Chunk | null = null;
-  WORDS.forEach((w, i) => {
-    const prev = WORDS[i - 1];
-    const brk = !cur || cur.words.length >= 3 || /[,.:?!]$/.test(prev?.w ?? "") || w.s - (prev?.e ?? 0) > 0.25;
-    if (brk) {
-      cur = { words: [], from: Math.round(w.s * FPS) - 1, to: 0, hook: i < 8 };
-      out.push(cur);
-    }
-    cur!.words.push({ w: w.w.replace(/[,.:]+$/, "").toLowerCase(), s: w.s });
-  });
-  out.forEach((c, i) => (c.to = i + 1 < out.length ? out[i + 1].from : Math.round((WORDS[WORDS.length - 1].e + 0.4) * FPS)));
-  return out;
-})();
-const Caption: React.FC<{ f: number; h: number }> = ({ f, h }) => {
-  const ci = CHUNKS.findIndex((x) => f >= x.from && f < x.to);
-  if (ci < 0) return null;
-  const t = f / FPS;
-  let c = CHUNKS[ci];
-  let shown = c.words.filter((w) => w.s <= t + 0.02);
-  // no blank frame between chunks: hold the previous chunk until the next word lands
-  if (!shown.length && ci > 0) {
-    c = CHUNKS[ci - 1];
-    shown = c.words;
-  }
-  if (!shown.length) return null;
-  const pop = Math.min(1, (f - Math.round(shown[shown.length - 1].s * FPS) + 1) / 4);
-  return (
-    <div style={{ position: "absolute", left: 30, right: 30, top: (c.hook ? 0.47 : 0.65) * h, textAlign: "center" }}>
-      <span
-        style={{
-          fontFamily: "Montserrat", fontWeight: 800, fontSize: 88, lineHeight: 1.05, color: "#FFE45C",
-          WebkitTextStroke: "13px #000", paintOrder: "stroke fill", textShadow: "0 6px 16px rgba(0,0,0,0.45)",
-          display: "inline-block", transform: `scale(${0.9 + 0.1 * pop})`,
-        }}
-      >
-        {shown.map((w) => w.w).join(" ")}
-      </span>
-    </div>
-  );
+// ---------------------------------------------------------------- captions (style system: src/Lps/captionStyles.tsx)
+const KEYWORDS: Record<string, string> = {
+  doom: "#7CDC8A", "doom's": "#7CDC8A", victor: "#7CDC8A", latveria: "#7CDC8A",
+  mahoraga: "#E9D58A", wheel: "#E9D58A", shikigami: "#E9D58A",
+  magic: "#C07AFF", five: "#FFE45C", ten: "#FFE45C", once: "#FFE45C", first: "#FFE45C", second: "#FFE45C",
+  heat: "#FF7A3A", impact: "#E2C870", energy: "#7AA8FF", dead: "#FF4A4A", killed: "#FF4A4A", die: "#FF4A4A",
+  clock: "#7FD8FF", forever: "#7FD8FF", platform: "#7FD8FF", time: "#7FD8FF",
 };
 
 // ---------------------------------------------------------------- composition
-export const LpsEp53: React.FC<z.infer<typeof lps53Schema>> = ({ audioFile }) => {
+export const LpsEp53: React.FC<z.infer<typeof lps53Schema>> = ({ audioFile, captionStyle = "pop" }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const s = SHOTS.find((x) => f >= SHOT_FRAMES[x.id][0] && f < SHOT_FRAMES[x.id][1]) ?? SHOTS[SHOTS.length - 1];
@@ -328,7 +293,7 @@ export const LpsEp53: React.FC<z.infer<typeof lps53Schema>> = ({ audioFile }) =>
         })}
       </ThreeCanvas>
       <Overlays shot={s.id} lf={lf0} len={len} w={width} h={height} />
-      <Caption f={f} h={height} />
+      <StyledCaption style={captionStyle} words={WORDS} f={f} fps={FPS} w={width} h={height} keywords={KEYWORDS} accent="#B3171F" />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.25) 100%)", pointerEvents: "none" }} />
       <Audio src={staticFile(audioFile)} />
     </AbsoluteFill>

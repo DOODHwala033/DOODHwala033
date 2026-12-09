@@ -17,6 +17,7 @@ import { LpsEp05, LPS05_DURATION, LPS05_FPS, lps05Schema } from "./LpsEp05/Episo
 import { LpsEp06, LPS06_DURATION, LPS06_FPS, lps06Schema } from "./LpsEp06/Episode";
 import { LpsEp07, LPS07_DURATION, LPS07_FPS, lps07Schema } from "./LpsEp07/Episode";
 import { LpsEp53, LPS53_DURATION, LPS53_FPS, lps53Schema } from "./LpsEp53/Episode";
+import { LpsEp53CaptionReel, REEL_DURATION } from "./LpsEp53/CaptionReel";
 import { Gk01, GK01_DURATION, GK01_FPS, gk01Schema } from "./Gk01/Episode";
 import { Ep43, EP43_DURATION, EP43_FPS, ep43Schema } from "./Ep43/Episode";
 import { Ep44, EP44_DURATION, EP44_FPS, ep44Schema } from "./Ep44/Episode";
@@ -287,7 +288,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="LpsEp05" component={LpsEp05} durationInFrames={LPS05_DURATION} fps={LPS05_FPS} width={1080} height={1920} schema={lps05Schema} defaultProps={{ audioFile: "lps05/mix.mp3" }} />
         <Composition id="LpsEp06" component={LpsEp06} durationInFrames={LPS06_DURATION} fps={LPS06_FPS} width={1080} height={1920} schema={lps06Schema} defaultProps={{ audioFile: "lps06/voice.mp3" }} />
         <Composition id="LpsEp07" component={LpsEp07} durationInFrames={LPS07_DURATION} fps={LPS07_FPS} width={1080} height={1920} schema={lps07Schema} defaultProps={{ audioFile: "lps07/voice.mp3" }} />
-        <Composition id="LpsEp53" component={LpsEp53} durationInFrames={LPS53_DURATION} fps={LPS53_FPS} width={1080} height={1920} schema={lps53Schema} defaultProps={{ audioFile: "lps53/voice.mp3" }} />
+        <Composition id="LpsEp53" component={LpsEp53} durationInFrames={LPS53_DURATION} fps={LPS53_FPS} width={1080} height={1920} schema={lps53Schema} defaultProps={{ audioFile: "lps53/voice.mp3", captionStyle: "pop" as const }} />
+        <Composition id="LpsEp53CaptionReel" component={LpsEp53CaptionReel} durationInFrames={REEL_DURATION} fps={30} width={1080} height={1920} />
         <Composition id="LpsEp01" component={LpsEp01} durationInFrames={LPS01_DURATION} fps={LPS01_FPS} width={1080} height={1920} schema={lps01Schema} defaultProps={{ audioFile: "lps01/mix.mp3" }} />
         <Composition id="LpsEp02" component={LpsEp02} durationInFrames={LPS02_DURATION} fps={LPS02_FPS} width={1080} height={1920} schema={lps02Schema} defaultProps={{ audioFile: "lps02/mix.mp3" }} />
         <Still id="LpsSheetEp02" component={LpsSheetEp02} width={SHEET2_W} height={SHEET2_H} />
