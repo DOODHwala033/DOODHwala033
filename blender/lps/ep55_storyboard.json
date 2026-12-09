@@ -1,0 +1,2031 @@
+{
+ "fps": 30,
+ "title": "Could Batman Survive the Death Note?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "E01",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.5,
+   "set": "cave",
+   "size": "WIDE",
+   "caption": "could batman survive the death note",
+   "cam": {
+    "target": "batman.chest",
+    "az": 200,
+    "el": 10,
+    "dist": 3.6,
+    "lens": 26,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "c.bat",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "bat_watch",
+       "bat_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Frame 0: Batman alone on the cave platform, the monitor wall glowing behind him; on the console beside him, a black notebook in a single spotlight. Text: BATMAN vs THE DEATH NOTE.",
+   "mech": "Cape settles (cape chain); a slow push.",
+   "fx": [
+    "frame-0 title",
+    "spotlight on the note",
+    "bats overhead"
+   ],
+   "sfx": [
+    "sub hit",
+    "drip"
+   ],
+   "handoff": "",
+   "bg": "The Batcave: wet rock walls, stalactites, a steel-grate platform with rails, the monitor wall (Alfred's room glowing amber), the console, a waterfall with mist, bats circling.",
+   "t": [
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "E02",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.4,
+   "set": "void",
+   "size": "INSERT",
+   "caption": "the death note needs a name and a face",
+   "cam": {
+    "target": "v.note",
+    "az": 20,
+    "el": 55,
+    "dist": 1.0,
+    "lens": 40,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [],
+   "action": "The notebook closed on a black pedestal under one hard spotlight; dust turning in the light cone.",
+   "mech": "Slow push down onto the cover.",
+   "fx": [
+    "light cone",
+    "motes"
+   ],
+   "sfx": [
+    "low hum (short)"
+   ],
+   "handoff": "",
+   "bg": "Black void; the light cone; the pedestal.",
+   "t": [
+    1.5,
+    2.9
+   ]
+  },
+  {
+   "id": "E03",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.2,
+   "set": "void",
+   "size": "INSERT",
+   "caption": "write them",
+   "cam": {
+    "target": "v.page",
+    "az": 0,
+    "el": 72,
+    "dist": 0.55,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The note open; a pen writes a line on the page (no legible name: a scribble).",
+   "mech": "Pen nib travels with the ink.",
+   "fx": [
+    "live handwriting"
+   ],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "bg": "Open pages, lined, aged edges.",
+   "t": [
+    2.9,
+    4.1
+   ]
+  },
+  {
+   "id": "E04",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.5,
+   "set": "void",
+   "size": "WIDE",
+   "caption": "and it controls him for twenty-three days",
+   "cam": {
+    "target": "puppet.chest",
+    "az": 0,
+    "el": 4,
+    "dist": 3.4,
+    "lens": 30,
+    "move": {
+     "orbit": 8
+    }
+   },
+   "cast": [
+    {
+     "c": "puppet",
+     "at": "v.puppet",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "puppet_hang",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "A faceless man hanging from strings that vanish into the dark; his heart glows red. Counter: 23 DAYS.",
+   "mech": "Body sways on the strings (pendulum); head lolls.",
+   "fx": [
+    "strings",
+    "heart glow",
+    "23 DAYS"
+   ],
+   "sfx": [
+    "string creak",
+    "heartbeat"
+   ],
+   "handoff": "",
+   "bg": "Black void, strings into the dark.",
+   "t": [
+    4.1,
+    5.6
+   ]
+  },
+  {
+   "id": "E05",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.3,
+   "set": "void",
+   "size": "MS",
+   "caption": "then it stops his heart",
+   "cam": {
+    "target": "puppet.chest",
+    "az": 15,
+    "el": 2,
+    "dist": 2.0,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "puppet",
+     "at": "v.puppet",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "puppet_hang",
+       "none"
+      ]
+     ]
+    }
+   ],
+   "action": "The heart beats twice and goes dark; the strings go slack and the body drops.",
+   "mech": "Strings release: the body falls (gravity).",
+   "fx": [
+    "heart stops",
+    "slack strings"
+   ],
+   "sfx": [
+    "heartbeat ×2",
+    "flatline tick",
+    "drop thud"
+   ],
+   "handoff": "",
+   "bg": "Black void.",
+   "t": [
+    5.6,
+    6.9
+   ]
+  },
+  {
+   "id": "E06",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "study",
+   "size": "WIDE",
+   "caption": "one man knows his real name",
+   "cam": {
+    "target": "s.center",
+    "az": 20,
+    "el": 12,
+    "dist": 4.4,
+    "lens": 24,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "s.alfred",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_tray",
+       "alf_warm"
+      ]
+     ]
+    }
+   ],
+   "action": "Wayne Manor study at night: fire in the hearth, rain on tall windows, lightning. Alfred enters carrying the silver tea tray.",
+   "mech": "Upright, measured steps; tails swing.",
+   "fx": [
+    "fire",
+    "rain",
+    "lightning flash"
+   ],
+   "sfx": [
+    "thunder (short)",
+    "fire crackle"
+   ],
+   "handoff": "",
+   "bg": "Wayne Manor study: herringbone parquet, oak wainscot, burgundy damask, coffered ceiling, brick fireplace + marble surround, bookcases, wingbacks, Persian rug, rain windows with drapes, grandfather clock, chandelier.",
+   "t": [
+    6.9,
+    8.2
+   ]
+  },
+  {
+   "id": "E07",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.2,
+   "set": "study",
+   "size": "MS",
+   "caption": "his butler alfred",
+   "cam": {
+    "target": "alfred.chest",
+    "az": 20,
+    "el": 4,
+    "dist": 2.0,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "s.alfred",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_tray",
+       "alf_warm"
+      ]
+     ]
+    }
+   ],
+   "action": "Alfred in the firelight with the tray: the only warm-lit man in the film. Tag: ALFRED.",
+   "mech": "Steam rises from the pot.",
+   "fx": [
+    "tag ALFRED",
+    "steam"
+   ],
+   "sfx": [
+    "china clink"
+   ],
+   "handoff": "",
+   "bg": "Fireplace + portrait behind.",
+   "t": [
+    8.2,
+    9.4
+   ]
+  },
+  {
+   "id": "E08",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.4,
+   "set": "study",
+   "size": "CU",
+   "caption": "forty years together",
+   "cam": {
+    "target": "alfred.head",
+    "az": 15,
+    "el": 3,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "s.alfred",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_tray",
+       "alf_warm"
+      ]
+     ]
+    }
+   ],
+   "action": "Alfred's face: kind, tired eyes, the moustache, the fire dancing on his cheek. Overlay: 40 YEARS.",
+   "mech": "Calm tilt; slow blink.",
+   "fx": [
+    "40 YEARS"
+   ],
+   "sfx": [
+    "clock tick"
+   ],
+   "handoff": "",
+   "bg": "Bookcase bokeh, firelight.",
+   "t": [
+    9.4,
+    10.8
+   ]
+  },
+  {
+   "id": "E09",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "gala",
+   "size": "MS",
+   "caption": "and he has never called him bruce wayne",
+   "cam": {
+    "target": "bruce.chest",
+    "az": -15,
+    "el": 3,
+    "dist": 2.2,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "bruce",
+     "at": "g.bruce",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "bruce_gala",
+       "bruce_public"
+      ]
+     ]
+    }
+   ],
+   "action": "Bruce Wayne at a gala: chandeliers, columns, camera flashes; the public smile. Stamp: BRUCE WAYNE crossed out.",
+   "mech": "Glass held still; flashes pop.",
+   "fx": [
+    "camera flashes",
+    "bokeh",
+    "BRUCE WAYNE ✗"
+   ],
+   "sfx": [
+    "camera shutter ×2"
+   ],
+   "handoff": "",
+   "bg": "Gala: marble floor, fluted columns, chandeliers, bokeh.",
+   "t": [
+    10.8,
+    12.1
+   ]
+  },
+  {
+   "id": "E10",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.2,
+   "set": "study",
+   "size": "CU",
+   "caption": "only master bruce",
+   "cam": {
+    "target": "alfred.head",
+    "az": -10,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "s.alfred",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_tray",
+       "alf_speak"
+      ],
+      [
+       14,
+       "alf_tray",
+       "alf_warm"
+      ]
+     ]
+    }
+   ],
+   "action": "Alfred speaks the two words. Overlay: MASTER BRUCE.",
+   "mech": "Mouth opens on 'Master'.",
+   "fx": [
+    "MASTER BRUCE"
+   ],
+   "sfx": [
+    "soft pop"
+   ],
+   "handoff": "",
+   "bg": "Damask + sconce.",
+   "t": [
+    12.1,
+    13.3
+   ]
+  },
+  {
+   "id": "E11",
+   "clip": 3,
+   "line": 4,
+   "dur": 1.3,
+   "set": "void",
+   "size": "INSERT",
+   "caption": "one rule matters here",
+   "cam": {
+    "target": "v.page",
+    "az": 0,
+    "el": 72,
+    "dist": 0.6,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The open page, lines filled, the pen resting. Card: ONE RULE.",
+   "mech": "Hold.",
+   "fx": [
+    "RULE card"
+   ],
+   "sfx": [
+    "card flip"
+   ],
+   "handoff": "",
+   "bg": "Page.",
+   "t": [
+    13.3,
+    14.6
+   ]
+  },
+  {
+   "id": "E12",
+   "clip": 3,
+   "line": 4,
+   "dur": 1.8,
+   "set": "void",
+   "size": "INSERT",
+   "caption": "the note follows the words exactly as written",
+   "cam": {
+    "target": "v.page",
+    "az": 8,
+    "el": 70,
+    "dist": 0.55,
+    "lens": 45,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [],
+   "action": "An order line writes itself, word by word. Overlay: EXACTLY AS WRITTEN.",
+   "mech": "Pen moves with each word.",
+   "fx": [
+    "live handwriting",
+    "EXACTLY AS WRITTEN"
+   ],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "bg": "Page.",
+   "t": [
+    14.6,
+    16.4
+   ]
+  },
+  {
+   "id": "E13",
+   "clip": 3,
+   "line": 4,
+   "dur": 1.6,
+   "set": "void",
+   "size": "INSERT",
+   "caption": "it cannot fix a bad order",
+   "cam": {
+    "target": "v.page",
+    "az": -8,
+    "el": 68,
+    "dist": 0.6,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The writing freezes; an ink blot spreads from the pen. Stamp: CAN'T FIX IT.",
+   "mech": "Ink blot grows.",
+   "fx": [
+    "ink blot",
+    "stamp"
+   ],
+   "sfx": [
+    "stamp hit"
+   ],
+   "handoff": "",
+   "bg": "Page.",
+   "t": [
+    16.4,
+    18.0
+   ]
+  },
+  {
+   "id": "E14",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.2,
+   "set": "lightroom",
+   "size": "INSERT",
+   "caption": "light writes",
+   "cam": {
+    "target": "r.page",
+    "az": 180,
+    "el": 38,
+    "dist": 0.8,
+    "lens": 38,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Light's hands and pen over the open note, under the desk lamp's warm cone.",
+   "mech": "Pen lifts to the page.",
+   "fx": [
+    "desk lamp"
+   ],
+   "sfx": [
+    "pen click"
+   ],
+   "handoff": "",
+   "bg": "Light's desk: lamp, books, pencil cup, chips, his phone.",
+   "t": [
+    18.0,
+    19.2
+   ]
+  },
+  {
+   "id": "E15",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.3,
+   "set": "lightroom",
+   "size": "INSERT",
+   "caption": "alfred's name",
+   "cam": {
+    "target": "r.page",
+    "az": 0,
+    "el": 74,
+    "dist": 0.55,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "The page: 'Alfred Pennyworth' written in his neat hand.",
+   "mech": "Live handwriting.",
+   "fx": [
+    "live handwriting"
+   ],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "bg": "Page.",
+   "t": [
+    19.2,
+    20.5
+   ]
+  },
+  {
+   "id": "E16",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.4,
+   "set": "lightroom",
+   "size": "INSERT",
+   "caption": "death in twenty-three days",
+   "cam": {
+    "target": "r.page",
+    "az": -10,
+    "el": 72,
+    "dist": 0.58,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "The next lines: 'dies of a heart attack in twenty-three days.' Overlay: 23 DAYS.",
+   "mech": "Live handwriting.",
+   "fx": [
+    "23 DAYS"
+   ],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "bg": "Page.",
+   "t": [
+    20.5,
+    21.9
+   ]
+  },
+  {
+   "id": "E17",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.3,
+   "set": "lightroom",
+   "size": "MS",
+   "caption": "one order on the last night",
+   "cam": {
+    "target": "light55.chest",
+    "az": 20,
+    "el": 8,
+    "dist": 1.7,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ],
+      [
+       16,
+       "light_write",
+       "light_smirk"
+      ]
+     ]
+    }
+   ],
+   "action": "Light at the desk, lit from below by the lamp, the TV glowing blue behind.",
+   "mech": "Writing; the smirk arrives.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Bedroom: bookcase, bed, the TV glowing.",
+   "t": [
+    21.9,
+    23.2
+   ]
+  },
+  {
+   "id": "E18",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.6,
+   "set": "lightroom",
+   "size": "INSERT",
+   "caption": "alfred says the name he uses for his master",
+   "cam": {
+    "target": "r.page",
+    "az": 5,
+    "el": 74,
+    "dist": 0.58,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "The order line: 'On the last night he says the name he uses for his master,'",
+   "mech": "Live handwriting.",
+   "fx": [
+    "live handwriting"
+   ],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "bg": "Page.",
+   "t": [
+    23.2,
+    24.8
+   ]
+  },
+  {
+   "id": "E19",
+   "clip": 4,
+   "line": 5,
+   "dur": 1.1,
+   "set": "lightroom",
+   "size": "CU",
+   "caption": "into a phone",
+   "cam": {
+    "target": "light55.head",
+    "az": 25,
+    "el": 2,
+    "dist": 0.9,
+    "lens": 55,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_smirk"
+      ]
+     ]
+    }
+   ],
+   "action": "Light's face, last: half in shadow, the smile that never reaches his eyes.",
+   "mech": "Calm tilt.",
+   "fx": [],
+   "sfx": [
+    "pen click"
+   ],
+   "handoff": "",
+   "bg": "Dark wall, lamp spill.",
+   "t": [
+    24.8,
+    25.9
+   ]
+  },
+  {
+   "id": "E20",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.4,
+   "set": "study",
+   "size": "MS",
+   "caption": "batman sees it on day two",
+   "cam": {
+    "target": "alfred.chest",
+    "az": 40,
+    "el": 6,
+    "dist": 2.6,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "s.alfTea",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_pour",
+       "alf_tired"
+      ]
+     ]
+    },
+    {
+     "c": "batman",
+     "at": "s.batDoor",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "bat_watch",
+       "bat_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Alfred pours tea; Batman watches from the doorway. Overlay: DAY 2.",
+   "mech": "Pour; Batman's head turns.",
+   "fx": [
+    "DAY 2",
+    "tea stream"
+   ],
+   "sfx": [
+    "pour"
+   ],
+   "handoff": "",
+   "bg": "Study: tea table, wingbacks, the doorway.",
+   "t": [
+    25.9,
+    27.3
+   ]
+  },
+  {
+   "id": "E21",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.0,
+   "set": "study",
+   "size": "INSERT",
+   "caption": "the tea poured wrong",
+   "cam": {
+    "target": "s.cup",
+    "az": 20,
+    "el": 40,
+    "dist": 0.7,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The stream misses the cup; tea spreads across the saucer and table, droplets bounce.",
+   "mech": "Fluid stream + spreading pool + ballistic droplets.",
+   "fx": [
+    "tea spill"
+   ],
+   "sfx": [
+    "spill splash"
+   ],
+   "handoff": "",
+   "bg": "Tea table top: cup, saucer.",
+   "t": [
+    27.3,
+    28.3
+   ]
+  },
+  {
+   "id": "E22",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.5,
+   "set": "sickroom",
+   "size": "WIDE",
+   "caption": "money buys the best doctors",
+   "cam": {
+    "target": "k.center",
+    "az": 25,
+    "el": 14,
+    "dist": 3.8,
+    "lens": 26,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "k.bed",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "alf_tired"
+      ]
+     ]
+    },
+    {
+     "c": "doc1",
+     "at": "k.doc1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "doc_fold",
+       "doc_grim"
+      ]
+     ]
+    },
+    {
+     "c": "doc2",
+     "at": "k.doc2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "doc_check",
+       "doc_grim"
+      ]
+     ]
+    },
+    {
+     "c": "doc3",
+     "at": "k.doc3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "doc_fold",
+       "doc_grim"
+      ]
+     ]
+    }
+   ],
+   "action": "A manor bedroom turned ward: Alfred in a four-poster, an IV drip, a heart monitor, three doctors.",
+   "mech": "IV drip falls; doctors still.",
+   "fx": [
+    "IV drip",
+    "ECG"
+   ],
+   "sfx": [
+    "monitor beep"
+   ],
+   "handoff": "",
+   "bg": "Ward: four-poster bed, IV stand, heart monitor, bedside lamp, grey dawn window.",
+   "t": [
+    28.3,
+    29.8
+   ]
+  },
+  {
+   "id": "E23",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.2,
+   "set": "sickroom",
+   "size": "CU",
+   "caption": "the note does not care",
+   "cam": {
+    "target": "doc2.head",
+    "az": 10,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "k.bed",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "alf_tired"
+      ]
+     ]
+    },
+    {
+     "c": "doc1",
+     "at": "k.doc1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "doc_fold",
+       "doc_grim"
+      ]
+     ]
+    },
+    {
+     "c": "doc2",
+     "at": "k.doc2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "doc_check",
+       "doc_grim"
+      ]
+     ]
+    },
+    {
+     "c": "doc3",
+     "at": "k.doc3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "doc_fold",
+       "doc_grim"
+      ]
+     ]
+    }
+   ],
+   "action": "A doctor's face: nothing wrong to find.",
+   "mech": "Slow head shake.",
+   "fx": [
+    "ECG steady"
+   ],
+   "sfx": [
+    "monitor beep"
+   ],
+   "handoff": "",
+   "bg": "Bed canopy, curtains.",
+   "t": [
+    29.8,
+    31.0
+   ]
+  },
+  {
+   "id": "E24",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.0,
+   "set": "study",
+   "size": "MS",
+   "caption": "break every phone",
+   "cam": {
+    "target": "batman.chest",
+    "az": 60,
+    "el": 6,
+    "dist": 2.4,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "s.batSmash",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "bat_smash_up",
+       "bat_grit"
+      ],
+      [
+       12,
+       "bat_smash_down",
+       "bat_grit"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman smashes the phone off its table; black Bakelite shards burst.",
+   "mech": "Arm swing; shards fly + bounce (physkit burst).",
+   "fx": [
+    "shards"
+   ],
+   "sfx": [
+    "smash"
+   ],
+   "handoff": "",
+   "bg": "Phone table, bookcase.",
+   "t": [
+    31.0,
+    32.0
+   ]
+  },
+  {
+   "id": "E25",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.2,
+   "set": "study",
+   "size": "MS",
+   "caption": "and alfred dies sooner",
+   "cam": {
+    "target": "alfred.chest",
+    "az": 30,
+    "el": 4,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "s.alfred",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_stand",
+       "alf_tired"
+      ],
+      [
+       8,
+       "alf_falter",
+       "alf_wince"
+      ]
+     ]
+    }
+   ],
+   "action": "Alfred falters, a hand to his chest.",
+   "mech": "Knees give a little; hand to chest.",
+   "fx": [],
+   "sfx": [
+    "heartbeat thump"
+   ],
+   "handoff": "",
+   "bg": "Fireplace.",
+   "t": [
+    32.0,
+    33.2
+   ]
+  },
+  {
+   "id": "E26",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.6,
+   "set": "cave",
+   "size": "MS",
+   "caption": "twenty-two nights pass",
+   "cam": {
+    "target": "batman.chest",
+    "az": 160,
+    "el": 6,
+    "dist": 2.6,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "c.bat",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "bat_console",
+       "bat_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman at the console; on the monitor wall, Alfred's amber room, the day counter running 3 → 22.",
+   "mech": "Leaning on the console; still.",
+   "fx": [
+    "DAY counter"
+   ],
+   "sfx": [
+    "counter ticks"
+   ],
+   "handoff": "",
+   "bg": "Monitor wall, console keyboards.",
+   "t": [
+    33.2,
+    34.8
+   ]
+  },
+  {
+   "id": "E27",
+   "clip": 5,
+   "line": 6,
+   "dur": 1.3,
+   "set": "cave",
+   "size": "CU",
+   "caption": "he can only watch",
+   "cam": {
+    "target": "batman.head",
+    "az": 20,
+    "el": 2,
+    "dist": 0.95,
+    "lens": 55,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "c.bat",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "bat_console",
+       "bat_grit"
+      ]
+     ]
+    }
+   ],
+   "action": "The cowl in monitor light: the lenses narrow.",
+   "mech": "Head twitch (held-in rage).",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Monitor glow.",
+   "t": [
+    34.8,
+    36.1
+   ]
+  },
+  {
+   "id": "E28",
+   "clip": 6,
+   "line": 7,
+   "dur": 1.3,
+   "set": "study",
+   "size": "WIDE",
+   "caption": "on the last night",
+   "cam": {
+    "target": "s.center",
+    "az": -25,
+    "el": 10,
+    "dist": 4.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The study on the last night: fire low, rain, the grandfather clock at 11:52, the phone waiting on its table.",
+   "mech": "Pendulum swings.",
+   "fx": [
+    "lightning",
+    "clock"
+   ],
+   "sfx": [
+    "clock tick",
+    "thunder (short)"
+   ],
+   "handoff": "",
+   "bg": "Study at night, fire low, clock, rain.",
+   "t": [
+    36.1,
+    37.4
+   ]
+  },
+  {
+   "id": "E29",
+   "clip": 6,
+   "line": 7,
+   "dur": 1.2,
+   "set": "study",
+   "size": "INSERT",
+   "caption": "the phone rings by itself",
+   "cam": {
+    "target": "s.phone",
+    "az": 20,
+    "el": 25,
+    "dist": 0.8,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The old telephone rings: the handset rattles on its cradle.",
+   "mech": "Bell vibration (handset jitter).",
+   "fx": [
+    "ringing"
+   ],
+   "sfx": [
+    "old phone bell"
+   ],
+   "handoff": "",
+   "bg": "Phone table, lamp.",
+   "t": [
+    37.4,
+    38.6
+   ]
+  },
+  {
+   "id": "E30",
+   "clip": 6,
+   "line": 7,
+   "dur": 1.2,
+   "set": "study",
+   "size": "MS",
+   "caption": "alfred picks it up",
+   "cam": {
+    "target": "alfred.chest",
+    "az": 35,
+    "el": 4,
+    "dist": 2.0,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "s.alfPhone",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_phone",
+       "alf_resolve"
+      ]
+     ]
+    }
+   ],
+   "action": "Alfred lifts the handset to his ear.",
+   "mech": "Arm rises to the ear (spring).",
+   "fx": [],
+   "sfx": [
+    "handset lift"
+   ],
+   "handoff": "",
+   "bg": "Bookcase.",
+   "t": [
+    38.6,
+    39.8
+   ]
+  },
+  {
+   "id": "E31",
+   "clip": 6,
+   "line": 7,
+   "dur": 1.0,
+   "set": "lightroom",
+   "size": "CU",
+   "caption": "light is listening",
+   "cam": {
+    "target": "light55.head",
+    "az": -20,
+    "el": 2,
+    "dist": 0.95,
+    "lens": 55,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_phone",
+       "light_listen"
+      ]
+     ]
+    }
+   ],
+   "action": "Light with his phone to his ear in the dark room.",
+   "mech": "Still.",
+   "fx": [],
+   "sfx": [
+    "line hiss (short)"
+   ],
+   "handoff": "",
+   "bg": "Dark bedroom.",
+   "t": [
+    39.8,
+    40.8
+   ]
+  },
+  {
+   "id": "E32",
+   "clip": 7,
+   "line": 8,
+   "dur": 1.6,
+   "set": "study",
+   "size": "CU",
+   "caption": "but alfred chose his words",
+   "cam": {
+    "target": "alfred.head",
+    "az": 20,
+    "el": 2,
+    "dist": 0.9,
+    "lens": 55,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "s.alfPhone",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_phone",
+       "alf_resolve"
+      ]
+     ]
+    }
+   ],
+   "action": "Alfred, close: calm, decided. Nothing moves but the firelight.",
+   "mech": "Hold; one slow blink.",
+   "fx": [],
+   "sfx": [
+    "(silence)"
+   ],
+   "handoff": "",
+   "bg": "Firelight on damask.",
+   "t": [
+    40.8,
+    42.4
+   ]
+  },
+  {
+   "id": "E33",
+   "clip": 8,
+   "line": 9,
+   "dur": 1.0,
+   "set": "study",
+   "size": "CU",
+   "caption": "he says",
+   "cam": {
+    "target": "alfred.head",
+    "az": 10,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "s.alfPhone",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_phone",
+       "alf_speak"
+      ]
+     ]
+    }
+   ],
+   "action": "Alfred speaks into the receiver.",
+   "mech": "Mouth opens.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Bookcase.",
+   "t": [
+    42.4,
+    43.4
+   ]
+  },
+  {
+   "id": "E34",
+   "clip": 8,
+   "line": 9,
+   "dur": 1.8,
+   "set": "study",
+   "size": "MS",
+   "caption": "the master of this house is master bruce",
+   "cam": {
+    "target": "alfred.chest",
+    "az": 50,
+    "el": 5,
+    "dist": 2.4,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "s.alfPhone",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_phone",
+       "alf_speak"
+      ]
+     ]
+    },
+    {
+     "c": "batman",
+     "at": "s.batDoor",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "bat_watch",
+       "bat_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Alfred on the phone; Batman behind him in the doorway. Overlay: MASTER BRUCE.",
+   "mech": "Steady.",
+   "fx": [
+    "MASTER BRUCE"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Study, the doorway behind.",
+   "t": [
+    43.4,
+    45.2
+   ]
+  },
+  {
+   "id": "E35",
+   "clip": 8,
+   "line": 9,
+   "dur": 1.2,
+   "set": "lightroom",
+   "size": "CU",
+   "caption": "that is all light gets",
+   "cam": {
+    "target": "light55.head",
+    "az": -30,
+    "el": 2,
+    "dist": 0.9,
+    "lens": 55,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_phone",
+       "light_listen"
+      ]
+     ]
+    }
+   ],
+   "action": "Light's eyes narrow.",
+   "mech": "Brow lowers.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Dark bedroom.",
+   "t": [
+    45.2,
+    46.4
+   ]
+  },
+  {
+   "id": "E36",
+   "clip": 8,
+   "line": 9,
+   "dur": 1.0,
+   "set": "lightroom",
+   "size": "INSERT",
+   "caption": "just bruce",
+   "cam": {
+    "target": "r.page",
+    "az": 0,
+    "el": 74,
+    "dist": 0.55,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "He writes 'Bruce' on a fresh page.",
+   "mech": "Live handwriting.",
+   "fx": [
+    "live handwriting"
+   ],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "bg": "Fresh page.",
+   "t": [
+    46.4,
+    47.4
+   ]
+  },
+  {
+   "id": "E37",
+   "clip": 8,
+   "line": 9,
+   "dur": 1.1,
+   "set": "lightroom",
+   "size": "INSERT",
+   "caption": "no last name",
+   "cam": {
+    "target": "r.page",
+    "az": 10,
+    "el": 72,
+    "dist": 0.6,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "The pen hovers after 'Bruce'. Overlay: ______ (blank).",
+   "mech": "Pen tip trembles.",
+   "fx": [
+    "blank line"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Page.",
+   "t": [
+    47.4,
+    48.5
+   ]
+  },
+  {
+   "id": "E38",
+   "clip": 8,
+   "line": 10,
+   "dur": 1.3,
+   "set": "void",
+   "size": "INSERT",
+   "caption": "no last name no kill",
+   "cam": {
+    "target": "v.page",
+    "az": 0,
+    "el": 72,
+    "dist": 0.6,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The page under the spotlight: 'Bruce' alone, struck red. Stamp: NO KILL.",
+   "mech": "Red strike draws across.",
+   "fx": [
+    "NO KILL"
+   ],
+   "sfx": [
+    "stamp hit"
+   ],
+   "handoff": "",
+   "bg": "Black void, spotlight.",
+   "t": [
+    48.5,
+    49.8
+   ]
+  },
+  {
+   "id": "E39",
+   "clip": 8,
+   "line": 10,
+   "dur": 1.4,
+   "set": "study",
+   "size": "WIDE",
+   "caption": "at midnight the note takes alfred",
+   "cam": {
+    "target": "alfred.chest",
+    "az": 45,
+    "el": 8,
+    "dist": 3.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "alfred",
+     "at": "s.alfPhone",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_phone",
+       "alf_resolve"
+      ],
+      [
+       14,
+       "alf_falter",
+       "alf_wince"
+      ]
+     ]
+    }
+   ],
+   "action": "The grandfather clock strikes twelve; Alfred falls; the handset drops and swings on its cord.",
+   "mech": "Collapse; handset pendulum (damped).",
+   "fx": [
+    "clock 12",
+    "handset swing"
+   ],
+   "sfx": [
+    "clock chime",
+    "handset clatter"
+   ],
+   "handoff": "",
+   "bg": "Study: the clock, the phone table.",
+   "t": [
+    49.8,
+    51.2
+   ]
+  },
+  {
+   "id": "E40",
+   "clip": 8,
+   "line": 10,
+   "dur": 1.8,
+   "set": "study",
+   "size": "MS",
+   "caption": "he dies in batman's arms",
+   "cam": {
+    "target": "batman.chest",
+    "az": -35,
+    "el": 14,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "s.hold",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "bat_hold",
+       "bat_strain"
+      ]
+     ]
+    },
+    {
+     "c": "alfred",
+     "at": "s.hold",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_limp",
+       "alf_dying"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman kneels, Alfred across his arms. The warm light on Alfred drains to cold blue.",
+   "mech": "Cape pools; Alfred's head rolls back.",
+   "fx": [
+    "warm → cold grade"
+   ],
+   "sfx": [
+    "breath"
+   ],
+   "handoff": "",
+   "bg": "Study floor by the phone table, cold moonlight.",
+   "t": [
+    51.2,
+    53.0
+   ]
+  },
+  {
+   "id": "E41",
+   "clip": 8,
+   "line": 10,
+   "dur": 1.6,
+   "set": "study",
+   "size": "CU",
+   "caption": "and takes the last name with him",
+   "cam": {
+    "target": "s.holdHead",
+    "az": 0,
+    "el": 35,
+    "dist": 0.9,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "s.hold",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "bat_hold",
+       "bat_strain"
+      ]
+     ]
+    },
+    {
+     "c": "alfred",
+     "at": "s.hold",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "alf_limp",
+       "alf_dying"
+      ],
+      [
+       24,
+       "alf_limp",
+       "alf_gone"
+      ]
+     ]
+    }
+   ],
+   "action": "Alfred's eyes close with a faint smile; Batman's head bows.",
+   "mech": "Lids close; head bow.",
+   "fx": [],
+   "sfx": [
+    "last breath"
+   ],
+   "handoff": "",
+   "bg": "Parquet, cold.",
+   "t": [
+    53.0,
+    54.6
+   ]
+  },
+  {
+   "id": "E42",
+   "clip": 9,
+   "line": 11,
+   "dur": 1.6,
+   "set": "lightroom",
+   "size": "INSERT",
+   "caption": "light is left with one name one face",
+   "cam": {
+    "target": "r.tv",
+    "az": 0,
+    "el": 2,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "The TV: Bruce Wayne's face on the news. The page beside it reads only 'Bruce'.",
+   "mech": "Slow push.",
+   "fx": [
+    "news"
+   ],
+   "sfx": [
+    "TV murmur (short)"
+   ],
+   "handoff": "",
+   "bg": "TV on its stand, bedroom.",
+   "t": [
+    54.6,
+    56.2
+   ]
+  },
+  {
+   "id": "E43",
+   "clip": 9,
+   "line": 11,
+   "dur": 1.2,
+   "set": "lightroom",
+   "size": "INSERT",
+   "caption": "and an empty page",
+   "cam": {
+    "target": "r.page",
+    "az": 0,
+    "el": 74,
+    "dist": 0.55,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light55",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "An empty page. The pen is gone.",
+   "mech": "Hold.",
+   "fx": [
+    "empty page"
+   ],
+   "sfx": [
+    "paper turn"
+   ],
+   "handoff": "",
+   "bg": "Empty page.",
+   "t": [
+    56.2,
+    57.4
+   ]
+  },
+  {
+   "id": "E44",
+   "clip": 9,
+   "line": 12,
+   "dur": 1.9,
+   "set": "cave",
+   "size": "WIDE",
+   "caption": "batman lived it cost him everything that",
+   "cam": {
+    "target": "batman.chest",
+    "az": 200,
+    "el": 12,
+    "dist": 4.0,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "batman",
+     "at": "c.bat",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "bat_watch",
+       "bat_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Batman alone in the dark cave, the monitor showing an empty amber room. Cut on 'that—'.",
+   "mech": "Still; the cape stirs.",
+   "fx": [
+    "cut"
+   ],
+   "sfx": [
+    "tape stop on 'that'"
+   ],
+   "handoff": "LOOP → E01: Batman in the cave",
+   "bg": "The Batcave, dark, the empty monitor.",
+   "t": [
+    57.4,
+    59.3
+   ]
+  }
+ ]
+}

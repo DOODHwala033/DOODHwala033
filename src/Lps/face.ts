@@ -273,6 +273,20 @@ export const drawFace = (g: CanvasRenderingContext2D, look: Look, e: Expr) => {
     g.closePath();
     g.fill();
   }
+  if (look.moustache) {
+    // a thin, neatly trimmed moustache: two tapered wings meeting under the nose
+    const cx = FW / 2;
+    const my = MOUTH_V * FW;
+    g.fillStyle = look.moustache;
+    for (const sd of [-1, 1]) {
+      g.beginPath();
+      g.moveTo(cx, my - 34);
+      g.quadraticCurveTo(cx + sd * 40, my - 46, cx + sd * 78, my - 14);
+      g.quadraticCurveTo(cx + sd * 40, my - 20, cx, my - 16);
+      g.closePath();
+      g.fill();
+    }
+  }
   if (!look.silhouette) mouth(g, e);
 };
 

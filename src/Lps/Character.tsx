@@ -104,7 +104,7 @@ export const DeathNoteBook: React.FC<{ p: V3; rot?: V3; s?: number }> = ({ p, ro
 );
 
 // ---------------------------------------------------------------- hands
-export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | "teacup" | "donutbox" | "vial" | "cuffs" | undefined;
+export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | "teacup" | "donutbox" | "vial" | "cuffs" | "tray" | "teapot" | "handset" | "flute" | undefined;
 const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ sx, arm, skin, prop }) => {
   const curl = arm.curl;
   const fingers = [0.03, 0.01, -0.01, -0.029];
@@ -243,6 +243,36 @@ const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ s
           <Cyl r={0.032} r2={0.024} h={0.05} c="#F4F2EC" p={[0, 0.03, 0]} rough={0.25} />
           <Cyl r={0.029} h={0.004} c="#8A5A2A" p={[0, 0.052, 0]} rough={0.2} />
           <Ring r={0.012} t={0.004} c="#F4F2EC" p={[sx * 0.036, 0.032, 0]} rot={[0, 0, 0]} />
+        </group>
+      ) : null}
+      {prop === "teapot" ? (
+        // china teapot held by the handle, tilted to pour
+        <group position={[-sx * 0.05, -0.12, 0.06]} rotation={[0, 0, sx * 0.5]}>
+          <mesh castShadow scale={[1, 0.85, 1]}><sphereGeometry args={[0.065, 20, 14]} /><meshStandardMaterial color="#F4F2EC" roughness={0.25} /></mesh>
+          <Cyl r={0.012} r2={0.022} h={0.08} c="#F4F2EC" p={[sx * 0.075, 0.012, 0]} rot={[0, 0, sx * 0.9]} rough={0.25} />
+          <Cyl r={0.014} h={0.02} c="#C9A84A" p={[0, 0.06, 0]} rough={0.3} />
+        </group>
+      ) : null}
+      {prop === "handset" ? (
+        // the manor's old landline handset: earpiece at the ear, mouthpiece at the jaw, a coiled cord trailing down
+        <group position={[-sx * 0.02, -0.08, 0.02]} rotation={[0.2, 0, 0]}>
+          <Box s={[0.035, 0.17, 0.035]} c="#121214" p={[0, 0, 0]} rough={0.35} />
+          <Box s={[0.045, 0.05, 0.05]} c="#121214" p={[0, 0.09, 0.012]} rot={[0.5, 0, 0]} rough={0.35} />
+          <Box s={[0.045, 0.05, 0.05]} c="#121214" p={[0, -0.09, 0.012]} rot={[-0.5, 0, 0]} rough={0.35} />
+          {Array.from({ length: 8 }).map((_, i) => (
+            <mesh key={i} position={[0, -0.12 - i * 0.022, -0.01]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.01, 0.003, 6, 12]} />
+              <meshStandardMaterial color="#121214" roughness={0.4} />
+            </mesh>
+          ))}
+        </group>
+      ) : null}
+      {prop === "flute" ? (
+        // a champagne flute held at the stem
+        <group position={[-sx * 0.02, -0.06, 0.03]}>
+          <Cyl r={0.003} h={0.08} c="#E8F4F8" p={[0, -0.02, 0]} rough={0.05} />
+          <Cyl r={0.022} h={0.003} c="#E8F4F8" p={[0, -0.06, 0]} rough={0.05} />
+          <mesh position={[0, 0.07, 0]}><cylinderGeometry args={[0.022, 0.012, 0.11, 16, 1, true]} /><meshStandardMaterial color="#F2E6B0" transparent opacity={0.5} roughness={0.05} side={2} /></mesh>
         </group>
       ) : null}
       {prop === "donutbox" ? (
@@ -386,6 +416,33 @@ const shade2 = (hex: string) => {
   const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * 0.82)));
   return `#${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, "0")).join("")}`;
 };
+// Alfred's silver tray, carried level across both palms (body-mounted at the hands' height so it never tilts):
+// teapot, cup + saucer, milk jug, sugar bowl
+const TrayProp: React.FC = () => (
+        <group>
+          <mesh castShadow receiveShadow>
+            <cylinderGeometry args={[0.2, 0.2, 0.012, 40]} />
+            <meshStandardMaterial color="#D8DADE" metalness={0.92} roughness={0.18} />
+          </mesh>
+          <mesh position={[0, 0.008, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.2, 0.008, 8, 48]} />
+            <meshStandardMaterial color="#E8EAEE" metalness={0.95} roughness={0.15} />
+          </mesh>
+          <group position={[0.06, 0.06, -0.03]}>
+            <mesh castShadow scale={[1, 0.85, 1]}><sphereGeometry args={[0.06, 20, 14]} /><meshStandardMaterial color="#F4F2EC" roughness={0.25} /></mesh>
+            <Cyl r={0.012} r2={0.02} h={0.07} c="#F4F2EC" p={[0.07, 0.01, 0]} rot={[0, 0, -0.9]} rough={0.25} />
+            <mesh position={[-0.065, 0.005, 0]} rotation={[0, 0, Math.PI / 2]}><torusGeometry args={[0.025, 0.007, 8, 16, Math.PI]} /><meshStandardMaterial color="#F4F2EC" roughness={0.25} /></mesh>
+            <Cyl r={0.012} h={0.02} c="#C9A84A" p={[0, 0.055, 0]} rough={0.3} />
+          </group>
+          <group position={[-0.08, 0.012, 0.06]}>
+            <Cyl r={0.05} r2={0.045} h={0.006} c="#F4F2EC" rough={0.25} />
+            <Cyl r={0.03} r2={0.024} h={0.04} c="#F4F2EC" p={[0, 0.024, 0]} rough={0.25} />
+            <Cyl r={0.027} h={0.002} c="#8A5A2A" p={[0, 0.04, 0]} rough={0.2} />
+          </group>
+          <Cyl r={0.022} r2={0.018} h={0.045} c="#E8EAEE" p={[-0.1, 0.03, -0.08]} rough={0.2} />
+          <Cyl r={0.026} h={0.03} c="#E8EAEE" p={[0.12, 0.022, 0.09]} rough={0.2} />
+        </group>
+);
 // convert a point on the unit-scaled sphere to the egg head
 const egg = (p: V3): V3 => [p[0], p[1] * EGG_Y, p[2] * 0.96];
 
@@ -862,6 +919,34 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
           })}
         </>
       ) : null}
+      {look.hairStyle === "slick" ? (
+        <>
+          {/* slicked back (Alfred, Bruce): a close cap combed straight back, a soft lift at the front hairline,
+              comb grooves running front to back, tidy tapered sides above the ears */}
+          <group scale={[1, EGG_Y, 0.98]}>
+            <mesh rotation={[-0.32, 0, 0]}>
+              <sphereGeometry args={[R * 1.055, 40, 24, 0, Math.PI * 2, 0, 1.22]} />
+              <M c={hairDark} r={0.38} />
+            </mesh>
+            <mesh>
+              <sphereGeometry args={[R * 1.05, 40, 24, Math.PI * 1.0, Math.PI * 1.0, 0.3, 1.6]} />
+              <M c={hairDark} r={0.42} />
+            </mesh>
+            {/* the front lift */}
+            <mesh position={[0, R * 0.78, R * 0.42]} scale={[1.25, 0.42, 0.7]} castShadow>
+              <sphereGeometry args={[R * 0.42, 24, 14]} />
+              <M c={hairDark} r={0.35} />
+            </mesh>
+            {/* comb grooves: thin raised strands arcing from the hairline over the crown */}
+            {[-0.32, -0.19, -0.06, 0.06, 0.19, 0.32].map((x) => (
+              <mesh key={x} position={[x * R, 0, -R * 0.02]} rotation={[0, Math.PI / 2, 0]}>
+                <torusGeometry args={[R * Math.sqrt(1.1 - x * x * 0.9), R * 0.012, 6, 28, Math.PI * 0.72]} />
+                <M c={shade2(hairDark)} r={0.5} />
+              </mesh>
+            ))}
+          </group>
+        </>
+      ) : null}
       {look.cap === "flat" ? (
         <>
           <Cyl r={R * 0.98} r2={R * 1.04} h={0.05} c="#0E0E10" p={[0, R * EGG_Y * 0.6, 0]} rough={0.85} />
@@ -1051,6 +1136,11 @@ export const LpsCharacter: React.FC<{
 
           {/* long thin tube neck */}
           <Cyl r={0.036} r2={0.04} h={0.26} c={look.skin} p={[0, NECK_BASE - HIP_Y + 0.11, 0]} rough={look.silhouette ? 0.85 : 0.6} />
+          {props.R === "tray" ? (
+            <group position={[0, 0.13, 0.3]}>
+              <TrayProp />
+            </group>
+          ) : null}
           <ArmChain sx={1} arm={pose.armL} look={look} prop={props.L} plate={shika} />
           <ArmChain sx={-1} arm={pose.armR} look={look} prop={props.R} />
           <group position={[0, headPivot, 0]} rotation={[pose.headPitch ?? 0, pose.headYaw ?? 0, pose.headRoll ?? 0]} rotation-order="YXZ">

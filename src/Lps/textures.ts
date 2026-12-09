@@ -4,7 +4,9 @@
 import { useMemo } from "react";
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from "three";
 
-export type Surface = "cinder" | "lino" | "terrazzo" | "wood" | "subway" | "ceiling" | "carpet" | "stucco" | "drywall" | "concrete";
+export type Surface = "cinder" | "lino" | "terrazzo" | "wood" | "subway" | "ceiling" | "carpet" | "stucco" | "drywall" | "concrete"
+  // EP55: Wayne Manor, the cave, the gala
+  | "parquet" | "panel" | "damask" | "rock" | "grate" | "marble" | "books" | "brick";
 const H = (x: number) => {
   const v = Math.sin(x * 127.1 + 311.7) * 43758.5453;
   return v - Math.floor(v);
@@ -276,6 +278,311 @@ const DRAW: Record<Surface, { size: number; draw: (g: Ctx, b: Ctx, S: number, ti
         g.fillStyle = grd;
         g.fillRect(0, 0, S, S);
       }
+    },
+  },
+  // ---------------------------------------------------------------- EP55
+  parquet: {
+    // herringbone oak: blocks laid at 45° in alternating rows, varied tone + grain, dark joints, wax sheen
+    size: 512,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = tint;
+      g.fillRect(0, 0, S, S);
+      b.fillStyle = "#B0B0B0";
+      b.fillRect(0, 0, S, S);
+      const L = S / 4;
+      const W = L / 4;
+      for (let i = -8; i < 16; i++)
+        for (let j = -2; j < 10; j++) {
+          for (const dir of [1, -1]) {
+            g.save();
+            b.save();
+            const x = j * L * 0.7071 * 2 + (dir > 0 ? 0 : L * 0.7071);
+            const y = i * W * 1.4142;
+            for (const c of [g, b]) {
+              c.translate(x, y);
+              c.rotate((dir * Math.PI) / 4);
+            }
+            const tone = H(i * 13.1 + j * 7.3 + dir) * 0.22;
+            g.fillStyle = `rgba(${dir > 0 ? "40,22,10" : "255,230,190"},${0.06 + tone * 0.5})`;
+            g.fillRect(0, 0, L, W);
+            for (let k = 0; k < 6; k++) {
+              g.fillStyle = `rgba(30,15,5,${0.05 + H(i + j * 3 + k) * 0.08})`;
+              g.fillRect(0, (k + H(i * 2 + k)) * (W / 6), L, 1.2);
+            }
+            g.strokeStyle = "rgba(20,10,4,0.55)";
+            g.lineWidth = 1.6;
+            g.strokeRect(0, 0, L, W);
+            b.strokeStyle = "#5A5A5A";
+            b.lineWidth = 2;
+            b.strokeRect(0, 0, L, W);
+            g.restore();
+            b.restore();
+          }
+        }
+    },
+  },
+  panel: {
+    // raised oak wall panelling (wainscot): rails + stiles, each panel with a bevelled raised field and grain
+    size: 512,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = tint;
+      g.fillRect(0, 0, S, S);
+      b.fillStyle = "#909090";
+      b.fillRect(0, 0, S, S);
+      for (let k = 0; k < 90; k++) {
+        g.fillStyle = `rgba(20,10,4,${0.04 + H(k) * 0.06})`;
+        g.fillRect(H(k * 3.3) * S, 0, 1 + H(k * 1.7) * 2, S);
+      }
+      const cols = 2;
+      const rows = 2;
+      const pw = S / cols;
+      const ph = S / rows;
+      for (let r = 0; r < rows; r++)
+        for (let c = 0; c < cols; c++) {
+          const x = c * pw + 26;
+          const y = r * ph + 26;
+          const w = pw - 52;
+          const h = ph - 52;
+          // the bevel: light top/left, dark bottom/right
+          g.fillStyle = "rgba(255,230,190,0.10)";
+          g.fillRect(x, y, w, 10);
+          g.fillRect(x, y, 10, h);
+          g.fillStyle = "rgba(0,0,0,0.28)";
+          g.fillRect(x, y + h - 10, w, 10);
+          g.fillRect(x + w - 10, y, 10, h);
+          g.fillStyle = `rgba(0,0,0,${0.04 + H(r * 5 + c) * 0.05})`;
+          g.fillRect(x + 14, y + 14, w - 28, h - 28);
+          b.fillStyle = "#6A6A6A";
+          b.fillRect(x, y, w, h);
+          b.fillStyle = "#D8D8D8";
+          b.fillRect(x + 14, y + 14, w - 28, h - 28);
+        }
+    },
+  },
+  damask: {
+    // flocked damask wallpaper: repeating medallions in a darker tone, fine vertical stripes, a little sheen
+    size: 512,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = tint;
+      g.fillRect(0, 0, S, S);
+      b.fillStyle = "#A0A0A0";
+      b.fillRect(0, 0, S, S);
+      for (let x = 0; x < S; x += 8) {
+        g.fillStyle = "rgba(0,0,0,0.04)";
+        g.fillRect(x, 0, 2, S);
+      }
+      const motif = (cx: number, cy: number, sc: number) => {
+        for (const c of [g, b]) {
+          c.save();
+          c.translate(cx, cy);
+          c.scale(sc, sc);
+          c.fillStyle = c === g ? "rgba(0,0,0,0.22)" : "#C8C8C8";
+          c.beginPath();
+          c.moveTo(0, -60);
+          c.bezierCurveTo(34, -40, 40, -6, 16, 18);
+          c.bezierCurveTo(30, 34, 22, 56, 0, 70);
+          c.bezierCurveTo(-22, 56, -30, 34, -16, 18);
+          c.bezierCurveTo(-40, -6, -34, -40, 0, -60);
+          c.fill();
+          for (const sd of [-1, 1]) {
+            c.beginPath();
+            c.ellipse(sd * 34, -8, 14, 26, sd * 0.5, 0, Math.PI * 2);
+            c.fill();
+          }
+          c.restore();
+        }
+      };
+      for (const [cx, cy] of [[128, 128], [384, 128], [0, 384], [256, 384], [512, 384], [128, 640 - 256]]) motif(cx, cy, 1.15);
+    },
+  },
+  rock: {
+    // wet cave rock: layered strata, fractured blocks, mineral streaks, damp dark patches + glints
+    size: 512,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = tint;
+      g.fillRect(0, 0, S, S);
+      b.fillStyle = "#808080";
+      b.fillRect(0, 0, S, S);
+      for (let k = 0; k < 160; k++) {
+        const x = H(k * 1.7) * S;
+        const y = H(k * 2.9) * S;
+        const w = 30 + H(k * 4.1) * 110;
+        const h = 14 + H(k * 5.3) * 50;
+        const v = H(k * 6.7);
+        g.fillStyle = `rgba(${v > 0.5 ? "255,255,255" : "0,0,0"},${0.04 + H(k) * 0.09})`;
+        g.beginPath();
+        g.ellipse(x, y, w / 2, h / 2, (H(k * 8) - 0.5) * 0.6, 0, Math.PI * 2);
+        g.fill();
+        b.fillStyle = `rgb(${Math.round(90 + v * 120)},${Math.round(90 + v * 120)},${Math.round(90 + v * 120)})`;
+        b.beginPath();
+        b.ellipse(x, y, w / 2, h / 2, (H(k * 8) - 0.5) * 0.6, 0, Math.PI * 2);
+        b.fill();
+      }
+      // cracks
+      g.strokeStyle = "rgba(0,0,0,0.5)";
+      b.strokeStyle = "#202020";
+      for (let k = 0; k < 26; k++) {
+        let x = H(k * 9.1) * S;
+        let y = H(k * 3.7) * S;
+        for (const c of [g, b]) {
+          c.beginPath();
+          c.moveTo(x, y);
+          c.lineWidth = 1.5 + H(k) * 2;
+        }
+        for (let st = 0; st < 6; st++) {
+          x += (H(k * 11 + st) - 0.5) * 60;
+          y += 10 + H(k * 13 + st) * 30;
+          g.lineTo(x, y);
+          b.lineTo(x, y);
+        }
+        g.stroke();
+        b.stroke();
+      }
+      // wet streaks running down
+      for (let k = 0; k < 12; k++) {
+        const x = H(k * 21) * S;
+        const grd = g.createLinearGradient(x, 0, x, S);
+        grd.addColorStop(0, "rgba(0,0,0,0.25)");
+        grd.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = grd;
+        g.fillRect(x, 0, 6 + H(k) * 14, S);
+      }
+      speckle(g, 900, S, (i) => `rgba(200,220,255,${0.15 + H(i) * 0.3})`, 1.4, 7);
+    },
+  },
+  grate: {
+    // steel bar grating over a dark pit: bearing bars + cross rods, worn bright edges
+    size: 256,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = "#050607";
+      g.fillRect(0, 0, S, S);
+      b.fillStyle = "#101010";
+      b.fillRect(0, 0, S, S);
+      for (let x = 0; x < S; x += 16) {
+        g.fillStyle = tint;
+        g.fillRect(x, 0, 6, S);
+        g.fillStyle = "rgba(255,255,255,0.18)";
+        g.fillRect(x, 0, 1.5, S);
+        b.fillStyle = "#E0E0E0";
+        b.fillRect(x, 0, 6, S);
+      }
+      for (let y = 0; y < S; y += 64) {
+        g.fillStyle = tint;
+        g.fillRect(0, y, S, 5);
+        b.fillStyle = "#C0C0C0";
+        b.fillRect(0, y, S, 5);
+      }
+    },
+  },
+  marble: {
+    // polished marble slabs: soft clouding + veins, thin grout lines between slabs
+    size: 512,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = tint;
+      g.fillRect(0, 0, S, S);
+      b.fillStyle = "#C8C8C8";
+      b.fillRect(0, 0, S, S);
+      for (let k = 0; k < 40; k++) {
+        const grd = g.createRadialGradient(H(k) * S, H(k * 2) * S, 0, H(k) * S, H(k * 2) * S, 60 + H(k * 3) * 120);
+        grd.addColorStop(0, `rgba(${H(k * 5) > 0.5 ? "255,255,255" : "90,90,100"},0.12)`);
+        grd.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = grd;
+        g.fillRect(0, 0, S, S);
+      }
+      for (let k = 0; k < 14; k++) {
+        g.strokeStyle = `rgba(60,60,72,${0.18 + H(k) * 0.3})`;
+        g.lineWidth = 0.8 + H(k * 2) * 2.2;
+        g.beginPath();
+        let x = H(k * 7) * S;
+        let y = 0;
+        g.moveTo(x, y);
+        while (y < S) {
+          x += (H(k * 17 + y) - 0.5) * 50;
+          y += 18 + H(k + y) * 30;
+          g.lineTo(x, y);
+        }
+        g.stroke();
+      }
+      g.fillStyle = "rgba(40,40,46,0.4)";
+      b.fillStyle = "#808080";
+      for (const c of [g, b]) {
+        c.fillRect(0, 0, S, 2);
+        c.fillRect(0, 0, 2, S);
+      }
+    },
+  },
+  books: {
+    // shelved book spines: varied heights, widths and leather/cloth colours, gilt bands, gaps + leaning books
+    size: 512,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = "#120C08";
+      g.fillRect(0, 0, S, S);
+      b.fillStyle = "#202020";
+      b.fillRect(0, 0, S, S);
+      const pal = ["#5A1E1A", "#2A3A2A", "#3A2A1A", "#1E2A44", "#6A4A22", "#4A1A2A", "#2A2A2E", tint];
+      const rows = 4;
+      const rh = S / rows;
+      for (let r = 0; r < rows; r++) {
+        let x = 4;
+        let k = r * 100;
+        while (x < S - 8) {
+          const w = 10 + H(k * 1.3) * 18;
+          const h = rh * (0.62 + H(k * 2.1) * 0.3);
+          const y = r * rh + rh - 8 - h;
+          if (H(k * 5.7) > 0.93) {
+            x += 14;
+            k++;
+            continue;
+          }
+          g.fillStyle = pal[Math.floor(H(k * 3.9) * pal.length)];
+          g.fillRect(x, y, w - 1.5, h);
+          g.fillStyle = "rgba(255,255,255,0.08)";
+          g.fillRect(x + 1, y, 2, h);
+          g.fillStyle = "rgba(220,180,90,0.55)";
+          g.fillRect(x, y + h * 0.12, w - 1.5, 2);
+          g.fillRect(x, y + h * 0.82, w - 1.5, 2);
+          b.fillStyle = "#B0B0B0";
+          b.fillRect(x, y, w - 1.5, h);
+          x += w;
+          k++;
+        }
+        // the shelf board
+        g.fillStyle = "#2A1A0E";
+        g.fillRect(0, r * rh + rh - 8, S, 8);
+        b.fillStyle = "#E0E0E0";
+        b.fillRect(0, r * rh + rh - 8, S, 8);
+      }
+    },
+  },
+  brick: {
+    // old fireplace brick: running bond, sooty top, varied fired colours, recessed mortar
+    size: 512,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = "#3A3430";
+      g.fillRect(0, 0, S, S);
+      b.fillStyle = "#404040";
+      b.fillRect(0, 0, S, S);
+      const bw = S / 4;
+      const bh = S / 10;
+      for (let r = 0; r < 10; r++)
+        for (let c = -1; c < 5; c++) {
+          const x = c * bw + (r % 2) * (bw / 2) + 3;
+          const y = r * bh + 3;
+          const v = H(r * 17 + c * 5);
+          g.fillStyle = tint;
+          g.fillRect(x, y, bw - 6, bh - 6);
+          g.fillStyle = `rgba(${v > 0.5 ? "255,200,160" : "0,0,0"},${0.05 + v * 0.12})`;
+          g.fillRect(x, y, bw - 6, bh - 6);
+          b.fillStyle = "#C8C8C8";
+          b.fillRect(x, y, bw - 6, bh - 6);
+        }
+      const soot = g.createLinearGradient(0, 0, 0, S);
+      soot.addColorStop(0, "rgba(0,0,0,0.5)");
+      soot.addColorStop(0.5, "rgba(0,0,0,0.1)");
+      soot.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = soot;
+      g.fillRect(0, 0, S, S);
+      speckle(g, 1500, S, (i) => `rgba(0,0,0,${0.08 + H(i) * 0.15})`, 2, 3);
     },
   },
 };

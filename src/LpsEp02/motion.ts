@@ -291,3 +291,33 @@ export const blinkLid = (f: number, seed: number) => {
   if (d < 7) return 1 - (d - 4) / 3;
   return 0;
 };
+
+// ---- EP55 "Could Batman Survive the Death Note?"
+const trayArm: Arm = { lift: 0.28, out: 0.2, elbow: 1.42, curl: 0.3, thumb: 0.5, twist: -0.9 };
+Object.assign(EXTRA_POSES, {
+  // Alfred: ramrod straight; the tray carried level on both palms; pouring; the landline at his ear; faltering
+  alf_stand: { legL: { lift: 0.0, out: 0.05, knee: 0.02 }, legR: { lift: 0.0, out: 0.05, knee: 0.02 }, armL: { lift: 0.04, out: 0.08, elbow: 0.25, curl: 0.45, thumb: 0.3 }, armR: { lift: 0.04, out: 0.08, elbow: 0.25, curl: 0.45, thumb: 0.3 }, spine: -0.04, headPitch: -0.03 },
+  alf_tray: { legL: { lift: 0.0, out: 0.05, knee: 0.02 }, legR: { lift: 0.0, out: 0.05, knee: 0.02 }, armL: trayArm, armR: trayArm, spine: -0.03, headPitch: 0.04 },
+  alf_pour: { ...standLegs, armL: trayArm, armR: { lift: 0.95, out: 0.2, elbow: 0.75, curl: 0.85, thumb: 0.7, twist: 0.35 }, spine: 0.14, headPitch: 0.3, headRoll: 0.04 },
+  alf_phone: { legL: { lift: 0.0, out: 0.05, knee: 0.02 }, legR: { lift: 0.0, out: 0.05, knee: 0.02 }, armL: { lift: 0.08, out: 0.1, elbow: 0.3, curl: 0.5 }, armR: { lift: 0.62, out: -0.08, elbow: 1.85, curl: 0.6, twist: -0.5, thumb: 0.7 }, spine: -0.02, headPitch: 0.04, headRoll: -0.1 },
+  alf_falter: { legL: { lift: 0.12, out: 0.08, knee: 0.3 }, legR: { lift: 0.02, out: 0.08, knee: 0.22 }, armL: { lift: 0.62, out: 0.3, elbow: 0.4, curl: 0.5 }, armR: handOnChest, spine: 0.24, headPitch: 0.2, hipDrop: 0.04 },
+  // lying in the sickbed (the episode lays the body back): arms on the blanket
+  lie_bed: { legL: { lift: 0.04, out: 0.04, knee: 0.06 }, legR: { lift: 0.04, out: 0.04, knee: 0.06 }, armL: { lift: 0.12, out: 0.18, elbow: 0.5, curl: 0.4 }, armR: { lift: 0.3, out: 0.05, elbow: 1.1, curl: 0.45, twist: -0.3 }, headPitch: -0.08, headRoll: 0.12 },
+  // held in Batman's arms (the episode reclines him): knees folded over an arm, one arm hanging, head rolled back
+  alf_limp: { legL: { lift: 1.1, out: 0.06, knee: 1.25 }, legR: { lift: 0.95, out: 0.06, knee: 1.1 }, armL: { lift: 0.0, out: 0.3, elbow: 0.12, curl: 0.3 }, armR: { lift: 0.9, out: -0.3, elbow: 1.55, curl: 0.55, twist: -0.3 }, spine: -0.1, headPitch: -0.1, headRoll: 0.3, hipDrop: 0.05 },
+  // Batman: kneeling with Alfred across his arms; watching (arms folded); hands on the console; smashing a phone
+  bat_hold: { legL: { lift: 1.15, out: 0.18, knee: 2.05, foot: 0.25 }, legR: { lift: 0.3, out: 0.16, knee: 2.15, foot: -0.3 }, hipDrop: 0.56, armL: { lift: 0.95, out: 0.12, elbow: 1.35, curl: 0.6 }, armR: { lift: 0.75, out: 0.05, elbow: 0.95, curl: 0.7 }, spine: 0.38, headPitch: 0.5 },
+  bat_watch: { legL: { lift: 0.03, out: 0.12, knee: 0.05 }, legR: { lift: -0.03, out: 0.11, knee: 0.04 }, armL: { lift: 0.95, out: -0.5, elbow: 1.8, curl: 0.85, twist: -0.45 }, armR: { lift: 1.05, out: -0.5, elbow: 1.75, curl: 0.85, twist: -0.45 }, spine: 0.02, headPitch: 0.06 },
+  bat_console: { legL: { lift: 0.08, out: 0.13, knee: 0.1 }, legR: { lift: -0.06, out: 0.12, knee: 0.06 }, armL: { lift: 0.85, out: 0.14, elbow: 0.35, curl: 0.3 }, armR: { lift: 0.85, out: 0.14, elbow: 0.35, curl: 0.3 }, spine: 0.32, headPitch: -0.2 },
+  bat_smash_up: { legL: { lift: 0.2, out: 0.14, knee: 0.3 }, legR: { lift: -0.12, out: 0.12, knee: 0.2 }, armL: { lift: 0.5, out: 0.3, elbow: 0.6, curl: 0.8 }, armR: { lift: 2.6, out: 0.2, elbow: 0.7, curl: 1.0, thumb: 0.9 }, spine: -0.1, twist: 0.2, headPitch: 0.1 },
+  bat_smash_down: { legL: { lift: 0.3, out: 0.14, knee: 0.45 }, legR: { lift: -0.18, out: 0.12, knee: 0.3 }, armL: { lift: 0.5, out: 0.3, elbow: 0.6, curl: 0.8 }, armR: { lift: 0.75, out: 0.1, elbow: 0.15, curl: 1.0, thumb: 0.9 }, spine: 0.4, twist: -0.15, headPitch: 0.35, hipDrop: 0.05 },
+  // Light: writing, listening on the phone (sitting), leaning back with the pen
+  light_write: { ...seatLegs(0.4), armL: { lift: 0.75, out: 0.0, elbow: 1.1, curl: 0.5, twist: -0.35 }, armR: { lift: 0.82, out: -0.06, elbow: 1.2, curl: 0.85, thumb: 0.8, twist: -0.3 }, spine: 0.22, headPitch: 0.38 },
+  light_phone: { ...seatLegs(0.43), armL: { lift: 0.75, out: 0.0, elbow: 1.1, curl: 0.5, twist: -0.35 }, armR: { lift: 0.62, out: -0.08, elbow: 1.75, curl: 0.6, twist: -0.5, thumb: 0.7 }, spine: 0.06, headPitch: 0.1, headRoll: -0.12 },
+  // Bruce at the gala: one hand in the pocket, the other holding a glass at the chest
+  bruce_gala: { ...standLegs, armL: pocket, armR: { lift: 0.55, out: -0.1, elbow: 1.55, curl: 0.8, thumb: 0.6, twist: -0.3 }, spine: -0.02, headPitch: -0.02 },
+  doc_fold: { ...standLegs, armL: { lift: 0.95, out: -0.5, elbow: 1.8, curl: 0.85, twist: -0.45 }, armR: { lift: 1.05, out: -0.5, elbow: 1.75, curl: 0.85, twist: -0.45 }, spine: 0.05, headPitch: 0.2 },
+  doc_check: { ...standLegs, armL: { lift: 0.6, out: -0.05, elbow: 1.5, curl: 0.5, twist: -0.4 }, armR: { lift: 0.7, out: 0.0, elbow: 1.3, curl: 0.85, thumb: 0.7 }, spine: 0.18, headPitch: 0.35 },
+  // the man on strings: hung from the wrists, feet dangling, head lolling
+  puppet_hang: { legL: { lift: 0.08, out: 0.06, knee: 0.25, foot: -0.6 }, legR: { lift: -0.02, out: 0.06, knee: 0.3, foot: -0.6 }, armL: { lift: 1.0, out: 0.75, elbow: 0.7, curl: 0.3 }, armR: { lift: 1.0, out: 0.75, elbow: 0.7, curl: 0.3 }, spine: 0.15, headPitch: 0.5, headRoll: 0.15 },
+});

@@ -4,7 +4,7 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster" | "jane" | "dexter" | "detective";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster" | "jane" | "dexter" | "detective" | "alfred" | "bruce" | "light55" | "doctor" | "puppet";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -36,7 +36,7 @@ export type Look = {
   nose: string;
   silhouette?: boolean;
   mask?: boolean;
-  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "neat" | "braid" | "curly" | "none";
+  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "neat" | "braid" | "curly" | "slick" | "none";
   eyeBags?: boolean; // L's insomnia rings
   barefoot?: boolean;
   tie?: string;
@@ -66,7 +66,7 @@ export type Look = {
   // ---- EP06 "Could Johan Liebert Outsmart Walter White?"
   goatee?: string; // moustache + chin beard drawn on the face
   // worn wardrobe (rule since EP06): separate garment shells over the body, never painted on
-  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama" | "suit3";
+  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama" | "suit3" | "suit" | "tailcoat";
   // ---- EP07 "Could Batman Outsmart Makima?"
   cowl?: string; // Batman's cowl: a separate 3D mask shell with ears + white lenses (value = cowl colour)
   ringEyes?: string; // Makima's ringed eyes (value = ring colour)
@@ -82,6 +82,11 @@ export type Look = {
   vest?: string; // waistcoat colour under an open suit jacket (wear "suit3")
   beltBadge?: boolean; // detective's gold badge clipped on the belt
   holster?: boolean; // hip holster with a pistol grip
+  // ---- EP55 "Could Batman Survive the Death Note?"
+  bowtie?: string; // a real bow tie at a wing collar (tailcoat)
+  moustache?: string; // thin moustache drawn on the face
+  watch?: string; // wristwatch on the left wrist (value = metal colour)
+  stetho?: string; // stethoscope hung round the neck (doctors)
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -234,6 +239,33 @@ export const LOOKS: Record<CharId, Look> = {
     id: "detective", height: 1.84, skin: "#7A5440", hair: "#141414", brow: "#141414", top: "#E6E2DA", top2: "#D6D2C8",
     sleeve: "#E6E2DA", pants: "#2E3038", shoes: "#141414", nose: "#6A4434", hairStyle: "none", wear: "shirt", beltBadge: true, holster: true, tie: "#3A2A4A",
   },
+  // ---- EP55: Alfred (black tailcoat, charcoal waistcoat, wing collar + bow tie, white gloves, silver hair + moustache),
+  // Bruce Wayne (open black suit, white shirt, no tie, silver watch, slicked-back hair), Light (tan blazer, loose red tie),
+  // the doctors (white coats + stethoscopes) and the puppet man on strings (a faceless silhouette)
+  alfred: {
+    id: "alfred", height: 1.78, skin: "#EBCDB4", hair: "#D8D8DC", brow: "#C4C4C8", top: "#141418", top2: "#F4F4F0",
+    sleeve: "#141418", pants: "#1E1E24", shoes: "#0C0C0E", nose: "#E0A898", hairStyle: "slick", wear: "tailcoat", coat: "#141418",
+    vest: "#3A3A42", bowtie: "#0C0C0E", glove: "#F2F2EE", moustache: "#9A9AA2", eyeBags: true, iris: "#6A8AA8",
+  },
+  bruce: {
+    id: "bruce", height: 1.88, skin: "#E2B998", hair: "#121216", brow: "#121216", top: "#16161C", top2: "#F4F4F0",
+    sleeve: "#16161C", pants: "#16161C", shoes: "#0C0C0E", nose: "#D69E86", hairStyle: "slick", wear: "suit", coat: "#16161C",
+    watch: "#C8CCD0", iris: "#5A7A9A",
+  },
+  light55: {
+    id: "light55", height: 1.79, skin: "#F2D3B3", hair: "#7A4A2A", brow: "#6A3E22", top: "#B58A5A", top2: "#F2F2EE",
+    sleeve: "#B58A5A", pants: "#3A3530", shoes: "#2A1E18", nose: "#E9A99A", hairStyle: "messy", tie: "#8A1F2B", wear: "suit", coat: "#B58A5A",
+    iris: "#7A4A2A",
+  },
+  doctor: {
+    id: "doctor", height: 1.76, skin: "#D9B08E", hair: "#2A2420", brow: "#2A2420", top: "#F4F4F2", top2: "#7A9AB8",
+    sleeve: "#F4F4F2", pants: "#3A4A5A", shoes: "#1A1A1E", nose: "#C9967C", hairStyle: "short", wear: "coat", coat: "#F4F4F2",
+    stetho: "#2A2A30", glasses: true,
+  },
+  puppet: {
+    id: "puppet", height: 1.8, skin: "#0B0B0D", hair: "#0B0B0D", brow: "#0B0B0D", top: "#0B0B0D", top2: "#17171A",
+    sleeve: "#0B0B0D", pants: "#0B0B0D", shoes: "#0B0B0D", nose: "#0B0B0D", silhouette: true, hairStyle: "none",
+  },
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
     sleeve: "#7A2E2E", pants: "#2E2E34", shoes: "#111", nose: "#C98E78", hairStyle: "short",
@@ -257,6 +289,20 @@ export type Expr = {
 };
 
 export const EXPRESSIONS: Record<string, Expr> = {
+  // EP55
+  alf_warm: { lidL: 0.4, lidR: 0.4, mouth: "smile", browAng: -0.12 },
+  alf_tired: { lidL: 0.55, lidR: 0.55, mouth: "flat", browAng: -0.18, pupil: 0.9 },
+  alf_resolve: { lidL: 0.3, lidR: 0.3, mouth: "flat", browAng: 0.08 },
+  alf_speak: { lidL: 0.35, lidR: 0.35, mouth: "open", browAng: 0.0 },
+  alf_wince: { lidL: 0.6, lidR: 0.75, mouth: "tch", browAng: -0.25 },
+  alf_dying: { lidL: 0.82, lidR: 0.82, mouth: "smile", browAng: -0.2, pupil: 0.8 },
+  alf_gone: { lidL: 1, lidR: 1, mouth: "flat" },
+  bruce_public: { lidL: 0.42, lidR: 0.42, mouth: "smile", browAng: 0.05 },
+  light_calm: { lidL: 0.3, lidR: 0.3, mouth: "flat", browAng: 0.1 },
+  light_smirk: { lidL: 0.38, lidR: 0.25, mouth: "smirk", browAng: 0.15 },
+  light_listen: { lidL: 0.2, lidR: 0.2, mouth: "flat", gaze: [-0.3, 0.1], browAng: 0.05 },
+  light_shock: { lidL: 0, lidR: 0, mouth: "o", browY: 0.006, pupil: 0.7 },
+  doc_grim: { lidL: 0.4, lidR: 0.4, mouth: "frown", browAng: -0.1 },
   jane_calm: { lidL: 0.35, lidR: 0.35, mouth: "smile", browAng: -0.05 },
   jane_smirk: { lidL: 0.42, lidR: 0.3, mouth: "smirk", browY: 0.003, browAng: -0.1 },
   jane_closed: { lidL: 1, lidR: 1, mouth: "smile" },

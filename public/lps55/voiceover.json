@@ -1,0 +1,1550 @@
+[
+{
+"text": "could",
+"startMs": 225,
+"endMs": 338,
+"timestampMs": 225,
+"confidence": null
+},
+{
+"text": " batman",
+"startMs": 338,
+"endMs": 650,
+"timestampMs": 338,
+"confidence": null
+},
+{
+"text": " survive",
+"startMs": 650,
+"endMs": 1012,
+"timestampMs": 650,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 1012,
+"endMs": 1100,
+"timestampMs": 1012,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "death",
+"startMs": 1100,
+"endMs": 1312,
+"timestampMs": 1100,
+"confidence": null
+},
+{
+"text": " note",
+"startMs": 1312,
+"endMs": 1775,
+"timestampMs": 1312,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 2055,
+"endMs": 2130,
+"timestampMs": 2055,
+"confidence": null
+},
+{
+"text": " death",
+"startMs": 2130,
+"endMs": 2355,
+"timestampMs": 2130,
+"confidence": null
+},
+{
+"text": " note",
+"startMs": 2355,
+"endMs": 2555,
+"timestampMs": 2355,
+"confidence": null
+},
+{
+"text": " needs",
+"startMs": 2555,
+"endMs": 2767,
+"timestampMs": 2555,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 2767,
+"endMs": 2830,
+"timestampMs": 2767,
+"confidence": null
+},
+{
+"text": " name",
+"startMs": 2830,
+"endMs": 3143,
+"timestampMs": 2830,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 3143,
+"endMs": 3243,
+"timestampMs": 3143,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 3243,
+"endMs": 3318,
+"timestampMs": 3243,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "face",
+"startMs": 3318,
+"endMs": 3880,
+"timestampMs": 3318,
+"confidence": null
+},
+{
+"text": " write",
+"startMs": 3993,
+"endMs": 4230,
+"timestampMs": 3993,
+"confidence": null
+},
+{
+"text": " them",
+"startMs": 4230,
+"endMs": 4430,
+"timestampMs": 4230,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 4468,
+"endMs": 4567,
+"timestampMs": 4468,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "it",
+"startMs": 4567,
+"endMs": 4643,
+"timestampMs": 4567,
+"confidence": null
+},
+{
+"text": " controls",
+"startMs": 4643,
+"endMs": 5043,
+"timestampMs": 4643,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 5043,
+"endMs": 5167,
+"timestampMs": 5043,
+"confidence": null
+},
+{
+"text": " for",
+"startMs": 5167,
+"endMs": 5280,
+"timestampMs": 5167,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "twenty-three",
+"startMs": 5280,
+"endMs": 5705,
+"timestampMs": 5280,
+"confidence": null
+},
+{
+"text": " days",
+"startMs": 5705,
+"endMs": 6280,
+"timestampMs": 5705,
+"confidence": null
+},
+{
+"text": " then",
+"startMs": 6380,
+"endMs": 6518,
+"timestampMs": 6380,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 6518,
+"endMs": 6605,
+"timestampMs": 6518,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "stops",
+"startMs": 6605,
+"endMs": 6893,
+"timestampMs": 6605,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 6893,
+"endMs": 7005,
+"timestampMs": 6893,
+"confidence": null
+},
+{
+"text": " heart",
+"startMs": 7005,
+"endMs": 7505,
+"timestampMs": 7005,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 7785,
+"endMs": 7922,
+"timestampMs": 7785,
+"confidence": null
+},
+{
+"text": " man",
+"startMs": 7922,
+"endMs": 8160,
+"timestampMs": 7922,
+"confidence": null
+},
+{
+"text": " knows",
+"startMs": 8160,
+"endMs": 8372,
+"timestampMs": 8160,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 8372,
+"endMs": 8485,
+"timestampMs": 8372,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "real",
+"startMs": 8485,
+"endMs": 8698,
+"timestampMs": 8485,
+"confidence": null
+},
+{
+"text": " name",
+"startMs": 8698,
+"endMs": 9210,
+"timestampMs": 8698,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 9285,
+"endMs": 9435,
+"timestampMs": 9285,
+"confidence": null
+},
+{
+"text": " butler",
+"startMs": 9435,
+"endMs": 9785,
+"timestampMs": 9435,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "alfred",
+"startMs": 9835,
+"endMs": 10385,
+"timestampMs": 9835,
+"confidence": null
+},
+{
+"text": " forty",
+"startMs": 10472,
+"endMs": 10735,
+"timestampMs": 10472,
+"confidence": null
+},
+{
+"text": " years",
+"startMs": 10735,
+"endMs": 10948,
+"timestampMs": 10735,
+"confidence": null
+},
+{
+"text": " together",
+"startMs": 10948,
+"endMs": 11235,
+"timestampMs": 10948,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 11272,
+"endMs": 11372,
+"timestampMs": 11272,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 11372,
+"endMs": 11448,
+"timestampMs": 11372,
+"confidence": null
+},
+{
+"text": " has",
+"startMs": 11448,
+"endMs": 11560,
+"timestampMs": 11448,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 11560,
+"endMs": 11760,
+"timestampMs": 11560,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "called",
+"startMs": 11760,
+"endMs": 11972,
+"timestampMs": 11760,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 11972,
+"endMs": 12110,
+"timestampMs": 11972,
+"confidence": null
+},
+{
+"text": " bruce",
+"startMs": 12110,
+"endMs": 12360,
+"timestampMs": 12110,
+"confidence": null
+},
+{
+"text": " wayne",
+"startMs": 12360,
+"endMs": 12885,
+"timestampMs": 12360,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "only",
+"startMs": 12985,
+"endMs": 13285,
+"timestampMs": 12985,
+"confidence": null
+},
+{
+"text": " master",
+"startMs": 13285,
+"endMs": 13610,
+"timestampMs": 13285,
+"confidence": null
+},
+{
+"text": " bruce",
+"startMs": 13610,
+"endMs": 14235,
+"timestampMs": 13610,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 14515,
+"endMs": 14715,
+"timestampMs": 14515,
+"confidence": null
+},
+{
+"text": " rule",
+"startMs": 14715,
+"endMs": 14965,
+"timestampMs": 14715,
+"confidence": null
+},
+{
+"text": " matters",
+"startMs": 14965,
+"endMs": 15240,
+"timestampMs": 14965,
+"confidence": null
+},
+{
+"text": " here",
+"startMs": 15240,
+"endMs": 15665,
+"timestampMs": 15240,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 15765,
+"endMs": 15852,
+"timestampMs": 15765,
+"confidence": null
+},
+{
+"text": " note",
+"startMs": 15852,
+"endMs": 16065,
+"timestampMs": 15852,
+"confidence": null
+},
+{
+"text": " follows",
+"startMs": 16065,
+"endMs": 16352,
+"timestampMs": 16065,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 16352,
+"endMs": 16440,
+"timestampMs": 16352,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "words",
+"startMs": 16440,
+"endMs": 16677,
+"timestampMs": 16440,
+"confidence": null
+},
+{
+"text": " exactly",
+"startMs": 16677,
+"endMs": 17165,
+"timestampMs": 16677,
+"confidence": null
+},
+{
+"text": " as",
+"startMs": 17165,
+"endMs": 17327,
+"timestampMs": 17165,
+"confidence": null
+},
+{
+"text": " written",
+"startMs": 17327,
+"endMs": 17790,
+"timestampMs": 17327,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "it",
+"startMs": 17877,
+"endMs": 17990,
+"timestampMs": 17877,
+"confidence": null
+},
+{
+"text": " cannot",
+"startMs": 17990,
+"endMs": 18240,
+"timestampMs": 17990,
+"confidence": null
+},
+{
+"text": " fix",
+"startMs": 18240,
+"endMs": 18402,
+"timestampMs": 18240,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 18402,
+"endMs": 18465,
+"timestampMs": 18402,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "bad",
+"startMs": 18465,
+"endMs": 18740,
+"timestampMs": 18465,
+"confidence": null
+},
+{
+"text": " order",
+"startMs": 18740,
+"endMs": 19265,
+"timestampMs": 18740,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "light",
+"startMs": 19545,
+"endMs": 19720,
+"timestampMs": 19545,
+"confidence": null
+},
+{
+"text": " writes",
+"startMs": 19720,
+"endMs": 19970,
+"timestampMs": 19720,
+"confidence": null
+},
+{
+"text": " alfred's",
+"startMs": 19970,
+"endMs": 20295,
+"timestampMs": 19970,
+"confidence": null
+},
+{
+"text": " name",
+"startMs": 20295,
+"endMs": 20820,
+"timestampMs": 20295,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "death",
+"startMs": 20933,
+"endMs": 21157,
+"timestampMs": 20933,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 21157,
+"endMs": 21245,
+"timestampMs": 21157,
+"confidence": null
+},
+{
+"text": " twenty-three",
+"startMs": 21245,
+"endMs": 21645,
+"timestampMs": 21245,
+"confidence": null
+},
+{
+"text": " days",
+"startMs": 21645,
+"endMs": 22220,
+"timestampMs": 21645,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 22332,
+"endMs": 22570,
+"timestampMs": 22332,
+"confidence": null
+},
+{
+"text": " order",
+"startMs": 22570,
+"endMs": 23070,
+"timestampMs": 22570,
+"confidence": null
+},
+{
+"text": " on",
+"startMs": 23170,
+"endMs": 23282,
+"timestampMs": 23170,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 23282,
+"endMs": 23370,
+"timestampMs": 23282,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "last",
+"startMs": 23370,
+"endMs": 23633,
+"timestampMs": 23370,
+"confidence": null
+},
+{
+"text": " night",
+"startMs": 23633,
+"endMs": 23870,
+"timestampMs": 23633,
+"confidence": null
+},
+{
+"text": " alfred",
+"startMs": 23945,
+"endMs": 24245,
+"timestampMs": 23945,
+"confidence": null
+},
+{
+"text": " says",
+"startMs": 24245,
+"endMs": 24433,
+"timestampMs": 24245,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 24433,
+"endMs": 24507,
+"timestampMs": 24433,
+"confidence": null
+},
+{
+"text": " name",
+"startMs": 24507,
+"endMs": 24733,
+"timestampMs": 24507,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 24733,
+"endMs": 24820,
+"timestampMs": 24733,
+"confidence": null
+},
+{
+"text": " uses",
+"startMs": 24820,
+"endMs": 25107,
+"timestampMs": 24820,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "for",
+"startMs": 25107,
+"endMs": 25207,
+"timestampMs": 25107,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 25207,
+"endMs": 25320,
+"timestampMs": 25207,
+"confidence": null
+},
+{
+"text": " master",
+"startMs": 25320,
+"endMs": 25645,
+"timestampMs": 25320,
+"confidence": null
+},
+{
+"text": " into",
+"startMs": 25683,
+"endMs": 25883,
+"timestampMs": 25683,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 25883,
+"endMs": 25957,
+"timestampMs": 25883,
+"confidence": null
+},
+{
+"text": " phone",
+"startMs": 25957,
+"endMs": 26570,
+"timestampMs": 25957,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "batman",
+"startMs": 26850,
+"endMs": 27187,
+"timestampMs": 26850,
+"confidence": null
+},
+{
+"text": " sees",
+"startMs": 27187,
+"endMs": 27387,
+"timestampMs": 27187,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 27387,
+"endMs": 27463,
+"timestampMs": 27387,
+"confidence": null
+},
+{
+"text": " on",
+"startMs": 27463,
+"endMs": 27587,
+"timestampMs": 27463,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "day",
+"startMs": 27587,
+"endMs": 27787,
+"timestampMs": 27587,
+"confidence": null
+},
+{
+"text": " two",
+"startMs": 27787,
+"endMs": 28000,
+"timestampMs": 27787,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 28037,
+"endMs": 28125,
+"timestampMs": 28037,
+"confidence": null
+},
+{
+"text": " tea",
+"startMs": 28125,
+"endMs": 28300,
+"timestampMs": 28125,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "poured",
+"startMs": 28300,
+"endMs": 28550,
+"timestampMs": 28300,
+"confidence": null
+},
+{
+"text": " wrong",
+"startMs": 28550,
+"endMs": 29075,
+"timestampMs": 28550,
+"confidence": null
+},
+{
+"text": " money",
+"startMs": 29175,
+"endMs": 29400,
+"timestampMs": 29175,
+"confidence": null
+},
+{
+"text": " buys",
+"startMs": 29400,
+"endMs": 29663,
+"timestampMs": 29400,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 29663,
+"endMs": 29750,
+"timestampMs": 29663,
+"confidence": null
+},
+{
+"text": " best",
+"startMs": 29750,
+"endMs": 29975,
+"timestampMs": 29750,
+"confidence": null
+},
+{
+"text": " doctors",
+"startMs": 29975,
+"endMs": 30575,
+"timestampMs": 29975,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 30650,
+"endMs": 30750,
+"timestampMs": 30650,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "note",
+"startMs": 30750,
+"endMs": 30937,
+"timestampMs": 30750,
+"confidence": null
+},
+{
+"text": " does",
+"startMs": 30937,
+"endMs": 31063,
+"timestampMs": 30937,
+"confidence": null
+},
+{
+"text": " not",
+"startMs": 31063,
+"endMs": 31225,
+"timestampMs": 31063,
+"confidence": null
+},
+{
+"text": " care",
+"startMs": 31225,
+"endMs": 31700,
+"timestampMs": 31225,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "break",
+"startMs": 31800,
+"endMs": 32000,
+"timestampMs": 31800,
+"confidence": null
+},
+{
+"text": " every",
+"startMs": 32000,
+"endMs": 32237,
+"timestampMs": 32000,
+"confidence": null
+},
+{
+"text": " phone",
+"startMs": 32237,
+"endMs": 32575,
+"timestampMs": 32237,
+"confidence": null
+},
+{
+"text": " and",
+"startMs": 32613,
+"endMs": 32737,
+"timestampMs": 32613,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "alfred",
+"startMs": 32737,
+"endMs": 33050,
+"timestampMs": 32737,
+"confidence": null
+},
+{
+"text": " dies",
+"startMs": 33050,
+"endMs": 33313,
+"timestampMs": 33050,
+"confidence": null
+},
+{
+"text": " sooner",
+"startMs": 33313,
+"endMs": 33800,
+"timestampMs": 33313,
+"confidence": null
+},
+{
+"text": " twenty-two",
+"startMs": 33900,
+"endMs": 34325,
+"timestampMs": 33900,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "nights",
+"startMs": 34325,
+"endMs": 34550,
+"timestampMs": 34325,
+"confidence": null
+},
+{
+"text": " pass",
+"startMs": 34550,
+"endMs": 35100,
+"timestampMs": 34550,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 35200,
+"endMs": 35313,
+"timestampMs": 35200,
+"confidence": null
+},
+{
+"text": " can",
+"startMs": 35313,
+"endMs": 35413,
+"timestampMs": 35313,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "only",
+"startMs": 35413,
+"endMs": 35625,
+"timestampMs": 35413,
+"confidence": null
+},
+{
+"text": " watch",
+"startMs": 35625,
+"endMs": 36175,
+"timestampMs": 35625,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "on",
+"startMs": 36455,
+"endMs": 36542,
+"timestampMs": 36455,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 36542,
+"endMs": 36618,
+"timestampMs": 36542,
+"confidence": null
+},
+{
+"text": " last",
+"startMs": 36618,
+"endMs": 36842,
+"timestampMs": 36618,
+"confidence": null
+},
+{
+"text": " night",
+"startMs": 36842,
+"endMs": 37005,
+"timestampMs": 36842,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 37042,
+"endMs": 37130,
+"timestampMs": 37042,
+"confidence": null
+},
+{
+"text": " phone",
+"startMs": 37130,
+"endMs": 37405,
+"timestampMs": 37130,
+"confidence": null
+},
+{
+"text": " rings",
+"startMs": 37405,
+"endMs": 37630,
+"timestampMs": 37405,
+"confidence": null
+},
+{
+"text": " by",
+"startMs": 37630,
+"endMs": 37768,
+"timestampMs": 37630,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "itself",
+"startMs": 37768,
+"endMs": 38330,
+"timestampMs": 37768,
+"confidence": null
+},
+{
+"text": " alfred",
+"startMs": 38442,
+"endMs": 38755,
+"timestampMs": 38442,
+"confidence": null
+},
+{
+"text": " picks",
+"startMs": 38755,
+"endMs": 38942,
+"timestampMs": 38755,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 38942,
+"endMs": 39018,
+"timestampMs": 38942,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "up",
+"startMs": 39018,
+"endMs": 39330,
+"timestampMs": 39018,
+"confidence": null
+},
+{
+"text": " light",
+"startMs": 39442,
+"endMs": 39655,
+"timestampMs": 39442,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 39655,
+"endMs": 39755,
+"timestampMs": 39655,
+"confidence": null
+},
+{
+"text": " listening",
+"startMs": 39755,
+"endMs": 40355,
+"timestampMs": 39755,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 41075,
+"endMs": 41200,
+"timestampMs": 41075,
+"confidence": null
+},
+{
+"text": " alfred",
+"startMs": 41200,
+"endMs": 41500,
+"timestampMs": 41200,
+"confidence": null
+},
+{
+"text": " chose",
+"startMs": 41500,
+"endMs": 41738,
+"timestampMs": 41500,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 41738,
+"endMs": 41850,
+"timestampMs": 41738,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "words",
+"startMs": 41850,
+"endMs": 42425,
+"timestampMs": 41850,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 42875,
+"endMs": 43000,
+"timestampMs": 42875,
+"confidence": null
+},
+{
+"text": " says",
+"startMs": 43000,
+"endMs": 43225,
+"timestampMs": 43000,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 43300,
+"endMs": 43375,
+"timestampMs": 43300,
+"confidence": null
+},
+{
+"text": " master",
+"startMs": 43375,
+"endMs": 43687,
+"timestampMs": 43375,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "of",
+"startMs": 43687,
+"endMs": 43762,
+"timestampMs": 43687,
+"confidence": null
+},
+{
+"text": " this",
+"startMs": 43762,
+"endMs": 43887,
+"timestampMs": 43762,
+"confidence": null
+},
+{
+"text": " house",
+"startMs": 43887,
+"endMs": 44112,
+"timestampMs": 43887,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 44112,
+"endMs": 44200,
+"timestampMs": 44112,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "master",
+"startMs": 44200,
+"endMs": 44525,
+"timestampMs": 44200,
+"confidence": null
+},
+{
+"text": " bruce",
+"startMs": 44525,
+"endMs": 45175,
+"timestampMs": 44525,
+"confidence": null
+},
+{
+"text": " that",
+"startMs": 45300,
+"endMs": 45462,
+"timestampMs": 45300,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 45462,
+"endMs": 45550,
+"timestampMs": 45462,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "all",
+"startMs": 45550,
+"endMs": 45725,
+"timestampMs": 45550,
+"confidence": null
+},
+{
+"text": " light",
+"startMs": 45725,
+"endMs": 45925,
+"timestampMs": 45725,
+"confidence": null
+},
+{
+"text": " gets",
+"startMs": 45925,
+"endMs": 46200,
+"timestampMs": 45925,
+"confidence": null
+},
+{
+"text": " just",
+"startMs": 46250,
+"endMs": 46425,
+"timestampMs": 46250,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "bruce",
+"startMs": 46425,
+"endMs": 46925,
+"timestampMs": 46425,
+"confidence": null
+},
+{
+"text": " no",
+"startMs": 47025,
+"endMs": 47187,
+"timestampMs": 47025,
+"confidence": null
+},
+{
+"text": " last",
+"startMs": 47187,
+"endMs": 47387,
+"timestampMs": 47187,
+"confidence": null
+},
+{
+"text": " name",
+"startMs": 47387,
+"endMs": 47900,
+"timestampMs": 47387,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "no",
+"startMs": 48240,
+"endMs": 48352,
+"timestampMs": 48240,
+"confidence": null
+},
+{
+"text": " last",
+"startMs": 48352,
+"endMs": 48577,
+"timestampMs": 48352,
+"confidence": null
+},
+{
+"text": " name",
+"startMs": 48577,
+"endMs": 48765,
+"timestampMs": 48577,
+"confidence": null
+},
+{
+"text": " no",
+"startMs": 48802,
+"endMs": 48965,
+"timestampMs": 48802,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "kill",
+"startMs": 48965,
+"endMs": 49515,
+"timestampMs": 48965,
+"confidence": null
+},
+{
+"text": " at",
+"startMs": 49615,
+"endMs": 49765,
+"timestampMs": 49615,
+"confidence": null
+},
+{
+"text": " midnight",
+"startMs": 49765,
+"endMs": 50165,
+"timestampMs": 49765,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 50227,
+"endMs": 50315,
+"timestampMs": 50227,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "note",
+"startMs": 50315,
+"endMs": 50515,
+"timestampMs": 50315,
+"confidence": null
+},
+{
+"text": " takes",
+"startMs": 50515,
+"endMs": 50765,
+"timestampMs": 50515,
+"confidence": null
+},
+{
+"text": " alfred",
+"startMs": 50765,
+"endMs": 51340,
+"timestampMs": 50765,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 51415,
+"endMs": 51540,
+"timestampMs": 51415,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "dies",
+"startMs": 51540,
+"endMs": 51827,
+"timestampMs": 51540,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 51827,
+"endMs": 51915,
+"timestampMs": 51827,
+"confidence": null
+},
+{
+"text": " batman's",
+"startMs": 51915,
+"endMs": 52315,
+"timestampMs": 51915,
+"confidence": null
+},
+{
+"text": " arms",
+"startMs": 52315,
+"endMs": 52640,
+"timestampMs": 52315,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 52677,
+"endMs": 52790,
+"timestampMs": 52677,
+"confidence": null
+},
+{
+"text": " takes",
+"startMs": 52790,
+"endMs": 53002,
+"timestampMs": 52790,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 53002,
+"endMs": 53090,
+"timestampMs": 53002,
+"confidence": null
+},
+{
+"text": " last",
+"startMs": 53090,
+"endMs": 53352,
+"timestampMs": 53090,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "name",
+"startMs": 53352,
+"endMs": 53552,
+"timestampMs": 53352,
+"confidence": null
+},
+{
+"text": " with",
+"startMs": 53552,
+"endMs": 53652,
+"timestampMs": 53552,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 53652,
+"endMs": 54115,
+"timestampMs": 53652,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "light",
+"startMs": 54395,
+"endMs": 54557,
+"timestampMs": 54395,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 54557,
+"endMs": 54645,
+"timestampMs": 54557,
+"confidence": null
+},
+{
+"text": " left",
+"startMs": 54645,
+"endMs": 54882,
+"timestampMs": 54645,
+"confidence": null
+},
+{
+"text": " with",
+"startMs": 54882,
+"endMs": 54995,
+"timestampMs": 54882,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 54995,
+"endMs": 55132,
+"timestampMs": 54995,
+"confidence": null
+},
+{
+"text": " name",
+"startMs": 55132,
+"endMs": 55545,
+"timestampMs": 55132,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 55645,
+"endMs": 55832,
+"timestampMs": 55645,
+"confidence": null
+},
+{
+"text": " face",
+"startMs": 55832,
+"endMs": 56095,
+"timestampMs": 55832,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 56132,
+"endMs": 56232,
+"timestampMs": 56132,
+"confidence": null
+},
+{
+"text": " an",
+"startMs": 56232,
+"endMs": 56320,
+"timestampMs": 56232,
+"confidence": null
+},
+{
+"text": " empty",
+"startMs": 56320,
+"endMs": 56595,
+"timestampMs": 56320,
+"confidence": null
+},
+{
+"text": " page",
+"startMs": 56595,
+"endMs": 57195,
+"timestampMs": 56595,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "batman",
+"startMs": 57595,
+"endMs": 57920,
+"timestampMs": 57595,
+"confidence": null
+},
+{
+"text": " lived",
+"startMs": 57920,
+"endMs": 58345,
+"timestampMs": 57920,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 58432,
+"endMs": 58545,
+"timestampMs": 58432,
+"confidence": null
+},
+{
+"text": " cost",
+"startMs": 58545,
+"endMs": 58782,
+"timestampMs": 58545,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "him",
+"startMs": 58782,
+"endMs": 58945,
+"timestampMs": 58782,
+"confidence": null
+},
+{
+"text": " everything",
+"startMs": 58945,
+"endMs": 59257,
+"timestampMs": 58945,
+"confidence": null
+},
+{
+"text": " that",
+"startMs": 59257,
+"endMs": 59470,
+"timestampMs": 59257,
+"confidence": null,
+"pageBreakAfter": true
+}
+]
