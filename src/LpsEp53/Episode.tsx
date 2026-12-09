@@ -60,16 +60,34 @@ const wheelAt = (shot: string, lf: number, len: number) => {
 };
 
 // ---------------------------------------------------------------- shot acting + physics (pure functions of the local frame)
-type Act = { pose?: Partial<Pose>; expr?: Partial<Expr>; move?: number; lift?: number; turn?: number; fall?: number; hide?: boolean };
+type Act = { pose?: Partial<Pose>; expr?: Partial<Expr>; move?: number; lift?: number; turn?: number; fall?: number; hide?: boolean; wind?: number };
 const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act => {
   const t = lf / FPS;
   const T = len / FPS;
   if (c === "mahoraga") {
     // every weapon hit: a recoil kick through the spine + a step back
+    // every weapon hit: a full-body reaction. The spine and head whip back (damped kick), the arms fling out and
+    // recover, the feet slide back under friction (exponential settle), the wheel wobbles, the hakama flares.
     const hits = HITS[shot] ?? [];
     let rec = 0;
-    for (const k of hits) rec += kick(lf, Math.round(k * len), 2.6, 0.38);
-    const pose: Partial<Pose> = rec ? { spine: (base.spine ?? 0) - 0.22 * rec, headPitch: (base.headPitch ?? 0) - 0.18 * rec } : {};
+    let slide = 0;
+    for (const k of hits) {
+      const a0 = Math.round(k * len);
+      rec += kick(lf, a0, 2.6, 0.38);
+      if (lf >= a0) slide += 0.22 * (1 - Math.exp(-(lf - a0) / 3.5));
+    }
+    const fl = Math.abs(rec);
+    const pose: Partial<Pose> = rec
+      ? {
+          spine: (base.spine ?? 0) - 0.22 * rec,
+          headPitch: (base.headPitch ?? 0) - 0.18 * rec,
+          armL: { ...base.armL, lift: base.armL.lift + 0.45 * fl, out: base.armL.out + 0.3 * fl },
+          armR: { ...base.armR, lift: base.armR.lift + 0.35 * fl, out: base.armR.out + 0.25 * fl },
+          hipDrop: (base.hipDrop ?? 0) + 0.06 * fl,
+          wheelWob: rec * 0.35,
+          flutter: fl,
+        }
+      : {};
     if (shot === "M32") {
       const td = t - T * DROP_AT;
       const y = td > 0 ? ballistic([0, 0, 0], [0, -0.5, 0], td, -9.8, 0.6)[1] : 0;
@@ -77,19 +95,33 @@ const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act 
     }
     if (shot === "M37") return { pose: { headYaw: Math.sin(t * 3.2) * 0.55 } };
     if (shot === "M38") return { pose: { ...pose, armR: { ...base.armR, lift: 1.2 + 0.9 * Math.sin(Math.min(1, (lf % 30) / 30) * Math.PI) } } };
-    return { pose, move: hits.length ? -0.05 * hits.filter((k) => lf > k * len).length : 0 };
+    // wheel clicks also rock the wheel on its axis
+    const clickWob = (CLICKS[shot] ?? []).reduce((acc, k) => acc + kick(lf, Math.round(k * len) + 2, 3, 0.3) * 0.25, 0);
+    return { pose: { ...pose, wheelWob: (pose.wheelWob ?? 0) + clickWob }, move: -slide };
   }
   if (c === "doom53") {
     if (HITS[shot]?.length) {
+      // gauntlet recoil through the arm and spine; the blast backwash blows the cloak and tunic skirt back
       let rec = 0;
       for (const k of HITS[shot]) rec += kick(lf, Math.round(k * len), 4, 0.5);
-      return { pose: { armR: { ...base.armR, lift: base.armR.lift + 0.08 * rec }, spine: (base.spine ?? 0) - 0.03 * rec } }; // gauntlet recoil
+      return { pose: { armR: { ...base.armR, lift: base.armR.lift + 0.08 * rec }, spine: (base.spine ?? 0) - 0.03 * rec, flutter: Math.abs(rec) * 0.5 }, wind: Math.abs(rec) * 4 };
     }
     if (shot === "M40") return { turn: 150 * ease((lf - 4) / (len * 0.6)) };
   }
   if (c === "m1" || c === "m2") return { fall: Math.PI / 2 }; // the fallen clan heads lie on their backs
   if (c === "g1" || c === "g2") return { pose: { headYaw: Math.sin(t * 3.2 + (c === "g1" ? 1 : 2)) * 0.55 } };
   return {};
+};
+
+// camera shake: every impact is a damped kick in the camera (bigger on wides near the hit, the drop is the biggest)
+const SHAKE: Record<string, number> = { M16: 0.9, M19: 0.5, M20: 0.8, M21: 0.5, M22: 0.9, M27: 0.6, M06: 0.25, M17: 0.25, M24: 0.4, M11: 0.2 };
+const shakeAt = (shot: string, lf: number, len: number) => {
+  let s = 0;
+  const amp = SHAKE[shot] ?? 0;
+  for (const k of [...(HITS[shot] ?? []), ...(CLICKS[shot] ?? [])]) s += Math.abs(kick(lf, Math.round(k * len), 5, 0.3)) * amp;
+  if (shot === "M11") s += Math.abs(kick(lf, Math.round(len * 0.3), 5, 0.3)) * amp;
+  if (shot === "M32") s += Math.abs(kick(lf, Math.round(len * DROP_AT) + 6, 3.5, 0.25)) * 1.2;
+  return s;
 };
 
 // head twitches: + = hard jerks (hit, strain), - = calm (Doom's stillness behind the mask)
@@ -238,7 +270,7 @@ export const LpsEp53: React.FC<z.infer<typeof lps53Schema>> = ({ audioFile }) =>
   return (
     <AbsoluteFill style={{ background: light.bg, filter }}>
       <ThreeCanvas width={width} height={height} shadows gl={{ alpha: true }}>
-        <CamRig2 cam={cam} shake={0} t={0} />
+        <CamRig2 cam={cam} shake={shakeAt(s.id, lf, len)} t={f} />
         <LpsLights k={light.k} rim={light.rim} />
         {light.fill ? <ambientLight intensity={light.fill} color="#B8C4E0" /> : null}
         <SetView f={f} shot={s.id} lf={lf} len={len} screens={screens} />
@@ -265,7 +297,7 @@ export const LpsEp53: React.FC<z.infer<typeof lps53Schema>> = ({ audioFile }) =>
               const a1 = act(s.id, c.c, ff + 1, len, poseAt(ff));
               const fwd = (((a1.move ?? 0) - (a0.move ?? 0)) / 2) * FPS;
               const up = (((a1.lift ?? 0) - (a0.lift ?? 0)) / 2) * FPS;
-              return { fwd: fwd + wind, up, lean: poseAt(ff).spine ?? 0 };
+              return { fwd: fwd + wind + (a1.wind ?? 0), up, lean: poseAt(ff).spine ?? 0 };
             };
             pose = { ...pose, cape: capeChain(lf, drive, 4, i) };
           }

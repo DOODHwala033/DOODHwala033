@@ -329,6 +329,8 @@ export type Pose = {
   cape?: number[]; // physics: cape panel angles (rad, + = swung back), from physkit.capeChain
   braid?: number; // physics: braid swing (rad), from physkit.braidSwing
   wheel?: number; // Mahoraga's wheel angle (rad), turned in 45-degree clicks with a spring overshoot
+  wheelWob?: number; // physics: the wheel's wobble/bob after a hit or click (rad)
+  flutter?: number; // physics: impulse that flares skirt/hakama panels (hit shockwave, blast backwash)
 };
 
 const relaxedArm: Arm = { lift: 0.06, out: 0.1, elbow: 0.16, curl: 0.35, thumb: 0.2 };

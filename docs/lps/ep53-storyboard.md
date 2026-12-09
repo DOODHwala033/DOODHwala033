@@ -352,7 +352,7 @@
 - **Line:** The barrage was the distraction. Behind it, the Time Platform was open, and Doom drops Mahoraga into a single second, looped forever.
 - **Caption:** behind it the time platform was open
 - **Picture:** Its feet on the glowing Time Platform; it looks down.
-- **Camera:** 35 mm on `mahoraga.feet`, az 20°, el 30°, 2.0 m · move: locked
+- **Camera:** 28 mm on `mahoraga.feet`, az 25°, el 48°, 3.0 m · move: locked
 - **Animation keys:** **mahoraga** @ d.maho: f0 maho_guard (maho_roar) → f14 maho_down (maho_roar)
 - **Body mechanics:** Head drops to look (head spring).
 - **Effects:** platform glow

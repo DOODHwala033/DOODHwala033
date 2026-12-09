@@ -130,6 +130,26 @@ const drawClock = (g: CanvasRenderingContext2D) => {
   }
 };
 
+// drifting particles (ash, embers, motes, sand): each one wraps inside a box as it travels, so any frame is valid
+const Drift: React.FC<{ f: number; n: number; seed: number; box: [V3, V3]; vel: V3; r: number; c: string; o?: number; wob?: number; period?: number }> = ({ f, n, seed, box, vel, r, c, o = 0.8, wob = 0.3, period }) => {
+  const [lo, hi] = box;
+  const t = (period ? f % period : f) / 30;
+  const wrap = (x: number, a: number, b: number) => a + ((((x - a) % (b - a)) + (b - a)) % (b - a));
+  return (
+    <>
+      {Array.from({ length: n }).map((_, i) => {
+        const h = (k: number) => hash(seed * 31 + i * 7 + k);
+        const p: V3 = [
+          wrap(lo[0] + h(1) * (hi[0] - lo[0]) + vel[0] * t + Math.sin(t * 1.3 + i) * wob, lo[0], hi[0]),
+          wrap(lo[1] + h(2) * (hi[1] - lo[1]) + vel[1] * t + Math.sin(t * 0.9 + i * 2) * wob * 0.5, lo[1], hi[1]),
+          wrap(lo[2] + h(3) * (hi[2] - lo[2]) + vel[2] * t, lo[2], hi[2]),
+        ];
+        return <Glow key={i} p={p} r={r * (0.6 + h(4) * 0.8)} c={c} o={o * (0.5 + 0.5 * h(5))} />;
+      })}
+    </>
+  );
+};
+
 // ---------------------------------------------------------------- the wheel (set copy, for the RULE stage)
 const BigWheel: React.FC<{ p: V3; s: number; angle: number }> = ({ p, s, angle }) => (
   <group position={p} scale={[s, s, s]} rotation={[0, 0, angle]}>
@@ -322,6 +342,19 @@ const Duel: React.FC<SetProps> = ({ shot, lf, len, f }) => {
         </mesh>
       ))}
       <Puffs puffs={dust} c="#9A8A78" k={0.5} />
+      {/* storm ash drifting on the wind across the battlefield */}
+      <Drift f={f} n={70} seed={3} box={[[-8, 0.2, -8], [8, 6, 8]]} vel={[1.2, -0.25, 0.3]} r={0.018} c="#C8C0B0" o={0.55} />
+      {/* scorch marks build up where the weapons hit (one per hit taken so far) */}
+      {at(shot, "M16") && !at(shot, "M30")
+        ? Array.from({ length: at(shot, "M27") ? 7 : at(shot, "M22") ? 5 : at(shot, "M19") ? 2 : 1 }).map((_, i) => (
+            <mesh key={`sc${i}`} position={[(hash(i + 40) - 0.5) * 1.6, 0.006 + i * 0.0005, -1.2 + (hash(i + 41) - 0.5) * 0.9]} rotation={[-Math.PI / 2, 0, hash(i) * 3]}>
+              <circleGeometry args={[0.25 + hash(i + 42) * 0.25, 20]} />
+              <meshBasicMaterial color="#141210" transparent opacity={0.55} depthWrite={false} />
+            </mesh>
+          ))
+        : null}
+      {/* dust kicked up by its feet sliding back on each hit */}
+      <Puffs puffs={hits.flatMap((k, i) => { const tt = t - (k * len) / 30; return tt > 0 ? smoke(tt, { seed: 90 + i, n: 6, origin: [0, 0.08, -1.6], spread: 0.7, r0: 0.1, rise: 0.15, life: 1.2 }) : []; })} c="#A89878" k={0.6} />
       <directionalLight position={[6, 14, 10]} intensity={1.0} color="#D8DCEA" castShadow />
       <hemisphereLight args={["#8A94B0", "#3A3028", 0.9]} />
     </group>
@@ -408,6 +441,10 @@ const Edo: React.FC<SetProps> = ({ shot, lf, f }) => {
       {/* regeneration glow (M07) */}
       {shot === "M07" ? <Glow p={[0, 1.78, -0.42]} r={0.35} c="#FFFFFF" o={0.6 * clamp01((t - 0.35) / 0.3) * (1 - clamp01((t - 1.0) / 0.4))} /> : null}
       {shot === "M07" ? <pointLight position={[0, 1.8, 0]} intensity={8 * clamp01((t - 0.35) / 0.3)} distance={4} color="#FFFFFF" /> : null}
+      {/* embers rising from the lanterns, drifting in the night air */}
+      {[[-2.6, 1.5], [2.6, 1.5], [-2.8, -2.2], [2.8, -2.2]].map(([x, z], i) => (
+        <Drift key={i} f={f} n={8} seed={10 + i} box={[[x - 0.3, 1.2, z - 0.3], [x + 0.3, 3.2, z + 0.3]]} vel={[0.05, 0.35, 0]} r={0.012} c="#FFB060" o={0.9} wob={0.15} />
+      ))}
       <directionalLight position={[6, 12, -20]} intensity={0.7} color="#B8C4F0" castShadow />
       <hemisphereLight args={["#6A74A0", "#2A2420", 0.75]} />
     </group>
@@ -527,6 +564,8 @@ const Throne: React.FC<SetProps> = ({ f }) => {
         {[0.55, 1.25, 1.95].map((y) => <Bx key={y} p={[0.12, y, 0]} s={[0.25, 0.04, 2.2]} c="#3A2E24" />)}
       </group>
       <spotLight position={[0, 6, 1]} angle={0.5} penumbra={0.6} intensity={20} distance={12} color="#E8F0FF" castShadow />
+      {/* dust motes hanging in the light over the carpet */}
+      <Drift f={f} n={45} seed={21} box={[[-1.5, 0.4, -2.5], [1.5, 4.5, 2.5]]} vel={[0.04, -0.03, 0.02]} r={0.008} c="#FFF2D8" o={0.7} wob={0.08} />
       <hemisphereLight args={["#7A8090", "#201C18", 0.7]} />
     </group>
   );
@@ -608,6 +647,8 @@ const Loop: React.FC<SetProps> = ({ f }) => {
         <ringGeometry args={[Math.max(0.01, ring.r - 0.25), ring.r, 64]} />
         <meshBasicMaterial color="#FFFFFF" transparent opacity={ring.k * 0.7} blending={AdditiveBlending} depthWrite={false} />
       </mesh>
+      {/* sand blowing across the desert... and snapping back to where it was every second (the loop) */}
+      <Drift f={f} n={60} seed={33} box={[[-7, 0.05, -6], [7, 1.2, 6]]} vel={[2.4, 0.05, 0]} r={0.012} c="#B89A68" o={0.85} wob={0.05} period={30} />
       <directionalLight position={[-5, 12, 8]} intensity={1.4} color="#FFF4E0" castShadow />
       <hemisphereLight args={["#E8E0F4", "#B8A888", 0.9]} />
     </group>

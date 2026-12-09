@@ -674,9 +674,11 @@ export const PanelSkirt: React.FC<{ look: Look; pose: Pose }> = ({ look, pose })
           );
         })
       : null;
-  const fL: V3 = [-Math.max(0, fl) * 0.55 + Math.min(0, fl) * 0.2, 0, 0];
-  const fR: V3 = [-Math.max(0, fr) * 0.55 + Math.min(0, fr) * 0.2, 0, 0];
-  const bk: V3 = [back * 0.35, 0, 0];
+  // flutter: a shockwave or blast backwash flares the panels (front lifts, back kicks out), then the cloth settles
+  const fk = pose.flutter ?? 0;
+  const fL: V3 = [-Math.max(0, fl) * 0.55 + Math.min(0, fl) * 0.2 - fk * 0.35, 0, fk * 0.12];
+  const fR: V3 = [-Math.max(0, fr) * 0.55 + Math.min(0, fr) * 0.2 - fk * 0.35, 0, -fk * 0.12];
+  const bk: V3 = [back * 0.35 + fk * 0.45, 0, 0];
   return (
     <group>
       <Shell prof={prof} c={c} s={sc} rot={fL} phi0={0.12} phiLen={1.4} lining={lining} />

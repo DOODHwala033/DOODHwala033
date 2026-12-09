@@ -1484,10 +1484,10 @@
    "caption": "behind it the time platform was open",
    "cam": {
     "target": "mahoraga.feet",
-    "az": 20,
-    "el": 30,
-    "dist": 2.0,
-    "lens": 35,
+    "az": 25,
+    "el": 48,
+    "dist": 3.0,
+    "lens": 28,
     "move": {}
    },
    "cast": [

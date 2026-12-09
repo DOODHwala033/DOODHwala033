@@ -813,8 +813,8 @@ const Braid: React.FC<{ c: string; swing: number }> = ({ c, swing }) => {
 };
 
 // Mahoraga's eight-handled Dharma wheel, floating above the head; angle from the Episode (45-degree clicks)
-const Wheel: React.FC<{ c: string; angle: number }> = ({ c, angle }) => (
-  <group position={[0, HEAD_R * EGG_Y + 0.26, -0.02]} rotation={[0, 0, angle]}>
+const Wheel: React.FC<{ c: string; angle: number; wob?: number }> = ({ c, angle, wob = 0 }) => (
+  <group position={[0, HEAD_R * EGG_Y + 0.26 + Math.abs(wob) * 0.06, -0.02]} rotation={[wob * 0.7, wob * 0.3, angle]}>
     <mesh castShadow>
       <torusGeometry args={[0.2, 0.017, 10, 48]} />
       <meshStandardMaterial color={c} roughness={0.3} metalness={0.75} />
@@ -982,7 +982,7 @@ export const LpsCharacter: React.FC<{
             <group position={[0, headC, 0]}>
               <LpsHead look={look} expr={expr} masked={masked} />
               {look.hairStyle === "braid" ? <Braid c={look.hair} swing={pose.braid ?? 0} /> : null}
-              {look.wheel ? <Wheel c={look.wheel} angle={pose.wheel ?? 0} /> : null}
+              {look.wheel ? <Wheel c={look.wheel} angle={pose.wheel ?? 0} wob={pose.wheelWob ?? 0} /> : null}
             </group>
           </group>
         </group>

@@ -128,7 +128,7 @@ SHOTS = [
  S("M30", 5, 10, 1.7, "duel", "WIDE", "the barrage was the distraction", C("d.center", 180, 14, 6.5, 24),
    FACE("doom_lower", "maho_guard", "maho_roar"),
    "Reverse angle: under Mahoraga, the floor was never floor; rings of blue light wake under its feet.", "Platform rings rotate up.", ["platform rings"], ["machine wake"]),
- S("M31", 5, 10, 1.5, "duel", "INSERT", "behind it the time platform was open", C("mahoraga.feet", 20, 30, 2.0, 35),
+ S("M31", 5, 10, 1.5, "duel", "INSERT", "behind it the time platform was open", C("mahoraga.feet", 25, 48, 3.0, 28),
    [MH_("d.maho", (0, "maho_guard", "maho_roar"), (14, "maho_down", "maho_roar"))],
    "Its feet on the glowing Time Platform; it looks down.", "Head drops to look (head spring).", ["platform glow"], ["hum rise"]),
  S("M32", 5, 10, 1.8, "duel", "WIDE", "and doom drops mahoraga into a single second", C("d.plat", 70, 8, 6.0, 24),

@@ -1271,10 +1271,10 @@ export const SHOTS: Shot[] = [
   "size": "INSERT",
   "cam": {
    "target": "mahoraga.feet",
-   "az": 20,
-   "el": 30,
-   "dist": 2,
-   "lens": 35,
+   "az": 25,
+   "el": 48,
+   "dist": 3,
+   "lens": 28,
    "move": {}
   },
   "cast": [
