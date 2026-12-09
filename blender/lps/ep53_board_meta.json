@@ -1,0 +1,157 @@
+{
+  "title": "Could Doctor Doom Beat Mahoraga Without Magic?",
+  "code": "EP53 · InkRush",
+  "logline": "The wheel adapts to anything it survives, so Doom never fires the same weapon twice. When the wheel learns to adapt to kinds instead, Doom stops fighting and drops it into a single second, looped forever.",
+  "format": "9:16 Short · 1080×1920 · 30 fps · Kokoro VO (am_michael, 1.34×, names via phoneme override) · captions 1–3 words, yellow",
+  "devices_title": "Script System v2 devices used",
+  "clips": {
+    "1": [
+      "HOOK + THE THREAT",
+      "#6A6258"
+    ],
+    "2": [
+      "DOOM + THE RULE",
+      "#2F6B3A"
+    ],
+    "3": [
+      "THE BARRAGE",
+      "#2E8A3E"
+    ],
+    "4": [
+      "COUNTER-MOVE + HINGE",
+      "#B3171F"
+    ],
+    "5": [
+      "THE TIME PLATFORM",
+      "#3AA8FF"
+    ],
+    "6": [
+      "THE LOOP · OPEN END",
+      "#5A5470"
+    ]
+  },
+  "beats": {
+    "1": "HOOK: direct capability test with a restriction (\"without magic\"), frame-0 face-off",
+    "2": "THREAT: no sorcerer has ever tamed it",
+    "3": "THREAT proof: the Edo duel killed both masters; the wheel adapts",
+    "4": "HERO INTRO: Latveria, a suit built to fight gods, never the same weapon twice (the plant)",
+    "5": "RULE PLANT: it adapts only to what it survived; a new weapon resets the clock",
+    "6": "ESCALATION 1: the first blast, the wheel turns once, he switches",
+    "7": "ESCALATION 2: freeze, sonic, scrambler; 5 deaths in 10 s; the wheel stuck on 1",
+    "8": "COUNTER-MOVE: the wheel adapts to kinds (HEAT · IMPACT · ENERGY); the barrage bounces off",
+    "9": "HINGE: \"But Doom never wanted it dead.\" (shortest line, ~65%, a deliberate pause before it)",
+    "10": "PAYOFF: the barrage was the distraction; the Time Platform drops it into a looped second",
+    "11": "VERDICT shown, not announced: nothing to adapt to, the wheel spins at nothing",
+    "12": "VERDICT line: beaten by a clock",
+    "13": "OPEN-LOOP END: back to the frame-0 framing, the VO severs mid-sentence"
+  },
+  "devices": [
+    [
+      "Frame-0 hook",
+      "M01 opens on the face-off with the wheel above its head; M41 repeats the framing with Doom's side empty"
+    ],
+    [
+      "One rule, planted then broken",
+      "M12–M14 RULE card (wheel + clock reset) pays off in the barrage and again when the wheel learns kinds"
+    ],
+    [
+      "The plant",
+      "M10 weapon racks: dozens of different weapons. The Time Platform is Doom's known tech, not a new power"
+    ],
+    [
+      "Running HUD",
+      "M16–M27 WEAPONS / TIME / WHEEL counters: the weapons climb, the wheel stays on 1, then flips to 2 in red"
+    ],
+    [
+      "Hinge",
+      "M29: a 0.7 s pause, then the shortest line; only Doom's hand moves (slow spring)"
+    ],
+    [
+      "Shown, not announced",
+      "M33–M39: the looped second (00:00:01 ↺), afterimages, the wheel spinning at nothing"
+    ],
+    [
+      "Cut on the razor's edge",
+      "M42 freezes at 60% and the VO severs on \"an enemy who\", which loops back to M01"
+    ]
+  ],
+  "sfx_focus": {
+    "M01": "Sub hit on frame 0, the wheel's low metal hum under the title (short)",
+    "M02": "Wheel hum swells and stops dead on \"magic?\"",
+    "M03": "One wooden temple creak, distant, dry",
+    "M04": "Low creature breath through a pitch-shifted growl, close",
+    "M05": "Stamp on \"both masters\"; nothing else",
+    "M06": "THE SIGNATURE: wheel clunk = gear ratchet into a struck bronze bell with a long hall reverb",
+    "M07": "Wet flesh-seal hiss under \"survives\"",
+    "M08": "Brazier crackle (one-shot burst, not a bed)",
+    "M09": "Mask servo whir, tight",
+    "M10": "Three metallic rack clinks walking left to right (panned)",
+    "M11": "Armour clank on the rise + cloak whoosh",
+    "M12": "Clock tick-tock x2",
+    "M13": "Projectile thump into the wheel, then the wheel clunk",
+    "M14": "Clock hand spins back: a reverse-tick ratchet into a snap",
+    "M15": "Gauntlet charge whine rising",
+    "M16": "Green blast: saturated layered zap + chest impact thud",
+    "M17": "Wheel clunk (signature)",
+    "M18": "Servo + latch click (weapon swap)",
+    "M19": "Freeze ray: hiss + crystalline crackle",
+    "M20": "Sonic cannon: three sub-heavy thumps",
+    "M21": "Scrambler: granular glitch crackle",
+    "M22": "Five layered shots, each a different timbre",
+    "M23": "Wheel strain: metal creak that does NOT click",
+    "M24": "Wheel clunk, bigger, with more reverb",
+    "M25": "Flesh-seal hiss",
+    "M26": "Three rising stings, one per badge",
+    "M27": "Ricochets x4 panned wide",
+    "M29": "Silence: the pause is the sound",
+    "M30": "Machine wake: low hum rising with the rings",
+    "M31": "Hum rises in pitch",
+    "M32": "Portal suck (reverse whoosh) into a sub boom",
+    "M33": "A clock tick played backwards, very dry",
+    "M34": "Rewind blip",
+    "M35": "Wheel free-spin whir (no clicks)",
+    "M36": "Reverse tick on every loop reset",
+    "M38": "Blade swing whoosh, then rewind blip",
+    "M40": "Single clock tick, close",
+    "M41": "Wheel tick",
+    "M42": "Hard cut to silence on \"who\""
+  },
+  "design": [
+    [
+      "Worn wardrobe (rule)",
+      "Nothing is painted on. Every garment is its own shell with a lining at the hems; skirts and cloaks are split panels that swing with each leg; armour is a separate metal layer under the cloth"
+    ],
+    [
+      "Doctor Doom",
+      "Burnished steel cuirass, a layered gorget and three-lame pauldrons with rivets, segmented arm and leg plate, gauntlets with flared cuffs. Over it, a green wool tunic: V-neck showing the gorget, side lacing, a thick leather belt with the round gold Latverian buckle, and a split skirt whose panels swing with each stride. A hooded green cloak with a darker lining hangs on the physics cape chain. Iron mask; still, calm acting (slow tilt only)"
+    ],
+    [
+      "Mahoraga",
+      "2.55 m, 1.35× bulk. Bare sculpted torso (pectorals, six abdominal blocks, obliques). A pale obi sash wound twice and knotted at the left hip, with tails that swing. A floor-length dark hakama: split, pleated panels that swing with each leg. Two pairs of feathered head wings where the eyes would be. The Sword of Extermination grows from the right forearm. The eight-handled wheel floats above the head and turns in 45° clicks with a spring overshoot"
+    ],
+    [
+      "Ten Shadows masters",
+      "Dark coats over white shirts; they lie face up on the courtyard stones"
+    ],
+    [
+      "Motion",
+      "Bio kit on every body: spring-mass joints (heavy feel for both), head stabilisation, counter-balance, joint limits. Physics: cape chain, weapon-hit recoil kicks, sparks and dust with bounces, the drop through the platform under gravity and drag"
+    ]
+  ],
+  "twitch": {
+    "M04": "mahoraga calm tilt",
+    "M09": "doom calm",
+    "M16": "mahoraga 1.0 (hit)",
+    "M19": "mahoraga 1.0",
+    "M20": "mahoraga 1.0",
+    "M21": "mahoraga 1.0",
+    "M22": "mahoraga 1.0",
+    "M23": "mahoraga 0.8 (strain)",
+    "M28": "doom calm",
+    "M29": "doom calm",
+    "M31": "mahoraga 0.6",
+    "M34": "mahoraga 0.8",
+    "M35": "mahoraga 0.7",
+    "M38": "mahoraga 0.9"
+  }
+}

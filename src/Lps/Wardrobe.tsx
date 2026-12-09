@@ -4,11 +4,11 @@
 // pivot at the waist and swing with the legs, sleeves end above the wrist so the shirt cuff shows,
 // trousers break over the shoe. The body underneath is drawn in the undershirt / sock colours.
 import { useMemo } from "react";
-import { BackSide, Color, FrontSide, Shape, Vector2 } from "three";
+import { BackSide, Color, FrontSide, Quaternion, Shape, Vector2, Vector3 } from "three";
 import { FOREARM, NECK_BASE, HIP_Y, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM, type Arm, type Leg, type Look, type Pose } from "./design";
 
 type V3 = [number, number, number];
-export type Wear = "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit";
+export type Wear = "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama";
 
 export const shade = (hex: string, f: number) => {
   const c = new Color(hex);
@@ -20,24 +20,26 @@ export const shade = (hex: string, f: number) => {
 // colours of what is drawn UNDER the clothes (what peeks out at the gaps)
 export const underColours = (look: Look) => {
   const w = look.wear;
+  if (w === "doomarmor") return { torso: shade(look.sleeve, 0.7), arm: shade(look.sleeve, 0.7), leg: shade(look.pants, 0.7), pelvis: look.top2 };
+  if (w === "hakama") return { torso: look.skin, arm: look.skin, leg: shade(look.pants, 0.7), pelvis: look.pants };
   if (w === "batsuit") return { torso: shade(look.top, 0.85), arm: shade(look.top, 0.85), leg: shade(look.pants, 0.85), pelvis: look.pants };
   const shirt = w === "coat" || w === "jacket" ? look.top2 : shade(look.top, 0.8);
   return { torso: shirt, arm: shirt, leg: "#1C1C20", pelvis: look.pants };
 };
 
-const Fab: React.FC<{ c: string; side?: "out" | "in" | "both"; rough?: number }> = ({ c, side = "out", rough = 0.82 }) => (
-  <meshStandardMaterial color={c} roughness={rough} metalness={0} side={side === "out" ? FrontSide : side === "in" ? BackSide : 2} />
+const Fab: React.FC<{ c: string; side?: "out" | "in" | "both"; rough?: number; metal?: number }> = ({ c, side = "out", rough = 0.82, metal = 0 }) => (
+  <meshStandardMaterial color={c} roughness={metal ? Math.min(rough, 0.38) : rough} metalness={metal} side={side === "out" ? FrontSide : side === "in" ? BackSide : 2} />
 );
 
 // a fabric shell of revolution: outer cloth + darker lining, so every open edge reads as cloth thickness
-const Shell: React.FC<{ prof: [number, number][]; c: string; p?: V3; rot?: V3; s?: V3; phi0?: number; phiLen?: number; lining?: string }> = ({ prof, c, p = [0, 0, 0], rot = [0, 0, 0], s = [1, 1, 1], phi0 = 0, phiLen = Math.PI * 2, lining }) => {
+const Shell: React.FC<{ prof: [number, number][]; c: string; p?: V3; rot?: V3; s?: V3; phi0?: number; phiLen?: number; lining?: string; metal?: number }> = ({ prof, c, p = [0, 0, 0], rot = [0, 0, 0], s = [1, 1, 1], phi0 = 0, phiLen = Math.PI * 2, lining, metal = 0 }) => {
   const pts = useMemo(() => prof.map(([r, y]) => new Vector2(r, y)), [prof]);
   const inner = useMemo(() => prof.map(([r, y]) => new Vector2(Math.max(0.001, r - 0.006), y)), [prof]);
   return (
     <group position={p} rotation={rot} scale={s}>
       <mesh castShadow receiveShadow>
         <latheGeometry args={[pts, 28, phi0, phiLen]} />
-        <Fab c={c} side="out" />
+        <Fab c={c} side="out" metal={metal} />
       </mesh>
       <mesh>
         <latheGeometry args={[inner, 28, phi0, phiLen]} />
@@ -46,8 +48,8 @@ const Shell: React.FC<{ prof: [number, number][]; c: string; p?: V3; rot?: V3; s
     </group>
   );
 };
-const Tube: React.FC<{ r: number; r2?: number; h: number; c: string; p?: V3; rot?: V3; lining?: string; s?: V3 }> = ({ r, r2, h, c, p = [0, 0, 0], rot = [0, 0, 0], lining, s }) => (
-  <Shell prof={[[r2 ?? r, -h / 2], [r, h / 2]]} c={c} p={p} rot={rot} lining={lining} s={s} />
+const Tube: React.FC<{ r: number; r2?: number; h: number; c: string; p?: V3; rot?: V3; lining?: string; s?: V3; metal?: number }> = ({ r, r2, h, c, p = [0, 0, 0], rot = [0, 0, 0], lining, s, metal }) => (
+  <Shell prof={[[r2 ?? r, -h / 2], [r, h / 2]]} c={c} p={p} rot={rot} lining={lining} s={s} metal={metal} />
 );
 const Band: React.FC<{ r: number; t: number; c: string; p?: V3; rot?: V3; s?: V3; arc?: number }> = ({ r, t, c, p = [0, 0, 0], rot = [Math.PI / 2, 0, 0], s = [1, 1, 1], arc = Math.PI * 2 }) => (
   <mesh position={p} rotation={rot} scale={s} castShadow>
@@ -97,6 +99,8 @@ const frontZ = (y: number, loose = 1) => {
 export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
   const w = look.wear;
   if (!w) return null;
+  if (w === "doomarmor") return <DoomTorso look={look} />;
+  if (w === "hakama") return <MuscleTorso look={look} />;
   const c = w === "coat" ? (look.coat ?? look.top) : look.top;
   const seam = shade(c, 0.78);
   const loose = w === "hazmat" ? 1.14 : w === "jacket" ? 1.07 : w === "tactical" ? 1.03 : w === "batsuit" ? 1.05 : 1.04;
@@ -239,6 +243,7 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
 
 // ---------------------------------------------------------------- coat skirt panels (hip group, follow the legs)
 export const SkirtWear: React.FC<{ look: Look; pose: Pose }> = ({ look, pose }) => {
+  if (look.wear === "hakama" || look.wear === "doomarmor") return <PanelSkirt look={look} pose={pose} />;
   if (look.wear !== "coat" && look.wear !== "hazmat") return null;
   const c = look.wear === "coat" ? (look.coat ?? look.top) : look.top;
   const len = look.wear === "coat" ? 0.56 : 0.16;
@@ -268,6 +273,8 @@ export const SkirtWear: React.FC<{ look: Look; pose: Pose }> = ({ look, pose }) 
 export const UpperSleeve: React.FC<{ look: Look }> = ({ look }) => {
   const w = look.wear;
   if (!w) return null;
+  if (w === "hakama") return null;
+  if (w === "doomarmor") return <DoomArmPiece look={look} part={"upper"} bend={0} />;
   const c = w === "coat" ? (look.coat ?? look.top) : look.top;
   const k = w === "hazmat" ? 1.22 : w === "jacket" ? 1.1 : 1;
   return <Tube r={0.058 * k} r2={0.056 * k} h={UPPER_ARM - 0.01} c={c} p={[0, -UPPER_ARM / 2 + 0.01, 0]} />;
@@ -275,6 +282,8 @@ export const UpperSleeve: React.FC<{ look: Look }> = ({ look }) => {
 export const ElbowSleeve: React.FC<{ look: Look; arm: Arm }> = ({ look, arm }) => {
   const w = look.wear;
   if (!w) return null;
+  if (w === "hakama") return null;
+  if (w === "doomarmor") return <DoomArmPiece look={look} part={"elbow"} bend={arm.elbow} />;
   const c = w === "coat" ? (look.coat ?? look.top) : look.top;
   const k = w === "hazmat" ? 1.22 : w === "jacket" ? 1.1 : 1;
   const bend = Math.min(1, Math.max(0, arm.elbow / 1.6));
@@ -294,6 +303,8 @@ export const ElbowSleeve: React.FC<{ look: Look; arm: Arm }> = ({ look, arm }) =
 export const ForeSleeve: React.FC<{ look: Look; sx?: number }> = ({ look, sx = 1 }) => {
   const w = look.wear;
   if (!w) return null;
+  if (w === "hakama") return sx < 0 && look.bladeArm ? <BladeArm c={look.bladeArm} /> : null;
+  if (w === "doomarmor") return <DoomArmPiece look={look} part="fore" bend={0} />;
   const c = w === "coat" ? (look.coat ?? look.top) : look.top;
   const k = w === "hazmat" ? 1.22 : w === "jacket" ? 1.1 : 1;
   const h = FOREARM - 0.055;
@@ -326,6 +337,8 @@ export const ForeSleeve: React.FC<{ look: Look; sx?: number }> = ({ look, sx = 1
 export const ThighWear: React.FC<{ look: Look; sx: number }> = ({ look, sx }) => {
   const w = look.wear;
   if (!w) return null;
+  if (w === "hakama") return null;
+  if (w === "doomarmor") return <DoomLegPiece look={look} part="thigh" />;
   const c = look.pants;
   const k = w === "hazmat" ? 1.18 : 1;
   return (
@@ -345,6 +358,8 @@ export const ThighWear: React.FC<{ look: Look; sx: number }> = ({ look, sx }) =>
 export const KneeWear: React.FC<{ look: Look; leg: Leg }> = ({ look, leg }) => {
   const w = look.wear;
   if (!w) return null;
+  if (w === "hakama") return null;
+  if (w === "doomarmor") return <DoomLegPiece look={look} part="knee" />;
   const k = w === "hazmat" ? 1.18 : 1;
   const bend = Math.min(1, Math.max(0, leg.knee / 1.6));
   return (
@@ -360,6 +375,8 @@ export const KneeWear: React.FC<{ look: Look; leg: Leg }> = ({ look, leg }) => {
 export const ShinWear: React.FC<{ look: Look }> = ({ look }) => {
   const w = look.wear;
   if (!w) return null;
+  if (w === "hakama") return null;
+  if (w === "doomarmor") return <DoomLegPiece look={look} part="shin" />;
   const c = look.pants;
   const k = w === "hazmat" ? 1.18 : 1;
   const h = SHIN - 0.015;
@@ -383,7 +400,7 @@ export const ShinWear: React.FC<{ look: Look }> = ({ look }) => {
 };
 export const WaistWear: React.FC<{ look: Look }> = ({ look }) => {
   const w = look.wear;
-  if (!w || w === "hazmat" || w === "coat") return null;
+  if (!w || w === "hazmat" || w === "coat" || w === "hakama" || w === "doomarmor") return null;
   if (w === "batsuit") {
     const g = look.belt ?? "#C9A23A";
     return (
@@ -459,10 +476,10 @@ export const BatTorso: React.FC<{ look: Look; loose: number }> = ({ look, loose 
 
 // cape: n hinged panels hanging from the collar, each turned by the physics angles in pose.cape
 export const CapeWear: React.FC<{ look: Look; pose: Pose }> = ({ look, pose }) => {
-  if (look.wear !== "batsuit" || !look.cape) return null;
+  if ((look.wear !== "batsuit" && look.wear !== "doomarmor") || !look.cape) return null;
   const ang = pose.cape ?? [0.05, 0.06, 0.07, 0.08];
   const n = ang.length;
-  const total = 1.22; // collar to just above the ankles
+  const total = look.wear === "doomarmor" ? 1.32 : 1.22; // collar to the ankles
   const h = total / n;
   const c = look.cape;
   const lining = shade(c, 1.1);
@@ -476,7 +493,9 @@ export const CapeWear: React.FC<{ look: Look; pose: Pose }> = ({ look, pose }) =
           <Shell prof={[[r1, -h / 2], [r0, h / 2 + 0.004]]} c={c} lining={lining} s={[1.3, 1, 0.8]} phi0={Math.PI / 2 - 0.15} phiLen={Math.PI + 0.3} />
         </group>
         <group position={[0, -h, 0]}>
-          {i < n - 1 ? seg(i + 1) : (
+          {i < n - 1 ? seg(i + 1) : look.wear === "doomarmor" ? (
+            <Band r={r1} t={0.012} c={shade(c, 0.7)} p={[0, 0, 0]} s={[1.3, 0.8, 1]} arc={Math.PI + 0.3} rot={[Math.PI / 2, 0, Math.PI / 2 - 0.15 + Math.PI]} />
+          ) : (
             // scalloped hem: points along the bottom edge
             [-1.05, -0.55, 0, 0.55, 1.05].map((a) => (
               <mesh key={a} position={[Math.sin(a + Math.PI) * r1 * 1.3, -0.03, Math.cos(a + Math.PI) * r1 * 0.8]} rotation={[Math.PI, 0, 0]}>
@@ -491,3 +510,209 @@ export const CapeWear: React.FC<{ look: Look; pose: Pose }> = ({ look, pose }) =
   };
   return <group position={[0, NECK - 0.01, -0.02]}>{seg(0)}</group>;
 };
+
+// ---------------------------------------------------------------- Doctor Doom: armour under a belted wool tunic
+const METAL = 0.85;
+export const DoomTorso: React.FC<{ look: Look }> = ({ look }) => {
+  const steel = look.sleeve;
+  const g = look.top; // tunic green
+  const gold = look.belt ?? "#C9A43A";
+  return (
+    <group>
+      {/* the steel cuirass is its own shell under everything */}
+      <Shell prof={torsoProf(1.03)} c={steel} s={[SX, 1, SZ]} metal={METAL} />
+      {/* the tunic: heavy wool, V-neck showing the steel gorget, side-laced, longer at the back */}
+      <Shell prof={torsoProf(1.085).filter(([, y]) => y <= 0.47)} c={g} s={[SX, 1, SZ]} lining={shade(g, 0.6)} />
+      {[-1, 1].map((s) => (
+        <Blk key={s} s={[0.012, 0.14, 0.01]} c={shade(g, 0.62)} p={[s * 0.035, 0.39, frontZ(0.39, 1.085) + 0.004]} rot={[0, 0, s * 0.35]} />
+      ))}
+      {/* side lacing */}
+      {[-1, 1].flatMap((s) => [0.14, 0.2, 0.26, 0.32].map((y) => <Blk key={`${s}${y}`} s={[0.006, 0.006, 0.05]} c="#2A1E12" p={[s * 0.215, y, 0]} rot={[0, 0, s * 0.6]} />))}
+      {/* steel gorget at the neck, two lames */}
+      <Shell prof={[[0.062, NECK - 0.035], [0.074, NECK + 0.035]]} c={steel} metal={METAL} />
+      <Band r={0.07} t={0.006} c={shade(steel, 1.15)} p={[0, NECK - 0.03, 0]} />
+      {/* layered pauldrons: three steel lames each, rivets */}
+      {[-1, 1].map((s) => (
+        <group key={s} position={[s * SHOULDER_X * 1.02, SHY + 0.02, 0]}>
+          {[0, 1, 2].map((i) => (
+            <mesh key={i} position={[s * i * 0.012, -i * 0.03, 0]} scale={[1.2 - i * 0.05, 0.75, 1.08]} castShadow>
+              <sphereGeometry args={[0.078 - i * 0.004, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.55]} />
+              <meshStandardMaterial color={shade(steel, 1 - i * 0.06)} roughness={0.32} metalness={METAL} />
+            </mesh>
+          ))}
+          <Btn p={[s * 0.03, 0.04, 0.05]} c={gold} r={0.007} />
+        </group>
+      ))}
+      {/* the belt: thick leather with the round gold Latverian buckle */}
+      <Band r={0.126} t={0.019} c="#3A2614" p={[0, 0.06, 0]} s={[SX * 1.0, SZ * 1.32, 1]} />
+      <mesh position={[0, 0.06, 0.142]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.036, 0.036, 0.016, 28]} />
+        <meshStandardMaterial color={gold} roughness={0.25} metalness={0.9} />
+      </mesh>
+      <mesh position={[0, 0.06, 0.151]}>
+        <torusGeometry args={[0.024, 0.004, 8, 24]} />
+        <meshStandardMaterial color={shade(gold, 0.7)} roughness={0.3} metalness={0.9} />
+      </mesh>
+    </group>
+  );
+};
+export const DoomArmPiece: React.FC<{ look: Look; part: "upper" | "elbow" | "fore"; bend: number }> = ({ look, part, bend }) => {
+  const steel = look.sleeve;
+  if (part === "upper")
+    return (
+      <>
+        <Tube r={0.058} r2={0.054} h={UPPER_ARM - 0.02} c={steel} p={[0, -UPPER_ARM / 2 + 0.01, 0]} metal={METAL} />
+        {[0.08, 0.16].map((y) => <Band key={y} r={0.058} t={0.005} c={shade(steel, 0.7)} p={[0, -y, 0]} />)}
+      </>
+    );
+  if (part === "elbow")
+    return (
+      <mesh scale={[1, 1 - 0.08 * Math.min(1, bend / 1.6), 1.1]} castShadow>
+        <sphereGeometry args={[0.058, 18, 12]} />
+        <meshStandardMaterial color={shade(steel, 1.08)} roughness={0.3} metalness={METAL} />
+      </mesh>
+    );
+  const h = FOREARM - 0.04;
+  return (
+    <>
+      {/* gauntlet: flared steel cuff, segmented, a dark leather glove under */}
+      <Tube r={0.056} r2={0.07} h={h} c={steel} p={[0, -h / 2, 0]} metal={METAL} />
+      {[0.35, 0.6, 0.85].map((k) => <Band key={k} r={0.058 + 0.012 * k} t={0.005} c={shade(steel, 0.68)} p={[0, -h * k, 0]} />)}
+    </>
+  );
+};
+export const DoomLegPiece: React.FC<{ look: Look; part: "thigh" | "knee" | "shin" }> = ({ look, part }) => {
+  const steel = look.pants;
+  if (part === "thigh") return <Tube r={0.08} r2={0.072} h={THIGH - 0.02} c={shade(steel, 0.9)} p={[0, -THIGH / 2 + 0.01, 0]} metal={METAL} />;
+  if (part === "knee")
+    return (
+      <mesh position={[0, 0, 0.02]} scale={[1, 1, 1.15]} castShadow>
+        <sphereGeometry args={[0.074, 18, 12]} />
+        <meshStandardMaterial color={shade(steel, 1.1)} roughness={0.3} metalness={METAL} />
+      </mesh>
+    );
+  const h = SHIN - 0.015;
+  return (
+    <>
+      <Tube r={0.07} r2={0.074} h={h} c={steel} p={[0, -h / 2, 0]} metal={METAL} />
+      <Blk s={[0.012, h - 0.05, 0.012]} c={shade(steel, 1.2)} p={[0, -h / 2, 0.072]} metal={0.9} rough={0.3} />
+      <Tube r={0.085} r2={0.082} h={h * 0.4} c={look.shoes} p={[0, -h * 0.8, 0]} />
+    </>
+  );
+};
+
+// ---------------------------------------------------------------- Mahoraga: bare sculpted torso, pleated hakama, obi
+export const MuscleTorso: React.FC<{ look: Look }> = ({ look }) => {
+  const sk = look.skin;
+  const deep = shade(sk, 0.86);
+  const sash = look.top2;
+  return (
+    <group>
+      {/* pectorals + abdominal blocks + obliques: raised skin forms, not paint */}
+      {[-1, 1].map((s) => (
+        <mesh key={s} position={[s * 0.075, 0.37, frontZ(0.37, 1) - 0.02]} rotation={[0.15, s * 0.3, 0]} scale={[1.25, 0.8, 0.55]} castShadow>
+          <sphereGeometry args={[0.07, 20, 14]} />
+          <meshStandardMaterial color={sk} roughness={0.55} />
+        </mesh>
+      ))}
+      {[0.27, 0.21, 0.15].flatMap((y) =>
+        [-1, 1].map((s) => (
+          <mesh key={`${y}${s}`} position={[s * 0.03, y, frontZ(y, 1) - 0.012]} scale={[1, 0.8, 0.45]} castShadow>
+            <sphereGeometry args={[0.03, 14, 10]} />
+            <meshStandardMaterial color={sk} roughness={0.55} />
+          </mesh>
+        )),
+      )}
+      <Blk s={[0.004, 0.17, 0.004]} c={deep} p={[0, 0.2, frontZ(0.2, 1) + 0.004]} />
+      {[-1, 1].map((s) => (
+        <Blk key={s} s={[0.004, 0.12, 0.004]} c={deep} p={[s * 0.11, 0.2, frontZ(0.2, 1) - 0.01]} rot={[0, 0, s * 0.35]} />
+      ))}
+      {/* obi: a wide pale sash wound twice, knot at the left hip */}
+      <Band r={0.13} t={0.03} c={sash} p={[0, 0.05, 0]} s={[SX * 1.02, SZ * 1.3, 1]} />
+      <Band r={0.132} t={0.008} c={shade(sash, 0.75)} p={[0, 0.085, 0]} s={[SX * 1.02, SZ * 1.3, 1]} />
+      <mesh position={[0.17, 0.05, 0.07]} scale={[1, 0.8, 0.7]} castShadow>
+        <sphereGeometry args={[0.035, 14, 10]} />
+        <meshStandardMaterial color={sash} roughness={0.8} />
+      </mesh>
+    </group>
+  );
+};
+// the hakama (or Doom's tunic skirt): split panels hinged at the waist, each swinging with its leg;
+// hakama panels are long, wide and pleated; the obi tails hang from the knot and swing too
+export const PanelSkirt: React.FC<{ look: Look; pose: Pose }> = ({ look, pose }) => {
+  const hak = look.wear === "hakama";
+  const c = hak ? look.pants : look.top;
+  const len = hak ? 0.98 : 0.46;
+  const flare = hak ? 0.32 : 0.2;
+  const prof: [number, number][] = [
+    [0.126, 0.03],
+    [0.15, -len * 0.3],
+    [flare * 0.85, -len * 0.7],
+    [flare, -len],
+  ];
+  const fl = Math.max(-0.3, Math.min(1.3, pose.legL.lift));
+  const fr = Math.max(-0.3, Math.min(1.3, pose.legR.lift));
+  const back = Math.max(0, -(fl + fr) / 2) + Math.max(0, (fl + fr) / 2) * 0.25;
+  const sc: V3 = [SX * 1.04, 1, SZ * 1.22];
+  const lining = shade(c, 0.55);
+  // pleats: dark fold lines lying on the cloth, running from the waist to the hem along the flare
+  const pleats = (phi0: number, phiLen: number, rot: V3) =>
+    hak
+      ? Array.from({ length: 5 }).map((_, i) => {
+          const ph = phi0 + ((i + 0.5) * phiLen) / 5;
+          const top = new Vector3(Math.sin(ph) * 0.13 * sc[0] * 1.02, 0.0, Math.cos(ph) * 0.13 * sc[2] * 1.02);
+          const bot = new Vector3(Math.sin(ph) * flare * sc[0] * 1.02, -len, Math.cos(ph) * flare * sc[2] * 1.02);
+          const d = bot.clone().sub(top);
+          const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), d.clone().normalize());
+          return (
+            <group key={i} rotation={rot}>
+              <mesh position={top.clone().add(bot).multiplyScalar(0.5)} quaternion={q}>
+                <cylinderGeometry args={[0.003, 0.005, d.length(), 5]} />
+                <meshStandardMaterial color={shade(c, 0.5)} roughness={0.9} />
+              </mesh>
+            </group>
+          );
+        })
+      : null;
+  const fL: V3 = [-Math.max(0, fl) * 0.55 + Math.min(0, fl) * 0.2, 0, 0];
+  const fR: V3 = [-Math.max(0, fr) * 0.55 + Math.min(0, fr) * 0.2, 0, 0];
+  const bk: V3 = [back * 0.35, 0, 0];
+  return (
+    <group>
+      <Shell prof={prof} c={c} s={sc} rot={fL} phi0={0.12} phiLen={1.4} lining={lining} />
+      {pleats(0.12, 1.4, fL)}
+      <Shell prof={prof} c={c} s={sc} rot={fR} phi0={Math.PI * 2 - 1.52} phiLen={1.4} lining={lining} />
+      {pleats(Math.PI * 2 - 1.52, 1.4, fR)}
+      <Shell prof={prof} c={c} s={sc} rot={bk} phi0={1.55} phiLen={1.56} lining={lining} />
+      <Shell prof={prof} c={c} s={sc} rot={bk} phi0={3.17} phiLen={1.56} lining={lining} />
+      {hak ? pleats(1.55, 3.12, bk) : null}
+      {!hak ? <Band r={flare * 0.98} t={0.01} c={shade(c, 0.55)} p={[0, -len + 0.012, 0]} s={[sc[0], sc[2], 1]} /> : null}
+      {hak && look.top2
+        ? [-1, 1].map((s) => (
+            // obi tails from the knot: swing with the near leg
+            <group key={s} position={[0.17 + s * 0.012, 0.03, 0.07]} rotation={[-(s > 0 ? Math.max(0, fl) : Math.max(0, fr)) * 0.3 + 0.05, 0, 0.05 * s]}>
+              <Blk s={[0.04, 0.34, 0.008]} c={look.top2} p={[0, -0.17, 0]} rough={0.85} />
+            </group>
+          ))
+        : null}
+    </group>
+  );
+};
+export const BladeArm: React.FC<{ c: string }> = ({ c }) => (
+  // the Sword of Extermination: a long single-edged blade growing from the back of the right forearm
+  <group position={[-0.06, -FOREARM * 0.4, -0.01]} rotation={[0.05, 0, -0.06]}>
+    <mesh position={[0, -0.32, 0]} castShadow>
+      <boxGeometry args={[0.018, 0.78, 0.07]} />
+      <meshStandardMaterial color={c} roughness={0.15} metalness={0.9} />
+    </mesh>
+    <mesh position={[0, -0.32, 0.038]}>
+      <boxGeometry args={[0.006, 0.76, 0.01]} />
+      <meshStandardMaterial color="#F4F6FA" roughness={0.05} metalness={1} />
+    </mesh>
+    <mesh position={[0, -0.73, 0.012]} rotation={[0, 0, Math.PI]}>
+      <coneGeometry args={[0.04, 0.1, 3]} />
+      <meshStandardMaterial color={c} roughness={0.15} metalness={0.9} />
+    </mesh>
+    <Tube r={0.05} r2={0.058} h={0.08} c="#C9B98A" p={[0, 0.03, 0.03]} metal={0.6} />
+  </group>
+);

@@ -69,3 +69,7 @@ overlay, captions) and follow `docs/alcatraz-reference-analysis.md`.
   anatomical joint limits) and drive secondary motion and events with `src/Lps/physkit.ts`
   (cape chain, braid, topple, knockback, debris/shards with bounces, smoke, frost, shockwave).
   Both are deterministic (integrated from the shot's first frame). See `src/LpsEp07/Episode.tsx`.
+- SFX are designed one-shots processed with Spotify's `pedalboard` (reverb, saturation,
+  compression, pitch, bitcrush; `uv pip install --python ~/.venvs/cbx/bin/python pedalboard`),
+  with no beds or room tone. While words are spoken, the effects bus has the speech band
+  (300 Hz-4 kHz) carved out so the voice stays clear. See `scripts/lps53_audio.py`.

@@ -242,8 +242,10 @@ export const drawFace = (g: CanvasRenderingContext2D, look: Look, e: Expr) => {
       }
     }
   }
-  eye(g, FW / 2 - ex, ey, e.lidR ?? 0, e, look, -1);
-  eye(g, FW / 2 + ex, ey, e.lidL ?? 0, e, look, 1);
+  if (!look.headWings) {
+    eye(g, FW / 2 - ex, ey, e.lidR ?? 0, e, look, -1);
+    eye(g, FW / 2 + ex, ey, e.lidL ?? 0, e, look, 1);
+  }
   if (e.tears) {
     g.fillStyle = `rgba(120,190,255,${0.9 * e.tears})`;
     for (const s of [-1, 1]) {

@@ -1,0 +1,2112 @@
+{
+ "fps": 30,
+ "title": "Could Doctor Doom Beat Mahoraga Without Magic?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "M01",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.2,
+   "set": "duel",
+   "size": "WIDE",
+   "caption": "could doctor doom beat",
+   "cam": {
+    "target": "d.center",
+    "az": 20,
+    "el": 10,
+    "dist": 6.6,
+    "lens": 24,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_stand",
+       "doom_still"
+      ]
+     ]
+    },
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_stand",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "Frame 0: Doom and Mahoraga face off on a scorched Latverian plain, the wheel above its head, the castle on the hill. Claim: DOOM vs MAHORAGA.",
+   "mech": "Cloak settles (physics); wheel hangs still; slow push.",
+   "fx": [
+    "frame-0 claim",
+    "storm sky"
+   ],
+   "sfx": [
+    "low hit"
+   ],
+   "handoff": "",
+   "bg": "Scorched Latverian plain: cracked earth, broken stone pillars, storm clouds, Doom's castle on the hill behind.",
+   "t": [
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "id": "M02",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.0,
+   "set": "duel",
+   "size": "CU",
+   "caption": "mahoraga without magic?",
+   "cam": {
+    "target": "mahoraga.head",
+    "az": 0,
+    "el": 10,
+    "dist": 2.0,
+    "lens": 40,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_stand",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "The eight-handled wheel over its winged head.",
+   "mech": "Wheel hums still; head micro-turn.",
+   "fx": [
+    "wheel glint"
+   ],
+   "sfx": [
+    "metal hum (short)"
+   ],
+   "handoff": "",
+   "bg": "Storm sky behind the wheel.",
+   "t": [
+    1.2,
+    2.2
+   ]
+  },
+  {
+   "id": "M03",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.5,
+   "set": "edo",
+   "size": "LOW",
+   "caption": "mahoraga is the shikigami",
+   "cam": {
+    "target": "e.center",
+    "az": 0,
+    "el": -8,
+    "dist": 6.0,
+    "lens": 22,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "e.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_stand",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "Edo-era night: Mahoraga towers over a temple courtyard, lantern light, torii behind.",
+   "mech": "Breathing, wheel still.",
+   "fx": [
+    "lanterns",
+    "night mist"
+   ],
+   "sfx": [
+    "wood creak"
+   ],
+   "handoff": "",
+   "bg": "Edo temple courtyard at night: wooden temple front, torii gate, stone lanterns, raked gravel, mist.",
+   "t": [
+    2.2,
+    3.7
+   ]
+  },
+  {
+   "id": "M04",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.5,
+   "set": "edo",
+   "size": "CU",
+   "caption": "no sorcerer has ever tamed",
+   "cam": {
+    "target": "mahoraga.head",
+    "az": 25,
+    "el": 4,
+    "dist": 1.8,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "e.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_stand",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "Its winged head in lantern light. NEVER TAMED.",
+   "mech": "Head tilts toward camera (calm twitch).",
+   "fx": [
+    "NEVER TAMED label"
+   ],
+   "sfx": [
+    "low growl"
+   ],
+   "handoff": "",
+   "bg": "Lantern bokeh, temple eaves.",
+   "t": [
+    3.7,
+    5.2
+   ]
+  },
+  {
+   "id": "M05",
+   "clip": 1,
+   "line": 3,
+   "dur": 1.6,
+   "set": "edo",
+   "size": "WIDE",
+   "caption": "the last duel it was summoned for killed both masters",
+   "cam": {
+    "target": "e.center",
+    "az": 30,
+    "el": 22,
+    "dist": 6.5,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "e.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_stand",
+       "maho_idle"
+      ]
+     ]
+    },
+    {
+     "c": "m1",
+     "at": "e.m1",
+     "yaw": 70,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "master_dead"
+      ]
+     ]
+    },
+    {
+     "c": "m2",
+     "at": "e.m2",
+     "yaw": -110,
+     "keys": [
+      [
+       0,
+       "stand_idle",
+       "master_dead"
+      ]
+     ]
+    }
+   ],
+   "action": "The two clan heads lie on the stones; Mahoraga stands between them. BOTH MASTERS: DEAD.",
+   "mech": "Bodies still; lanterns flicker.",
+   "fx": [
+    "stamp"
+   ],
+   "sfx": [
+    "stamp"
+   ],
+   "handoff": "",
+   "bg": "Courtyard stones from above, two fallen clan heads, lanterns.",
+   "t": [
+    5.2,
+    6.8
+   ]
+  },
+  {
+   "id": "M06",
+   "clip": 1,
+   "line": 3,
+   "dur": 1.4,
+   "set": "edo",
+   "size": "CU",
+   "caption": "because its wheel adapts",
+   "cam": {
+    "target": "mahoraga.head",
+    "az": 0,
+    "el": 25,
+    "dist": 2.2,
+    "lens": 40,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "e.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_stand",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "The wheel turns one notch, CLUNK, with a spring overshoot.",
+   "mech": "Wheel click: 45 degrees, overshoot, settle.",
+   "fx": [
+    "wheel click"
+   ],
+   "sfx": [
+    "wheel clunk"
+   ],
+   "handoff": "",
+   "bg": "Night sky, temple roof edge.",
+   "t": [
+    6.8,
+    8.2
+   ]
+  },
+  {
+   "id": "M07",
+   "clip": 1,
+   "line": 3,
+   "dur": 1.6,
+   "set": "edo",
+   "size": "MS",
+   "caption": "to any attack it survives",
+   "cam": {
+    "target": "mahoraga.chest",
+    "az": 20,
+    "el": 4,
+    "dist": 3.0,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "e.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_hit",
+       "maho_roar"
+      ],
+      [
+       14,
+       "maho_stand",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "A wound on its chest seals itself in white light. ADAPTS.",
+   "mech": "Recoil then regenerate (spring back).",
+   "fx": [
+    "regen glow",
+    "ADAPTS label"
+   ],
+   "sfx": [
+    "flesh hiss"
+   ],
+   "handoff": "",
+   "bg": "Temple wall, lantern light.",
+   "t": [
+    8.2,
+    9.8
+   ]
+  },
+  {
+   "id": "M08",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.5,
+   "set": "throne",
+   "size": "WIDE",
+   "caption": "victor von doom rules latveria",
+   "cam": {
+    "target": "t.center",
+    "az": 0,
+    "el": 8,
+    "dist": 6.0,
+    "lens": 24,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "t.throne",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "throne_sit",
+       "doom_still"
+      ]
+     ]
+    }
+   ],
+   "action": "Latveria's throne hall: stone columns, green banners, braziers; Doom on the throne.",
+   "mech": "Breathing; cloak spills over the steps.",
+   "fx": [
+    "braziers"
+   ],
+   "sfx": [
+    "fire crackle (short)"
+   ],
+   "handoff": "",
+   "bg": "Throne hall: stone columns, green banners with the Doom crest, braziers, weapon racks.",
+   "t": [
+    9.8,
+    11.3
+   ]
+  },
+  {
+   "id": "M09",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.2,
+   "set": "throne",
+   "size": "CU",
+   "caption": "in a suit built to fight gods",
+   "cam": {
+    "target": "doom53.head",
+    "az": 10,
+    "el": 4,
+    "dist": 1.2,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "t.throne",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "throne_sit",
+       "doom_still"
+      ]
+     ]
+    }
+   ],
+   "action": "The iron mask inside the green hood.",
+   "mech": "Slow head turn to camera.",
+   "fx": [
+    "mask glint"
+   ],
+   "sfx": [
+    "servo hum"
+   ],
+   "handoff": "",
+   "bg": "Banner green behind the hood.",
+   "t": [
+    11.3,
+    12.5
+   ]
+  },
+  {
+   "id": "M10",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.3,
+   "set": "throne",
+   "size": "MS",
+   "caption": "and he never fires the same weapon",
+   "cam": {
+    "target": "t.rack",
+    "az": 0,
+    "el": 4,
+    "dist": 1.9,
+    "lens": 26,
+    "move": {
+     "pan": 20
+    }
+   },
+   "cast": [],
+   "action": "Pan along the weapon racks: dozens of different gauntlets and cannons. NEVER THE SAME WEAPON TWICE.",
+   "mech": "Camera pan.",
+   "fx": [
+    "rack lights"
+   ],
+   "sfx": [
+    "rack clinks"
+   ],
+   "handoff": "",
+   "bg": "Weapon racks: gauntlets, cannons, emitters in a row, rack lights.",
+   "t": [
+    12.5,
+    13.8
+   ]
+  },
+  {
+   "id": "M11",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.2,
+   "set": "throne",
+   "size": "MS",
+   "caption": "twice",
+   "cam": {
+    "target": "doom53.chest",
+    "az": 20,
+    "el": 6,
+    "dist": 3.4,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "t.throne",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "throne_sit",
+       "doom_still"
+      ],
+      [
+       8,
+       "doom_rise",
+       "doom_still"
+      ],
+      [
+       26,
+       "doom_stand",
+       "doom_still"
+      ]
+     ]
+    }
+   ],
+   "action": "Doom rises from the throne, the cloak swinging off the steps.",
+   "mech": "Rise: weight forward, legs push (spring joints).",
+   "fx": [],
+   "sfx": [
+    "armour clank",
+    "cloak whoosh"
+   ],
+   "handoff": "",
+   "bg": "Throne steps, banners.",
+   "t": [
+    13.8,
+    15.0
+   ]
+  },
+  {
+   "id": "M12",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.6,
+   "set": "rule",
+   "size": "WIDE",
+   "caption": "the rule is simple",
+   "cam": {
+    "target": "r.center",
+    "az": 0,
+    "el": 6,
+    "dist": 5.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [],
+   "action": "RULE card space: the wheel and a giant clock side by side on a dark stage.",
+   "mech": "Clock ticks.",
+   "fx": [
+    "RULE card"
+   ],
+   "sfx": [
+    "tick tock"
+   ],
+   "handoff": "",
+   "bg": "Dark stage, wheel and clock models.",
+   "t": [
+    15.0,
+    16.6
+   ]
+  },
+  {
+   "id": "M13",
+   "clip": 2,
+   "line": 5,
+   "dur": 2.4,
+   "set": "rule",
+   "size": "CU",
+   "caption": "the wheel can only adapt to an attack mahoraga has already survived",
+   "cam": {
+    "target": "r.wheel",
+    "az": 0,
+    "el": 4,
+    "dist": 2.6,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The wheel: one attack goes in, survives, the wheel clicks.",
+   "mech": "Wheel click.",
+   "fx": [
+    "survive → adapt arrow"
+   ],
+   "sfx": [
+    "wheel clunk"
+   ],
+   "handoff": "",
+   "bg": "Dark stage.",
+   "t": [
+    16.6,
+    19.0
+   ]
+  },
+  {
+   "id": "M14",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.6,
+   "set": "rule",
+   "size": "CU",
+   "caption": "a new weapon resets the clock",
+   "cam": {
+    "target": "r.clock",
+    "az": 0,
+    "el": 4,
+    "dist": 2.6,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The clock hand snaps back to zero. RESET.",
+   "mech": "Hand spins back (spring).",
+   "fx": [
+    "RESET label"
+   ],
+   "sfx": [
+    "clock snap"
+   ],
+   "handoff": "",
+   "bg": "Dark stage.",
+   "t": [
+    19.0,
+    20.6
+   ]
+  },
+  {
+   "id": "M15",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.2,
+   "set": "duel",
+   "size": "WIDE",
+   "caption": "his first blast",
+   "cam": {
+    "target": "d.center",
+    "az": 130,
+    "el": 8,
+    "dist": 6.4,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_aim",
+       "doom_still"
+      ]
+     ]
+    },
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_guard",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "Doom raises his right gauntlet; Mahoraga drops into guard.",
+   "mech": "Arm rises on springs; Mahoraga's knees load.",
+   "fx": [
+    "gauntlet charge"
+   ],
+   "sfx": [
+    "charge whine"
+   ],
+   "handoff": "",
+   "bg": "Plain, castle, storm.",
+   "t": [
+    20.6,
+    21.8
+   ]
+  },
+  {
+   "id": "M16",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.4,
+   "set": "duel",
+   "size": "MS",
+   "caption": "tears its chest open",
+   "cam": {
+    "target": "mahoraga.chest",
+    "az": 30,
+    "el": 4,
+    "dist": 3.4,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_guard",
+       "maho_roar"
+      ],
+      [
+       6,
+       "maho_hit",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "A green energy blast tears into its chest; it staggers. WEAPON 1: BLAST.",
+   "mech": "Hit: spine kick back, feet slide.",
+   "fx": [
+    "green beam",
+    "chest wound",
+    "tag"
+   ],
+   "sfx": [
+    "blast",
+    "impact"
+   ],
+   "handoff": "",
+   "bg": "Storm sky, smoke.",
+   "t": [
+    21.8,
+    23.2
+   ]
+  },
+  {
+   "id": "M17",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.2,
+   "set": "duel",
+   "size": "CU",
+   "caption": "the wheel turns once",
+   "cam": {
+    "target": "mahoraga.head",
+    "az": 0,
+    "el": 25,
+    "dist": 2.2,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_hit",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "The wheel clicks one notch. HUD: WHEEL 1.",
+   "mech": "Wheel click with overshoot.",
+   "fx": [
+    "wheel click",
+    "HUD"
+   ],
+   "sfx": [
+    "wheel clunk"
+   ],
+   "handoff": "",
+   "bg": "Storm sky.",
+   "t": [
+    23.2,
+    24.4
+   ]
+  },
+  {
+   "id": "M18",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.2,
+   "set": "duel",
+   "size": "CU",
+   "caption": "so he switches",
+   "cam": {
+    "target": "doom53.hand_r",
+    "az": 60,
+    "el": 8,
+    "dist": 1.2,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_aim",
+       "doom_still"
+      ]
+     ]
+    }
+   ],
+   "action": "Doom's gauntlet re-configures: the emitter changes colour.",
+   "mech": "Wrist turn.",
+   "fx": [
+    "emitter colour change"
+   ],
+   "sfx": [
+    "servo + click"
+   ],
+   "handoff": "",
+   "bg": "Castle soft behind.",
+   "t": [
+    24.4,
+    25.6
+   ]
+  },
+  {
+   "id": "M19",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.2,
+   "set": "duel",
+   "size": "MS",
+   "caption": "a freeze ray",
+   "cam": {
+    "target": "d.side",
+    "az": 40,
+    "el": 8,
+    "dist": 5.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_aim",
+       "doom_still"
+      ]
+     ]
+    },
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_hit",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "A cyan freeze beam; ice grows over its arm. WEAPON 2.",
+   "mech": "Beam pulses.",
+   "fx": [
+    "freeze beam",
+    "ice",
+    "tag"
+   ],
+   "sfx": [
+    "freeze hiss"
+   ],
+   "handoff": "",
+   "bg": "Plain, ice on the ground.",
+   "t": [
+    25.6,
+    26.8
+   ]
+  },
+  {
+   "id": "M20",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.2,
+   "set": "duel",
+   "size": "MS",
+   "caption": "a sonic cannon",
+   "cam": {
+    "target": "d.side",
+    "az": 140,
+    "el": 8,
+    "dist": 5.4,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_aim2",
+       "doom_still"
+      ]
+     ]
+    },
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_hit",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "Sonic rings pound its body. WEAPON 3.",
+   "mech": "Rings travel; its body shudders.",
+   "fx": [
+    "sonic rings",
+    "tag"
+   ],
+   "sfx": [
+    "sonic thumps"
+   ],
+   "handoff": "",
+   "bg": "Plain, dust kicked by the rings.",
+   "t": [
+    26.8,
+    28.0
+   ]
+  },
+  {
+   "id": "M21",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.3,
+   "set": "duel",
+   "size": "MS",
+   "caption": "a molecular scrambler",
+   "cam": {
+    "target": "d.side",
+    "az": 50,
+    "el": 10,
+    "dist": 5.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_aim",
+       "doom_still"
+      ]
+     ]
+    },
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_hit",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "Purple particles scramble its torso. WEAPON 4.",
+   "mech": "Particles swarm.",
+   "fx": [
+    "scrambler swarm",
+    "tag"
+   ],
+   "sfx": [
+    "glitch crackle"
+   ],
+   "handoff": "",
+   "bg": "Plain, purple haze.",
+   "t": [
+    28.0,
+    29.3
+   ]
+  },
+  {
+   "id": "M22",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.3,
+   "set": "duel",
+   "size": "WIDE",
+   "caption": "five deaths in ten seconds",
+   "cam": {
+    "target": "d.center",
+    "az": 60,
+    "el": 12,
+    "dist": 6.6,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_aim2",
+       "doom_still"
+      ]
+     ]
+    },
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_hit",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "Every weapon at once; Mahoraga dies and regenerates. HUD 5 WEAPONS / 10 s.",
+   "mech": "Rapid hits; regen flashes.",
+   "fx": [
+    "HUD counter",
+    "multi-beam"
+   ],
+   "sfx": [
+    "blasts x5"
+   ],
+   "handoff": "",
+   "bg": "Plain lit by every weapon colour.",
+   "t": [
+    29.3,
+    30.6
+   ]
+  },
+  {
+   "id": "M23",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.2,
+   "set": "duel",
+   "size": "CU",
+   "caption": "the wheel still stuck on the first one",
+   "cam": {
+    "target": "mahoraga.head",
+    "az": 0,
+    "el": 25,
+    "dist": 2.2,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_hit",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "The wheel hasn't moved past one. HUD: WHEEL 1.",
+   "mech": "Wheel strains, does not click.",
+   "fx": [
+    "HUD"
+   ],
+   "sfx": [
+    "wheel strain"
+   ],
+   "handoff": "",
+   "bg": "Storm sky.",
+   "t": [
+    30.6,
+    31.8
+   ]
+  },
+  {
+   "id": "M24",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.3,
+   "set": "duel",
+   "size": "CU",
+   "caption": "then the wheel turns",
+   "cam": {
+    "target": "mahoraga.head",
+    "az": 0,
+    "el": 25,
+    "dist": 2.2,
+    "lens": 40,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_stand",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "The wheel finally clicks again.",
+   "mech": "Wheel click.",
+   "fx": [
+    "wheel click"
+   ],
+   "sfx": [
+    "wheel clunk (big)"
+   ],
+   "handoff": "",
+   "bg": "Storm sky.",
+   "t": [
+    31.8,
+    33.1
+   ]
+  },
+  {
+   "id": "M25",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.5,
+   "set": "duel",
+   "size": "MS",
+   "caption": "and it isn't adapting to weapons anymore",
+   "cam": {
+    "target": "mahoraga.chest",
+    "az": 20,
+    "el": 4,
+    "dist": 3.4,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_stand",
+       "maho_idle"
+      ],
+      [
+       12,
+       "maho_guard",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "Mahoraga straightens; its wounds close all at once.",
+   "mech": "Stands up out of the stagger (spring).",
+   "fx": [
+    "regen"
+   ],
+   "sfx": [
+    "flesh hiss"
+   ],
+   "handoff": "",
+   "bg": "Plain.",
+   "t": [
+    33.1,
+    34.6
+   ]
+  },
+  {
+   "id": "M26",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.6,
+   "set": "duel",
+   "size": "MS",
+   "caption": "it's adapting to kinds heat impact energy",
+   "cam": {
+    "target": "mahoraga.chest",
+    "az": -20,
+    "el": 4,
+    "dist": 3.6,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_guard",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "Three badges light up round it: HEAT · IMPACT · ENERGY.",
+   "mech": "Badges pop in.",
+   "fx": [
+    "category badges"
+   ],
+   "sfx": [
+    "three stings"
+   ],
+   "handoff": "",
+   "bg": "Plain, badges.",
+   "t": [
+    34.6,
+    36.2
+   ]
+  },
+  {
+   "id": "M27",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.6,
+   "set": "duel",
+   "size": "WIDE",
+   "caption": "the barrage starts bouncing off",
+   "cam": {
+    "target": "d.center",
+    "az": 80,
+    "el": 8,
+    "dist": 6.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_aim2",
+       "doom_still"
+      ]
+     ]
+    },
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_guard",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "Doom fires everything; the beams deflect off its skin in sparks.",
+   "mech": "Sparks ballistic with bounces.",
+   "fx": [
+    "deflections",
+    "sparks"
+   ],
+   "sfx": [
+    "ricochets"
+   ],
+   "handoff": "",
+   "bg": "Plain, sparks bouncing on the ground.",
+   "t": [
+    36.2,
+    37.8
+   ]
+  },
+  {
+   "id": "M28",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.2,
+   "set": "duel",
+   "size": "CU",
+   "caption": "off",
+   "cam": {
+    "target": "doom53.head",
+    "az": 0,
+    "el": 4,
+    "dist": 1.2,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_aim2",
+       "doom_still"
+      ]
+     ]
+    }
+   ],
+   "action": "The mask, unreadable.",
+   "mech": "Head still.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Castle behind.",
+   "t": [
+    37.8,
+    39.0
+   ]
+  },
+  {
+   "id": "M29",
+   "clip": 4,
+   "line": 9,
+   "dur": 1.8,
+   "set": "duel",
+   "size": "MS",
+   "caption": "but doom never wanted it dead",
+   "cam": {
+    "target": "doom53.chest",
+    "az": 25,
+    "el": 4,
+    "dist": 3.0,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_aim",
+       "doom_still"
+      ],
+      [
+       10,
+       "doom_lower",
+       "doom_still"
+      ]
+     ]
+    }
+   ],
+   "action": "HINGE. Doom lowers his hand. Nothing else moves.",
+   "mech": "Arm lowers through a slow spring.",
+   "fx": [],
+   "sfx": [
+    "silence"
+   ],
+   "handoff": "",
+   "bg": "Plain, still.",
+   "t": [
+    39.0,
+    40.8
+   ]
+  },
+  {
+   "id": "M30",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.7,
+   "set": "duel",
+   "size": "WIDE",
+   "caption": "the barrage was the distraction",
+   "cam": {
+    "target": "d.center",
+    "az": 180,
+    "el": 14,
+    "dist": 6.5,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_lower",
+       "doom_still"
+      ]
+     ]
+    },
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_guard",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "Reverse angle: under Mahoraga, the floor was never floor; rings of blue light wake under its feet.",
+   "mech": "Platform rings rotate up.",
+   "fx": [
+    "platform rings"
+   ],
+   "sfx": [
+    "machine wake"
+   ],
+   "handoff": "",
+   "bg": "Reverse angle: platform rings glowing under its feet, castle far behind Doom.",
+   "t": [
+    40.8,
+    42.5
+   ]
+  },
+  {
+   "id": "M31",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.5,
+   "set": "duel",
+   "size": "INSERT",
+   "caption": "behind it the time platform was open",
+   "cam": {
+    "target": "mahoraga.feet",
+    "az": 20,
+    "el": 30,
+    "dist": 2.0,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_guard",
+       "maho_roar"
+      ],
+      [
+       14,
+       "maho_down",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "Its feet on the glowing Time Platform; it looks down.",
+   "mech": "Head drops to look (head spring).",
+   "fx": [
+    "platform glow"
+   ],
+   "sfx": [
+    "hum rise"
+   ],
+   "handoff": "",
+   "bg": "Platform glyph rings.",
+   "t": [
+    42.5,
+    44.0
+   ]
+  },
+  {
+   "id": "M32",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.8,
+   "set": "duel",
+   "size": "WIDE",
+   "caption": "and doom drops mahoraga into a single second",
+   "cam": {
+    "target": "d.plat",
+    "az": 70,
+    "el": 8,
+    "dist": 6.0,
+    "lens": 24,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_lower",
+       "doom_still"
+      ]
+     ]
+    },
+    {
+     "c": "mahoraga",
+     "at": "d.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_down",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "The platform opens: Mahoraga drops through a column of light and is gone.",
+   "mech": "Drop: gravity + drag (physkit.ballistic).",
+   "fx": [
+    "light column",
+    "drop"
+   ],
+   "sfx": [
+    "portal suck",
+    "boom"
+   ],
+   "handoff": "",
+   "bg": "Light column, plain.",
+   "t": [
+    44.0,
+    45.8
+   ]
+  },
+  {
+   "id": "M33",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.8,
+   "set": "loop",
+   "size": "WIDE",
+   "caption": "looped forever",
+   "cam": {
+    "target": "l.center",
+    "az": 0,
+    "el": 6,
+    "dist": 7.0,
+    "lens": 22,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "l.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_search",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "A pale, endless desert under a frozen sky; a huge clock face behind; Mahoraga alone. 00:00:01 ↺.",
+   "mech": "Time ripple loops every second.",
+   "fx": [
+    "clock sky",
+    "loop counter"
+   ],
+   "sfx": [
+    "tick (reversed)"
+   ],
+   "handoff": "",
+   "bg": "Endless pale desert, frozen sky, giant clock face.",
+   "t": [
+    45.8,
+    47.6
+   ]
+  },
+  {
+   "id": "M34",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.3,
+   "set": "loop",
+   "size": "MS",
+   "caption": "no attack no phenomenon",
+   "cam": {
+    "target": "mahoraga.chest",
+    "az": 30,
+    "el": 4,
+    "dist": 3.6,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "l.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_guard",
+       "maho_roar"
+      ]
+     ]
+    },
+    {
+     "c": "g1",
+     "at": "l.g1",
+     "yaw": 20,
+     "keys": [
+      [
+       0,
+       "maho_search",
+       "maho_idle"
+      ]
+     ]
+    },
+    {
+     "c": "g2",
+     "at": "l.g2",
+     "yaw": -25,
+     "keys": [
+      [
+       0,
+       "maho_search",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "Its afterimages repeat the same second behind it.",
+   "mech": "Ghosts offset in time.",
+   "fx": [
+    "afterimages"
+   ],
+   "sfx": [
+    "rewind blip"
+   ],
+   "handoff": "",
+   "bg": "Desert, afterimages.",
+   "t": [
+    47.6,
+    48.9
+   ]
+  },
+  {
+   "id": "M35",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.4,
+   "set": "loop",
+   "size": "CU",
+   "caption": "nothing to adapt to",
+   "cam": {
+    "target": "mahoraga.head",
+    "az": 0,
+    "el": 25,
+    "dist": 2.2,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "l.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_search",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "The wheel spins freely, searching.",
+   "mech": "Wheel spins (no clicks).",
+   "fx": [
+    "wheel spin"
+   ],
+   "sfx": [
+    "wheel spin whir"
+   ],
+   "handoff": "",
+   "bg": "Frozen sky.",
+   "t": [
+    48.9,
+    50.3
+   ]
+  },
+  {
+   "id": "M36",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.4,
+   "set": "loop",
+   "size": "WIDE",
+   "caption": "the wheel spins looking for an attack",
+   "cam": {
+    "target": "l.center",
+    "az": 160,
+    "el": 18,
+    "dist": 8.0,
+    "lens": 22,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "l.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_search",
+       "maho_idle"
+      ]
+     ]
+    },
+    {
+     "c": "g1",
+     "at": "l.g1",
+     "yaw": 20,
+     "keys": [
+      [
+       0,
+       "maho_search",
+       "maho_idle"
+      ]
+     ]
+    },
+    {
+     "c": "g2",
+     "at": "l.g2",
+     "yaw": -25,
+     "keys": [
+      [
+       0,
+       "maho_search",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "Wide desert; the clock hand jumps back every second.",
+   "mech": "Loop reset flash every 30 frames.",
+   "fx": [
+    "clock hand reset"
+   ],
+   "sfx": [
+    "tick (reversed)"
+   ],
+   "handoff": "",
+   "bg": "Desert and clock.",
+   "t": [
+    50.3,
+    51.7
+   ]
+  },
+  {
+   "id": "M37",
+   "clip": 6,
+   "line": 11,
+   "dur": 1.1,
+   "set": "loop",
+   "size": "CU",
+   "caption": "that never comes",
+   "cam": {
+    "target": "mahoraga.head",
+    "az": 30,
+    "el": 4,
+    "dist": 1.8,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "l.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_search",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "Its head turns side to side, searching.",
+   "mech": "Head turns (head spring).",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Desert haze.",
+   "t": [
+    51.7,
+    52.8
+   ]
+  },
+  {
+   "id": "M38",
+   "clip": 6,
+   "line": 12,
+   "dur": 1.3,
+   "set": "loop",
+   "size": "MS",
+   "caption": "it cannot die it cannot leave",
+   "cam": {
+    "target": "mahoraga.chest",
+    "az": -20,
+    "el": 6,
+    "dist": 3.6,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "l.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_guard",
+       "maho_roar"
+      ]
+     ]
+    }
+   ],
+   "action": "It strikes at nothing; the second resets.",
+   "mech": "Blade arm swings, resets.",
+   "fx": [
+    "reset flash"
+   ],
+   "sfx": [
+    "swing whoosh",
+    "rewind"
+   ],
+   "handoff": "",
+   "bg": "Desert.",
+   "t": [
+    52.8,
+    54.1
+   ]
+  },
+  {
+   "id": "M39",
+   "clip": 6,
+   "line": 12,
+   "dur": 1.4,
+   "set": "loop",
+   "size": "WIDE",
+   "caption": "history's strongest shikigami",
+   "cam": {
+    "target": "l.center",
+    "az": 30,
+    "el": 30,
+    "dist": 9.0,
+    "lens": 22,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "l.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_search",
+       "maho_idle"
+      ]
+     ]
+    },
+    {
+     "c": "g1",
+     "at": "l.g1",
+     "yaw": 20,
+     "keys": [
+      [
+       0,
+       "maho_search",
+       "maho_idle"
+      ]
+     ]
+    },
+    {
+     "c": "g2",
+     "at": "l.g2",
+     "yaw": -25,
+     "keys": [
+      [
+       0,
+       "maho_search",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "From above: tiny in the endless desert inside the clock.",
+   "mech": "Slow crane.",
+   "fx": [
+    "clock ring"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Desert from above inside the clock ring.",
+   "t": [
+    54.1,
+    55.5
+   ]
+  },
+  {
+   "id": "M40",
+   "clip": 6,
+   "line": 12,
+   "dur": 1.3,
+   "set": "duel",
+   "size": "MS",
+   "caption": "beaten by a clock",
+   "cam": {
+    "target": "doom53.chest",
+    "az": 160,
+    "el": 6,
+    "dist": 3.2,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doom53",
+     "at": "d.doom",
+     "yaw": 180,
+     "keys": [
+      [
+       0,
+       "doom_lower",
+       "doom_still"
+      ]
+     ]
+    }
+   ],
+   "action": "Doom turns away; the closed platform shows a tiny clock face where Mahoraga stood.",
+   "mech": "Cloak swings with the turn.",
+   "fx": [
+    "clock emblem"
+   ],
+   "sfx": [
+    "clock tick"
+   ],
+   "handoff": "",
+   "bg": "Plain; closed platform with a small clock face.",
+   "t": [
+    55.5,
+    56.8
+   ]
+  },
+  {
+   "id": "M41",
+   "clip": 6,
+   "line": 13,
+   "dur": 1.7,
+   "set": "loop",
+   "size": "WIDE",
+   "caption": "that wheel is still turning inside that second",
+   "cam": {
+    "target": "l.center",
+    "az": 80,
+    "el": 6,
+    "dist": 6.0,
+    "lens": 24,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "l.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_stand",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "Frame-0 composition again, but Doom's side is empty desert.",
+   "mech": "Slow push.",
+   "fx": [
+    "frame-0 echo"
+   ],
+   "sfx": [
+    "wheel tick"
+   ],
+   "handoff": "",
+   "bg": "Desert, frame-0 framing, empty side.",
+   "t": [
+    56.8,
+    58.5
+   ]
+  },
+  {
+   "id": "M42",
+   "clip": 6,
+   "line": 13,
+   "dur": 1.5,
+   "set": "loop",
+   "size": "ECU",
+   "caption": "still waiting for an enemy who",
+   "cam": {
+    "target": "mahoraga.head",
+    "az": 0,
+    "el": 25,
+    "dist": 1.6,
+    "lens": 50,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "mahoraga",
+     "at": "l.maho",
+     "yaw": 0,
+     "keys": [
+      [
+       0,
+       "maho_stand",
+       "maho_idle"
+      ]
+     ]
+    }
+   ],
+   "action": "The wheel turning; cut mid-word into the loop restart.",
+   "mech": "Freeze at 60%.",
+   "fx": [
+    "freeze",
+    "‘…’"
+   ],
+   "sfx": [
+    "cut"
+   ],
+   "handoff": "LOOP → M01: the face-off",
+   "bg": "Frozen sky.",
+   "t": [
+    58.5,
+    60.0
+   ]
+  }
+ ]
+}

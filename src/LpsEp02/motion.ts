@@ -146,6 +146,19 @@ Object.assign(EXTRA_POSES, {
   swat_aim: { legL: { lift: 0.25, out: 0.14, knee: 0.35 }, legR: { lift: -0.2, out: 0.12, knee: 0.22 }, hipDrop: 0.05, armL: { lift: 1.4, out: -0.3, elbow: 0.45, curl: 0.85 }, armR: { lift: 1.35, out: -0.15, elbow: 0.55, curl: 0.95, thumb: 0.8 }, spine: 0.1, headPitch: 0.05 },
   swat_low: { ...standLegs, armL: { lift: 0.6, out: -0.3, elbow: 1.0, curl: 0.85 }, armR: { lift: 0.55, out: -0.12, elbow: 0.9, curl: 0.95, thumb: 0.8 }, spine: 0.04 },
 });
+// ---- EP53 "Could Doctor Doom Beat Mahoraga Without Magic?"
+Object.assign(EXTRA_POSES, {
+  doom_stand: { legL: { lift: 0.04, out: 0.13, knee: 0.05 }, legR: { lift: -0.04, out: 0.12, knee: 0.04 }, armL: fist(0.12, 0.18, 0.3), armR: fist(0.12, 0.18, 0.3), spine: -0.02, headPitch: 0.02 },
+  doom_aim: { legL: { lift: 0.28, out: 0.14, knee: 0.3 }, legR: { lift: -0.25, out: 0.12, knee: 0.12 }, hipDrop: 0.04, armL: fist(0.25, 0.2, 0.5), armR: { lift: 1.52, out: -0.04, elbow: 0.04, curl: 0.2, thumb: 0.3, wrist: -0.35 }, spine: 0.06, twist: 0.18 },
+  doom_aim2: { legL: { lift: 0.28, out: 0.14, knee: 0.3 }, legR: { lift: -0.25, out: 0.12, knee: 0.12 }, hipDrop: 0.04, armL: { lift: 1.5, out: -0.05, elbow: 0.05, curl: 0.2, thumb: 0.3, wrist: -0.35 }, armR: { lift: 1.45, out: -0.12, elbow: 0.1, curl: 0.2, wrist: -0.35 }, spine: 0.08 },
+  doom_lower: { legL: { lift: 0.06, out: 0.13, knee: 0.06 }, legR: { lift: -0.06, out: 0.12, knee: 0.05 }, armL: fist(0.12, 0.18, 0.3), armR: { lift: 0.35, out: 0.1, elbow: 0.35, curl: 0.4, wrist: 0.1 }, spine: -0.03, headPitch: -0.04 },
+  doom_rise: { legL: { lift: 0.75, out: 0.15, knee: 0.9 }, legR: { lift: 0.4, out: 0.14, knee: 0.75 }, hipDrop: 0.25, armL: { lift: 0.65, out: 0.35, elbow: 0.5, curl: 0.8 }, armR: { lift: 0.65, out: 0.35, elbow: 0.5, curl: 0.8 }, spine: 0.25, headPitch: -0.1 },
+  maho_stand: { legL: { lift: 0.05, out: 0.12, knee: 0.08 }, legR: { lift: -0.05, out: 0.12, knee: 0.06 }, armL: { lift: 0.12, out: 0.22, elbow: 0.35, curl: 0.6 }, armR: { lift: 0.18, out: 0.25, elbow: 0.25, curl: 0.9 }, spine: 0.06, headPitch: 0.05 },
+  maho_guard: { legL: { lift: 0.4, out: 0.15, knee: 0.5 }, legR: { lift: -0.3, out: 0.14, knee: 0.25 }, hipDrop: 0.08, armL: { lift: 1.0, out: 0.3, elbow: 1.2, curl: 0.9 }, armR: { lift: 1.25, out: 0.15, elbow: 0.7, curl: 1.0, twist: 0.4 }, spine: 0.18 },
+  maho_hit: { legL: { lift: -0.25, out: 0.14, knee: 0.3 }, legR: { lift: 0.3, out: 0.12, knee: 0.4 }, armL: { lift: 0.9, out: 0.75, elbow: 0.5, curl: 0.4 }, armR: { lift: 0.8, out: 0.7, elbow: 0.4, curl: 0.8 }, spine: -0.35, headPitch: -0.3 },
+  maho_down: { legL: { lift: 0.05, out: 0.14, knee: 0.1 }, legR: { lift: -0.05, out: 0.14, knee: 0.1 }, armL: { lift: 0.3, out: 0.35, elbow: 0.4, curl: 0.5 }, armR: { lift: 0.35, out: 0.35, elbow: 0.3, curl: 0.9 }, spine: 0.3, headPitch: 0.6 },
+  maho_search: { legL: { lift: 0.15, out: 0.15, knee: 0.2 }, legR: { lift: -0.1, out: 0.14, knee: 0.12 }, armL: { lift: 0.5, out: 0.4, elbow: 0.6, curl: 0.7 }, armR: { lift: 0.7, out: 0.3, elbow: 0.5, curl: 1.0 }, spine: 0.1, headYaw: 0.5 },
+});
 export const poseOf = (name: string): Pose => EXTRA_POSES[name] ?? POSES[name] ?? POSES.stand_idle;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));

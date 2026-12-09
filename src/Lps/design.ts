@@ -4,7 +4,7 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -66,12 +66,17 @@ export type Look = {
   // ---- EP06 "Could Johan Liebert Outsmart Walter White?"
   goatee?: string; // moustache + chin beard drawn on the face
   // worn wardrobe (rule since EP06): separate garment shells over the body, never painted on
-  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit";
+  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama";
   // ---- EP07 "Could Batman Outsmart Makima?"
   cowl?: string; // Batman's cowl: a separate 3D mask shell with ears + white lenses (value = cowl colour)
   ringEyes?: string; // Makima's ringed eyes (value = ring colour)
   glove?: string; // hand colour when gloved
   neckRing?: string; // a worn metal collar (EP07 stasis collar); value = core light colour
+  // ---- EP53 "Could Doctor Doom Beat Mahoraga Without Magic?"
+  bulk?: number; // limb/torso thickness multiplier (Mahoraga's mass)
+  bladeArm?: string; // Mahoraga's Sword of Extermination on the right forearm (value = steel colour)
+  wheel?: string; // the eight-handled Dharma wheel floating above the head (value = colour); turned by pose.wheel
+  headWings?: string; // Mahoraga's four head wings where the eyes would be (value = feather colour)
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -197,6 +202,20 @@ export const LOOKS: Record<CharId, Look> = {
     id: "citizen", height: 1.76, skin: "#E8C2A0", hair: "#3A2C24", brow: "#3A2C24", top: "#5A6A7A", top2: "#46525E",
     sleeve: "#5A6A7A", pants: "#3A3E48", shoes: "#2A2420", nose: "#D9A08C", hairStyle: "short", wear: "jacket",
   },
+  doom53: {
+    id: "doom53", height: 1.95, skin: "#9EA6B0", hair: "#9EA6B0", brow: "#9EA6B0", top: "#2F6B3A", top2: "#22502C",
+    sleeve: "#9AA3AE", pants: "#8C95A0", shoes: "#3A3E46", nose: "#9EA6B0", hairStyle: "none", ironMask: "#101114",
+    hood: "#2F6B3A", cape: "#25582F", belt: "#C9A43A", wear: "doomarmor", glove: "#2A2C30",
+  },
+  mahoraga: {
+    id: "mahoraga", height: 2.55, skin: "#E9E6DE", hair: "#E9E6DE", brow: "#C9C4B8", top: "#E9E6DE", top2: "#D8D2C2",
+    sleeve: "#E9E6DE", pants: "#2E2B36", shoes: "#E9E6DE", nose: "#E0D8CC", hairStyle: "none", wear: "hakama", bulk: 1.35,
+    bladeArm: "#C8D0DA", wheel: "#D8C890", headWings: "#F2F0EA",
+  },
+  tsmaster: {
+    id: "tsmaster", height: 1.78, skin: "#E2BC98", hair: "#1A1A1E", brow: "#1A1A1E", top: "#2A2E44", top2: "#E8E2D2",
+    sleeve: "#2A2E44", pants: "#3A3648", shoes: "#1A1A1E", nose: "#D69E86", hairStyle: "short", wear: "coat", coat: "#2A2E44",
+  },
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
     sleeve: "#7A2E2E", pants: "#2E2E34", shoes: "#111", nose: "#C98E78", hairStyle: "short",
@@ -220,6 +239,10 @@ export type Expr = {
 };
 
 export const EXPRESSIONS: Record<string, Expr> = {
+  doom_still: { mouth: "none" },
+  maho_idle: { mouth: "flat" },
+  maho_roar: { mouth: "open" },
+  master_dead: { lidL: 1, lidR: 1, mouth: "o" },
   // ---- EP07
   bat_stern: { lidL: 0.35, lidR: 0.35, mouth: "flat", browAng: 0.3 },
   bat_grit: { lidL: 0.5, lidR: 0.5, mouth: "tch", browAng: 0.45 },
@@ -305,6 +328,7 @@ export type Pose = {
   breathe?: number; // 0..1
   cape?: number[]; // physics: cape panel angles (rad, + = swung back), from physkit.capeChain
   braid?: number; // physics: braid swing (rad), from physkit.braidSwing
+  wheel?: number; // Mahoraga's wheel angle (rad), turned in 45-degree clicks with a spring overshoot
 };
 
 const relaxedArm: Arm = { lift: 0.06, out: 0.1, elbow: 0.16, curl: 0.35, thumb: 0.2 };

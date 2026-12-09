@@ -1,0 +1,1523 @@
+[
+{
+"text": "could",
+"startMs": 225,
+"endMs": 338,
+"timestampMs": 225,
+"confidence": null
+},
+{
+"text": " doctor",
+"startMs": 338,
+"endMs": 625,
+"timestampMs": 338,
+"confidence": null
+},
+{
+"text": " doom",
+"startMs": 625,
+"endMs": 825,
+"timestampMs": 625,
+"confidence": null
+},
+{
+"text": " beat",
+"startMs": 825,
+"endMs": 1050,
+"timestampMs": 825,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "mahoraga",
+"startMs": 1050,
+"endMs": 1625,
+"timestampMs": 1050,
+"confidence": null
+},
+{
+"text": " without",
+"startMs": 1625,
+"endMs": 1875,
+"timestampMs": 1625,
+"confidence": null
+},
+{
+"text": " magic",
+"startMs": 1875,
+"endMs": 2425,
+"timestampMs": 1875,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "mahoraga",
+"startMs": 2705,
+"endMs": 3492,
+"timestampMs": 2705,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 3492,
+"endMs": 3592,
+"timestampMs": 3492,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 3592,
+"endMs": 3692,
+"timestampMs": 3592,
+"confidence": null
+},
+{
+"text": " shikigami",
+"startMs": 3692,
+"endMs": 4205,
+"timestampMs": 3692,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "no",
+"startMs": 4205,
+"endMs": 4392,
+"timestampMs": 4205,
+"confidence": null
+},
+{
+"text": " sorcerer",
+"startMs": 4392,
+"endMs": 4742,
+"timestampMs": 4392,
+"confidence": null
+},
+{
+"text": " has",
+"startMs": 4742,
+"endMs": 4880,
+"timestampMs": 4742,
+"confidence": null
+},
+{
+"text": " ever",
+"startMs": 4880,
+"endMs": 5055,
+"timestampMs": 4880,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "tamed",
+"startMs": 5055,
+"endMs": 5680,
+"timestampMs": 5055,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 5960,
+"endMs": 6023,
+"timestampMs": 5960,
+"confidence": null
+},
+{
+"text": " last",
+"startMs": 6023,
+"endMs": 6260,
+"timestampMs": 6023,
+"confidence": null
+},
+{
+"text": " duel",
+"startMs": 6260,
+"endMs": 6473,
+"timestampMs": 6260,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 6473,
+"endMs": 6548,
+"timestampMs": 6473,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "was",
+"startMs": 6548,
+"endMs": 6660,
+"timestampMs": 6548,
+"confidence": null
+},
+{
+"text": " summoned",
+"startMs": 6660,
+"endMs": 6873,
+"timestampMs": 6660,
+"confidence": null
+},
+{
+"text": " for",
+"startMs": 6873,
+"endMs": 6985,
+"timestampMs": 6873,
+"confidence": null
+},
+{
+"text": " killed",
+"startMs": 6985,
+"endMs": 7285,
+"timestampMs": 6985,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "both",
+"startMs": 7285,
+"endMs": 7510,
+"timestampMs": 7285,
+"confidence": null
+},
+{
+"text": " masters",
+"startMs": 7510,
+"endMs": 8185,
+"timestampMs": 7510,
+"confidence": null
+},
+{
+"text": " because",
+"startMs": 8247,
+"endMs": 8447,
+"timestampMs": 8247,
+"confidence": null
+},
+{
+"text": " its",
+"startMs": 8447,
+"endMs": 8598,
+"timestampMs": 8447,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "wheel",
+"startMs": 8598,
+"endMs": 8885,
+"timestampMs": 8598,
+"confidence": null
+},
+{
+"text": " adapts",
+"startMs": 8885,
+"endMs": 9247,
+"timestampMs": 8885,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 9247,
+"endMs": 9335,
+"timestampMs": 9247,
+"confidence": null
+},
+{
+"text": " any",
+"startMs": 9335,
+"endMs": 9497,
+"timestampMs": 9335,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "attack",
+"startMs": 9497,
+"endMs": 9773,
+"timestampMs": 9497,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 9773,
+"endMs": 9860,
+"timestampMs": 9773,
+"confidence": null
+},
+{
+"text": " survives",
+"startMs": 9860,
+"endMs": 10610,
+"timestampMs": 9860,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "victor",
+"startMs": 10890,
+"endMs": 11115,
+"timestampMs": 10890,
+"confidence": null
+},
+{
+"text": " von",
+"startMs": 11115,
+"endMs": 11340,
+"timestampMs": 11115,
+"confidence": null
+},
+{
+"text": " doom",
+"startMs": 11340,
+"endMs": 11703,
+"timestampMs": 11340,
+"confidence": null
+},
+{
+"text": " rules",
+"startMs": 11703,
+"endMs": 11977,
+"timestampMs": 11703,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "latveria",
+"startMs": 11977,
+"endMs": 12465,
+"timestampMs": 11977,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 12465,
+"endMs": 12553,
+"timestampMs": 12465,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 12553,
+"endMs": 12640,
+"timestampMs": 12553,
+"confidence": null
+},
+{
+"text": " suit",
+"startMs": 12640,
+"endMs": 12865,
+"timestampMs": 12640,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "built",
+"startMs": 12865,
+"endMs": 13027,
+"timestampMs": 12865,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 13027,
+"endMs": 13115,
+"timestampMs": 13027,
+"confidence": null
+},
+{
+"text": " fight",
+"startMs": 13115,
+"endMs": 13315,
+"timestampMs": 13115,
+"confidence": null
+},
+{
+"text": " gods",
+"startMs": 13315,
+"endMs": 13965,
+"timestampMs": 13315,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 14040,
+"endMs": 14152,
+"timestampMs": 14040,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 14152,
+"endMs": 14240,
+"timestampMs": 14152,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 14240,
+"endMs": 14453,
+"timestampMs": 14240,
+"confidence": null
+},
+{
+"text": " fires",
+"startMs": 14453,
+"endMs": 14827,
+"timestampMs": 14453,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 14827,
+"endMs": 14927,
+"timestampMs": 14827,
+"confidence": null
+},
+{
+"text": " same",
+"startMs": 14927,
+"endMs": 15165,
+"timestampMs": 14927,
+"confidence": null
+},
+{
+"text": " weapon",
+"startMs": 15165,
+"endMs": 15440,
+"timestampMs": 15165,
+"confidence": null
+},
+{
+"text": " twice",
+"startMs": 15440,
+"endMs": 16090,
+"timestampMs": 15440,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 16370,
+"endMs": 16445,
+"timestampMs": 16370,
+"confidence": null
+},
+{
+"text": " rule",
+"startMs": 16445,
+"endMs": 16720,
+"timestampMs": 16445,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 16720,
+"endMs": 16832,
+"timestampMs": 16720,
+"confidence": null
+},
+{
+"text": " simple",
+"startMs": 16832,
+"endMs": 17370,
+"timestampMs": 16832,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 17470,
+"endMs": 17570,
+"timestampMs": 17470,
+"confidence": null
+},
+{
+"text": " wheel",
+"startMs": 17570,
+"endMs": 17808,
+"timestampMs": 17570,
+"confidence": null
+},
+{
+"text": " can",
+"startMs": 17808,
+"endMs": 17920,
+"timestampMs": 17808,
+"confidence": null
+},
+{
+"text": " only",
+"startMs": 17920,
+"endMs": 18220,
+"timestampMs": 17920,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "adapt",
+"startMs": 18220,
+"endMs": 18532,
+"timestampMs": 18220,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 18532,
+"endMs": 18608,
+"timestampMs": 18532,
+"confidence": null
+},
+{
+"text": " an",
+"startMs": 18608,
+"endMs": 18682,
+"timestampMs": 18608,
+"confidence": null
+},
+{
+"text": " attack",
+"startMs": 18682,
+"endMs": 19045,
+"timestampMs": 18682,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "mahoraga",
+"startMs": 19045,
+"endMs": 19632,
+"timestampMs": 19045,
+"confidence": null
+},
+{
+"text": " has",
+"startMs": 19632,
+"endMs": 19770,
+"timestampMs": 19632,
+"confidence": null
+},
+{
+"text": " already",
+"startMs": 19770,
+"endMs": 20070,
+"timestampMs": 19770,
+"confidence": null
+},
+{
+"text": " survived",
+"startMs": 20070,
+"endMs": 20745,
+"timestampMs": 20070,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 20845,
+"endMs": 20920,
+"timestampMs": 20845,
+"confidence": null
+},
+{
+"text": " new",
+"startMs": 20920,
+"endMs": 21095,
+"timestampMs": 20920,
+"confidence": null
+},
+{
+"text": " weapon",
+"startMs": 21095,
+"endMs": 21420,
+"timestampMs": 21095,
+"confidence": null
+},
+{
+"text": " resets",
+"startMs": 21420,
+"endMs": 21708,
+"timestampMs": 21420,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 21708,
+"endMs": 21795,
+"timestampMs": 21708,
+"confidence": null
+},
+{
+"text": " clock",
+"startMs": 21795,
+"endMs": 22370,
+"timestampMs": 21795,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "his",
+"startMs": 22650,
+"endMs": 22800,
+"timestampMs": 22650,
+"confidence": null
+},
+{
+"text": " first",
+"startMs": 22800,
+"endMs": 23050,
+"timestampMs": 22800,
+"confidence": null
+},
+{
+"text": " blast",
+"startMs": 23050,
+"endMs": 23375,
+"timestampMs": 23050,
+"confidence": null
+},
+{
+"text": " tears",
+"startMs": 23375,
+"endMs": 23612,
+"timestampMs": 23375,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "its",
+"startMs": 23612,
+"endMs": 23725,
+"timestampMs": 23612,
+"confidence": null
+},
+{
+"text": " chest",
+"startMs": 23725,
+"endMs": 23950,
+"timestampMs": 23725,
+"confidence": null
+},
+{
+"text": " open",
+"startMs": 23950,
+"endMs": 24250,
+"timestampMs": 23950,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 24313,
+"endMs": 24400,
+"timestampMs": 24313,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "wheel",
+"startMs": 24400,
+"endMs": 24650,
+"timestampMs": 24400,
+"confidence": null
+},
+{
+"text": " turns",
+"startMs": 24650,
+"endMs": 24925,
+"timestampMs": 24650,
+"confidence": null
+},
+{
+"text": " once",
+"startMs": 24925,
+"endMs": 25425,
+"timestampMs": 24925,
+"confidence": null
+},
+{
+"text": " so",
+"startMs": 25538,
+"endMs": 25688,
+"timestampMs": 25538,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 25688,
+"endMs": 25788,
+"timestampMs": 25688,
+"confidence": null
+},
+{
+"text": " switches",
+"startMs": 25788,
+"endMs": 26475,
+"timestampMs": 25788,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 26755,
+"endMs": 26843,
+"timestampMs": 26755,
+"confidence": null
+},
+{
+"text": " freeze",
+"startMs": 26843,
+"endMs": 27155,
+"timestampMs": 26843,
+"confidence": null
+},
+{
+"text": " ray",
+"startMs": 27155,
+"endMs": 27555,
+"timestampMs": 27155,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 27655,
+"endMs": 27742,
+"timestampMs": 27655,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "sonic",
+"startMs": 27742,
+"endMs": 28005,
+"timestampMs": 27742,
+"confidence": null
+},
+{
+"text": " cannon",
+"startMs": 28005,
+"endMs": 28455,
+"timestampMs": 28005,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 28530,
+"endMs": 28593,
+"timestampMs": 28530,
+"confidence": null
+},
+{
+"text": " molecular",
+"startMs": 28593,
+"endMs": 28980,
+"timestampMs": 28593,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "scrambler",
+"startMs": 28980,
+"endMs": 29630,
+"timestampMs": 28980,
+"confidence": null
+},
+{
+"text": " five",
+"startMs": 29742,
+"endMs": 30055,
+"timestampMs": 29742,
+"confidence": null
+},
+{
+"text": " deaths",
+"startMs": 30055,
+"endMs": 30318,
+"timestampMs": 30055,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 30318,
+"endMs": 30405,
+"timestampMs": 30318,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "ten",
+"startMs": 30405,
+"endMs": 30668,
+"timestampMs": 30405,
+"confidence": null
+},
+{
+"text": " seconds",
+"startMs": 30668,
+"endMs": 31030,
+"timestampMs": 30668,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 31068,
+"endMs": 31155,
+"timestampMs": 31068,
+"confidence": null
+},
+{
+"text": " wheel",
+"startMs": 31155,
+"endMs": 31405,
+"timestampMs": 31155,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "still",
+"startMs": 31405,
+"endMs": 31655,
+"timestampMs": 31405,
+"confidence": null
+},
+{
+"text": " stuck",
+"startMs": 31655,
+"endMs": 31892,
+"timestampMs": 31655,
+"confidence": null
+},
+{
+"text": " on",
+"startMs": 31892,
+"endMs": 31992,
+"timestampMs": 31892,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 31992,
+"endMs": 32080,
+"timestampMs": 31992,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "first",
+"startMs": 32080,
+"endMs": 32318,
+"timestampMs": 32080,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 32318,
+"endMs": 32755,
+"timestampMs": 32318,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "then",
+"startMs": 33035,
+"endMs": 33148,
+"timestampMs": 33035,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 33148,
+"endMs": 33235,
+"timestampMs": 33148,
+"confidence": null
+},
+{
+"text": " wheel",
+"startMs": 33235,
+"endMs": 33460,
+"timestampMs": 33235,
+"confidence": null
+},
+{
+"text": " turns",
+"startMs": 33460,
+"endMs": 33810,
+"timestampMs": 33460,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 33847,
+"endMs": 33947,
+"timestampMs": 33847,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 33947,
+"endMs": 34022,
+"timestampMs": 33947,
+"confidence": null
+},
+{
+"text": " isn't",
+"startMs": 34022,
+"endMs": 34197,
+"timestampMs": 34022,
+"confidence": null
+},
+{
+"text": " adapting",
+"startMs": 34197,
+"endMs": 34497,
+"timestampMs": 34197,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "to",
+"startMs": 34497,
+"endMs": 34585,
+"timestampMs": 34497,
+"confidence": null
+},
+{
+"text": " weapons",
+"startMs": 34585,
+"endMs": 34872,
+"timestampMs": 34585,
+"confidence": null
+},
+{
+"text": " anymore",
+"startMs": 34872,
+"endMs": 35485,
+"timestampMs": 34872,
+"confidence": null
+},
+{
+"text": " it's",
+"startMs": 35548,
+"endMs": 35672,
+"timestampMs": 35548,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "adapting",
+"startMs": 35672,
+"endMs": 36022,
+"timestampMs": 35672,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 36022,
+"endMs": 36110,
+"timestampMs": 36022,
+"confidence": null
+},
+{
+"text": " kinds",
+"startMs": 36110,
+"endMs": 36685,
+"timestampMs": 36110,
+"confidence": null
+},
+{
+"text": " heat",
+"startMs": 36798,
+"endMs": 37210,
+"timestampMs": 36798,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "impact",
+"startMs": 37310,
+"endMs": 37910,
+"timestampMs": 37310,
+"confidence": null
+},
+{
+"text": " energy",
+"startMs": 38010,
+"endMs": 38485,
+"timestampMs": 38010,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 38585,
+"endMs": 38685,
+"timestampMs": 38585,
+"confidence": null
+},
+{
+"text": " barrage",
+"startMs": 38685,
+"endMs": 39097,
+"timestampMs": 38685,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "starts",
+"startMs": 39097,
+"endMs": 39310,
+"timestampMs": 39097,
+"confidence": null
+},
+{
+"text": " bouncing",
+"startMs": 39310,
+"endMs": 39610,
+"timestampMs": 39310,
+"confidence": null
+},
+{
+"text": " off",
+"startMs": 39610,
+"endMs": 40110,
+"timestampMs": 39610,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 40830,
+"endMs": 40967,
+"timestampMs": 40830,
+"confidence": null
+},
+{
+"text": " doom",
+"startMs": 40967,
+"endMs": 41255,
+"timestampMs": 40967,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 41255,
+"endMs": 41455,
+"timestampMs": 41255,
+"confidence": null
+},
+{
+"text": " wanted",
+"startMs": 41455,
+"endMs": 41668,
+"timestampMs": 41455,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "it",
+"startMs": 41668,
+"endMs": 41755,
+"timestampMs": 41668,
+"confidence": null
+},
+{
+"text": " dead",
+"startMs": 41755,
+"endMs": 42280,
+"timestampMs": 41755,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 42730,
+"endMs": 42792,
+"timestampMs": 42730,
+"confidence": null
+},
+{
+"text": " barrage",
+"startMs": 42792,
+"endMs": 43255,
+"timestampMs": 42792,
+"confidence": null
+},
+{
+"text": " was",
+"startMs": 43255,
+"endMs": 43367,
+"timestampMs": 43255,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 43367,
+"endMs": 43442,
+"timestampMs": 43367,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "distraction",
+"startMs": 43442,
+"endMs": 44280,
+"timestampMs": 43442,
+"confidence": null
+},
+{
+"text": " behind",
+"startMs": 44380,
+"endMs": 44692,
+"timestampMs": 44380,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 44692,
+"endMs": 44755,
+"timestampMs": 44692,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 44792,
+"endMs": 44880,
+"timestampMs": 44792,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "time",
+"startMs": 44880,
+"endMs": 45130,
+"timestampMs": 44880,
+"confidence": null
+},
+{
+"text": " platform",
+"startMs": 45130,
+"endMs": 45542,
+"timestampMs": 45130,
+"confidence": null
+},
+{
+"text": " was",
+"startMs": 45542,
+"endMs": 45655,
+"timestampMs": 45542,
+"confidence": null
+},
+{
+"text": " open",
+"startMs": 45655,
+"endMs": 46155,
+"timestampMs": 45655,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 46255,
+"endMs": 46380,
+"timestampMs": 46255,
+"confidence": null
+},
+{
+"text": " doom",
+"startMs": 46380,
+"endMs": 46655,
+"timestampMs": 46380,
+"confidence": null
+},
+{
+"text": " drops",
+"startMs": 46655,
+"endMs": 46980,
+"timestampMs": 46655,
+"confidence": null
+},
+{
+"text": " mahoraga",
+"startMs": 46980,
+"endMs": 47592,
+"timestampMs": 46980,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "into",
+"startMs": 47592,
+"endMs": 47767,
+"timestampMs": 47592,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 47767,
+"endMs": 47842,
+"timestampMs": 47767,
+"confidence": null
+},
+{
+"text": " single",
+"startMs": 47842,
+"endMs": 48092,
+"timestampMs": 47842,
+"confidence": null
+},
+{
+"text": " second",
+"startMs": 48092,
+"endMs": 48580,
+"timestampMs": 48092,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "looped",
+"startMs": 48680,
+"endMs": 48930,
+"timestampMs": 48680,
+"confidence": null
+},
+{
+"text": " forever",
+"startMs": 48930,
+"endMs": 49555,
+"timestampMs": 48930,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "no",
+"startMs": 49835,
+"endMs": 49972,
+"timestampMs": 49835,
+"confidence": null
+},
+{
+"text": " attack",
+"startMs": 49972,
+"endMs": 50485,
+"timestampMs": 49972,
+"confidence": null
+},
+{
+"text": " no",
+"startMs": 50585,
+"endMs": 50760,
+"timestampMs": 50585,
+"confidence": null
+},
+{
+"text": " phenomenon",
+"startMs": 50760,
+"endMs": 51260,
+"timestampMs": 50760,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "nothing",
+"startMs": 51310,
+"endMs": 51547,
+"timestampMs": 51310,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 51547,
+"endMs": 51622,
+"timestampMs": 51547,
+"confidence": null
+},
+{
+"text": " adapt",
+"startMs": 51622,
+"endMs": 51935,
+"timestampMs": 51622,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 51935,
+"endMs": 52210,
+"timestampMs": 51935,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 52535,
+"endMs": 52635,
+"timestampMs": 52535,
+"confidence": null
+},
+{
+"text": " wheel",
+"startMs": 52635,
+"endMs": 52897,
+"timestampMs": 52635,
+"confidence": null
+},
+{
+"text": " spins",
+"startMs": 52897,
+"endMs": 53310,
+"timestampMs": 52897,
+"confidence": null
+},
+{
+"text": " looking",
+"startMs": 53347,
+"endMs": 53547,
+"timestampMs": 53347,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "for",
+"startMs": 53547,
+"endMs": 53647,
+"timestampMs": 53547,
+"confidence": null
+},
+{
+"text": " an",
+"startMs": 53647,
+"endMs": 53722,
+"timestampMs": 53647,
+"confidence": null
+},
+{
+"text": " attack",
+"startMs": 53722,
+"endMs": 54072,
+"timestampMs": 53722,
+"confidence": null
+},
+{
+"text": " that",
+"startMs": 54072,
+"endMs": 54185,
+"timestampMs": 54072,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "never",
+"startMs": 54185,
+"endMs": 54385,
+"timestampMs": 54185,
+"confidence": null
+},
+{
+"text": " comes",
+"startMs": 54385,
+"endMs": 55010,
+"timestampMs": 54385,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "it",
+"startMs": 55290,
+"endMs": 55377,
+"timestampMs": 55290,
+"confidence": null
+},
+{
+"text": " cannot",
+"startMs": 55377,
+"endMs": 55615,
+"timestampMs": 55377,
+"confidence": null
+},
+{
+"text": " die",
+"startMs": 55615,
+"endMs": 55840,
+"timestampMs": 55615,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 55877,
+"endMs": 55977,
+"timestampMs": 55877,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "cannot",
+"startMs": 55977,
+"endMs": 56215,
+"timestampMs": 55977,
+"confidence": null
+},
+{
+"text": " leave",
+"startMs": 56215,
+"endMs": 56765,
+"timestampMs": 56215,
+"confidence": null
+},
+{
+"text": " history's",
+"startMs": 56865,
+"endMs": 57215,
+"timestampMs": 56865,
+"confidence": null
+},
+{
+"text": " strongest",
+"startMs": 57215,
+"endMs": 57665,
+"timestampMs": 57215,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "shikigami",
+"startMs": 57665,
+"endMs": 58165,
+"timestampMs": 57665,
+"confidence": null
+},
+{
+"text": " beaten",
+"startMs": 58215,
+"endMs": 58452,
+"timestampMs": 58215,
+"confidence": null
+},
+{
+"text": " by",
+"startMs": 58452,
+"endMs": 58552,
+"timestampMs": 58452,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 58552,
+"endMs": 58615,
+"timestampMs": 58552,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "clock",
+"startMs": 58615,
+"endMs": 59165,
+"timestampMs": 58615,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "that",
+"startMs": 59445,
+"endMs": 59595,
+"timestampMs": 59445,
+"confidence": null
+},
+{
+"text": " wheel",
+"startMs": 59595,
+"endMs": 59782,
+"timestampMs": 59595,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 59782,
+"endMs": 59857,
+"timestampMs": 59782,
+"confidence": null
+},
+{
+"text": " still",
+"startMs": 59857,
+"endMs": 60020,
+"timestampMs": 59857,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "turning",
+"startMs": 60020,
+"endMs": 60257,
+"timestampMs": 60020,
+"confidence": null
+},
+{
+"text": " inside",
+"startMs": 60257,
+"endMs": 60607,
+"timestampMs": 60257,
+"confidence": null
+},
+{
+"text": " that",
+"startMs": 60607,
+"endMs": 60770,
+"timestampMs": 60607,
+"confidence": null
+},
+{
+"text": " second",
+"startMs": 60770,
+"endMs": 61245,
+"timestampMs": 60770,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "still",
+"startMs": 61345,
+"endMs": 61570,
+"timestampMs": 61345,
+"confidence": null
+},
+{
+"text": " waiting",
+"startMs": 61570,
+"endMs": 61832,
+"timestampMs": 61570,
+"confidence": null
+},
+{
+"text": " for",
+"startMs": 61832,
+"endMs": 61932,
+"timestampMs": 61832,
+"confidence": null
+},
+{
+"text": " an",
+"startMs": 61932,
+"endMs": 62020,
+"timestampMs": 61932,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "enemy",
+"startMs": 62020,
+"endMs": 62295,
+"timestampMs": 62020,
+"confidence": null
+},
+{
+"text": " who",
+"startMs": 62295,
+"endMs": 62695,
+"timestampMs": 62295,
+"confidence": null,
+"pageBreakAfter": true
+}
+]

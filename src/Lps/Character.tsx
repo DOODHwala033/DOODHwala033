@@ -3,7 +3,7 @@
 // neck, high narrow shoulders, long tube arms, mitten hands with 4 sausage
 // fingers + thumb. FK groups: a limb points down (-Y); character faces +Z.
 import { useMemo } from "react";
-import { CanvasTexture, Quaternion, SRGBColorSpace, Vector3 } from "three";
+import { BackSide, CanvasTexture, FrontSide, Quaternion, SRGBColorSpace, Vector3 } from "three";
 import {
   EGG_Y, FOREARM, HEAD_CY, HEAD_R, HIP_X, HIP_Y, NECK_BASE, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM,
   type Arm, type Expr, type Leg, type Look, type Pose,
@@ -250,7 +250,7 @@ const Hand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop }> = ({ s
 const ArmChain: React.FC<{ sx: number; arm: Arm; look: Look; prop?: Prop; plate?: boolean }> = ({ sx, arm, look, prop, plate }) => {
   const sl = look.wear ? underColours(look).arm : look.sleeve;
   return (
-  <group position={[sx * SHOULDER_X, SHOULDER_Y - HIP_Y, 0]} rotation={[-arm.lift, sx * (arm.twist ?? 0), sx * arm.out]} rotation-order="XZY">
+  <group position={[sx * SHOULDER_X * (look.bulk ?? 1), SHOULDER_Y - HIP_Y, 0]} rotation={[-arm.lift, sx * (arm.twist ?? 0), sx * arm.out]} rotation-order="XZY" scale={[look.bulk ?? 1, 1, look.bulk ?? 1]}>
     <Cap r={0.046} len={UPPER_ARM - 0.06} c={sl} p={[0, -UPPER_ARM / 2, 0]} />
     <UpperSleeve look={look} />
     {plate ? <Box s={[0.012, 0.07, 0.07]} c="#B8BEC7" p={[sx * 0.036, -0.09, 0]} rough={0.3} /> : null}
@@ -271,7 +271,7 @@ const ArmChain: React.FC<{ sx: number; arm: Arm; look: Look; prop?: Prop; plate?
 const LegChain: React.FC<{ sx: number; leg: Leg; look: Look }> = ({ sx, leg, look }) => {
   const lc = look.wear ? underColours(look).leg : look.pants;
   return (
-  <group position={[sx * HIP_X, 0, 0]} rotation={[-leg.lift, 0, sx * leg.out]}>
+  <group position={[sx * HIP_X * (look.bulk ?? 1), 0, 0]} rotation={[-leg.lift, 0, sx * leg.out]} scale={[look.bulk ?? 1, 1, look.bulk ?? 1]}>
     <Cap r={0.066} len={THIGH - 0.08} c={lc} p={[0, -THIGH / 2, 0]} />
     <ThighWear look={look} sx={sx} />
     <group position={[0, -THIGH, 0]} rotation={[leg.knee, 0, 0]}>
@@ -422,7 +422,7 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
             );
           })()}
           {/* raised 3D sausage brows */}
-          {!look.silhouette && !look.blindfold
+          {!look.silhouette && !look.blindfold && !look.headWings
             ? [-1, 1].map((s) => {
                 const p = egg(sph(0.5 + s * EYE_DU, EYE_V - 0.165, R * 1.025));
                 return (
@@ -505,6 +505,26 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
           <Cyl r={R * 1.02} r2={R * 1.1} h={0.07} c={look.top} p={[0, R * EGG_Y * 0.7, 0]} />
           <Box s={[R * 1.3, 0.012, R * 0.55]} c="#111111" p={[0, R * EGG_Y * 0.55, R * 0.85]} rot={[0.2, 0, 0]} rough={0.3} />
           <Ball r={0.016} c="#D9B54A" p={[0, R * EGG_Y * 0.72, R * 1.08]} s={[1, 1, 0.4]} />
+        </>
+      ) : null}
+      {look.headWings ? (
+        <>
+          {/* Mahoraga: two pairs of feathered wings grow where the eyes would be, sweeping back past the ears */}
+          {[-1, 1].flatMap((s) =>
+            [0, 1].map((k) => {
+              const p = egg(sph(0.5 + s * (EYE_DU + 0.05), EYE_V - 0.02 - k * 0.1, R * 0.98));
+              return (
+                <group key={`${s}${k}`} position={p} rotation={[0.1 + k * 0.25, s * 0.55, s * (0.18 + k * 0.32)]}>
+                  {[0, 1, 2, 3].map((f) => (
+                    <mesh key={f} position={[s * (0.05 + f * 0.045), 0.012 - f * 0.012, -0.03 - f * 0.03]} rotation={[0, s * 0.35, s * (0.05 + f * 0.1)]} scale={[1, 0.32, 0.14]} castShadow>
+                      <sphereGeometry args={[0.085 - f * 0.01, 16, 10]} />
+                      <meshStandardMaterial color={f === 3 ? "#CFC9BC" : look.headWings} roughness={0.7} />
+                    </mesh>
+                  ))}
+                </group>
+              );
+            }),
+          )}
         </>
       ) : null}
       {look.cowl ? (
@@ -640,7 +660,12 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
         <group scale={[1, EGG_Y, 0.96]}>
           <mesh position={[0, 0.006, -0.006]}>
             <sphereGeometry args={[R * 1.2, 40, 24, Math.PI * 0.82, Math.PI * 1.36, 0.0, 2.55]} />
-            <meshStandardMaterial color={look.hood} roughness={0.85} side={2} />
+            <meshStandardMaterial color={look.hood} roughness={0.85} side={FrontSide} />
+          </mesh>
+          {/* the hood's darker wool lining, seen round the face opening */}
+          <mesh position={[0, 0.006, -0.006]}>
+            <sphereGeometry args={[R * 1.19, 40, 24, Math.PI * 0.82, Math.PI * 1.36, 0.0, 2.55]} />
+            <meshStandardMaterial color="#14281A" roughness={0.9} side={BackSide} />
           </mesh>
         </group>
       ) : null}
@@ -787,6 +812,30 @@ const Braid: React.FC<{ c: string; swing: number }> = ({ c, swing }) => {
   return <group position={[0, -HEAD_R * EGG_Y * 0.55, -HEAD_R * 0.92]}>{seg(0)}</group>;
 };
 
+// Mahoraga's eight-handled Dharma wheel, floating above the head; angle from the Episode (45-degree clicks)
+const Wheel: React.FC<{ c: string; angle: number }> = ({ c, angle }) => (
+  <group position={[0, HEAD_R * EGG_Y + 0.26, -0.02]} rotation={[0, 0, angle]}>
+    <mesh castShadow>
+      <torusGeometry args={[0.2, 0.017, 10, 48]} />
+      <meshStandardMaterial color={c} roughness={0.3} metalness={0.75} />
+    </mesh>
+    <mesh rotation={[Math.PI / 2, 0, 0]}>
+      <cylinderGeometry args={[0.045, 0.045, 0.03, 20]} />
+      <meshStandardMaterial color={c} roughness={0.3} metalness={0.75} />
+    </mesh>
+    {Array.from({ length: 8 }).map((_, i) => {
+      const a = (i / 8) * Math.PI * 2;
+      return (
+        <group key={i} rotation={[0, 0, a]}>
+          <Cyl r={0.008} h={0.16} c={c} p={[0, 0.12, 0]} rough={0.3} />
+          <Cyl r={0.011} h={0.09} c={c} p={[0, 0.255, 0]} rough={0.3} />
+          <Ball r={0.018} c={c} p={[0, 0.305, 0]} rough={0.3} />
+        </group>
+      );
+    })}
+  </group>
+);
+
 // ---------------------------------------------------------------- full body
 export const LpsCharacter: React.FC<{
   look: Look;
@@ -805,16 +854,19 @@ export const LpsCharacter: React.FC<{
     <group scale={[k, k, k]}>
       <group position={[0, HIP_Y - (pose.hipDrop ?? 0), 0]}>
         {/* pelvis */}
-        <Ball r={0.12} c={look.pants} p={[0, 0.02, 0]} s={[1.4, 0.85, 0.95]} />
+        <Ball r={0.12} c={look.pants} p={[0, 0.02, 0]} s={[1.4 * (look.bulk ?? 1), 0.85, 0.95 * (look.bulk ?? 1)]} />
         <LegChain sx={1} leg={pose.legL} look={look} />
         <LegChain sx={-1} leg={pose.legR} look={look} />
-        <SkirtWear look={look} pose={pose} />
+        <group scale={[look.bulk ?? 1, 1, look.bulk ?? 1]}>
+          <SkirtWear look={look} pose={pose} />
+        </group>
         {look.coat && !look.wear ? (
           // knee-length coat skirt
           <Cyl r={0.15} r2={0.22} h={0.5} c={look.coat} p={[0, -0.18, 0]} s={[1, 1, 0.78]} open rough={look.silhouette ? 0.85 : 0.6} />
         ) : null}
         <group rotation={[pose.spine ?? 0, pose.twist ?? 0, 0]}>
           {/* waist + chest: rounded blocks; high, boxy shoulders */}
+          <group scale={[look.bulk ?? 1, 1, look.bulk ?? 1]}>
           <Cap r={0.11} len={0.1} c={torsoC} p={[0, 0.14, 0]} s={[1.18, 1, 0.78]} rough={look.silhouette ? 0.85 : 0.65} />
           <group scale={[br, br, br]} position={[0, 0.31, 0]}>
             <Cap r={0.135} len={0.14} c={torsoC} s={[1.45, 1, 0.74]} rough={look.silhouette ? 0.85 : 0.65} />
@@ -824,6 +876,7 @@ export const LpsCharacter: React.FC<{
           ))}
           <group scale={[br, br, br]} position={[0, 0.31 * (1 - br), 0]}>
             <TorsoWear look={look} />
+          </group>
           </group>
           <WaistWear look={look} />
           <CapeWear look={look} pose={pose} />
@@ -929,6 +982,7 @@ export const LpsCharacter: React.FC<{
             <group position={[0, headC, 0]}>
               <LpsHead look={look} expr={expr} masked={masked} />
               {look.hairStyle === "braid" ? <Braid c={look.hair} swing={pose.braid ?? 0} /> : null}
+              {look.wheel ? <Wheel c={look.wheel} angle={pose.wheel ?? 0} /> : null}
             </group>
           </group>
         </group>
