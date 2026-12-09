@@ -242,6 +242,21 @@ export const drawFace = (g: CanvasRenderingContext2D, look: Look, e: Expr) => {
       }
     }
   }
+  if (look.blankFace) {
+    // SCP-096: no eyes, no mouth worth showing: two faint hollow shadows where the eyes would be, a long faint seam
+    for (const sd of [-1, 1]) {
+      const gr = g.createRadialGradient(FW / 2 + sd * ex, ey, 4, FW / 2 + sd * ex, ey, 46);
+      gr.addColorStop(0, "rgba(40,30,30,0.55)");
+      gr.addColorStop(1, "rgba(40,30,30,0)");
+      g.fillStyle = gr;
+      g.beginPath();
+      g.ellipse(FW / 2 + sd * ex, ey, 46, 58, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.fillStyle = "rgba(60,40,40,0.25)";
+    g.fillRect(FW / 2 - 70, MOUTH_V * FW, 140, 5);
+    return;
+  }
   if (!look.headWings) {
     eye(g, FW / 2 - ex, ey, e.lidR ?? 0, e, look, -1);
     eye(g, FW / 2 + ex, ey, e.lidL ?? 0, e, look, 1);

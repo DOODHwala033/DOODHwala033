@@ -16,6 +16,7 @@ import { LpsSheetEp54, SHEET54_W, SHEET54_H } from "./Lps/SheetEp54";
 import { LpsSheetEp55, SHEET55_W, SHEET55_H } from "./Lps/SheetEp55";
 import { HandSheet, HAND_W, HAND_H } from "./Lps/HandSheet";
 import { LpsSheetEp56, SHEET56_W, SHEET56_H } from "./Lps/SheetEp56";
+import { LpsSheetEp57, SHEET57_W, SHEET57_H } from "./Lps/SheetEp57";
 import { LpsEp02, LPS02_DURATION, LPS02_FPS, lps02Schema } from "./LpsEp02/Episode";
 import { LpsEp01, LPS01_DURATION, LPS01_FPS, lps01Schema } from "./LpsEp01/Episode";
 import { LpsEp03, LPS03_DURATION, LPS03_FPS, lps03Schema } from "./LpsEp03/Episode";
@@ -27,6 +28,7 @@ import { LpsEp53, LPS53_DURATION, LPS53_FPS, lps53Schema } from "./LpsEp53/Episo
 import { LpsEp54, LPS54_DURATION, LPS54_FPS, lps54Schema } from "./LpsEp54/Episode";
 import { LpsEp55, LPS55_DURATION, LPS55_FPS, lps55Schema } from "./LpsEp55/Episode";
 import { LpsEp56, LPS56_DURATION, LPS56_FPS, lps56Schema } from "./LpsEp56/Episode";
+import { LpsEp57, LPS57_DURATION, LPS57_FPS, lps57Schema } from "./LpsEp57/Episode";
 import { LpsEp53CaptionReel, REEL_DURATION } from "./LpsEp53/CaptionReel";
 import { Gk01, GK01_DURATION, GK01_FPS, gk01Schema } from "./Gk01/Episode";
 import { Ep43, EP43_DURATION, EP43_FPS, ep43Schema } from "./Ep43/Episode";
@@ -299,6 +301,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="LpsEp06" component={LpsEp06} durationInFrames={LPS06_DURATION} fps={LPS06_FPS} width={1080} height={1920} schema={lps06Schema} defaultProps={{ audioFile: "lps06/voice.mp3" }} />
         <Composition id="LpsEp07" component={LpsEp07} durationInFrames={LPS07_DURATION} fps={LPS07_FPS} width={1080} height={1920} schema={lps07Schema} defaultProps={{ audioFile: "lps07/voice.mp3" }} />
         <Composition id="LpsEp53" component={LpsEp53} durationInFrames={LPS53_DURATION} fps={LPS53_FPS} width={1080} height={1920} schema={lps53Schema} defaultProps={{ audioFile: "lps53/voice.mp3", captionStyle: "pop" as const }} />
+        <Composition id="LpsEp57" component={LpsEp57} durationInFrames={LPS57_DURATION} fps={LPS57_FPS} width={1080} height={1920} schema={lps57Schema} defaultProps={{ audioFile: "lps57/voice.mp3", captionStyle: "pop" as const }} />
         <Composition id="LpsEp56" component={LpsEp56} durationInFrames={LPS56_DURATION} fps={LPS56_FPS} width={1080} height={1920} schema={lps56Schema} defaultProps={{ audioFile: "lps56/mix.mp3", captionStyle: "pop" as const }} />
         <Composition id="LpsEp55" component={LpsEp55} durationInFrames={LPS55_DURATION} fps={LPS55_FPS} width={1080} height={1920} schema={lps55Schema} defaultProps={{ audioFile: "lps55/mix.mp3", captionStyle: "pop" as const }} />
         <Composition id="LpsEp54" component={LpsEp54} durationInFrames={LPS54_DURATION} fps={LPS54_FPS} width={1080} height={1920} schema={lps54Schema} defaultProps={{ audioFile: "lps54/mix.mp3", captionStyle: "pop" as const }} />
@@ -315,6 +318,7 @@ export const RemotionRoot: React.FC = () => {
         <Still id="LpsSheetEp55" component={LpsSheetEp55} width={SHEET55_W} height={SHEET55_H} />
         <Still id="HandSheet" component={HandSheet} width={HAND_W} height={HAND_H} />
         <Still id="LpsSheetEp56" component={LpsSheetEp56} width={SHEET56_W} height={SHEET56_H} />
+        <Still id="LpsSheetEp57" component={LpsSheetEp57} width={SHEET57_W} height={SHEET57_H} />
         <Still id="LpsThumbEp04" component={LpsThumbEp04} width={1080} height={1920} defaultProps={{ wide: false }} />
         <Still id="LpsThumbEp04Wide" component={LpsThumbEp04} width={1280} height={720} defaultProps={{ wide: true }} />
         <Still id="LpsThumbEp53" component={LpsThumbEp53} width={1080} height={1920} defaultProps={{ wide: false }} />

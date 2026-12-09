@@ -244,6 +244,9 @@ export const LpsHand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop
         <group position={[-sx * 0.03, -0.11, 0.04]} rotation={[0, sx * 0.6, 0]}>
           <Box s={[0.1, 0.075, 0.003]} c="#F4F2EC" rough={0.4} />
           <Box s={[0.088, 0.06, 0.001]} c="#3A4250" p={[0, 0.002, 0.002]} rough={0.4} />
+          {/* a pale blurred figure in the print; the face hidden under a black redaction bar */}
+          <Box s={[0.016, 0.03, 0.001]} c="#C8C4BC" p={[0, -0.006, 0.0032]} rough={0.6} />
+          <Box s={[0.03, 0.012, 0.001]} c="#050505" p={[0, 0.016, 0.0036]} rough={0.6} />
         </group>
       ) : null}
       {prop === "deathnote" ? (
@@ -388,7 +391,7 @@ export const LpsHand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop
 const ArmChain: React.FC<{ sx: number; arm: Arm; look: Look; prop?: Prop; plate?: boolean }> = ({ sx, arm, look, prop, plate }) => {
   const sl = look.wear ? underColours(look).arm : look.sleeve;
   return (
-  <group position={[sx * SHOULDER_X * (look.bulk ?? 1), SHOULDER_Y - HIP_Y, 0]} rotation={[-arm.lift, sx * (arm.twist ?? 0), sx * arm.out]} rotation-order="XZY" scale={[look.bulk ?? 1, 1, look.bulk ?? 1]}>
+  <group position={[sx * SHOULDER_X * (look.bulk ?? 1), SHOULDER_Y - HIP_Y, 0]} rotation={[-arm.lift, sx * (arm.twist ?? 0), sx * arm.out]} rotation-order="XZY" scale={[look.bulk ?? 1, look.armLen ?? 1, look.bulk ?? 1]}>
     <Cap r={0.046} len={UPPER_ARM - 0.06} c={sl} p={[0, -UPPER_ARM / 2, 0]} />
     <UpperSleeve look={look} />
     {plate ? <Box s={[0.012, 0.07, 0.07]} c="#B8BEC7" p={[sx * 0.036, -0.09, 0]} rough={0.3} /> : null}
@@ -810,7 +813,7 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
             );
           })()}
           {/* raised 3D sausage brows */}
-          {!look.silhouette && !look.blindfold && !look.headWings
+          {!look.silhouette && !look.blindfold && !look.headWings && !look.blankFace
             ? [-1, 1].map((s) => {
                 const p = egg(sph(0.5 + s * EYE_DU, EYE_V - 0.165, R * 1.025));
                 return (
@@ -978,12 +981,21 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
             return (
               <mesh key={s} position={p} rotation={[0, s * 0.36, s * (0.3 + (expr.browAng ?? 0) * 0.6)]} scale={[0.034, 0.012 * (1.15 - 0.75 * lid), 0.008]}>
                 <sphereGeometry args={[1, 20, 12]} />
-                <meshStandardMaterial color="#F4F6F8" emissive="#DDE6F0" emissiveIntensity={0.35} roughness={0.2} />
+                <meshStandardMaterial color={look.lensColor ?? "#F4F6F8"} emissive={look.lensColor ? "#000000" : "#DDE6F0"} emissiveIntensity={look.lensColor ? 0 : 0.35} roughness={look.lensColor ? 0.08 : 0.2} metalness={look.lensColor ? 0.4 : 0} />
               </mesh>
             );
           })}
+          {/* Daredevil: two short horns swept back from the brow */}
+          {look.cowlHorns
+            ? [-1, 1].map((s) => (
+                <mesh key={`h${s}`} position={[s * R * 0.42, R * EGG_Y * 0.92, R * 0.52]} rotation={[-0.55, 0, -s * 0.35]} castShadow>
+                  <coneGeometry args={[0.02, 0.085, 10]} />
+                  <meshStandardMaterial color={look.cowl} roughness={0.36} metalness={0.15} />
+                </mesh>
+              ))
+            : null}
           {/* pointed ears */}
-          {[-1, 1].map((s) => (
+          {(look.cowlHorns ? [] : [-1, 1]).map((s) => (
             <mesh key={s} position={[s * R * 0.55, R * EGG_Y * 0.9, -R * 0.08]} rotation={[0, 0, -s * 0.12]} castShadow>
               <coneGeometry args={[0.03, 0.12, 4]} />
               <meshStandardMaterial color={look.cowl} roughness={0.42} metalness={0.15} />

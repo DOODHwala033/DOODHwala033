@@ -8,7 +8,9 @@ export type Surface = "cinder" | "lino" | "terrazzo" | "wood" | "subway" | "ceil
   // EP55: Wayne Manor, the cave, the gala
   | "parquet" | "panel" | "damask" | "rock" | "grate" | "marble" | "books" | "brick"
   // EP56: the plaza and the stone bridge
-  | "cobble" | "stoneblock";
+  | "cobble" | "stoneblock"
+  // EP57: the containment site
+  | "steelplate" | "hazard";
 const H = (x: number) => {
   const v = Math.sin(x * 127.1 + 311.7) * 43758.5453;
   return v - Math.floor(v);
@@ -666,6 +668,81 @@ const DRAW: Record<Surface, { size: number; draw: (g: Ctx, b: Ctx, S: number, ti
         }
       }
       speckle(g, 1500, S, (i) => `rgba(0,0,0,${0.06 + H(i) * 0.1})`, 2, 9);
+    },
+  },
+  steelplate: {
+    // riveted steel wall plates: big panels, raised seams, rivet rows, rust weeping from the rivets, scuffs
+    size: 512,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = tint;
+      g.fillRect(0, 0, S, S);
+      b.fillStyle = "#A0A0A0";
+      b.fillRect(0, 0, S, S);
+      for (let i = 0; i < 260; i++) {
+        g.fillStyle = `rgba(${H(i) > 0.5 ? "255,255,255" : "0,0,0"},${0.02 + H(i * 3) * 0.05})`;
+        g.fillRect(H(i * 1.7) * S, H(i * 2.9) * S, 40 + H(i * 5) * 120, 1 + H(i * 7) * 2);
+      }
+      const n = 2;
+      const P = S / n;
+      for (let r = 0; r < n; r++)
+        for (let c = 0; c < n; c++) {
+          const x = c * P;
+          const y = r * P;
+          g.fillStyle = "rgba(0,0,0,0.35)";
+          g.fillRect(x, y, P, 4);
+          g.fillRect(x, y, 4, P);
+          g.fillStyle = "rgba(255,255,255,0.08)";
+          g.fillRect(x + 4, y + 4, P - 4, 2);
+          b.fillStyle = "#505050";
+          b.fillRect(x, y, P, 5);
+          b.fillRect(x, y, 5, P);
+          for (let k = 0; k < 8; k++) {
+            for (const [rx, ry] of [[x + 14 + k * (P - 28) / 7, y + 14], [x + 14, y + 14 + k * (P - 28) / 7]]) {
+              g.fillStyle = "rgba(0,0,0,0.4)";
+              g.beginPath();
+              g.arc(rx, ry, 5, 0, Math.PI * 2);
+              g.fill();
+              g.fillStyle = "rgba(255,255,255,0.18)";
+              g.beginPath();
+              g.arc(rx - 1.5, ry - 1.5, 2.5, 0, Math.PI * 2);
+              g.fill();
+              const rg = g.createLinearGradient(rx, ry, rx, ry + 40 + H(rx + ry) * 60);
+              rg.addColorStop(0, "rgba(120,60,20,0.35)");
+              rg.addColorStop(1, "rgba(120,60,20,0)");
+              g.fillStyle = rg;
+              g.fillRect(rx - 2, ry, 4, 40 + H(rx + ry) * 60);
+              b.fillStyle = "#F0F0F0";
+              b.beginPath();
+              b.arc(rx, ry, 5, 0, Math.PI * 2);
+              b.fill();
+            }
+          }
+        }
+    },
+  },
+  hazard: {
+    // painted hazard stripes (yellow/black at 45°), worn through to the concrete in patches
+    size: 256,
+    draw: (g, b, S, tint) => {
+      g.fillStyle = tint;
+      g.fillRect(0, 0, S, S);
+      g.fillStyle = "#141414";
+      for (let k = -S; k < S * 2; k += 64) {
+        g.beginPath();
+        g.moveTo(k, 0);
+        g.lineTo(k + 32, 0);
+        g.lineTo(k + 32 - S, S);
+        g.lineTo(k - S, S);
+        g.fill();
+      }
+      b.fillStyle = "#909090";
+      b.fillRect(0, 0, S, S);
+      for (let i = 0; i < 40; i++) {
+        g.fillStyle = `rgba(120,118,110,${0.5 + H(i) * 0.4})`;
+        g.beginPath();
+        g.ellipse(H(i * 3) * S, H(i * 7) * S, 4 + H(i * 2) * 16, 2 + H(i * 5) * 8, H(i) * 3, 0, Math.PI * 2);
+        g.fill();
+      }
     },
   },
 };

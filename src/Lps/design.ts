@@ -4,7 +4,7 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster" | "jane" | "dexter" | "detective" | "alfred" | "bruce" | "light55" | "doctor" | "puppet" | "l56" | "johan56" | "watari" | "vic1" | "vic2" | "vic3";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster" | "jane" | "dexter" | "detective" | "alfred" | "bruce" | "light55" | "doctor" | "puppet" | "l56" | "johan56" | "watari" | "vic1" | "vic2" | "vic3" | "dd" | "scp096" | "mtf";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -89,6 +89,12 @@ export type Look = {
   stetho?: string; // stethoscope hung round the neck (doctors)
   // ---- EP56 "Could L Catch Johan Without Becoming His Pawn?"
   turtleneck?: string; // a rolled turtleneck under an open jacket (Johan); value = knit colour
+  // ---- EP57 "Could Daredevil Survive SCP-096?"
+  emblem?: "bat" | "dd" | "none"; // chest emblem on the armoured suit (wear "batsuit"); dd = no forearm fins
+  cowlHorns?: boolean; // the cowl has two short horns instead of pointed ears (Daredevil)
+  lensColor?: string; // cowl lens colour (default white)
+  blankFace?: boolean; // SCP-096: no features but two faint hollows (the face is never shown)
+  armLen?: number; // arm length multiplier (096's long arms)
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -297,6 +303,22 @@ export const LOOKS: Record<CharId, Look> = {
     id: "vic3", height: 1.75, skin: "#EBCDB4", hair: "#8A6A4A", brow: "#7A5A3A", top: "#7A8A9A", top2: "#E8E8EC",
     sleeve: "#7A8A9A", pants: "#3A3A40", shoes: "#2A2420", nose: "#E0A898", hairStyle: "short", wear: "shirt",
   },
+  // ---- EP57: Daredevil (dark-red armoured suit, horned cowl with dark lenses, DD on the chest), SCP-096 (2.4 m,
+  // emaciated, corpse-pale, long arms, a blank face that is never shown), MTF soldiers (tactical + helmet, rifles)
+  dd: {
+    id: "dd", height: 1.85, skin: "#E2B998", hair: "#2A1A14", brow: "#2A1A14", top: "#7A121A", top2: "#5A0E14",
+    sleeve: "#7A121A", pants: "#7A121A", shoes: "#3A0A0E", nose: "#D69E86", hairStyle: "none", wear: "batsuit",
+    cowl: "#6A0E16", glove: "#4A0A10", belt: "#4A0A10", emblem: "dd", cowlHorns: true, lensColor: "#2A0608",
+  },
+  scp096: {
+    id: "scp096", height: 2.45, skin: "#E6E2DA", hair: "#E6E2DA", brow: "#E6E2DA", top: "#E6E2DA", top2: "#DCD8D0",
+    sleeve: "#E6E2DA", pants: "#DCD8D0", shoes: "#D8D2C8", nose: "#E0D8CE", hairStyle: "none", barefoot: true, bulk: 0.72,
+    blankFace: true, armLen: 1.32,
+  },
+  mtf: {
+    id: "mtf", height: 1.82, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#2E3428", top2: "#3A4232",
+    sleeve: "#2E3428", pants: "#2E3428", shoes: "#141614", nose: "#C98E78", hairStyle: "none", wear: "tactical", cap: "helmet", glove: "#1A1C18",
+  },
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
     sleeve: "#7A2E2E", pants: "#2E2E34", shoes: "#111", nose: "#C98E78", hairStyle: "short",
@@ -320,6 +342,14 @@ export type Expr = {
 };
 
 export const EXPRESSIONS: Record<string, Expr> = {
+  // EP57
+  dd_calm: { lidL: 0.3, lidR: 0.3, mouth: "flat", browAng: 0.1 },
+  dd_grit: { lidL: 0.45, lidR: 0.45, mouth: "tch", browAng: 0.35 },
+  dd_pain: { lidL: 0.7, lidR: 0.7, mouth: "open", browAng: 0.5 },
+  dd_listen: { lidL: 0.35, lidR: 0.35, mouth: "flat", browAng: 0.2 },
+  mtf_shut: { lidL: 1, lidR: 1, mouth: "tch", browAng: -0.2 },
+  mtf_open: { lidL: 0, lidR: 0, mouth: "o", pupil: 0.55, browY: 0.006 },
+  scp_none: { lidL: 0, lidR: 0, mouth: "none" },
   // EP56
   l_read: { lidL: 0.25, lidR: 0.25, mouth: "flat", pupil: 0.72, gaze: [0, 0.45] },
   l_see: { lidL: 0, lidR: 0, mouth: "o", pupil: 0.6, browY: 0.004 },

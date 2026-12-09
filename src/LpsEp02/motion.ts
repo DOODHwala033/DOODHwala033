@@ -346,3 +346,24 @@ Object.assign(EXTRA_POSES, {
   vic_rail: { legL: { lift: 0.0, out: 0.06, knee: 0.03 }, legR: { lift: 0.0, out: 0.06, knee: 0.03 }, armL: { lift: 0.25, out: 0.55, elbow: 0.25, curl: 0.3 }, armR: { lift: 0.25, out: 0.55, elbow: 0.25, curl: 0.3 }, spine: -0.05, headPitch: -0.2 },
   vic_wade: { legL: { lift: 0.0, out: 0.07, knee: 0.05 }, legR: { lift: 0.0, out: 0.07, knee: 0.05 }, armL: { lift: 0.15, out: 0.25, elbow: 0.3, curl: 0.3 }, armR: { lift: 0.15, out: 0.25, elbow: 0.3, curl: 0.3 }, spine: 0.04, headPitch: -0.15 },
 });
+
+// ---- EP57 "Could Daredevil Survive SCP-096?"
+const coverArms = { armL: { lift: 1.62, out: -0.2, elbow: 2.3, curl: 0.25, twist: -0.55 }, armR: { lift: 1.62, out: -0.2, elbow: 2.3, curl: 0.25, twist: -0.55 } };
+Object.assign(EXTRA_POSES, {
+  // SCP-096: crouched facing the wall, long hands over its face; standing hunched, still covering; sitting rocking;
+  // the sprint (arms trailing low, head down); the scream (arms flung wide, head thrown back); a claw raking the floor
+  scp_crouch: { legL: { lift: 1.9, out: 0.2, knee: 2.35, foot: 0.3 }, legR: { lift: 1.85, out: 0.2, knee: 2.35, foot: 0.3 }, hipDrop: 0.62, ...coverArms, spine: 0.7, headPitch: 0.6 },
+  scp_stand: { legL: { lift: 0.04, out: 0.08, knee: 0.12 }, legR: { lift: -0.02, out: 0.08, knee: 0.1 }, ...coverArms, spine: 0.42, headPitch: 0.62 },
+  scp_sit: { legL: { lift: 1.55, out: 0.25, knee: 2.2, foot: 0.2 }, legR: { lift: 1.5, out: 0.25, knee: 2.2, foot: 0.2 }, hipDrop: 0.78, ...coverArms, spine: 0.55, headPitch: 0.62 },
+  scp_sprint: { legL: { lift: 0.3, out: 0.08, knee: 0.5 }, legR: { lift: -0.2, out: 0.08, knee: 0.3 }, armL: { lift: -0.5, out: 0.22, elbow: 0.25, curl: 0.35 }, armR: { lift: -0.5, out: 0.22, elbow: 0.25, curl: 0.35 }, spine: 0.62, headPitch: 0.45 },
+  scp_scream: { legL: { lift: 0.1, out: 0.16, knee: 0.25 }, legR: { lift: -0.06, out: 0.16, knee: 0.2 }, armL: { lift: 0.55, out: 1.05, elbow: 0.35, curl: 0.15 }, armR: { lift: 0.55, out: 1.05, elbow: 0.35, curl: 0.15 }, spine: -0.18, headPitch: -0.55 },
+  scp_claw: { legL: { lift: 1.9, out: 0.2, knee: 2.35, foot: 0.3 }, legR: { lift: 1.85, out: 0.2, knee: 2.35, foot: 0.3 }, hipDrop: 0.62, armL: coverArms.armL, armR: { lift: 0.55, out: 0.1, elbow: 0.35, curl: 0.7 }, spine: 0.8, headPitch: 0.25 },
+  // Daredevil: ready stance; walking tall; fingertips reading the wall; listening (head cocked, weight low)
+  dd_stand: { legL: { lift: 0.06, out: 0.13, knee: 0.08 }, legR: { lift: -0.04, out: 0.12, knee: 0.06 }, armL: { lift: 0.12, out: 0.14, elbow: 0.35, curl: 0.55 }, armR: { lift: 0.12, out: 0.14, elbow: 0.35, curl: 0.55 }, spine: 0.04, headPitch: -0.02 },
+  dd_feel: { legL: { lift: 0.06, out: 0.13, knee: 0.08 }, legR: { lift: -0.04, out: 0.12, knee: 0.06 }, armL: { lift: 0.12, out: 0.14, elbow: 0.35, curl: 0.55 }, armR: { lift: 0.75, out: 0.85, elbow: 0.35, curl: 0.2, twist: 0.4 }, spine: 0.05, headPitch: 0.05, headYaw: -0.25, headRoll: -0.12 },
+  dd_listen: { legL: { lift: 0.3, out: 0.16, knee: 0.45 }, legR: { lift: -0.12, out: 0.15, knee: 0.35 }, hipDrop: 0.06, armL: { lift: 0.45, out: 0.3, elbow: 0.6, curl: 0.3 }, armR: { lift: 0.45, out: 0.3, elbow: 0.6, curl: 0.3 }, spine: 0.2, headPitch: 0.05, headRoll: 0.28, headYaw: 0.2 },
+  // MTF soldiers: rifle up; cowering with the rifle low, face turned away, eyes shut
+  mtf_aim: { legL: { lift: 0.2, out: 0.1, knee: 0.25 }, legR: { lift: -0.15, out: 0.1, knee: 0.15 }, armL: { lift: 1.35, out: -0.25, elbow: 0.35, curl: 0.8 }, armR: { lift: 1.5, out: -0.1, elbow: 0.05, curl: 0.9, thumb: 0.8 }, spine: 0.05, headPitch: 0.05 },
+  mtf_cower: { legL: { lift: 0.25, out: 0.12, knee: 0.45 }, legR: { lift: -0.05, out: 0.12, knee: 0.35 }, hipDrop: 0.06, armL: { lift: 0.75, out: -0.2, elbow: 1.3, curl: 0.85 }, armR: { lift: 0.55, out: -0.1, elbow: 1.1, curl: 0.9, thumb: 0.8 }, spine: 0.38, headPitch: 0.4, headYaw: 0.55 },
+  hold_photo: { legL: { lift: 0.0, out: 0.07, knee: 0.04 }, legR: { lift: 0.0, out: 0.07, knee: 0.04 }, armL: { lift: 0.05, out: 0.1, elbow: 0.25, curl: 0.4 }, armR: { lift: 0.85, out: -0.08, elbow: 1.35, curl: 0.5, twist: -0.5 }, spine: 0.12, headPitch: 0.35 },
+});

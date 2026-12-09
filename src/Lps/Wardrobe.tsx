@@ -452,7 +452,7 @@ export const ForeSleeve: React.FC<{ look: Look; sx?: number }> = ({ look, sx = 1
           {/* gauntlet: a rigid black shell over the sleeve, flared cuff, three scalloped fins on the outside */}
           <Tube r={0.06} r2={0.066} h={h * 0.62} c={look.glove ?? "#17181C"} p={[0, -h * 0.66, 0]} />
           <Band r={0.064} t={0.006} c={shade(look.glove ?? "#17181C", 1.15)} p={[0, -h * 0.35, 0]} />
-          {[0, 1, 2].map((i) => (
+          {(look.emblem === "dd" ? [] : [0, 1, 2]).map((i) => (
             <mesh key={i} position={[sx * 0.068, -h * 0.48 - i * 0.045, -0.01]} rotation={[0, 0, sx * -0.5]} castShadow>
               <coneGeometry args={[0.018, 0.06, 3]} />
               <meshStandardMaterial color={look.glove ?? "#17181C"} roughness={0.4} metalness={0.3} />
@@ -601,6 +601,23 @@ export const WaistWear: React.FC<{ look: Look }> = ({ look }) => {
 
 // ---------------------------------------------------------------- batsuit torso + physics cape
 // the bat emblem as a flat shape (outline drawn once)
+// a capital D outline (stem + bowl, hollow), for Daredevil's interlocked DD
+const ddShape = (() => {
+  const sh = new Shape();
+  sh.moveTo(-0.5, -0.6);
+  sh.lineTo(-0.05, -0.6);
+  sh.absarc(-0.05, 0, 0.6, -Math.PI / 2, Math.PI / 2, false);
+  sh.lineTo(-0.5, 0.6);
+  sh.lineTo(-0.5, -0.6);
+  const hole = new Shape();
+  hole.moveTo(-0.3, -0.4);
+  hole.lineTo(-0.05, -0.4);
+  hole.absarc(-0.05, 0, 0.4, -Math.PI / 2, Math.PI / 2, false);
+  hole.lineTo(-0.3, 0.4);
+  hole.lineTo(-0.3, -0.4);
+  sh.holes.push(hole);
+  return sh;
+})();
 const batShape = (() => {
   const sh = new Shape();
   const pts: [number, number][] = [
@@ -619,11 +636,20 @@ export const BatTorso: React.FC<{ look: Look; loose: number }> = ({ look, loose 
     <group>
       {/* moulded chest armour: a second, harder shell over the suit */}
       <Shell prof={[[0.13 * loose, 0.26], [0.149 * loose, 0.33], [0.149 * loose, 0.42], [0.122 * loose, 0.47]]} c={plate} s={[SX * 1.04, 1, SZ * 1.08]} phi0={-1.5} phiLen={3.0} />
-      {/* raised emblem on the plate */}
-      <mesh position={[0, 0.37, frontZ(0.37, loose) * 1.08 + 0.006]} scale={[0.09, 0.09, 1]} castShadow>
-        <extrudeGeometry args={[batShape, { depth: 0.006, bevelEnabled: false }]} />
-        <meshStandardMaterial color="#0C0C0E" roughness={0.35} metalness={0.2} />
-      </mesh>
+      {/* raised emblem on the plate: the bat, or two interlocked D's (Daredevil) */}
+      {look.emblem === "dd" ? (
+        [-0.022, 0.022].map((x, i) => (
+          <mesh key={i} position={[x, 0.38 - i * 0.012, frontZ(0.37, loose) * 1.08 + 0.006]} scale={[0.05, 0.05, 1]} castShadow>
+            <extrudeGeometry args={[ddShape, { depth: 0.006, bevelEnabled: false }]} />
+            <meshStandardMaterial color={shade(c, 0.55)} roughness={0.35} metalness={0.2} />
+          </mesh>
+        ))
+      ) : look.emblem === "none" ? null : (
+        <mesh position={[0, 0.37, frontZ(0.37, loose) * 1.08 + 0.006]} scale={[0.09, 0.09, 1]} castShadow>
+          <extrudeGeometry args={[batShape, { depth: 0.006, bevelEnabled: false }]} />
+          <meshStandardMaterial color="#0C0C0E" roughness={0.35} metalness={0.2} />
+        </mesh>
+      )}
       {/* segmented abdominal armour */}
       {[0.12, 0.17, 0.22].map((y) => (
         <Band key={y} r={0.118 * loose} t={0.005} c={shade(c, 0.7)} p={[0, y, 0.01]} s={[SX * 1.02, SZ * 1.1, 1]} arc={Math.PI} rot={[Math.PI / 2, 0, Math.PI]} />
