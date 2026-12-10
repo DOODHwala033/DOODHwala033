@@ -15,11 +15,18 @@ the five dressed sets, the 47-shot storyboard, the premium PDF and the sound mix
 - the `gown` wear;
 - the `cigar`, `wineglass` and `card` props.
 
-EP58 is rendered (`examples/EP58_final.mp4`). **EP59 "Could Light Win Without Losing His Humanity?" (`src/LpsEp59`)** is
-planned and mixed, ready for `/lps-render-qa`. It is the worked example of:
+EP58 and EP59 are rendered (`examples/EP58_final.mp4`, `examples/EP59_final.mp4`). EP59 is the worked example of:
 - a progressive grade (`GRADE` per clip);
 - the `pigtails` hairstyle and the `eyeGlow` look field;
 - a recurring sound and picture motif (the pen touch at I02/I06/I42/I44).
+
+**EP60 "Spider-Man's Deal With the Devil" (`src/LpsEp60`)** is planned and mixed, ready for `/lps-render-qa`. It is the
+worked example of:
+- a colour script graded per set (`GRADE(clip, set)`: memories warm, hospital cold, everything desaturated after the deal);
+- a per-shot freeze frame (`FREEZE`) and a per-shot key-light scale (`SHOT_K`, the devil's dark corner);
+- a score built only from one-shots (the felt-piano `motif()` and `cello()` in `scripts/lps60_audio.py`);
+- the `long` / `bun` hair, `cannula`, `highCollar`, the `spider` emblem, the `ring` / `ringpalm` / `spidermask` props;
+- hand-insert cameras checked against FK (`partWorld`): see the lessons file.
 
 **Style reference:** the Polystick (Low Poly Stick) channel. The study is `docs/research/24-reference-polystick-study.md`
 and the rules are `.agents/rules/10-reference-style.md`. Its frames are in `reference/`. Compare boards side by side with

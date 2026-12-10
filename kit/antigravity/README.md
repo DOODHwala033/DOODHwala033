@@ -97,8 +97,9 @@ The style reference is the Polystick video you chose.
   colourfulness measured under each frame.
 - **For true frame-by-frame comparison:** put the reference MP4 in `reference/` and follow the study doc.
 
-### EP59 (Light: "Could Light Win Without Losing His Humanity?"): ready to render
-- **Done:**
+### EP59 (Light: "Could Light Win Without Losing His Humanity?"): rendered
+- **Final:** `examples/EP59_final.mp4` (71.5 s, contact sheet `examples/EP59_contact_sheet.png`).
+- **Built:**
   - the voice, checked word for word;
   - the cast: new Misa with pigtails, a gown and glowing red Shinigami eyes; Light's dark-suit variant;
   - six dressed sets, progressively darker: the sunlit room, the KIRA plaza, the task-force board, the TV studio,
@@ -107,8 +108,22 @@ The style reference is the Polystick video you chose.
   - the premium PDF (`examples/EP59_storyboard_premium.pdf`) and the model sheet;
   - the clean sound mix;
   - thumbnails (`examples/EP59_thumbnail*.png`).
+
+### EP60 (Spider-Man: "Spider-Man's Deal With the Devil"): ready to render
+- **Done:**
+  - the voice (Kokoro 1.2x, slower for a tragedy), checked word for word, with grief pauses: a hard silence on
+    "Erased." and 1.0 s before "So they make the deal";
+  - the cast: Peter (plain clothes + the suit with a spider emblem, mask in hand), Mary Jane (new `long` hair), Aunt May
+    (new `bun` hair + `cannula`), Mephisto (new `highCollar`, goatee, glowing eyes in the dark corner);
+  - props: the wedding `ring` (pinched or resting in a palm: `ringpalm`) and the `spidermask`;
+  - six sets on a colour script: the night rooftop, the black void, the sunset wedding, the hospital room (night / cold
+    morning; the one warm lamp dies with the deal), the corridor (a door slams), the golden kitchen;
+  - the 49-shot storyboard: split frame 0, the ring as the recurring object, the empty-hand bookend;
+  - the premium PDF (`examples/EP60_storyboard_premium.pdf`) and the model sheet;
+  - the clean mix: the felt-piano motif as one-shot notes (whole once, then fragments, never resolved after the deal);
+  - thumbnails (`examples/EP60_thumbnail*.png`).
 - **Next:**
-  > /lps-render-qa EP59 (optionally /lps-build-scenes first for an extra animation polish)
+  > /lps-render-qa EP60 (optionally /lps-build-scenes first for an extra animation polish)
 
 ## 5. Render settings
 
@@ -129,7 +144,8 @@ The style reference is the Polystick video you chose.
 | `src/Lps/` | Shared library: characters, wardrobe, faces, hands, bio kit, physics kit, textures, lights, captions, sheets, thumbnails |
 | `src/LpsEp54…57/` | Four finished episodes (EP57 is the template) |
 | `src/LpsEp58/` | EP58 Columbo vs Hannibal (rendered: `examples/EP58_final.mp4`) |
-| `src/LpsEp59/` | EP59 Light (planned + mixed, ready to render) |
+| `src/LpsEp59/` | EP59 Light (rendered: `examples/EP59_final.mp4`) |
+| `src/LpsEp60/` | EP60 Spider-Man's deal (planned + mixed, ready to render) |
 | `reference/` | The style reference frames (Polystick) |
 | `src/LpsEp02`, `src/LpsEp03`, `src/InkMan`, `src/Ep42` | Shared motion, FK, set types, the camera rig and the physics core the episodes import |
 | `scripts/` | Voice, timing, stills, PDF, mix (one per episode), QA, scaffolder |

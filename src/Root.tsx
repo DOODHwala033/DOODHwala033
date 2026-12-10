@@ -10,6 +10,7 @@ import { LpsThumbEp54 } from "./Lps/ThumbEp54";
 import { LpsThumbEp56 } from "./Lps/ThumbEp56";
 import { LpsThumbEp58 } from "./Lps/ThumbEp58";
 import { LpsThumbEp59 } from "./Lps/ThumbEp59";
+import { LpsThumbEp60 } from "./Lps/ThumbEp60";
 import { LpsSheetEp05, SHEET5_W, SHEET5_H } from "./Lps/SheetEp05";
 import { LpsSheetEp06, SHEET6_W, SHEET6_H } from "./Lps/SheetEp06";
 import { LpsSheetEp07, SHEET7_W, SHEET7_H } from "./Lps/SheetEp07";
@@ -341,6 +342,8 @@ export const RemotionRoot: React.FC = () => {
         <Still id="LpsThumbEp54Wide" component={LpsThumbEp54} width={1280} height={720} defaultProps={{ wide: true }} />
         <Still id="LpsThumbEp59" component={LpsThumbEp59} width={1080} height={1920} defaultProps={{ wide: false }} />
         <Still id="LpsThumbEp59Wide" component={LpsThumbEp59} width={1280} height={720} defaultProps={{ wide: true }} />
+        <Still id="LpsThumbEp60" component={LpsThumbEp60} width={1080} height={1920} defaultProps={{ wide: false }} />
+        <Still id="LpsThumbEp60Wide" component={LpsThumbEp60} width={1280} height={720} defaultProps={{ wide: true }} />
         <Still id="LpsThumbEp58" component={LpsThumbEp58} width={1080} height={1920} defaultProps={{ wide: false }} />
         <Still id="LpsThumbEp58Wide" component={LpsThumbEp58} width={1280} height={720} defaultProps={{ wide: true }} />
         <Still id="LpsThumbEp56" component={LpsThumbEp56} width={1080} height={1920} defaultProps={{ wide: false }} />

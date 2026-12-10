@@ -81,3 +81,16 @@ description: "Apply when debugging or QA-ing anything (visual glitches, framing 
   prop that swaps from closed to open between two frames shows up as a QA spike and reads as a glitch (EP59 I05). Give it
   a 0..1 driver (`openK`) eased over at least 0.3 of the shot. A fast swing of a dark cover over a white page still
   causes small spikes. That is real motion and is fine; a one-frame jump is not.
+- Before framing a hand insert, compute where the hand really is with FK (`partWorld(pose, look, anchor, yaw, "hand_r")`;
+  bundle a tiny script with esbuild). A seated character's reaching hand can end up inside the mattress or the table
+  (EP60: Peter's hand was 10 cm under the mattress top), and then every camera on it shows furniture. Fix the pose first,
+  then frame the shot.
+- A lying character (`lie_*` poses) is laid on its back, so arm `lift` points the arm at the ceiling. For arms resting
+  on the bed use a lying pose with lift about 0 and a small elbow bend (`lie_may`).
+- A walking character in a close-up leaves the frame: the camera aims at the anchor, not at the walk. Centre the walk on
+  the anchor (move from -d/2 to +d/2) and keep close-up walks short (0.3 m).
+- A character with `cam.target` aimed at its head who steps toward the camera walks into the lens. Keep `move` small or
+  pull the camera back.
+- If a scene needs music but the channel rule is one-shots, build the score from separate short notes (a three-note
+  motif played as three one-shots), never from a held bed. Silences that matter ("Erased.") must measure -240 dB: check
+  that no tail from the previous shot leaks into them.

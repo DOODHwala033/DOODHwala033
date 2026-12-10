@@ -1,0 +1,59 @@
+{
+  "title": "Spider-Man's Deal With the Devil",
+  "code": "EP60 · InkRush · The Cost of Being a Hero #2",
+  "logline": "A bullet meant for Peter leaves Aunt May dying. The man who saves everyone can't save the woman who raised him; every door closes. Then Mephisto steps out of the dark corner: May will live, but the price is the life Peter built, his marriage to Mary Jane, erased as if they never fell in love. Mary Jane takes his trembling hand and says yes. The next morning May is alive, and Mary Jane walks past him in the corridor like a stranger. The devil smiles: Spider-Man saved another life, and destroyed his own.",
+  "format": "9:16 Short · 1080×1920 · 30 fps · Kokoro VO (am_michael, 1.2×; Mephisto override; a hard silence on 'Erased.', 1.0 s before 'So they make the deal', 0.85 s before the verdict) · WORD POP captions · 49 shots, 82.0 s · colour script: hospital cold blue-white, memories warm amber gold, no warm light after the deal · cut to black",
+  "devices_title": "Psychological storytelling devices used",
+  "clips": {
+    "1": ["THE DEAL", "#5A1A22"],
+    "2": ["THE HOSPITAL", "#2A4A6A"],
+    "3": ["EVERY DOOR CLOSES", "#3A4A4A"],
+    "4": ["THE DEVIL", "#6A1018"],
+    "5": ["THE PRICE", "#8A6A1A"],
+    "6": ["THE CHOICE", "#3A3A5A"],
+    "7": ["THE MORNING AFTER", "#5A646A"],
+    "8": ["THE VERDICT", "#141418"]
+  },
+  "beats": {
+    "1": "HOOK: a deal with the devil (split: the hero, mask off / the devil smiling)", "2": "MYSTERY: not his soul (the ring in the red hand)",
+    "3": "REVEAL 1: the happiest part of his life (match cut to the wedding)", "4": "the bullet meant for Peter; May dying",
+    "5": "he holds her hand; the heartbeat weakens", "6": "IRONY: saves everyone, can't save her", "7": "doctors, heroes, anyone",
+    "8": "every door closes", "9": "something steps out of the darkness", "10": "Mephisto (yellow eyes, the small smile)",
+    "11": "not Peter's life", "12": "REVEAL 2: the life Peter built (palm up, the offer)", "13": "HOPE: May will live (the vision)",
+    "14": "the woman he wakes beside", "15": "wedding, laughter, every moment", "16": "ERASED (hard silence)", "17": "as if they never fell in love (the empty arch)",
+    "18": "May would never want this", "19": "he can't let go", "20": "Mary Jane takes his trembling hand", "21": "she knows what they'll lose",
+    "22": "CHOICE: she says yes", "23": "the deal (warmth drains; the ring turns to dust)", "24": "the next morning, May is alive",
+    "25": "Peter walks into the corridor", "26": "Mary Jane walks past him", "27": "no smile, no embrace, no second glance",
+    "28": "PAYOFF: he saved the woman who taught him to love", "29": "by losing the woman he loved", "30": "the devil smiles",
+    "31": "CALLBACK: the ring, cold-lit in the devil's palm", "32": "but this time (fingers close)", "33": "VERDICT: he destroyed his own (the empty hand, black)"
+  },
+  "devices": [
+    ["Frame-0 face-off (reference)", "D01 splits the screen: Spider-Man on the rooftop with his mask in his hand over Mephisto smiling in the dark (the whole deal in one frame)"],
+    ["Mystery, revealed in two steps", "'The price wasn't his soul' -> the ring (D02) -> the marriage (D03 match cut); 'He doesn't want Peter's life' -> 'the life Peter built'"],
+    ["Recurring object: the ring", "warm gold on her hand at the wedding (D03) -> gold dust (D37) -> cold-lit in the devil's palm, fingers closing (D47-D48)"],
+    ["Bookend", "the red hand in one top light opens the video holding the ring (D02) and closes it empty (D49)"],
+    ["Colour script", "hospital cold blue-white; memories warm amber gold; the one warm lamp in the room dies with the deal; after it, no warm light anywhere, even in daylight"],
+    ["Mirror composition", "the wedding two-shot (D04) returns as the corridor two-shot (D41), but they move apart"],
+    ["Protected silences", "'Erased.' and the beat before 'So they make the deal' are digital silence; the motif never resolves after the deal"]
+  ],
+  "design": [
+    ["Worn wardrobe (rule)", "Peter's rumpled blue shirt with the sleeves pushed up + jeans; the red and blue suit (spider emblem); the wedding suit; Mary Jane's cream blouse, the wedding gown, the home sweater; May's pale-blue hospital gown; Mephisto's black suit with the high red collar"],
+    ["Peter · THE HUSBAND", "1.78 m, messy brown hair, tired kind eyes with dark rings; hunched at the bedside; the suit appears only on the rooftop, mask off, hanging from his hand"],
+    ["Mary Jane · THE WIFE", "1.70 m, long red hair (new 'long' hair: crown, back curtain, front locks), green eyes; the calmest person in the room; after the deal flat-lit, a stranger"],
+    ["Aunt May · THE LIFE ON THE SCALE", "1.60 m, silver hair in a bun (new 'bun'), oxygen cannula (new), pale under the blanket; alive the next morning, sitting up with her tea"],
+    ["Mephisto · THE DEVIL", "1.96 m, deep red skin, slicked black hair, goatee, yellow eyes (they glow in the dark corner), black suit, flared high red collar (new); polite, patient, never loud"],
+    ["The hospital room", "bed with rails, live heart monitor (the trace weakens), IV stand, visitor's chair, bedside table with the red mask and the one warm lamp, tall window of city lights, the dark corner by the door"],
+    ["The corridor · the rooftop", "long corridor: doors with small windows (one slams), benches, handrails, ceiling panels; the rooftop: parapet, water tower, AC units, the lit skyline, the muzzle flash"],
+    ["The memories · the void", "sunset garden wedding: flower arch, string lights, white chairs, petals; the golden kitchen: window plants, round table, mugs; the void: black, one cold top light, gold dust"]
+  ],
+  "sfx_focus": {
+    "D01": "Sub swell, low hit on 'devil'", "D02": "Ring tone; DROP on 'soul'", "D03": "FELT PIANO MOTIF (whole, the only time)", "D05": "Gunshot",
+    "D06": "Monitor beeps + low cello", "D07": "Monitor beeps", "D08": "Beeps slowing", "D10": "Beeps, breath", "D11": "Low cello", "D12": "Heartbeat",
+    "D13": "Dial tone + handset", "D14": "Footsteps away", "D15": "DOOR SLAM", "D16": "Distant slam", "D17": "Reversed swell", "D18": "Low hit",
+    "D19": "Low cello", "D21": "Consonant chord (the offer)", "D22": "One piano note", "D24": "Motif returns", "D26": "Motif, 2 notes, detuned",
+    "D27": "Gold-dust shimmer, detuned note", "D28": "(HARD SILENCE)", "D29": "One detuned note", "D30": "Heartbeat", "D31": "Breath", "D33": "Heartbeat",
+    "D36": "Muted low impact after 'deal'", "D37": "Shimmer (the ring to dust)", "D38": "Teaspoon on cup", "D40": "Footsteps (left)",
+    "D41": "Footsteps cross L/R", "D43": "Footsteps separate hard L/R", "D44": "Motif, incomplete", "D46": "Low cello", "D47": "Ring tone", "D49": "Low hit under the black"
+  },
+  "twitch": {"D09": "peter sharp", "D11": "peter sharp", "D13": "peter sharp", "D16": "peter calm", "D19": "mephisto calm", "D23": "peter sharp", "D30": "peter calm", "D34": "mj calm", "D39": "may calm", "D44": "peter calm", "D46": "mephisto calm"}
+}
