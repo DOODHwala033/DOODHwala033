@@ -94,3 +94,9 @@ description: "Apply when designing, adding or changing a character: proportions,
   - garments sit on the body (no clipping at the shoulders or hips);
   - props sit in the hands;
   - faces are readable.
+
+## Body shape (since the EP60 refinement, from the Polystick reference)
+- Set `slim: true` on new characters: narrow SLOPED shoulders (a trapezius slope from the neck instead of a shoulder
+  ball), slimmer arms (0.86), a fuller neck, a narrower chest, a thin dark outline round the head. Geometry only: the
+  joint pivots and FK are unchanged, so cameras and hand placements still line up.
+- Long hair gets texture: tapered locks in two tones over the curtain and a sheen band on the crown (`long` hair).

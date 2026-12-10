@@ -74,6 +74,7 @@ Key  = [frame, poseName, exprName]                               // src/LpsEp02/
 | `LpsEp02/fk.ts` | `partWorld(pose, look, at, yawDeg, part)` | Parts: hips, chest, neck, feet, head, eyes, hand_r / phone |
 | `Lps/biokit.ts` | `bioPose(lf, poseAt, feel)`, `springPose`, `balance`, `jointLimits`, `FEEL_HUMAN` / `HEAVY` / `LIGHT` | Hand springs 5.2 Hz, ζ 0.6; finger i at (5.6 − 0.5i) Hz |
 | `Lps/handkit.ts` | `GRIPS`, `grip(arm, g, w)`, `gripPose(p, side, g, w)`, `fingerLife`, `lifeHands(p, f, seed, talkL, talkR)`, `holdSway(lf, drive, hz=2.2, zeta=0.35, gain=0.6)` | Grips: relaxed, power, pinch, lpinch, pen, flat, open, explain, thumb, point, fist, cradle |
+| `Lps/walkkit.ts` | `plantedWalk(base, dist, scale, stride, speed, heavy)` → `{ pose, bob }`, `legIK(dz, v, footPitch)` | Foot-locked walk (since EP60): the stance foot stays planted, the swing foot arcs, hips bob, arms swing, head level. Mark the act `plant: true` so the legs bypass the bio springs |
 | `Lps/physkit.ts` | `capeChain(lf, drive, n, seed)`, `braidSwing`, `topple(lf, at, h, push)`, `bounceBody`, `burst(...)` → chunks, `knockback(t, v0, lift, drag)`, `smoke(t, {...})` → puffs, `frostFront`, `shockwave`, `springTo`, `kick`, `ballistic`, `rand`, `clamp01` | All deterministic in `lf` |
 | `Lps/textures.ts` | `useSurface(kind, [rx, ry], tint)` → `{map, bump}`, `useCanvas(w, h, draw, key)` | 22 surfaces (see the sets rule) |
 | `Lps/Character.tsx` | `<LpsCharacter look pose expr props={{L, R}} />`, `LpsHand`, `LpsHead` | Props listed in `type Prop` |

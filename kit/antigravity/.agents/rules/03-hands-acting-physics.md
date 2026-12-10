@@ -110,3 +110,20 @@ keyed pose (storyboard keys, samplePose)        what the body should do
   about 0.42 rad/frame). **Calm power:** stillness, slow head tilts, a fist closing one finger at a time.
 - **A creature's long fingers** spread over its face (`open` grip, `coverArms`). The face is never shown: cut on the
   reveal.
+
+## Walking (since the EP60 refinement)
+- Every walk uses `plantedWalk()` from `src/Lps/walkkit.ts`: the distance the body travels drives two-bone leg IK,
+  so the planted foot stays fixed on the floor while the body passes over it (no skating, no floating steps). Hips bob
+  (lowest at heel strike), the pelvis and shoulders counter-rotate, arms swing opposite, the head stays level.
+- In the episode, `walk(base, move, lf, c, stride, heavy)` returns `{ move, pose, plant: true }`; after `bioPose` the
+  legs and `hipDrop` are overwritten with the IK result. Never let a spring chase a walking leg.
+- Step length 0.5-0.6 m at 0.9-1.2 m/s; `heavy` 0.5-0.6 for grief (shorter lift, more knee, head down).
+- Centre a walk on its anchor (move from -d/2 to +d/2): the camera aims at the anchor.
+- Every standing character gets a soft contact shadow under the feet (a radial blob on the floor that follows the walk).
+
+## Contact (no interpenetration)
+- Hands that touch something (a hand on a hand, a hand on a knee, a ring in a palm) are placed with FK first:
+  `partWorld(pose, look, anchor, yaw, "hand_r")`, then the partner's anchor and pose are solved so the hands land within
+  2-4 cm (EP60 D32/D33: Mary Jane's hand on Peter's hand on his knee). A held prop sits ON the palm (`ringpalm`), not in it.
+- Impacts get a reaction: a short camera shake (`shakeAt`) on the hit frame, a flinch or head snap, and a sound on the
+  same frame. Nothing passes through anything without a hit.
