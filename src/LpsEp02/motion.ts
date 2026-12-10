@@ -367,3 +367,34 @@ Object.assign(EXTRA_POSES, {
   mtf_cower: { legL: { lift: 0.25, out: 0.12, knee: 0.45 }, legR: { lift: -0.05, out: 0.12, knee: 0.35 }, hipDrop: 0.06, armL: { lift: 0.75, out: -0.2, elbow: 1.3, curl: 0.85 }, armR: { lift: 0.55, out: -0.1, elbow: 1.1, curl: 0.9, thumb: 0.8 }, spine: 0.38, headPitch: 0.4, headYaw: 0.55 },
   hold_photo: { legL: { lift: 0.0, out: 0.07, knee: 0.04 }, legR: { lift: 0.0, out: 0.07, knee: 0.04 }, armL: { lift: 0.05, out: 0.1, elbow: 0.25, curl: 0.4 }, armR: { lift: 0.85, out: -0.08, elbow: 1.35, curl: 0.5, twist: -0.5 }, spine: 0.12, headPitch: 0.35 },
 });
+
+// ---- EP58 "Could Columbo Catch Hannibal Without Ever Meeting Him?"
+const colStandArms = { armL: { lift: 0.1, out: 0.12, elbow: 0.35, curl: 0.45 }, armR: { lift: 0.55, out: 0.06, elbow: 1.55, curl: 0.5, twist: -0.4 } };
+Object.assign(EXTRA_POSES, {
+  // Columbo: hunched, the cigar hand up by the chest; thinking (fingers to the forehead); the cigar point; reading a
+  // letter; hands in the raincoat pockets in the rain; holding a door; writing at his desk
+  col_stand: { legL: { lift: 0.05, out: 0.09, knee: 0.1 }, legR: { lift: -0.03, out: 0.08, knee: 0.08 }, ...colStandArms, spine: 0.14, headPitch: -0.02, headRoll: 0.04 },
+  col_think: { legL: { lift: 0.05, out: 0.09, knee: 0.1 }, legR: { lift: -0.03, out: 0.08, knee: 0.08 }, armL: { lift: 1.25, out: -0.15, elbow: 2.45, curl: 0.4, twist: -0.3 }, armR: colStandArms.armR, spine: 0.12, headPitch: 0.08, headRoll: -0.08 },
+  col_point: { legL: { lift: 0.08, out: 0.09, knee: 0.12 }, legR: { lift: -0.05, out: 0.08, knee: 0.08 }, armL: { lift: 0.1, out: 0.12, elbow: 0.35, curl: 0.45 }, armR: { lift: 1.15, out: 0.0, elbow: 0.75, curl: 0.55, twist: -0.2 }, spine: 0.08, headPitch: -0.04 },
+  col_read: { legL: { lift: 0.04, out: 0.09, knee: 0.1 }, legR: { lift: -0.03, out: 0.08, knee: 0.08 }, armL: { lift: 0.75, out: -0.12, elbow: 1.5, curl: 0.5, twist: -0.4 }, armR: { lift: 0.8, out: -0.1, elbow: 1.45, curl: 0.5, twist: -0.35 }, spine: 0.16, headPitch: 0.35 },
+  col_rain: { legL: { lift: 0.02, out: 0.08, knee: 0.06 }, legR: { lift: 0.0, out: 0.08, knee: 0.05 }, armL: { lift: 0.18, out: 0.18, elbow: 0.75, curl: 0.8, twist: 0.3 }, armR: { lift: 0.18, out: 0.18, elbow: 0.75, curl: 0.8, twist: 0.3 }, spine: 0.18, headPitch: 0.12 },
+  col_door: { legL: { lift: 0.1, out: 0.09, knee: 0.14 }, legR: { lift: -0.06, out: 0.08, knee: 0.1 }, armL: { lift: 0.9, out: 0.35, elbow: 0.5, curl: 0.7 }, armR: colStandArms.armR, spine: 0.1, headPitch: 0.0 },
+  col_desk: { ...seatLegs(0.4), armL: { lift: 0.75, out: 0.0, elbow: 1.15, curl: 0.45, twist: -0.35 }, armR: { lift: 0.9, out: -0.08, elbow: 1.5, curl: 0.5, twist: -0.4 }, spine: 0.22, headPitch: 0.42 },
+  // Hannibal: the host standing (hands clasped low), pouring, plating; seated at the head of the table, fingers
+  // steepled; writing a reply; reading a letter; seated in the cell, hands folded
+  han_stand: { legL: { lift: 0.0, out: 0.06, knee: 0.02 }, legR: { lift: 0.0, out: 0.06, knee: 0.02 }, armL: { lift: 0.25, out: -0.15, elbow: 0.9, curl: 0.4, twist: -0.6 }, armR: { lift: 0.25, out: -0.15, elbow: 0.95, curl: 0.4, twist: -0.6 }, spine: -0.04, headPitch: -0.03 },
+  han_toast: { legL: { lift: 0.0, out: 0.06, knee: 0.02 }, legR: { lift: 0.0, out: 0.06, knee: 0.02 }, armL: { lift: 0.25, out: -0.15, elbow: 0.9, curl: 0.4, twist: -0.6 }, armR: { lift: 1.5, out: 0.08, elbow: 1.05, curl: 0.55, twist: -0.3 }, spine: -0.06, headPitch: -0.08 },
+  han_pour: { legL: { lift: 0.04, out: 0.06, knee: 0.05 }, legR: { lift: -0.02, out: 0.06, knee: 0.04 }, armL: { lift: 0.3, out: -0.1, elbow: 1.2, curl: 0.4, twist: -0.6 }, armR: { lift: 0.95, out: 0.0, elbow: 0.85, curl: 0.6, twist: -0.6 }, spine: 0.18, headPitch: 0.3 },
+  han_plate: { legL: { lift: 0.04, out: 0.06, knee: 0.05 }, legR: { lift: -0.02, out: 0.06, knee: 0.04 }, armL: { lift: 0.7, out: -0.05, elbow: 1.0, curl: 0.5, twist: -0.3 }, armR: { lift: 0.75, out: -0.05, elbow: 1.05, curl: 0.6, twist: -0.3 }, spine: 0.3, headPitch: 0.45 },
+  han_sit: { ...seatLegs(0.4), armL: { lift: 0.62, out: -0.1, elbow: 1.55, curl: 0.15, twist: -0.6 }, armR: { lift: 0.62, out: -0.1, elbow: 1.55, curl: 0.15, twist: -0.6 }, spine: -0.06, headPitch: 0.02 },
+  han_write: { ...seatLegs(0.4), armL: { lift: 0.72, out: 0.0, elbow: 1.1, curl: 0.3, twist: -0.35 }, armR: { lift: 0.8, out: -0.06, elbow: 1.2, curl: 0.6, twist: -0.3 }, spine: 0.16, headPitch: 0.36 },
+  han_readletter: { ...seatLegs(0.4), armL: { lift: 0.4, out: 0.05, elbow: 1.0, curl: 0.4 }, armR: { lift: 0.85, out: -0.1, elbow: 1.5, curl: 0.5, twist: -0.4 }, spine: -0.02, headPitch: 0.3 },
+  han_cell: { ...seatLegs(0.42), armL: { lift: 0.35, out: -0.12, elbow: 1.2, curl: 0.35, twist: -0.7 }, armR: { lift: 0.35, out: -0.12, elbow: 1.2, curl: 0.35, twist: -0.7 }, spine: -0.08, headPitch: -0.02 },
+  // the guests: seated at the table, raising a glass, eating, laughing back; standing at their front door, talking
+  guest_sit: { ...seatLegs(0.4), armL: { lift: 0.62, out: 0.02, elbow: 1.15, curl: 0.4, twist: -0.25 }, armR: { lift: 0.62, out: 0.02, elbow: 1.15, curl: 0.4, twist: -0.25 }, spine: 0.06, headPitch: 0.04 },
+  guest_toast: { ...seatLegs(0.4), armL: { lift: 0.6, out: 0.02, elbow: 1.15, curl: 0.4, twist: -0.25 }, armR: { lift: 1.45, out: 0.05, elbow: 1.0, curl: 0.55, twist: -0.3 }, spine: -0.04, headPitch: -0.1 },
+  guest_eat: { ...seatLegs(0.4), armL: { lift: 0.6, out: 0.02, elbow: 1.15, curl: 0.5, twist: -0.25 }, armR: { lift: 0.95, out: -0.15, elbow: 2.0, curl: 0.6, twist: -0.4 }, spine: 0.14, headPitch: 0.12 },
+  guest_laugh: { ...seatLegs(0.4), armL: { lift: 0.55, out: 0.05, elbow: 1.0, curl: 0.4 }, armR: { lift: 0.75, out: 0.1, elbow: 1.3, curl: 0.3 }, spine: -0.16, headPitch: -0.18 },
+  guest_door: { legL: { lift: 0.03, out: 0.07, knee: 0.04 }, legR: { lift: -0.02, out: 0.07, knee: 0.03 }, armL: { lift: 0.2, out: 0.05, elbow: 0.6, curl: 0.35 }, armR: { lift: 0.55, out: 0.12, elbow: 1.25, curl: 0.2, twist: 0.4 }, spine: 0.02, headPitch: 0.04 },
+  cop_stand: { legL: { lift: 0.0, out: 0.1, knee: 0.04 }, legR: { lift: 0.0, out: 0.1, knee: 0.04 }, armL: { lift: 0.08, out: 0.12, elbow: 0.25, curl: 0.6 }, armR: { lift: 0.08, out: 0.12, elbow: 0.25, curl: 0.6 }, spine: 0.0, headPitch: 0.0 },
+});

@@ -1,0 +1,1587 @@
+[
+{
+"text": "could",
+"startMs": 225,
+"endMs": 350,
+"timestampMs": 225,
+"confidence": null
+},
+{
+"text": " columbo",
+"startMs": 350,
+"endMs": 750,
+"timestampMs": 350,
+"confidence": null
+},
+{
+"text": " catch",
+"startMs": 750,
+"endMs": 975,
+"timestampMs": 750,
+"confidence": null
+},
+{
+"text": " hannibal",
+"startMs": 975,
+"endMs": 1525,
+"timestampMs": 975,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "without",
+"startMs": 1525,
+"endMs": 1750,
+"timestampMs": 1525,
+"confidence": null
+},
+{
+"text": " ever",
+"startMs": 1750,
+"endMs": 1925,
+"timestampMs": 1750,
+"confidence": null
+},
+{
+"text": " meeting",
+"startMs": 1925,
+"endMs": 2188,
+"timestampMs": 1925,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 2188,
+"endMs": 2625,
+"timestampMs": 2188,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "hannibal",
+"startMs": 2825,
+"endMs": 3075,
+"timestampMs": 2825,
+"confidence": null
+},
+{
+"text": " lecter",
+"startMs": 3075,
+"endMs": 3600,
+"timestampMs": 3075,
+"confidence": null
+},
+{
+"text": " invited",
+"startMs": 3600,
+"endMs": 3963,
+"timestampMs": 3600,
+"confidence": null
+},
+{
+"text": " people",
+"startMs": 3963,
+"endMs": 4163,
+"timestampMs": 3963,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "to",
+"startMs": 4163,
+"endMs": 4250,
+"timestampMs": 4163,
+"confidence": null
+},
+{
+"text": " dinner",
+"startMs": 4250,
+"endMs": 4750,
+"timestampMs": 4250,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "they",
+"startMs": 4950,
+"endMs": 5112,
+"timestampMs": 4950,
+"confidence": null
+},
+{
+"text": " loved",
+"startMs": 5112,
+"endMs": 5362,
+"timestampMs": 5112,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 5362,
+"endMs": 5500,
+"timestampMs": 5362,
+"confidence": null
+},
+{
+"text": " cooking",
+"startMs": 5500,
+"endMs": 6050,
+"timestampMs": 5500,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "they",
+"startMs": 6250,
+"endMs": 6350,
+"timestampMs": 6250,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 6350,
+"endMs": 6550,
+"timestampMs": 6350,
+"confidence": null
+},
+{
+"text": " knew",
+"startMs": 6550,
+"endMs": 6825,
+"timestampMs": 6550,
+"confidence": null
+},
+{
+"text": " what",
+"startMs": 6825,
+"endMs": 6963,
+"timestampMs": 6825,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "they",
+"startMs": 6963,
+"endMs": 7087,
+"timestampMs": 6963,
+"confidence": null
+},
+{
+"text": " were",
+"startMs": 7087,
+"endMs": 7200,
+"timestampMs": 7087,
+"confidence": null
+},
+{
+"text": " eating",
+"startMs": 7200,
+"endMs": 7700,
+"timestampMs": 7200,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 8080,
+"endMs": 8193,
+"timestampMs": 8080,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 8193,
+"endMs": 8343,
+"timestampMs": 8193,
+"confidence": null
+},
+{
+"text": " real",
+"startMs": 8343,
+"endMs": 8580,
+"timestampMs": 8343,
+"confidence": null
+},
+{
+"text": " power",
+"startMs": 8580,
+"endMs": 8867,
+"timestampMs": 8580,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "wasn't",
+"startMs": 8867,
+"endMs": 9080,
+"timestampMs": 8867,
+"confidence": null
+},
+{
+"text": " cooking",
+"startMs": 9080,
+"endMs": 9580,
+"timestampMs": 9080,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 9667,
+"endMs": 9767,
+"timestampMs": 9667,
+"confidence": null
+},
+{
+"text": " was",
+"startMs": 9767,
+"endMs": 9917,
+"timestampMs": 9767,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "reading",
+"startMs": 9917,
+"endMs": 10230,
+"timestampMs": 9917,
+"confidence": null
+},
+{
+"text": " people",
+"startMs": 10230,
+"endMs": 10805,
+"timestampMs": 10230,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "every",
+"startMs": 11005,
+"endMs": 11205,
+"timestampMs": 11005,
+"confidence": null
+},
+{
+"text": " conversation",
+"startMs": 11205,
+"endMs": 11780,
+"timestampMs": 11205,
+"confidence": null
+},
+{
+"text": " gave",
+"startMs": 11780,
+"endMs": 11993,
+"timestampMs": 11780,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 11993,
+"endMs": 12405,
+"timestampMs": 11993,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "something",
+"startMs": 12405,
+"endMs": 12692,
+"timestampMs": 12405,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 12692,
+"endMs": 12780,
+"timestampMs": 12692,
+"confidence": null
+},
+{
+"text": " could",
+"startMs": 12780,
+"endMs": 12955,
+"timestampMs": 12780,
+"confidence": null
+},
+{
+"text": " use",
+"startMs": 12955,
+"endMs": 13143,
+"timestampMs": 12955,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "against",
+"startMs": 13143,
+"endMs": 13430,
+"timestampMs": 13143,
+"confidence": null
+},
+{
+"text": " you",
+"startMs": 13430,
+"endMs": 13830,
+"timestampMs": 13430,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 14030,
+"endMs": 14180,
+"timestampMs": 14030,
+"confidence": null
+},
+{
+"text": " columbo",
+"startMs": 14180,
+"endMs": 14880,
+"timestampMs": 14180,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "an",
+"startMs": 15080,
+"endMs": 15155,
+"timestampMs": 15080,
+"confidence": null
+},
+{
+"text": " old",
+"startMs": 15155,
+"endMs": 15380,
+"timestampMs": 15155,
+"confidence": null
+},
+{
+"text": " coat",
+"startMs": 15380,
+"endMs": 15780,
+"timestampMs": 15380,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 15855,
+"endMs": 15943,
+"timestampMs": 15855,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "cigar",
+"startMs": 15943,
+"endMs": 16605,
+"timestampMs": 15943,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 16705,
+"endMs": 16768,
+"timestampMs": 16705,
+"confidence": null
+},
+{
+"text": " detective",
+"startMs": 16768,
+"endMs": 17168,
+"timestampMs": 16768,
+"confidence": null
+},
+{
+"text": " who",
+"startMs": 17168,
+"endMs": 17268,
+"timestampMs": 17168,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "looked",
+"startMs": 17268,
+"endMs": 17418,
+"timestampMs": 17268,
+"confidence": null
+},
+{
+"text": " like",
+"startMs": 17418,
+"endMs": 17543,
+"timestampMs": 17418,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 17543,
+"endMs": 17630,
+"timestampMs": 17543,
+"confidence": null
+},
+{
+"text": " couldn't",
+"startMs": 17630,
+"endMs": 17868,
+"timestampMs": 17630,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "solve",
+"startMs": 17868,
+"endMs": 18118,
+"timestampMs": 17868,
+"confidence": null
+},
+{
+"text": " anything",
+"startMs": 18118,
+"endMs": 18755,
+"timestampMs": 18118,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 19205,
+"endMs": 19330,
+"timestampMs": 19205,
+"confidence": null
+},
+{
+"text": " columbo",
+"startMs": 19330,
+"endMs": 19805,
+"timestampMs": 19330,
+"confidence": null
+},
+{
+"text": " did",
+"startMs": 19805,
+"endMs": 19955,
+"timestampMs": 19805,
+"confidence": null
+},
+{
+"text": " something",
+"startMs": 19955,
+"endMs": 20255,
+"timestampMs": 19955,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "hannibal",
+"startMs": 20255,
+"endMs": 20630,
+"timestampMs": 20255,
+"confidence": null
+},
+{
+"text": " didn't",
+"startMs": 20630,
+"endMs": 20843,
+"timestampMs": 20630,
+"confidence": null
+},
+{
+"text": " expect",
+"startMs": 20843,
+"endMs": 21480,
+"timestampMs": 20843,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 21680,
+"endMs": 21868,
+"timestampMs": 21680,
+"confidence": null
+},
+{
+"text": " never",
+"startMs": 21868,
+"endMs": 22243,
+"timestampMs": 21868,
+"confidence": null
+},
+{
+"text": " visited",
+"startMs": 22243,
+"endMs": 22593,
+"timestampMs": 22243,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 22593,
+"endMs": 23005,
+"timestampMs": 22593,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "instead",
+"startMs": 23205,
+"endMs": 23580,
+"timestampMs": 23205,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 23618,
+"endMs": 23705,
+"timestampMs": 23618,
+"confidence": null
+},
+{
+"text": " questioned",
+"startMs": 23705,
+"endMs": 24043,
+"timestampMs": 23705,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 24043,
+"endMs": 24118,
+"timestampMs": 24043,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "dinner",
+"startMs": 24118,
+"endMs": 24305,
+"timestampMs": 24118,
+"confidence": null
+},
+{
+"text": " guests",
+"startMs": 24305,
+"endMs": 24905,
+"timestampMs": 24305,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "different",
+"startMs": 25105,
+"endMs": 25355,
+"timestampMs": 25105,
+"confidence": null
+},
+{
+"text": " guests",
+"startMs": 25355,
+"endMs": 25705,
+"timestampMs": 25355,
+"confidence": null
+},
+{
+"text": " different",
+"startMs": 25780,
+"endMs": 26043,
+"timestampMs": 25780,
+"confidence": null
+},
+{
+"text": " nights",
+"startMs": 26043,
+"endMs": 26430,
+"timestampMs": 26043,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 26493,
+"endMs": 26630,
+"timestampMs": 26493,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 26630,
+"endMs": 26855,
+"timestampMs": 26630,
+"confidence": null
+},
+{
+"text": " strange",
+"startMs": 26855,
+"endMs": 27205,
+"timestampMs": 26855,
+"confidence": null
+},
+{
+"text": " detail",
+"startMs": 27205,
+"endMs": 27855,
+"timestampMs": 27205,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "hannibal",
+"startMs": 28055,
+"endMs": 28330,
+"timestampMs": 28055,
+"confidence": null
+},
+{
+"text": " served",
+"startMs": 28330,
+"endMs": 28605,
+"timestampMs": 28330,
+"confidence": null
+},
+{
+"text": " everyone",
+"startMs": 28605,
+"endMs": 29230,
+"timestampMs": 28605,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "yet",
+"startMs": 29430,
+"endMs": 29555,
+"timestampMs": 29430,
+"confidence": null
+},
+{
+"text": " nobody",
+"startMs": 29555,
+"endMs": 30005,
+"timestampMs": 29555,
+"confidence": null
+},
+{
+"text": " remembered",
+"startMs": 30005,
+"endMs": 30330,
+"timestampMs": 30005,
+"confidence": null
+},
+{
+"text": " seeing",
+"startMs": 30330,
+"endMs": 30543,
+"timestampMs": 30330,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "him",
+"startMs": 30543,
+"endMs": 30668,
+"timestampMs": 30543,
+"confidence": null
+},
+{
+"text": " eat",
+"startMs": 30668,
+"endMs": 30767,
+"timestampMs": 30668,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 30767,
+"endMs": 30855,
+"timestampMs": 30767,
+"confidence": null
+},
+{
+"text": " same",
+"startMs": 30855,
+"endMs": 31143,
+"timestampMs": 30855,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "food",
+"startMs": 31143,
+"endMs": 31705,
+"timestampMs": 31143,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "why",
+"startMs": 31905,
+"endMs": 32280,
+"timestampMs": 31905,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "then",
+"startMs": 32880,
+"endMs": 33005,
+"timestampMs": 32880,
+"confidence": null
+},
+{
+"text": " hannibal",
+"startMs": 33005,
+"endMs": 33330,
+"timestampMs": 33005,
+"confidence": null
+},
+{
+"text": " heard",
+"startMs": 33330,
+"endMs": 33592,
+"timestampMs": 33330,
+"confidence": null
+},
+{
+"text": " about",
+"startMs": 33592,
+"endMs": 33768,
+"timestampMs": 33592,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 33768,
+"endMs": 33842,
+"timestampMs": 33768,
+"confidence": null
+},
+{
+"text": " investigation",
+"startMs": 33842,
+"endMs": 34755,
+"timestampMs": 33842,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 34955,
+"endMs": 35055,
+"timestampMs": 34955,
+"confidence": null
+},
+{
+"text": " sent",
+"startMs": 35055,
+"endMs": 35230,
+"timestampMs": 35055,
+"confidence": null
+},
+{
+"text": " columbo",
+"startMs": 35230,
+"endMs": 35630,
+"timestampMs": 35230,
+"confidence": null
+},
+{
+"text": " an",
+"startMs": 35630,
+"endMs": 35717,
+"timestampMs": 35630,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "invitation",
+"startMs": 35717,
+"endMs": 36505,
+"timestampMs": 35717,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "dinner",
+"startMs": 36705,
+"endMs": 36930,
+"timestampMs": 36705,
+"confidence": null
+},
+{
+"text": " just",
+"startMs": 36980,
+"endMs": 37142,
+"timestampMs": 36980,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 37142,
+"endMs": 37230,
+"timestampMs": 37142,
+"confidence": null
+},
+{
+"text": " two",
+"startMs": 37230,
+"endMs": 37417,
+"timestampMs": 37230,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "of",
+"startMs": 37417,
+"endMs": 37492,
+"timestampMs": 37417,
+"confidence": null
+},
+{
+"text": " them",
+"startMs": 37492,
+"endMs": 37905,
+"timestampMs": 37492,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "finally",
+"startMs": 38105,
+"endMs": 38505,
+"timestampMs": 38105,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 38555,
+"endMs": 38630,
+"timestampMs": 38555,
+"confidence": null
+},
+{
+"text": " chance",
+"startMs": 38630,
+"endMs": 38892,
+"timestampMs": 38630,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 38892,
+"endMs": 38967,
+"timestampMs": 38892,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "read",
+"startMs": 38967,
+"endMs": 39142,
+"timestampMs": 38967,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 39142,
+"endMs": 39217,
+"timestampMs": 39142,
+"confidence": null
+},
+{
+"text": " detective",
+"startMs": 39217,
+"endMs": 39880,
+"timestampMs": 39217,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "hannibal",
+"startMs": 40380,
+"endMs": 40755,
+"timestampMs": 40380,
+"confidence": null
+},
+{
+"text": " waited",
+"startMs": 40755,
+"endMs": 41280,
+"timestampMs": 40755,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 41880,
+"endMs": 41955,
+"timestampMs": 41880,
+"confidence": null
+},
+{
+"text": " candles",
+"startMs": 41955,
+"endMs": 42355,
+"timestampMs": 41955,
+"confidence": null
+},
+{
+"text": " burned",
+"startMs": 42355,
+"endMs": 42605,
+"timestampMs": 42355,
+"confidence": null
+},
+{
+"text": " lower",
+"startMs": 42605,
+"endMs": 43130,
+"timestampMs": 42605,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 44130,
+"endMs": 44205,
+"timestampMs": 44130,
+"confidence": null
+},
+{
+"text": " chair",
+"startMs": 44205,
+"endMs": 44455,
+"timestampMs": 44205,
+"confidence": null
+},
+{
+"text": " stayed",
+"startMs": 44455,
+"endMs": 44705,
+"timestampMs": 44455,
+"confidence": null
+},
+{
+"text": " empty",
+"startMs": 44705,
+"endMs": 45280,
+"timestampMs": 44705,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "instead",
+"startMs": 45780,
+"endMs": 46155,
+"timestampMs": 45780,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 46192,
+"endMs": 46255,
+"timestampMs": 46192,
+"confidence": null
+},
+{
+"text": " letter",
+"startMs": 46255,
+"endMs": 46442,
+"timestampMs": 46255,
+"confidence": null
+},
+{
+"text": " arrived",
+"startMs": 46442,
+"endMs": 47055,
+"timestampMs": 46442,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "columbo",
+"startMs": 47255,
+"endMs": 47680,
+"timestampMs": 47255,
+"confidence": null
+},
+{
+"text": " had",
+"startMs": 47680,
+"endMs": 47817,
+"timestampMs": 47680,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 47817,
+"endMs": 47867,
+"timestampMs": 47817,
+"confidence": null
+},
+{
+"text": " little",
+"startMs": 47867,
+"endMs": 48055,
+"timestampMs": 47867,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "question",
+"startMs": 48055,
+"endMs": 48455,
+"timestampMs": 48055,
+"confidence": null
+},
+{
+"text": " about",
+"startMs": 48455,
+"endMs": 48642,
+"timestampMs": 48455,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 48642,
+"endMs": 48730,
+"timestampMs": 48642,
+"confidence": null
+},
+{
+"text": " dinner",
+"startMs": 48730,
+"endMs": 49230,
+"timestampMs": 48730,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "hannibal",
+"startMs": 49430,
+"endMs": 49717,
+"timestampMs": 49430,
+"confidence": null
+},
+{
+"text": " replied",
+"startMs": 49717,
+"endMs": 50355,
+"timestampMs": 49717,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "then",
+"startMs": 50555,
+"endMs": 50755,
+"timestampMs": 50555,
+"confidence": null
+},
+{
+"text": " came",
+"startMs": 50755,
+"endMs": 50980,
+"timestampMs": 50755,
+"confidence": null
+},
+{
+"text": " another",
+"startMs": 50980,
+"endMs": 51217,
+"timestampMs": 50980,
+"confidence": null
+},
+{
+"text": " question",
+"startMs": 51217,
+"endMs": 51830,
+"timestampMs": 51217,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 52030,
+"endMs": 52167,
+"timestampMs": 52030,
+"confidence": null
+},
+{
+"text": " another",
+"startMs": 52167,
+"endMs": 52755,
+"timestampMs": 52167,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "until",
+"startMs": 53205,
+"endMs": 53455,
+"timestampMs": 53205,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 53455,
+"endMs": 53680,
+"timestampMs": 53455,
+"confidence": null
+},
+{
+"text": " answer",
+"startMs": 53680,
+"endMs": 54080,
+"timestampMs": 53680,
+"confidence": null
+},
+{
+"text": " contradicted",
+"startMs": 54080,
+"endMs": 54592,
+"timestampMs": 54080,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "another",
+"startMs": 54592,
+"endMs": 55155,
+"timestampMs": 54592,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "columbo",
+"startMs": 55355,
+"endMs": 55755,
+"timestampMs": 55355,
+"confidence": null
+},
+{
+"text": " compared",
+"startMs": 55755,
+"endMs": 56042,
+"timestampMs": 55755,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 56042,
+"endMs": 56130,
+"timestampMs": 56042,
+"confidence": null
+},
+{
+"text": " letters",
+"startMs": 56130,
+"endMs": 56417,
+"timestampMs": 56130,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "with",
+"startMs": 56417,
+"endMs": 56517,
+"timestampMs": 56417,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 56517,
+"endMs": 56605,
+"timestampMs": 56517,
+"confidence": null
+},
+{
+"text": " guests'",
+"startMs": 56605,
+"endMs": 56855,
+"timestampMs": 56605,
+"confidence": null
+},
+{
+"text": " statements",
+"startMs": 56855,
+"endMs": 57605,
+"timestampMs": 56855,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 57805,
+"endMs": 57880,
+"timestampMs": 57805,
+"confidence": null
+},
+{
+"text": " doctor",
+"startMs": 57880,
+"endMs": 58192,
+"timestampMs": 57880,
+"confidence": null
+},
+{
+"text": " had",
+"startMs": 58192,
+"endMs": 58342,
+"timestampMs": 58192,
+"confidence": null
+},
+{
+"text": " finally",
+"startMs": 58342,
+"endMs": 58705,
+"timestampMs": 58342,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "given",
+"startMs": 58705,
+"endMs": 58892,
+"timestampMs": 58705,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 58892,
+"endMs": 59217,
+"timestampMs": 58892,
+"confidence": null
+},
+{
+"text": " something",
+"startMs": 59217,
+"endMs": 59492,
+"timestampMs": 59217,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 59492,
+"endMs": 59567,
+"timestampMs": 59492,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "could",
+"startMs": 59567,
+"endMs": 59680,
+"timestampMs": 59567,
+"confidence": null
+},
+{
+"text": " take",
+"startMs": 59680,
+"endMs": 59880,
+"timestampMs": 59680,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 59880,
+"endMs": 59967,
+"timestampMs": 59880,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 59967,
+"endMs": 60030,
+"timestampMs": 59967,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "judge",
+"startMs": 60030,
+"endMs": 60630,
+"timestampMs": 60030,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "when",
+"startMs": 60830,
+"endMs": 60942,
+"timestampMs": 60830,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 60942,
+"endMs": 61017,
+"timestampMs": 60942,
+"confidence": null
+},
+{
+"text": " police",
+"startMs": 61017,
+"endMs": 61292,
+"timestampMs": 61017,
+"confidence": null
+},
+{
+"text": " arrived",
+"startMs": 61292,
+"endMs": 61855,
+"timestampMs": 61292,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "hannibal",
+"startMs": 61955,
+"endMs": 62217,
+"timestampMs": 61955,
+"confidence": null
+},
+{
+"text": " looked",
+"startMs": 62217,
+"endMs": 62380,
+"timestampMs": 62217,
+"confidence": null
+},
+{
+"text": " towards",
+"startMs": 62380,
+"endMs": 62592,
+"timestampMs": 62380,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 62592,
+"endMs": 62680,
+"timestampMs": 62592,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "door",
+"startMs": 62680,
+"endMs": 63205,
+"timestampMs": 62680,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 63755,
+"endMs": 63880,
+"timestampMs": 63755,
+"confidence": null
+},
+{
+"text": " columbo",
+"startMs": 63880,
+"endMs": 64280,
+"timestampMs": 63880,
+"confidence": null
+},
+{
+"text": " wasn't",
+"startMs": 64280,
+"endMs": 64517,
+"timestampMs": 64280,
+"confidence": null
+},
+{
+"text": " there",
+"startMs": 64517,
+"endMs": 64980,
+"timestampMs": 64517,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 65180,
+"endMs": 65267,
+"timestampMs": 65180,
+"confidence": null
+},
+{
+"text": " was",
+"startMs": 65267,
+"endMs": 65367,
+"timestampMs": 65267,
+"confidence": null
+},
+{
+"text": " standing",
+"startMs": 65367,
+"endMs": 65617,
+"timestampMs": 65367,
+"confidence": null
+},
+{
+"text": " outside",
+"startMs": 65617,
+"endMs": 66080,
+"timestampMs": 65617,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "in",
+"startMs": 66117,
+"endMs": 66192,
+"timestampMs": 66117,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 66192,
+"endMs": 66280,
+"timestampMs": 66192,
+"confidence": null
+},
+{
+"text": " rain",
+"startMs": 66280,
+"endMs": 66855,
+"timestampMs": 66280,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "even",
+"startMs": 67055,
+"endMs": 67242,
+"timestampMs": 67055,
+"confidence": null
+},
+{
+"text": " behind",
+"startMs": 67242,
+"endMs": 67555,
+"timestampMs": 67242,
+"confidence": null
+},
+{
+"text": " bars",
+"startMs": 67555,
+"endMs": 68180,
+"timestampMs": 67555,
+"confidence": null
+},
+{
+"text": " hannibal",
+"startMs": 68280,
+"endMs": 68580,
+"timestampMs": 68280,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "still",
+"startMs": 68580,
+"endMs": 68767,
+"timestampMs": 68580,
+"confidence": null
+},
+{
+"text": " wanted",
+"startMs": 68767,
+"endMs": 68967,
+"timestampMs": 68767,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 68967,
+"endMs": 69055,
+"timestampMs": 68967,
+"confidence": null
+},
+{
+"text": " meet",
+"startMs": 69055,
+"endMs": 69242,
+"timestampMs": 69055,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 69242,
+"endMs": 69330,
+"timestampMs": 69242,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 69330,
+"endMs": 69492,
+"timestampMs": 69330,
+"confidence": null
+},
+{
+"text": " detective",
+"startMs": 69492,
+"endMs": 69892,
+"timestampMs": 69492,
+"confidence": null
+},
+{
+"text": " he",
+"startMs": 69892,
+"endMs": 69980,
+"timestampMs": 69892,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "couldn't",
+"startMs": 69980,
+"endMs": 70205,
+"timestampMs": 69980,
+"confidence": null
+},
+{
+"text": " read",
+"startMs": 70205,
+"endMs": 70755,
+"timestampMs": 70205,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "which",
+"startMs": 71255,
+"endMs": 71430,
+"timestampMs": 71255,
+"confidence": null
+},
+{
+"text": " makes",
+"startMs": 71430,
+"endMs": 71680,
+"timestampMs": 71430,
+"confidence": null
+},
+{
+"text": " you",
+"startMs": 71680,
+"endMs": 71805,
+"timestampMs": 71680,
+"confidence": null
+},
+{
+"text": " wonder",
+"startMs": 71805,
+"endMs": 72355,
+"timestampMs": 71805,
+"confidence": null,
+"pageBreakAfter": true
+}
+]

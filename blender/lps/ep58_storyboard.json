@@ -1,0 +1,2518 @@
+{
+ "fps": 30,
+ "title": "Could Columbo Catch Hannibal Without Ever Meeting Him?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "H01",
+   "clip": 1,
+   "line": 1,
+   "dur": 3.0,
+   "set": "street",
+   "size": "SPLIT ECU",
+   "caption": "could columbo catch hannibal without ever meeting him",
+   "cam": {
+    "target": "columbo.head",
+    "az": 0,
+    "el": 2,
+    "dist": 0.8,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "st.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_stand",
+       "col_squint"
+      ]
+     ]
+    }
+   ],
+   "action": "Frame 0, split screen: TOP Columbo in grey rain, squinting at us; BOTTOM Hannibal in warm candlelight, the polite smile. Title: COLUMBO vs HANNIBAL.",
+   "mech": "Columbo's head tilts, the cigar drifts; Hannibal perfectly still, one slow blink.",
+   "fx": [
+    "split screen",
+    "title"
+   ],
+   "sfx": [
+    "rain patter (short)",
+    "low string hit"
+   ],
+   "handoff": "",
+   "bg": "Columbo's world: grey overcast rain, wet asphalt + puddle rings, sidewalk with wet leaves, Hannibal's cream townhouse with warm windows, brick neighbours, lamp post, blue mailbox, red hydrant, newspaper box, Columbo's old convertible.",
+   "t": [
+    0.0,
+    3.0
+   ]
+  },
+  {
+   "id": "H02",
+   "clip": 2,
+   "line": 2,
+   "dur": 1.6,
+   "set": "dining",
+   "size": "WIDE",
+   "caption": "hannibal lecter invited people to dinner",
+   "cam": {
+    "target": "d.center",
+    "az": 0,
+    "el": 22,
+    "dist": 4.9,
+    "lens": 26,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.hostStand",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_stand",
+       "han_calm"
+      ],
+      [
+       14,
+       "han_toast",
+       "han_calm"
+      ]
+     ]
+    },
+    {
+     "c": "guest1",
+     "at": "d.g1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_laugh",
+       "guest_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "guest2",
+     "at": "d.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_laugh",
+       "guest_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "guest3",
+     "at": "d.g3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_laugh",
+       "guest_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "guest4",
+     "at": "d.g4",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_laugh",
+       "guest_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "guest5",
+     "at": "d.g5",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_laugh",
+       "guest_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "guest6",
+     "at": "d.g6",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_laugh",
+       "guest_laugh"
+      ]
+     ]
+    }
+   ],
+   "action": "The long candlelit table from the far end: six guests in evening wear laughing, Hannibal at the head raising his glass.",
+   "mech": "Guests rock with laughter (spring bounce); Hannibal lifts the glass in one smooth arc.",
+   "fx": [
+    "candles",
+    "chandelier"
+   ],
+   "sfx": [
+    "glass clink",
+    "soft laughter (short)"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    3.0,
+    4.6
+   ]
+  },
+  {
+   "id": "H03",
+   "clip": 2,
+   "line": 2,
+   "dur": 1.3,
+   "set": "dining",
+   "size": "INSERT",
+   "caption": "to dinner",
+   "cam": {
+    "target": "hannibal.hand_r",
+    "az": 35,
+    "el": 32,
+    "dist": 0.85,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.serve",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_plate",
+       "han_calm"
+      ]
+     ]
+    },
+    {
+     "c": "guest1",
+     "at": "d.g1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "guest2",
+     "at": "d.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    }
+   ],
+   "action": "Close on his hands plating a dish with a surgeon's care: seared medallion, cherry sauce, a herb sprig, gold charger.",
+   "mech": "Both hands place, adjust, withdraw; fingers in a precise pinch.",
+   "fx": [],
+   "sfx": [
+    "porcelain tap"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    4.6,
+    5.9
+   ]
+  },
+  {
+   "id": "H04",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.3,
+   "set": "dining",
+   "size": "MS",
+   "caption": "they loved his cooking",
+   "cam": {
+    "target": "guest2.head",
+    "az": -30,
+    "el": 4,
+    "dist": 1.5,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "guest1",
+     "at": "d.g1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_toast",
+       "guest_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "guest2",
+     "at": "d.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_toast",
+       "guest_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "guest3",
+     "at": "d.g3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_toast",
+       "guest_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "guest4",
+     "at": "d.g4",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_toast",
+       "guest_laugh"
+      ]
+     ]
+    }
+   ],
+   "action": "Guests raise glasses toward the host, delighted.",
+   "mech": "Glasses rise with overlap (each guest a few frames apart).",
+   "fx": [],
+   "sfx": [
+    "glasses clink"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    5.9,
+    7.2
+   ]
+  },
+  {
+   "id": "H06",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.1,
+   "set": "dining",
+   "size": "CU",
+   "caption": "they never knew what they were eating",
+   "cam": {
+    "target": "guest4.head",
+    "az": -35,
+    "el": 2,
+    "dist": 0.95,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "guest4",
+     "at": "d.g4",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_eat",
+       "guest_happy"
+      ]
+     ]
+    }
+   ],
+   "action": "A guest chews happily, eyes closing with pleasure.",
+   "mech": "Chew cycle in the jaw/head bob; a satisfied blink.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    7.2,
+    8.3
+   ]
+  },
+  {
+   "id": "H07",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.5,
+   "set": "dining",
+   "size": "MCU",
+   "caption": "what they were eating",
+   "cam": {
+    "target": "hannibal.chest",
+    "az": 0,
+    "el": 8,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_sit",
+       "han_calm"
+      ]
+     ]
+    },
+    {
+     "c": "guest1",
+     "at": "d.g1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "guest2",
+     "at": "d.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    }
+   ],
+   "action": "Hannibal at the head of the table, fingers steepled, WATCHING; his perfect plate untouched in front of him.",
+   "mech": "Utter stillness; only the eyes move from guest to guest.",
+   "fx": [
+    "untouched plate"
+   ],
+   "sfx": [
+    "low tone"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    8.3,
+    9.8
+   ]
+  },
+  {
+   "id": "H08",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.2,
+   "set": "dining",
+   "size": "ECU",
+   "caption": "but his real power wasn't cooking",
+   "cam": {
+    "target": "hannibal.eyes",
+    "az": 10,
+    "el": 0,
+    "dist": 0.5,
+    "lens": 55,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_sit",
+       "han_read"
+      ]
+     ]
+    }
+   ],
+   "action": "Hannibal's eyes, candle flames in them.",
+   "mech": "Eyes narrow a fraction; a micro head tilt.",
+   "fx": [],
+   "sfx": [
+    "low hit"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    9.8,
+    11.0
+   ]
+  },
+  {
+   "id": "H09",
+   "clip": 3,
+   "line": 5,
+   "dur": 1.3,
+   "set": "dining",
+   "size": "MS",
+   "caption": "it was reading people",
+   "cam": {
+    "target": "hannibal.head",
+    "az": -40,
+    "el": 6,
+    "dist": 1.3,
+    "lens": 42,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_sit",
+       "han_read"
+      ]
+     ]
+    },
+    {
+     "c": "guest1",
+     "at": "d.g1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "guest2",
+     "at": "d.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    }
+   ],
+   "action": "He listens to the guests beside him, head inclined; they talk freely.",
+   "mech": "Guests' talking hands; Hannibal's slow nod.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    11.0,
+    12.3
+   ]
+  },
+  {
+   "id": "H10",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.4,
+   "set": "dining",
+   "size": "MS",
+   "caption": "every conversation gave him something",
+   "cam": {
+    "target": "guest2.head",
+    "az": 40,
+    "el": 4,
+    "dist": 1.4,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "guest2",
+     "at": "d.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_sit",
+       "han_read"
+      ]
+     ]
+    }
+   ],
+   "action": "A guest spills a story, hands flying; Hannibal's steepled fingers in the foreground.",
+   "mech": "Talking hand waves; a laugh that rocks the shoulders.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    12.3,
+    13.7
+   ]
+  },
+  {
+   "id": "H11",
+   "clip": 3,
+   "line": 6,
+   "dur": 1.2,
+   "set": "dining",
+   "size": "ECU",
+   "caption": "he could use against you",
+   "cam": {
+    "target": "hannibal.head",
+    "az": 15,
+    "el": 2,
+    "dist": 0.7,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_sit",
+       "han_read"
+      ],
+      [
+       14,
+       "han_sit",
+       "han_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "The polite smile returns, a little colder.",
+   "mech": "The smile grows one notch, no more.",
+   "fx": [],
+   "sfx": [
+    "sting (short)"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    13.7,
+    14.9
+   ]
+  },
+  {
+   "id": "H12",
+   "clip": 4,
+   "line": 7,
+   "dur": 1.2,
+   "set": "street",
+   "size": "WIDE",
+   "caption": "and columbo",
+   "cam": {
+    "target": "st.center",
+    "az": 0,
+    "el": 6,
+    "dist": 6.5,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "st.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_rain",
+       "col_squint"
+      ]
+     ]
+    },
+    {
+     "c": "ped1",
+     "at": "st.ped1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_rain",
+       "default"
+      ]
+     ]
+    },
+    {
+     "c": "ped2",
+     "at": "st.ped2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_rain",
+       "default"
+      ]
+     ]
+    }
+   ],
+   "action": "A grey street in the rain; one small rumpled figure under the lamp post.",
+   "mech": "Rain; pedestrians hurry past; Columbo just stands.",
+   "fx": [
+    "rain",
+    "puddle rings"
+   ],
+   "sfx": [
+    "rain patter (short)"
+   ],
+   "handoff": "",
+   "bg": "Columbo's world: grey overcast rain, wet asphalt + puddle rings, sidewalk with wet leaves, Hannibal's cream townhouse with warm windows, brick neighbours, lamp post, blue mailbox, red hydrant, newspaper box, Columbo's old convertible.",
+   "t": [
+    14.9,
+    16.1
+   ]
+  },
+  {
+   "id": "H13",
+   "clip": 4,
+   "line": 8,
+   "dur": 0.9,
+   "set": "street",
+   "size": "MS",
+   "caption": "an old coat",
+   "cam": {
+    "target": "columbo.chest",
+    "az": 10,
+    "el": 4,
+    "dist": 2.2,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "st.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_stand",
+       "col_squint"
+      ]
+     ]
+    }
+   ],
+   "action": "The beige raincoat, creased, too big, rain beading on it.",
+   "mech": "Coat hem sways; hunch; head tilt.",
+   "fx": [],
+   "sfx": [
+    "cloth rustle"
+   ],
+   "handoff": "",
+   "bg": "Columbo's world: grey overcast rain, wet asphalt + puddle rings, sidewalk with wet leaves, Hannibal's cream townhouse with warm windows, brick neighbours, lamp post, blue mailbox, red hydrant, newspaper box, Columbo's old convertible.",
+   "t": [
+    16.1,
+    17.0
+   ]
+  },
+  {
+   "id": "H14",
+   "clip": 4,
+   "line": 8,
+   "dur": 0.8,
+   "set": "street",
+   "size": "INSERT",
+   "caption": "a cigar",
+   "cam": {
+    "target": "columbo.hand_r",
+    "az": 30,
+    "el": 5,
+    "dist": 0.6,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "st.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_stand",
+       "col_squint"
+      ]
+     ]
+    }
+   ],
+   "action": "The cigar between two fingers, a wisp of smoke.",
+   "mech": "Fingers roll the cigar; ash tip glows.",
+   "fx": [
+    "smoke"
+   ],
+   "sfx": [
+    "match strike"
+   ],
+   "handoff": "",
+   "bg": "Columbo's world: grey overcast rain, wet asphalt + puddle rings, sidewalk with wet leaves, Hannibal's cream townhouse with warm windows, brick neighbours, lamp post, blue mailbox, red hydrant, newspaper box, Columbo's old convertible.",
+   "t": [
+    17.0,
+    17.8
+   ]
+  },
+  {
+   "id": "H15",
+   "clip": 4,
+   "line": 8,
+   "dur": 1.6,
+   "set": "street",
+   "size": "MS",
+   "caption": "a detective who looked like he couldn't solve anything",
+   "cam": {
+    "target": "columbo.chest",
+    "az": -20,
+    "el": 2,
+    "dist": 1.8,
+    "lens": 38,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "st.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_stand",
+       "col_sorry"
+      ],
+      [
+       12,
+       "col_think",
+       "col_think"
+      ]
+     ]
+    }
+   ],
+   "action": "He scratches his head with the cigar hand, apologetic, lost.",
+   "mech": "Hand rises to the forehead; fingers rub; the squint deepens.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Columbo's world: grey overcast rain, wet asphalt + puddle rings, sidewalk with wet leaves, Hannibal's cream townhouse with warm windows, brick neighbours, lamp post, blue mailbox, red hydrant, newspaper box, Columbo's old convertible.",
+   "t": [
+    17.8,
+    19.4
+   ]
+  },
+  {
+   "id": "H16",
+   "clip": 5,
+   "line": 9,
+   "dur": 1.4,
+   "set": "street",
+   "size": "CU",
+   "caption": "but columbo did something hannibal didn't expect",
+   "cam": {
+    "target": "columbo.head",
+    "az": 5,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 48,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "st.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_stand",
+       "col_squint"
+      ],
+      [
+       16,
+       "col_point",
+       "col_onemore"
+      ]
+     ]
+    }
+   ],
+   "action": "The squint sharpens; the cigar comes up.",
+   "mech": "Cigar point with anticipation (dip, then up).",
+   "fx": [],
+   "sfx": [
+    "low hit"
+   ],
+   "handoff": "",
+   "bg": "Columbo's world: grey overcast rain, wet asphalt + puddle rings, sidewalk with wet leaves, Hannibal's cream townhouse with warm windows, brick neighbours, lamp post, blue mailbox, red hydrant, newspaper box, Columbo's old convertible.",
+   "t": [
+    19.4,
+    20.8
+   ]
+  },
+  {
+   "id": "H17",
+   "clip": 5,
+   "line": 10,
+   "dur": 1.5,
+   "set": "street",
+   "size": "WIDE",
+   "caption": "he never visited him",
+   "cam": {
+    "target": "st.center",
+    "az": 0,
+    "el": 6,
+    "dist": 5.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "st.walk",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_rain",
+       "col_squint"
+      ]
+     ]
+    }
+   ],
+   "action": "Columbo walks right past Hannibal's warm-windowed townhouse without looking at it.",
+   "mech": "Unhurried walk; coat panels swing with the legs.",
+   "fx": [
+    "warm windows"
+   ],
+   "sfx": [
+    "footsteps in puddles"
+   ],
+   "handoff": "",
+   "bg": "Columbo's world: grey overcast rain, wet asphalt + puddle rings, sidewalk with wet leaves, Hannibal's cream townhouse with warm windows, brick neighbours, lamp post, blue mailbox, red hydrant, newspaper box, Columbo's old convertible.",
+   "t": [
+    20.8,
+    22.3
+   ]
+  },
+  {
+   "id": "H18",
+   "clip": 5,
+   "line": 11,
+   "dur": 1.6,
+   "set": "porch",
+   "size": "MS",
+   "caption": "instead he questioned the dinner guests",
+   "cam": {
+    "target": "p.center",
+    "az": 15,
+    "el": 8,
+    "dist": 3.6,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "guest2",
+     "at": "p.guest",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_door",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "columbo",
+     "at": "p.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_point",
+       "col_sorry"
+      ]
+     ]
+    }
+   ],
+   "action": "Night: a guest opens her front door to the little man in the raincoat.",
+   "mech": "She gestures as she talks; he nods, cigar hand bobbing.",
+   "fx": [
+    "porch light"
+   ],
+   "sfx": [
+    "door open"
+   ],
+   "handoff": "",
+   "bg": "A guest's house: clapboard siding, porch + white columns + balusters, front door with porch light, shuttered windows with flower boxes, picket fence, lawn with autumn leaves, maple tree; colour + day/night change per guest.",
+   "t": [
+    22.3,
+    23.9
+   ]
+  },
+  {
+   "id": "H19",
+   "clip": 6,
+   "line": 12,
+   "dur": 0.9,
+   "set": "porch",
+   "size": "MS",
+   "caption": "different guests",
+   "cam": {
+    "target": "p.center",
+    "az": -15,
+    "el": 6,
+    "dist": 3.4,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "guest1",
+     "at": "p.guest",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_door",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "columbo",
+     "at": "p.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_stand",
+       "col_squint"
+      ]
+     ]
+    }
+   ],
+   "action": "Daytime, a blue house: another guest at another door.",
+   "mech": "Same blocking, different house (the repetition is the joke).",
+   "fx": [],
+   "sfx": [
+    "doorbell"
+   ],
+   "handoff": "",
+   "bg": "A guest's house: clapboard siding, porch + white columns + balusters, front door with porch light, shuttered windows with flower boxes, picket fence, lawn with autumn leaves, maple tree; colour + day/night change per guest.",
+   "t": [
+    23.9,
+    24.8
+   ]
+  },
+  {
+   "id": "H20",
+   "clip": 6,
+   "line": 12,
+   "dur": 0.9,
+   "set": "porch",
+   "size": "MS",
+   "caption": "different nights",
+   "cam": {
+    "target": "p.center",
+    "az": 10,
+    "el": 10,
+    "dist": 3.6,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "guest3",
+     "at": "p.guest",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_door",
+       "guest_puzzled"
+      ]
+     ]
+    },
+    {
+     "c": "columbo",
+     "at": "p.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_stand",
+       "col_squint"
+      ]
+     ]
+    }
+   ],
+   "action": "Night again, a yellow house, a third guest.",
+   "mech": "He thinks back; Columbo waits.",
+   "fx": [],
+   "sfx": [
+    "doorbell"
+   ],
+   "handoff": "",
+   "bg": "A guest's house: clapboard siding, porch + white columns + balusters, front door with porch light, shuttered windows with flower boxes, picket fence, lawn with autumn leaves, maple tree; colour + day/night change per guest.",
+   "t": [
+    24.8,
+    25.7
+   ]
+  },
+  {
+   "id": "H21",
+   "clip": 6,
+   "line": 12,
+   "dur": 1.2,
+   "set": "porch",
+   "size": "CU",
+   "caption": "but one strange detail",
+   "cam": {
+    "target": "columbo.head",
+    "az": 20,
+    "el": 2,
+    "dist": 0.95,
+    "lens": 48,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "p.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_think",
+       "col_think"
+      ]
+     ]
+    }
+   ],
+   "action": "Columbo's fingers to his forehead: something doesn't fit.",
+   "mech": "Fingers tap the brow twice.",
+   "fx": [],
+   "sfx": [
+    "pencil tap"
+   ],
+   "handoff": "",
+   "bg": "A guest's house: clapboard siding, porch + white columns + balusters, front door with porch light, shuttered windows with flower boxes, picket fence, lawn with autumn leaves, maple tree; colour + day/night change per guest.",
+   "t": [
+    25.7,
+    26.9
+   ]
+  },
+  {
+   "id": "H22",
+   "clip": 6,
+   "line": 13,
+   "dur": 1.2,
+   "set": "dining",
+   "size": "MS",
+   "caption": "hannibal served everyone",
+   "cam": {
+    "target": "d.center",
+    "az": 30,
+    "el": 20,
+    "dist": 3.8,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.serve",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_pour",
+       "han_calm"
+      ]
+     ]
+    },
+    {
+     "c": "guest1",
+     "at": "d.g1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "guest2",
+     "at": "d.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "guest3",
+     "at": "d.g3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "guest4",
+     "at": "d.g4",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "guest5",
+     "at": "d.g5",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "guest6",
+     "at": "d.g6",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    }
+   ],
+   "action": "MEMORY (sepia): Hannibal serving the guests, pouring wine.",
+   "mech": "Pouring arc; guests turn to him.",
+   "fx": [
+    "sepia memory"
+   ],
+   "sfx": [
+    "wine pour"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    26.9,
+    28.1
+   ]
+  },
+  {
+   "id": "H23",
+   "clip": 6,
+   "line": 14,
+   "dur": 1.6,
+   "set": "dining",
+   "size": "MCU",
+   "caption": "yet nobody remembered seeing him eat",
+   "cam": {
+    "target": "hannibal.chest",
+    "az": 0,
+    "el": 8,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_sit",
+       "han_calm"
+      ]
+     ]
+    },
+    {
+     "c": "guest1",
+     "at": "d.g1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "guest2",
+     "at": "d.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    }
+   ],
+   "action": "MEMORY (sepia), THE SAME ANGLE as H07: his plate untouched again.",
+   "mech": "Same stillness; the repeat is the clue.",
+   "fx": [
+    "sepia memory",
+    "repeat angle"
+   ],
+   "sfx": [
+    "low tone"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    28.1,
+    29.7
+   ]
+  },
+  {
+   "id": "H24",
+   "clip": 6,
+   "line": 14,
+   "dur": 1.0,
+   "set": "dining",
+   "size": "MCU",
+   "caption": "the same food",
+   "cam": {
+    "target": "hannibal.chest",
+    "az": 0,
+    "el": 8,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_sit",
+       "han_calm"
+      ]
+     ]
+    },
+    {
+     "c": "guest4",
+     "at": "d.g1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_laugh",
+       "guest_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "guest1",
+     "at": "d.g2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_sit",
+       "guest_happy"
+      ]
+     ]
+    }
+   ],
+   "action": "MEMORY (sepia), another night, other guests: the same angle, the same untouched plate.",
+   "mech": "Guests laugh; he doesn't move.",
+   "fx": [
+    "sepia memory",
+    "repeat angle"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    29.7,
+    30.7
+   ]
+  },
+  {
+   "id": "H25",
+   "clip": 6,
+   "line": 15,
+   "dur": 1.0,
+   "set": "street",
+   "size": "ECU",
+   "caption": "why",
+   "cam": {
+    "target": "columbo.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.55,
+    "lens": 55,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "st.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_think",
+       "col_think"
+      ]
+     ]
+    }
+   ],
+   "action": "Columbo's squint, close. Overlay: ?",
+   "mech": "One eye narrows further.",
+   "fx": [
+    "?"
+   ],
+   "sfx": [
+    "question sting"
+   ],
+   "handoff": "",
+   "bg": "Columbo's world: grey overcast rain, wet asphalt + puddle rings, sidewalk with wet leaves, Hannibal's cream townhouse with warm windows, brick neighbours, lamp post, blue mailbox, red hydrant, newspaper box, Columbo's old convertible.",
+   "t": [
+    30.7,
+    31.7
+   ]
+  },
+  {
+   "id": "H26",
+   "clip": 7,
+   "line": 16,
+   "dur": 1.4,
+   "set": "dining",
+   "size": "MS",
+   "caption": "then hannibal heard about the investigation",
+   "cam": {
+    "target": "hannibal.chest",
+    "az": 25,
+    "el": 6,
+    "dist": 1.4,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_readletter",
+       "han_read"
+      ]
+     ]
+    }
+   ],
+   "action": "Hannibal alone at the table reads a note: a detective is asking questions.",
+   "mech": "The paper lowers slowly; the eyes lift.",
+   "fx": [],
+   "sfx": [
+    "paper"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    31.7,
+    33.1
+   ]
+  },
+  {
+   "id": "H27",
+   "clip": 7,
+   "line": 17,
+   "dur": 1.3,
+   "set": "dining",
+   "size": "INSERT",
+   "caption": "he sent columbo an invitation",
+   "cam": {
+    "target": "d.card",
+    "az": 0,
+    "el": 55,
+    "dist": 0.6,
+    "lens": 45,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [],
+   "action": "THE CARD: a thick cream invitation with gold edges and a red wax seal on the writing desk.",
+   "mech": "His fingers press the seal, slide the card forward.",
+   "fx": [
+    "the card"
+   ],
+   "sfx": [
+    "wax seal press"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    33.1,
+    34.4
+   ]
+  },
+  {
+   "id": "H28",
+   "clip": 7,
+   "line": 18,
+   "dur": 1.6,
+   "set": "dining",
+   "size": "HIGH WIDE",
+   "caption": "dinner just the two of them",
+   "cam": {
+    "target": "d.center",
+    "az": 20,
+    "el": 28,
+    "dist": 4.2,
+    "lens": 26,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.prep",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_plate",
+       "han_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "High angle: the long table reset with only TWO places, the head and the far end. He adjusts the far setting.",
+   "mech": "Fingers square the cutlery with tiny exact moves.",
+   "fx": [
+    "two settings"
+   ],
+   "sfx": [
+    "silver clink"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    34.4,
+    36.0
+   ]
+  },
+  {
+   "id": "H29",
+   "clip": 7,
+   "line": 19,
+   "dur": 1.6,
+   "set": "dining",
+   "size": "MCU",
+   "caption": "finally a chance to read the detective",
+   "cam": {
+    "target": "hannibal.head",
+    "az": 10,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 45,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.hostStand",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_stand",
+       "han_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Standing behind his chair, he allows himself the smile.",
+   "mech": "Hands settle on the chair back; the smile widens one notch.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    36.0,
+    37.6
+   ]
+  },
+  {
+   "id": "H30",
+   "clip": 8,
+   "line": 20,
+   "dur": 1.4,
+   "set": "dining",
+   "size": "MS",
+   "caption": "hannibal waited",
+   "cam": {
+    "target": "hannibal.chest",
+    "az": 25,
+    "el": 6,
+    "dist": 1.9,
+    "lens": 38,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_sit",
+       "han_wait"
+      ]
+     ]
+    }
+   ],
+   "action": "Seated at the head, fingers steepled, the far chair waiting.",
+   "mech": "Stillness; a slow breath; eyes on the door.",
+   "fx": [],
+   "sfx": [
+    "clock tick"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    37.6,
+    39.0
+   ]
+  },
+  {
+   "id": "H31",
+   "clip": 8,
+   "line": 21,
+   "dur": 1.6,
+   "set": "dining",
+   "size": "INSERT",
+   "caption": "the candles burned lower",
+   "cam": {
+    "target": "d.candle",
+    "az": 30,
+    "el": 12,
+    "dist": 0.85,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [],
+   "action": "The candles melt down; wax drips run.",
+   "mech": "Candles shorten across the shot; flames gutter.",
+   "fx": [
+    "candles burn down"
+   ],
+   "sfx": [
+    "clock tick"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    39.0,
+    40.6
+   ]
+  },
+  {
+   "id": "H32",
+   "clip": 8,
+   "line": 21,
+   "dur": 0.8,
+   "set": "dining",
+   "size": "INSERT",
+   "caption": "lower",
+   "cam": {
+    "target": "d.clock",
+    "az": 0,
+    "el": 0,
+    "dist": 0.95,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The grandfather clock: the minute hand has crept on.",
+   "mech": "Pendulum swing; the minute hand clicks.",
+   "fx": [],
+   "sfx": [
+    "clock tick"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    40.6,
+    41.4
+   ]
+  },
+  {
+   "id": "H33",
+   "clip": 8,
+   "line": 22,
+   "dur": 2.2,
+   "set": "dining",
+   "size": "OTS WIDE",
+   "caption": "the chair stayed empty",
+   "cam": {
+    "target": "d.farChair",
+    "az": 2,
+    "el": 9,
+    "dist": 5.6,
+    "lens": 38,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_sit",
+       "han_wait"
+      ]
+     ]
+    }
+   ],
+   "action": "Over Hannibal's shoulder, down the whole table: the far chair, empty. HOLD.",
+   "mech": "Nothing moves but the flames. (Silence before this line.)",
+   "fx": [
+    "the empty chair"
+   ],
+   "sfx": [
+    "(silence)"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    41.4,
+    43.6
+   ]
+  },
+  {
+   "id": "H34",
+   "clip": 9,
+   "line": 23,
+   "dur": 1.3,
+   "set": "dining",
+   "size": "INSERT",
+   "caption": "instead a letter arrived",
+   "cam": {
+    "target": "d.letter",
+    "az": 20,
+    "el": 40,
+    "dist": 0.9,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_sit",
+       "han_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "A plain letter beside his untouched plate.",
+   "mech": "His hand draws it closer.",
+   "fx": [],
+   "sfx": [
+    "paper slide"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    43.6,
+    44.9
+   ]
+  },
+  {
+   "id": "H35",
+   "clip": 9,
+   "line": 24,
+   "dur": 1.6,
+   "set": "office",
+   "size": "MS",
+   "caption": "columbo had a little question about the dinner",
+   "cam": {
+    "target": "columbo.chest",
+    "az": 0,
+    "el": 12,
+    "dist": 1.5,
+    "lens": 38,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "o.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_desk",
+       "col_squint"
+      ]
+     ]
+    },
+    {
+     "c": "cop4",
+     "at": "o.cop1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "default"
+      ]
+     ]
+    }
+   ],
+   "action": "Columbo's cluttered desk in the squad room: he types a little question.",
+   "mech": "Two-finger typing; cigar smoke curls from the ashtray.",
+   "fx": [
+    "typewriter"
+   ],
+   "sfx": [
+    "typewriter keys"
+   ],
+   "handoff": "",
+   "bg": "Columbo's squad-room desk: lino floor, green-grey walls, typewriter, letters, smoking ashtray, coffee, green lamp, the corkboard (photos, statements, red string), blinds with rain, filing cabinets, coat rack, more desks.",
+   "t": [
+    44.9,
+    46.5
+   ]
+  },
+  {
+   "id": "H36",
+   "clip": 9,
+   "line": 25,
+   "dur": 1.0,
+   "set": "dining",
+   "size": "MS",
+   "caption": "hannibal replied",
+   "cam": {
+    "target": "hannibal.chest",
+    "az": -30,
+    "el": 15,
+    "dist": 1.3,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.writer",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_write",
+       "han_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Hannibal answers with a fountain pen, flawless script.",
+   "mech": "Pen glides; wrist steady.",
+   "fx": [],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    46.5,
+    47.5
+   ]
+  },
+  {
+   "id": "H37",
+   "clip": 9,
+   "line": 26,
+   "dur": 1.1,
+   "set": "office",
+   "size": "MCU",
+   "caption": "then came another question",
+   "cam": {
+    "target": "columbo.head",
+    "az": -20,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "o.col",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_desk",
+       "col_onemore"
+      ]
+     ]
+    }
+   ],
+   "action": "Columbo reads the reply, raises one finger: just one more thing.",
+   "mech": "Finger lifts; head tilts.",
+   "fx": [],
+   "sfx": [
+    "paper"
+   ],
+   "handoff": "",
+   "bg": "Columbo's squad-room desk: lino floor, green-grey walls, typewriter, letters, smoking ashtray, coffee, green lamp, the corkboard (photos, statements, red string), blinds with rain, filing cabinets, coat rack, more desks.",
+   "t": [
+    47.5,
+    48.6
+   ]
+  },
+  {
+   "id": "H38",
+   "clip": 9,
+   "line": 27,
+   "dur": 0.8,
+   "set": "dining",
+   "size": "INSERT",
+   "caption": "and another",
+   "cam": {
+    "target": "d.desk",
+    "az": 0,
+    "el": 60,
+    "dist": 0.6,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [],
+   "action": "The letters stack up on Hannibal's desk.",
+   "mech": "One more letter lands, then another.",
+   "fx": [
+    "letters stack"
+   ],
+   "sfx": [
+    "paper drop x2"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    48.6,
+    49.4
+   ]
+  },
+  {
+   "id": "H39",
+   "clip": 9,
+   "line": 28,
+   "dur": 1.6,
+   "set": "dining",
+   "size": "CU",
+   "caption": "until one answer contradicted another",
+   "cam": {
+    "target": "hannibal.head",
+    "az": 20,
+    "el": 4,
+    "dist": 0.9,
+    "lens": 48,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.writer",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_write",
+       "han_calm"
+      ],
+      [
+       14,
+       "han_write",
+       "han_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "The pen stops mid-word.",
+   "mech": "The hand freezes; the smile falls.",
+   "fx": [],
+   "sfx": [
+    "pen stop",
+    "low hit"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    49.4,
+    51.0
+   ]
+  },
+  {
+   "id": "H40",
+   "clip": 10,
+   "line": 29,
+   "dur": 2.0,
+   "set": "office",
+   "size": "MS",
+   "caption": "columbo compared the letters with the guests' statements",
+   "cam": {
+    "target": "o.corkboard",
+    "az": 35,
+    "el": 4,
+    "dist": 2.6,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "o.board",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_read",
+       "col_think"
+      ]
+     ]
+    }
+   ],
+   "action": "At the corkboard: guest photos, statements, red string; the letters pinned beside them, one line ringed in red.",
+   "mech": "His eyes move between letter and card; the cigar hand points.",
+   "fx": [
+    "corkboard"
+   ],
+   "sfx": [
+    "pin push"
+   ],
+   "handoff": "",
+   "bg": "Columbo's squad-room desk: lino floor, green-grey walls, typewriter, letters, smoking ashtray, coffee, green lamp, the corkboard (photos, statements, red string), blinds with rain, filing cabinets, coat rack, more desks.",
+   "t": [
+    51.0,
+    53.0
+   ]
+  },
+  {
+   "id": "H41",
+   "clip": 10,
+   "line": 30,
+   "dur": 2.0,
+   "set": "office",
+   "size": "MS",
+   "caption": "the doctor had finally given him something he could take to a judge",
+   "cam": {
+    "target": "columbo.chest",
+    "az": 180,
+    "el": 4,
+    "dist": 1.7,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "o.board",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_point",
+       "col_onemore"
+      ],
+      [
+       20,
+       "col_point",
+       "col_sorry"
+      ]
+     ]
+    }
+   ],
+   "action": "He turns from the board with the letter, the apologetic little smile.",
+   "mech": "Turn through a spring; cigar point.",
+   "fx": [],
+   "sfx": [
+    "sting"
+   ],
+   "handoff": "",
+   "bg": "Columbo's squad-room desk: lino floor, green-grey walls, typewriter, letters, smoking ashtray, coffee, green lamp, the corkboard (photos, statements, red string), blinds with rain, filing cabinets, coat rack, more desks.",
+   "t": [
+    53.0,
+    55.0
+   ]
+  },
+  {
+   "id": "H42",
+   "clip": 11,
+   "line": 31,
+   "dur": 1.4,
+   "set": "dining",
+   "size": "MS",
+   "caption": "when the police arrived hannibal looked towards the door",
+   "cam": {
+    "target": "hannibal.chest",
+    "az": -30,
+    "el": 8,
+    "dist": 1.8,
+    "lens": 38,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "d.host",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_sit",
+       "han_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "Red and blue light floods the windows; Hannibal turns his head to the door.",
+   "mech": "Slow head turn (spring); fingers part.",
+   "fx": [
+    "police lights"
+   ],
+   "sfx": [
+    "siren (short)"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    55.0,
+    56.4
+   ]
+  },
+  {
+   "id": "H43",
+   "clip": 11,
+   "line": 31,
+   "dur": 1.2,
+   "set": "dining",
+   "size": "WIDE",
+   "caption": "towards the door",
+   "cam": {
+    "target": "cop2.chest",
+    "az": 0,
+    "el": 4,
+    "dist": 4.0,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "cop1",
+     "at": "d.cop1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "cop_stern"
+      ]
+     ]
+    },
+    {
+     "c": "cop2",
+     "at": "d.cop2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "cop_stern"
+      ]
+     ]
+    },
+    {
+     "c": "cop3",
+     "at": "d.cop3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "cop_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Police officers fill the doorway.",
+   "mech": "They step in, stop, square up.",
+   "fx": [
+    "police lights"
+   ],
+   "sfx": [
+    "door bang",
+    "boots"
+   ],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    56.4,
+    57.6
+   ]
+  },
+  {
+   "id": "H44",
+   "clip": 11,
+   "line": 32,
+   "dur": 1.4,
+   "set": "dining",
+   "size": "POV",
+   "caption": "but columbo wasn't there",
+   "cam": {
+    "target": "cop1.chest",
+    "az": 40,
+    "el": 8,
+    "dist": 4.6,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "cop1",
+     "at": "d.cop1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "cop_stern"
+      ]
+     ]
+    },
+    {
+     "c": "cop2",
+     "at": "d.cop2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "cop_stern"
+      ]
+     ]
+    },
+    {
+     "c": "cop3",
+     "at": "d.cop3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "cop_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Hannibal's view: officers, but no raincoat among them.",
+   "mech": "Officers part; nobody small and grey.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Hannibal's dining room: herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, the long table with white cloth, settings, cloches, three candelabras, rose petals; lit chandelier, fire, paintings, sideboard with decanters, writing desk, rain windows.",
+   "t": [
+    57.6,
+    59.0
+   ]
+  },
+  {
+   "id": "H45",
+   "clip": 11,
+   "line": 33,
+   "dur": 2.0,
+   "set": "street",
+   "size": "WIDE",
+   "caption": "he was standing outside in the rain",
+   "cam": {
+    "target": "st.center",
+    "az": -10,
+    "el": 8,
+    "dist": 6.0,
+    "lens": 26,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "columbo",
+     "at": "st.colOut",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "col_rain",
+       "col_squint"
+      ]
+     ]
+    },
+    {
+     "c": "cop5",
+     "at": "st.cop",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "cop_stern"
+      ]
+     ]
+    }
+   ],
+   "action": "Outside in the grey rain, police lights on the wet street, the warm house behind: Columbo, small, outside.",
+   "mech": "He relights the cigar, hunches into the coat.",
+   "fx": [
+    "rain",
+    "police lights"
+   ],
+   "sfx": [
+    "rain (short)",
+    "car door"
+   ],
+   "handoff": "",
+   "bg": "Columbo's world: grey overcast rain, wet asphalt + puddle rings, sidewalk with wet leaves, Hannibal's cream townhouse with warm windows, brick neighbours, lamp post, blue mailbox, red hydrant, newspaper box, Columbo's old convertible.",
+   "t": [
+    59.0,
+    61.0
+   ]
+  },
+  {
+   "id": "H46",
+   "clip": 12,
+   "line": 34,
+   "dur": 2.4,
+   "set": "cell",
+   "size": "WIDE",
+   "caption": "even behind bars hannibal still wanted to meet the one detective he couldn't read",
+   "cam": {
+    "target": "c.glass",
+    "az": 0,
+    "el": 18,
+    "dist": 2.7,
+    "lens": 26,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "c.han",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_cell",
+       "han_wait"
+      ]
+     ]
+    }
+   ],
+   "action": "The visiting room: Hannibal behind the glass, hands folded; in the foreground, ONE empty chair.",
+   "mech": "Perfect calm; the eyes fixed on the chair.",
+   "fx": [
+    "the chair"
+   ],
+   "sfx": [
+    "fluorescent hum (short)"
+   ],
+   "handoff": "",
+   "bg": "The prison visiting room: concrete + cinder block, the glass partition with counter and handsets, Hannibal's steel chair, ONE empty visitor chair, harsh fluorescent tubes.",
+   "t": [
+    61.0,
+    63.4
+   ]
+  },
+  {
+   "id": "H47",
+   "clip": 12,
+   "line": 34,
+   "dur": 1.6,
+   "set": "cell",
+   "size": "CU",
+   "caption": "the one detective he couldn't read",
+   "cam": {
+    "target": "hannibal.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.2,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "hannibal",
+     "at": "c.han",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "han_cell",
+       "han_wait"
+      ]
+     ]
+    }
+   ],
+   "action": "Close, through the glass: his eyes on the empty chair.",
+   "mech": "One slow blink.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "The prison visiting room: concrete + cinder block, the glass partition with counter and handsets, Hannibal's steel chair, ONE empty visitor chair, harsh fluorescent tubes.",
+   "t": [
+    63.4,
+    65.0
+   ]
+  },
+  {
+   "id": "H48",
+   "clip": 12,
+   "line": 35,
+   "dur": 1.4,
+   "set": "cell",
+   "size": "WIDE",
+   "caption": "which makes you wonder",
+   "cam": {
+    "target": "c.chair",
+    "az": 150,
+    "el": 24,
+    "dist": 2.5,
+    "lens": 32,
+    "move": {
+     "push": 0.1
+    }
+   },
+   "cast": [],
+   "action": "The empty chair alone in harsh light. Cut before anyone sits: loops to the face-off.",
+   "mech": "Slow push; a tube flickers.",
+   "fx": [
+    "the chair"
+   ],
+   "sfx": [
+    "low hit",
+    "cut"
+   ],
+   "handoff": "",
+   "bg": "The prison visiting room: concrete + cinder block, the glass partition with counter and handsets, Hannibal's steel chair, ONE empty visitor chair, harsh fluorescent tubes.",
+   "t": [
+    65.0,
+    66.4
+   ]
+  }
+ ]
+}

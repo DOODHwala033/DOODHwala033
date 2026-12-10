@@ -25,6 +25,13 @@ description: "Apply when debugging or QA-ing anything (visual glitches, framing 
 | Premium PDF panels didn't match the stills | `round()` in one script, `int()` in the other | Both use `round(a + (b - a) * 0.62)` |
 | PDF cover spilled onto a blank page | A story spine of 17 lines | The builder switches to a dense table above 13 lines |
 | A clip header was unreadable | A near-white clip colour under white text | Pick dark clip colours |
+| The camera stared at the floor (EP58 H43) | Target was an anchor whose `p` has y = 0 (a standing spot) | Aim at a body part (`cop2.chest`), or give camera anchors a real height |
+| Table props hid the subject down a long table (EP58 H33) | Candelabras sat on the axis between camera and subject | Step centre-line props aside for that beat (`two ?` offsets), or move the camera off-axis |
+| An insert lost its prop after a set change (EP58 H31) | The insert's anchor still pointed at the old prop position | Move insert anchors with their props |
+| A wide's camera ended up outside the room or inside a wall (EP58 H41, H46, H48) | `az 0` puts the camera along the facing direction, sometimes behind a wall | Check `az`/`dist` against the room size; turn the character (`turn` through `springTo`) instead of pushing the camera through walls |
+| The female guest's "flow" hair rendered as a spiky crown | `flow` is the spiky anime style | Long feminine hair: `braid`, `bob` or `ponytail` |
+| The gown showed the legs through a front slit | The hakama panel layout keeps gaps between panels | The `gown` wear overlaps the panels (`gp` 0.16 rad) |
+| Board too bright and warm against the reference (EP58: L* 51, warm +0.17) | Near-white tablecloth + rig `k` 0.55 + strong chandelier | Measure the board and lower `k`, fill and the brightest surfaces until L* is about 35–40 |
 
 ## Code and lint
 
@@ -36,6 +43,8 @@ description: "Apply when debugging or QA-ing anything (visual glitches, framing 
 - A recursive helper (`JK()` wrapping itself after a find-and-replace) blows the stack. Replace once, with care.
 - Function arity changes (a `shade2(hex, f)` call with three arguments) only show in `tsc`, so run the lint after every
   edit batch.
+- The repo's `tsc` compiles every `.ts` file it can find, including a nested kit copy. Keep `kit`, `out` and
+  `node_modules` in `tsconfig.json` `exclude`.
 - `design.ts` has runtime assertions on anchors. If an assertion fires, the anchor name is wrong, not the assertion.
 
 ## Voice
@@ -45,6 +54,10 @@ description: "Apply when debugging or QA-ing anything (visual glitches, framing 
 - A double replacement (Daredevil inside Daredevil's) produced a broken token. Use a lookbehind, or replace the longest
   form first.
 - A multi-token number ("five-eleven", "511") breaks the caption word count. Merge it into one caption word.
+- Kokoro weakens function words ("he could use" heard as "he'd use"). Stress them with an override:
+  `[could](/kˈʊd/)`.
+- Many short lines (35 in EP58) add up to long gaps. Tighten with `lps02_vo_tighten.py <vo> <pub> 200 380`
+  (0.2 s between lines, 0.38 s before "But"), then add the deliberate pauses in the hinge script.
 
 ## Sound
 
@@ -53,6 +66,8 @@ description: "Apply when debugging or QA-ing anything (visual glitches, framing 
 - A phone bell masked the speech band. Brighten it (4.3 kHz) and lower it; the carve does the rest.
 - Line hiss or room tone gave a "background noise" complaint. No beds of any kind; floor-gate the master at −70 dBFS.
 - A long effect tail rang under the next line. Cap every cue at `MAXLEN` 0.7 s with a 30 ms fade to zero.
+- Clock ticks fell into the preserved pause (EP58, −38.6 dB). Stop anticipation cues more than a second before the
+  reveal word (`if at(...) < W("chair") - 1.15`), then measure the gap: it must read −120 dB or lower.
 
 ## Process
 

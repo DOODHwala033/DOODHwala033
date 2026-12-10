@@ -5,8 +5,21 @@ This workspace makes **narrated 9:16 versus Shorts** in the InkRush / LPS style:
 grip and tremble, on fully dressed, textured sets. Captions are WORD POP, the voice is a narrator, and every sound effect is a
 designed one-shot with no background noise.
 
-Four finished episodes ship with the kit (EP54–EP57). **EP57 (`src/LpsEp57`) is the reference template.** When unsure how
+Four finished episodes ship with the kit (EP54–EP57). **EP57 (`src/LpsEp57`) is the scaffold template.** When unsure how
 something is done, open EP57 and copy the pattern.
+
+**EP58 "Could Columbo Catch Hannibal Without Ever Meeting Him?" (`src/LpsEp58`) is in progress.** The voice, the cast,
+the five dressed sets, the 47-shot storyboard, the premium PDF and the sound mix are done. It is the worked example of:
+- the split-screen frame 0 (`SPLIT` + `SceneView`);
+- sepia memories (`SEPIA`);
+- the `gown` wear;
+- the `cigar`, `wineglass` and `card` props.
+
+Continue it with `/lps-build-scenes` (an animation polish pass), then `/lps-render-qa`.
+
+**Style reference:** the Polystick (Low Poly Stick) channel. The study is `docs/research/24-reference-polystick-study.md`
+and the rules are `.agents/rules/10-reference-style.md`. Its frames are in `reference/`. Compare boards side by side with
+`scripts/lps_refcompare.py`.
 
 ## The workflow (always in this order: the skills hold the details)
 

@@ -1,0 +1,67 @@
+{
+  "title": "Could Columbo Catch Hannibal Without Ever Meeting Him?",
+  "code": "EP58 · InkRush",
+  "logline": "Hannibal reads everyone who sits at his table, so Columbo never sits there. He questions the guests instead and finds one detail: Hannibal served everyone, but nobody remembers him eating the same food. Hannibal sends an invitation; the far chair stays empty. Then Columbo's little questions arrive by letter, until one answer contradicts another. Arrested, Hannibal looks for him at the door, but Columbo is outside in the rain.",
+  "format": "9:16 Short · 1080×1920 · 30 fps · Kokoro VO (am_michael, 1.34×, Columbo / Hannibal / Lecter overrides, 1.0 s pause before 'The chair stayed empty') · WORD POP captions (channel style) · 47 shots, 72.8 s · open-loop ending into the frame-0 face-off · style reference: Polystick (Low Poly Stick)",
+  "devices_title": "Script System v2 devices used",
+  "clips": {
+    "1": ["HOOK · FACE-OFF", "#3A3A44"],
+    "2": ["THE DINNER", "#8A3A1A"],
+    "3": ["HIS POWER", "#7A1A28"],
+    "4": ["THE LIEUTENANT", "#5A5A4A"],
+    "5": ["THE COUNTER-MOVE", "#4A5A6A"],
+    "6": ["THE CLUE", "#7A5A2A"],
+    "7": ["THE TRAP", "#8A6A1A"],
+    "8": ["THE WAIT", "#2A2A3A"],
+    "9": ["THE LETTERS", "#2A4A6A"],
+    "10": ["THE CATCH", "#3A5A3A"],
+    "11": ["THE PAYOFF", "#1A3A8A"],
+    "12": ["BEHIND GLASS · LOOP", "#4A4A5A"]
+  },
+  "beats": {
+    "1": "HOOK: split-screen face-off: grey rain (Columbo) over warm candlelight (Hannibal)",
+    "2": "THREAT: the host and his table", "3": "the guests love the food", "4": "the horror: they never knew",
+    "5": "TURN: his real power is reading people", "6": "every conversation is a weapon",
+    "7": "HERO: And Columbo?", "8": "the most ordinary man: coat, cigar, lost", "9": "TURN: he does the unexpected",
+    "10": "he never goes there", "11": "he questions the guests instead", "12": "different doors, one strange detail",
+    "13": "MEMORY: Hannibal served everyone", "14": "the same angle twice: the untouched plate", "15": "Why?",
+    "16": "COUNTER: Hannibal hears", "17": "the invitation (the bait)", "18": "two places set", "19": "his chance to read the detective",
+    "20": "ANTICIPATION: he waits", "21": "the candles burn down", "22": "HINGE: 1.0 s silence, the chair stays empty",
+    "23": "a letter instead", "24": "one little question", "25": "he replies", "26": "another", "27": "and another",
+    "28": "the contradiction", "29": "the letters vs the statements", "30": "evidence for a judge",
+    "31": "PAYOFF: police; he looks to the door", "32": "Columbo isn't there", "33": "outside, in the rain",
+    "34": "TWIST: behind glass, still waiting for the one man he couldn't read", "35": "LOOP: which makes you wonder..."
+  },
+  "devices": [
+    ["Frame-0 face-off (reference)", "H01 splits the screen: Columbo's grey rain on top, Hannibal's candlelight below; the loop returns here"],
+    ["Two worlds, one rule", "Warm candlelight vs flat grey rain; the little grey man never enters the warm world (he questions guests on porches, writes from his desk, waits outside)"],
+    ["Repeat angle = the clue", "H07, H23 and H24 use the same camera on Hannibal's untouched plate; the sepia memories make the repetition the evidence"],
+    ["Make them wait", "H30-H33: he waits, the candles burn down shot by shot, the clock creeps, 1.0 s of silence, then the empty chair"],
+    ["Two suspense peaks", "The unanswered invitation (H27-H33) and the contradictory letters (H34-H39)"],
+    ["Open loop", "H48 the empty visitor chair, cut on 'Which makes you wonder...' back into the face-off"]
+  ],
+  "design": [
+    ["Worn wardrobe (rule)", "Nothing is painted on: Columbo's raincoat is a shell with coat panels that swing with the legs over a wrinkled suit, white shirt and loosened tie; Hannibal's three-piece (jacket, waistcoat, silk tie); guests in a tailcoat with a bow tie, a suit, and two evening gowns (new 'gown' wear: fitted bodice, straps, sash, floor-length overlapping panels)"],
+    ["Columbo · THE LIEUTENANT", "1.68 m, hunched, messy dark hair, the gentle squint (one lid lower), beige raincoat, the cigar between two fingers; touches his brow when he thinks, points with the cigar for 'one more thing'"],
+    ["Hannibal · THE DOCTOR", "1.80 m, slick hair, maroon calm eyes, charcoal three-piece, burgundy silk tie, gold watch; moves like a host in a palace, fingers steepled; only the eyes work"],
+    ["The guests", "Six in evening wear around the candlelit table: laughing, toasting, eating, completely unaware"],
+    ["THE TABLE (dining)", "Herringbone parquet, burgundy damask over oak wainscot, coffered ceiling, ten settings (gold chargers, the dish, crystal, silver), cloches, rose petals, three candelabras that burn down, chandelier, fire, paintings, sideboard, writing desk, rain windows"],
+    ["Columbo's world (street)", "Grey overcast rain, wet asphalt, puddle rings, wet leaves, Hannibal's warm-windowed townhouse, brick neighbours, lamp post, mailbox, hydrant, newspaper box, the old convertible; police cars at the end"],
+    ["The porches", "Clapboard houses that change colour and time of day per guest (night porch lights, stars), picket fence, lawn with autumn leaves, maple"],
+    ["The squad room", "Green-grey walls, typewriter, smoking ashtray, the corkboard of guest photos, statements and red string (the letters pinned at the end)"],
+    ["THE CHAIR (cell)", "Concrete visiting room, the glass partition, one empty visitor chair in harsh fluorescent light"]
+  ],
+  "sfx_focus": {
+    "H01": "Rain patter + a low string hit (short)", "H02": "Glass clink, soft laughter (short)", "H03": "Porcelain tap", "H04": "Glasses clink",
+    "H07": "Low tone", "H08": "Low hit", "H11": "Sting", "H12": "Rain patter", "H13": "Cloth rustle", "H14": "Match strike",
+    "H16": "Low hit", "H17": "Footsteps in puddles", "H18": "Door opens", "H19": "Doorbell", "H20": "Doorbell", "H21": "Two brow taps",
+    "H22": "Wine pour", "H25": "Question sting", "H26": "Paper", "H27": "Wax seal press", "H28": "Silver clink",
+    "H30": "Clock tick", "H31": "Clock tick", "H32": "Clock tick", "H33": "(silence)", "H34": "Paper slide", "H35": "Typewriter keys",
+    "H36": "Pen scratch", "H37": "Paper", "H38": "Paper drop ×2", "H39": "Pen stops + low hit", "H40": "Pin push", "H41": "Sting",
+    "H42": "Siren (short)", "H43": "Door bang, boots", "H45": "Rain, car door", "H46": "Fluorescent tick", "H48": "Low hit, cut"
+  },
+  "twitch": {
+    "H08": "hannibal calm", "H11": "hannibal calm", "H16": "columbo calm", "H21": "columbo calm", "H25": "columbo calm",
+    "H30": "hannibal calm", "H33": "hannibal calm", "H39": "hannibal sharp", "H42": "hannibal calm", "H47": "hannibal calm"
+  }
+}

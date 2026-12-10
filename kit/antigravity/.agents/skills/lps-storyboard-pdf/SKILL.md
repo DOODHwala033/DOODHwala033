@@ -77,14 +77,21 @@ Write `docs/lps/NN-epNN-build-plan.md` with the following sections. Copy the lay
    python3 scripts/lps_board.py NN
    ```
    This writes `out/lpsNN_board/`, `out/lps_epNN_storyboard_premium.html` and `out/lps_epNN_storyboard_premium.pdf`.
-3. **Review every panel** before showing the user. Each panel needs:
+3. **Compare with the style reference, side by side.** The rules are in `.agents/rules/10-reference-style.md`:
+   ```bash
+   python3 scripts/lps_refcompare.py out/lpsNN_refcompare.png reference/ep58_polystick/thumb.jpg:out/lpsNN_board/fXXXX.jpg:"face-off" ...
+   python3 scripts/lps_qa.py NN <video>          # or the board metrics; targets: L* 35-40, p5 >= 10, sat ~0.31
+   ```
+   If the board is brighter, darker or more saturated than the reference, adjust `SET_LIGHT` `k`/`fill`, the
+   hemisphere lights, and very light or very saturated surfaces, then re-render the stills.
+4. **Review every panel** before showing the user. Each panel needs:
    - the subject in frame and lit;
    - the set dressed;
    - the hands readable;
    - the caption not covering a face.
 
    Fix the problems, then re-run. Check the cover page fits on one page.
-4. Show the user the PDF, the model sheet and a short note per set. In plan mode, wait for approval.
+5. Show the user the PDF, the model sheet and a short note per set. In plan mode, wait for approval.
 
 The PDF has a cover, then a design page, then one page per clip. Each clip page shows:
 - frames with the shot id and time;

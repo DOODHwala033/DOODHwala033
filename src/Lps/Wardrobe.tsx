@@ -8,7 +8,7 @@ import { BackSide, Color, FrontSide, Quaternion, Shape, Vector2, Vector3 } from 
 import { FOREARM, NECK_BASE, HIP_Y, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM, type Arm, type Leg, type Look, type Pose } from "./design";
 
 type V3 = [number, number, number];
-export type Wear = "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama" | "suit3" | "suit" | "tailcoat" | "tee";
+export type Wear = "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama" | "suit3" | "suit" | "tailcoat" | "tee" | "gown";
 
 // tailored outer garments: jacket colour comes from look.coat, a shirt shows at the neck and cuffs
 const JK = (w?: string): boolean => w === "coat" || w === "suit3" || w === "suit" || w === "tailcoat";
@@ -25,6 +25,7 @@ export const underColours = (look: Look) => {
   const w = look.wear;
   if (w === "doomarmor") return { torso: shade(look.sleeve, 0.7), arm: shade(look.sleeve, 0.7), leg: shade(look.pants, 0.7), pelvis: look.top2 };
   if (w === "hakama") return { torso: look.skin, arm: look.skin, leg: shade(look.pants, 0.7), pelvis: look.pants };
+  if (w === "gown") return { torso: look.skin, arm: look.skin, leg: look.skin, pelvis: look.top };
   if (w === "batsuit") return { torso: shade(look.top, 0.85), arm: shade(look.top, 0.85), leg: shade(look.pants, 0.85), pelvis: look.pants };
   const shirt = JK(w) || w === "jacket" ? look.top2 : shade(look.top, 0.8);
   return { torso: shirt, arm: shirt, leg: "#1C1C20", pelvis: look.pants };
@@ -104,6 +105,7 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
   if (!w) return null;
   if (w === "doomarmor") return <DoomTorso look={look} />;
   if (w === "hakama") return <MuscleTorso look={look} />;
+  if (w === "gown") return <GownBodice look={look} />;
   const c = JK(w) ? (look.coat ?? look.top) : look.top;
   const seam = shade(c, 0.78);
   const loose = w === "hazmat" ? 1.14 : w === "tee" ? 1.1 : w === "jacket" ? 1.07 : w === "tactical" ? 1.03 : w === "batsuit" ? 1.05 : 1.04;
@@ -321,7 +323,7 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
 
 // ---------------------------------------------------------------- coat skirt panels (hip group, follow the legs)
 export const SkirtWear: React.FC<{ look: Look; pose: Pose }> = ({ look, pose }) => {
-  if (look.wear === "hakama" || look.wear === "doomarmor") return <PanelSkirt look={look} pose={pose} />;
+  if (look.wear === "hakama" || look.wear === "doomarmor" || look.wear === "gown") return <PanelSkirt look={look} pose={pose} />;
   if (look.wear === "tailcoat") return <Tails look={look} pose={pose} />;
   if (look.wear === "tee") {
     // the untucked hem: one continuous loose band of cotton past the waistband, swinging a little with the hips
@@ -384,7 +386,7 @@ const Tails: React.FC<{ look: Look; pose: Pose }> = ({ look, pose }) => {
 export const UpperSleeve: React.FC<{ look: Look }> = ({ look }) => {
   const w = look.wear;
   if (!w) return null;
-  if (w === "hakama") return null;
+  if (w === "hakama" || w === "gown") return null;
   if (look.shortSleeve) {
     // short sleeve: ends at mid upper-arm with a turned hem; the arm below is bare skin
     const h = UPPER_ARM * 0.5;
@@ -403,7 +405,7 @@ export const UpperSleeve: React.FC<{ look: Look }> = ({ look }) => {
 export const ElbowSleeve: React.FC<{ look: Look; arm: Arm }> = ({ look, arm }) => {
   const w = look.wear;
   if (!w) return null;
-  if (w === "hakama" || look.shortSleeve) return null;
+  if (w === "hakama" || w === "gown" || look.shortSleeve) return null;
   if (w === "doomarmor") return <DoomArmPiece look={look} part={"elbow"} bend={arm.elbow} />;
   const c = JK(w) ? (look.coat ?? look.top) : look.top;
   const k = w === "hazmat" ? 1.22 : w === "jacket" ? 1.1 : 1;
@@ -425,6 +427,7 @@ export const ForeSleeve: React.FC<{ look: Look; sx?: number }> = ({ look, sx = 1
   const w = look.wear;
   if (!w) return null;
   if (w === "hakama") return sx < 0 && look.bladeArm ? <BladeArm c={look.bladeArm} /> : null;
+  if (w === "gown") return null;
   if (look.shortSleeve) return null;
   if (w === "doomarmor") return <DoomArmPiece look={look} part="fore" bend={0} />;
   const c = JK(w) ? (look.coat ?? look.top) : look.top;
@@ -468,7 +471,7 @@ export const ForeSleeve: React.FC<{ look: Look; sx?: number }> = ({ look, sx = 1
 export const ThighWear: React.FC<{ look: Look; sx: number }> = ({ look, sx }) => {
   const w = look.wear;
   if (!w) return null;
-  if (w === "hakama") return null;
+  if (w === "hakama" || w === "gown") return null;
   if (w === "doomarmor") return <DoomLegPiece look={look} part="thigh" />;
   const c = look.pants;
   const k = w === "hazmat" ? 1.18 : w === "tee" ? 1.08 : 1; // L's jeans hang baggy
@@ -496,7 +499,7 @@ export const ThighWear: React.FC<{ look: Look; sx: number }> = ({ look, sx }) =>
 export const KneeWear: React.FC<{ look: Look; leg: Leg }> = ({ look, leg }) => {
   const w = look.wear;
   if (!w) return null;
-  if (w === "hakama") return null;
+  if (w === "hakama" || w === "gown") return null;
   if (w === "doomarmor") return <DoomLegPiece look={look} part="knee" />;
   const k = w === "hazmat" ? 1.18 : 1;
   const bend = Math.min(1, Math.max(0, leg.knee / 1.6));
@@ -513,7 +516,7 @@ export const KneeWear: React.FC<{ look: Look; leg: Leg }> = ({ look, leg }) => {
 export const ShinWear: React.FC<{ look: Look }> = ({ look }) => {
   const w = look.wear;
   if (!w) return null;
-  if (w === "hakama") return null;
+  if (w === "hakama" || w === "gown") return null;
   if (w === "doomarmor") return <DoomLegPiece look={look} part="shin" />;
   const c = look.pants;
   const k = w === "hazmat" ? 1.18 : w === "tee" ? 1.07 : 1;
@@ -544,7 +547,7 @@ export const ShinWear: React.FC<{ look: Look }> = ({ look }) => {
 };
 export const WaistWear: React.FC<{ look: Look }> = ({ look }) => {
   const w = look.wear;
-  if (!w || w === "hazmat" || w === "coat" || w === "hakama" || w === "doomarmor" || w === "tee") return null; // an untucked tee hides the waistband
+  if (!w || w === "hazmat" || w === "coat" || w === "hakama" || w === "doomarmor" || w === "tee" || w === "gown") return null; // an untucked tee hides the waistband
   if (w === "batsuit") {
     const g = look.belt ?? "#C9A23A";
     return (
@@ -830,13 +833,32 @@ export const MuscleTorso: React.FC<{ look: Look }> = ({ look }) => {
     </group>
   );
 };
+// EP58 evening gown bodice: a fitted satin shell that stops at the bust (bare shoulders), a straight neckline band,
+// two thin straps over the shoulders and a sash at the waist (look.top2)
+export const GownBodice: React.FC<{ look: Look }> = ({ look }) => {
+  const c = look.top;
+  const prof = torsoProf(1.015).filter(([, y]) => y <= 0.34);
+  return (
+    <group>
+      <Shell prof={[...prof, [0.146 * 1.015, 0.37]]} c={c} s={[SX, 1, SZ]} />
+      <Band r={0.146} t={0.008} c={shade(c, 0.8)} p={[0, 0.37, 0]} s={[SX * 1.02, SZ * 1.06, 1]} />
+      {[-1, 1].map((sx) => (
+        <Blk key={sx} s={[0.012, 0.13, 0.008]} c={shade(c, 0.85)} p={[sx * 0.1, 0.43, frontZ(0.4) - 0.01]} rot={[-0.35, 0, sx * 0.08]} rough={0.4} />
+      ))}
+      <Band r={0.118} t={0.016} c={look.top2} p={[0, 0.06, 0]} s={[SX * 1.0, SZ * 1.08, 1]} />
+    </group>
+  );
+};
+
 // the hakama (or Doom's tunic skirt): split panels hinged at the waist, each swinging with its leg;
 // hakama panels are long, wide and pleated; the obi tails hang from the knot and swing too
 export const PanelSkirt: React.FC<{ look: Look; pose: Pose }> = ({ look, pose }) => {
   const hak = look.wear === "hakama";
+  const gown = look.wear === "gown"; // evening gown: floor-length satin panels with soft folds
   const c = hak ? look.pants : look.top;
-  const len = hak ? 0.98 : 0.46;
-  const flare = hak ? 0.32 : 0.2;
+  const len = hak ? 0.98 : gown ? 0.9 : 0.46;
+  const flare = hak ? 0.32 : gown ? 0.27 : 0.2;
+  const gp = gown ? 0.16 : 0; // gown panel overlap (rad)
   const prof: [number, number][] = [
     [0.126, 0.03],
     [0.15, -len * 0.3],
@@ -850,7 +872,7 @@ export const PanelSkirt: React.FC<{ look: Look; pose: Pose }> = ({ look, pose })
   const lining = shade(c, 0.55);
   // pleats: dark fold lines lying on the cloth, running from the waist to the hem along the flare
   const pleats = (phi0: number, phiLen: number, rot: V3) =>
-    hak
+    hak || gown
       ? Array.from({ length: 5 }).map((_, i) => {
           const ph = phi0 + ((i + 0.5) * phiLen) / 5;
           const top = new Vector3(Math.sin(ph) * 0.13 * sc[0] * 1.02, 0.0, Math.cos(ph) * 0.13 * sc[2] * 1.02);
@@ -874,13 +896,14 @@ export const PanelSkirt: React.FC<{ look: Look; pose: Pose }> = ({ look, pose })
   const bk: V3 = [back * 0.35 + fk * 0.45, 0, 0];
   return (
     <group>
-      <Shell prof={prof} c={c} s={sc} rot={fL} phi0={0.12} phiLen={1.4} lining={lining} />
+      {/* a gown's panels overlap (one closed skirt); hakama/tunic panels keep their slits */}
+      <Shell prof={prof} c={c} s={sc} rot={fL} phi0={0.12 - gp} phiLen={1.4 + gp * 2} lining={lining} />
       {pleats(0.12, 1.4, fL)}
-      <Shell prof={prof} c={c} s={sc} rot={fR} phi0={Math.PI * 2 - 1.52} phiLen={1.4} lining={lining} />
+      <Shell prof={prof} c={c} s={sc} rot={fR} phi0={Math.PI * 2 - 1.52 - gp} phiLen={1.4 + gp * 2} lining={lining} />
       {pleats(Math.PI * 2 - 1.52, 1.4, fR)}
-      <Shell prof={prof} c={c} s={sc} rot={bk} phi0={1.55} phiLen={1.56} lining={lining} />
-      <Shell prof={prof} c={c} s={sc} rot={bk} phi0={3.17} phiLen={1.56} lining={lining} />
-      {hak ? pleats(1.55, 3.12, bk) : null}
+      <Shell prof={prof} c={c} s={sc} rot={bk} phi0={1.55 - gp} phiLen={1.56 + gp * 2} lining={lining} />
+      <Shell prof={prof} c={c} s={sc} rot={bk} phi0={3.17 - gp} phiLen={1.56 + gp * 2} lining={lining} />
+      {hak || gown ? pleats(1.55, 3.12, bk) : null}
       {!hak ? <Band r={flare * 0.98} t={0.01} c={shade(c, 0.55)} p={[0, -len + 0.012, 0]} s={[sc[0], sc[2], 1]} /> : null}
       {hak && look.top2
         ? [-1, 1].map((s) => (

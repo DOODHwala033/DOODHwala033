@@ -19,7 +19,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 NAME = "inkrush-lps-kit"
 DST = os.path.join("out", NAME)
-EPS = ["54", "55", "56", "57"]
+EPS = ["54", "55", "56", "57", "58"]
 
 
 def cp(a, b=None):
@@ -77,7 +77,7 @@ for f in ("tsconfig.json", "eslint.config.mjs", "remotion.config.ts"):
 
 # 4. scripts
 for f in ["kokoro_tts.py", "lps02_vo_tighten.py", "lps_timing.mjs", "stills.mjs", "html2pdf.cjs", "transcribe.mjs",
-          "lps_vo_clarity.py", "lps_qa.py", "lps_board.py", "lps_new_episode_v2.py", "sfxlib.py"] + \
+          "lps_vo_clarity.py", "lps_qa.py", "lps_board.py", "lps_new_episode_v2.py", "lps_refcompare.py", "sfxlib.py"] + \
          [f"lps{n}_audio.py" for n in EPS] + [f"lps{n}_vo_hinge.py" for n in EPS]:
     cp(os.path.join("scripts", f))
 
@@ -91,18 +91,24 @@ for n in EPS:
 for n in EPS:
     for f in ("script.txt", "voiceover.json", "mix.mp3", "voice.mp3"):
         cp(f"public/lps{n}/{f}")
+cp("public/lps58/voice.wav")  # EP58 is mid-build: its mix script needs the cleaned voice
 
 # 7. worked examples in docs
-for n, plan in zip(EPS, ["20-ep54-build-plan.md", "21-ep55-build-plan.md", "22-ep56-build-plan.md", "23-ep57-build-plan.md"]):
+for n, plan in zip(EPS, ["20-ep54-build-plan.md", "21-ep55-build-plan.md", "22-ep56-build-plan.md", "23-ep57-build-plan.md", "25-ep58-build-plan.md"]):
     cp(f"docs/lps/{plan}")  # worked build plans (same paths as the storyboard sources write to)
     cp(f"docs/lps/ep{n}-storyboard.md")
-for f in ("06-frame-study.md", "07-camera-lighting.md", "08-script-craft.md"):
+for f in ("06-frame-study.md", "07-camera-lighting.md", "08-script-craft.md", "24-reference-polystick-study.md"):
     cp(f"docs/lps/{f}", f"docs/research/{f}")
+for f in ("ep58_refcompare.png", "ep58-board-metrics.txt"):
+    cp(f"docs/lps/{f}")
+cp("reference")  # the style reference frames (YouTube storyboard sprites + thumbnail of the user's reference video)
 
 # 8. examples (renders)
 ex = {
     "out/lps_ep57_final.mp4": "examples/EP57_final.mp4",
     "out/lps_ep57_storyboard_premium.pdf": "examples/EP57_storyboard_premium.pdf",
+    "out/lps_ep58_storyboard_premium.pdf": "examples/EP58_storyboard_premium.pdf",
+    "docs/lps/ep58_refcompare.png": "examples/EP58_vs_reference.png",
     "out/lps_ep55_storyboard_premium.pdf": "examples/EP55_storyboard_premium.pdf",
     "out/lps_ep54_storyboard_premium.pdf": "examples/EP54_storyboard_premium.pdf",
     "out/lps57_contact.png": "examples/EP57_contact_sheet.png",

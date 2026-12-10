@@ -17,6 +17,7 @@ import os, re, shutil, sys
 
 nn, title = sys.argv[1].zfill(2), sys.argv[2]
 T = "57"
+T_TITLE = "Could Daredevil Survive SCP-096?"  # the template's title, replaced everywhere in the clones
 src, pub = f"src/LpsEp{nn}", f"public/lps{nn}"
 assert not os.path.exists(src), f"{src} already exists"
 
@@ -30,7 +31,7 @@ def ren(s: str) -> str:
 
 def clone(a: str, b: str):
     os.makedirs(os.path.dirname(b) or ".", exist_ok=True)
-    open(b, "w").write(ren(open(a).read()))
+    open(b, "w").write(ren(open(a).read()).replace(T_TITLE, title).replace(T_TITLE.upper(), title.upper()))
     print("  +", b)
 
 

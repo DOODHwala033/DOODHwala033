@@ -104,7 +104,7 @@ export const DeathNoteBook: React.FC<{ p: V3; rot?: V3; s?: number }> = ({ p, ro
 );
 
 // ---------------------------------------------------------------- hands
-export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | "teacup" | "donutbox" | "vial" | "cuffs" | "tray" | "teapot" | "handset" | "flute" | "sugar" | "file" | "letter" | undefined;
+export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | "teacup" | "donutbox" | "vial" | "cuffs" | "tray" | "teapot" | "handset" | "flute" | "sugar" | "file" | "letter" | "cigar" | "wineglass" | "card" | undefined;
 // ---------------------------------------------------------------- the hand (hand kit, EP56)
 // Three phalanges per finger with knuckle balls (no gaps when bent), real proportions (middle longest, pinky short),
 // a natural curl cascade (proximal joint < middle joint > tip), fingers fanning with `spread`, a two-segment thumb
@@ -344,6 +344,31 @@ export const LpsHand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop
         <group position={[-sx * 0.03, -0.13, 0.05]} rotation={[0.2, sx * 0.5, 0.1]}>
           <Box s={[0.15, 0.2, 0.002]} c="#EFE8D6" rough={0.9} />
           {Array.from({ length: 7 }).map((_, i) => <Box key={i} s={[0.1, 0.003, 0.001]} c="#3A3A44" p={[0, 0.06 - i * 0.02, 0.0016]} rough={0.9} />)}
+        </group>
+      ) : null}
+      {prop === "cigar" ? (
+        // EP58 Columbo's cigar: held between the index and middle finger, a smouldering tip with a grey ash cap
+        <group position={[-sx * 0.006, -0.075, 0.03]} rotation={[1.35, 0, sx * 0.25]}>
+          <Cyl r={0.0085} h={0.13} c="#6A4426" rough={0.85} />
+          <Cyl r={0.0088} h={0.012} c="#B8862A" p={[0, -0.035, 0]} rough={0.4} />
+          <Cyl r={0.008} h={0.012} c="#9A9690" p={[0, 0.07, 0]} rough={0.95} />
+          <mesh position={[0, 0.077, 0]}><sphereGeometry args={[0.0075, 10, 8]} /><meshBasicMaterial color="#FF6A20" /></mesh>
+        </group>
+      ) : null}
+      {prop === "wineglass" ? (
+        // EP58 a red-wine glass held at the stem: foot, stem, a round bowl with the wine level inside
+        <group position={[-sx * 0.02, -0.06, 0.03]}>
+          <Cyl r={0.0035} h={0.08} c="#E8F4F8" p={[0, -0.02, 0]} rough={0.05} />
+          <Cyl r={0.026} h={0.003} c="#E8F4F8" p={[0, -0.06, 0]} rough={0.05} />
+          <mesh position={[0, 0.06, 0]}><sphereGeometry args={[0.036, 18, 12, 0, Math.PI * 2, Math.PI * 0.18, Math.PI * 0.82]} /><meshStandardMaterial color="#F4FAFF" transparent opacity={0.28} roughness={0.03} side={2} /></mesh>
+          <mesh position={[0, 0.05, 0]}><sphereGeometry args={[0.031, 16, 10, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5]} /><meshStandardMaterial color="#5A0A14" roughness={0.15} /></mesh>
+        </group>
+      ) : null}
+      {prop === "card" ? (
+        // EP58 the invitation: a thick cream card with a gold edge, held in a pinch
+        <group position={[-sx * 0.03, -0.1, 0.05]} rotation={[-0.3, 0, 0]}>
+          <Box s={[0.13, 0.18, 0.004]} c="#C9A040" p={[0, 0, 0]} rough={0.3} />
+          <Box s={[0.12, 0.17, 0.006]} c="#F2E8D2" p={[0, 0, 0]} rough={0.8} />
         </group>
       ) : null}
       {prop === "flute" ? (

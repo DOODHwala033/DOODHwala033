@@ -37,8 +37,8 @@ whisper.cpp and a model.
 1. **File → Open Folder →** this kit folder (the folder that contains `AGENTS.md`).
 2. Antigravity loads the following automatically:
    - **`AGENTS.md`:** always-on project instructions (the workflow, the non-negotiable rules, where things are);
-   - **`.agents/rules/`:** nine topic rules, loaded when relevant (Remotion, characters, hands, sets, camera, sound,
-     captions, script, lessons);
+   - **`.agents/rules/`:** ten topic rules, loaded when relevant (Remotion, characters, hands, sets, camera, sound,
+     captions, script, lessons, reference style);
    - **`.agents/skills/`:** seven skills; each is also a slash command:
 
      | Skill | What it does |
@@ -80,13 +80,30 @@ The agent then works through the phases:
 
 Say **"render directly"** to skip the approval stop. The agent still runs every check.
 
-## 4. Render settings
+## 4. EP58 (Columbo vs Hannibal) is ready to continue
+
+EP58 is built to the approval stage:
+- **Done:** voice (checked word for word), cast (new evening-gown wardrobe, cigar, wine glass, invitation card), five
+  dressed sets, a 47-shot storyboard, the premium PDF (`examples/EP58_storyboard_premium.pdf`), the model sheet, and a
+  clean sound mix.
+- **Next, in Antigravity:**
+  > /lps-build-scenes polish EP58: more full-body motion in every shot, check every hand insert, then /lps-render-qa
+
+The style reference is the Polystick video you chose.
+- **Study and rules:** `docs/research/24-reference-polystick-study.md` and `.agents/rules/10-reference-style.md`.
+- **Frames:** `reference/ep58_polystick/`. These are YouTube's storyboard preview frames (one per second) and the
+  thumbnail; the video itself couldn't be downloaded in the build environment.
+- **Side-by-side sheet:** `examples/EP58_vs_reference.png`, with brightness, shadows, highlights, saturation and
+  colourfulness measured under each frame.
+- **For true frame-by-frame comparison:** put the reference MP4 in `reference/` and follow the study doc.
+
+## 5. Render settings
 
 - **A desktop with a GPU:** `npx remotion render LpsEpNN out/lps_epNN_video.mp4 --muted`.
 - **No GPU** (a cloud VM or CI): add `--gl=swangle`. A full render takes about 25 minutes on 4 CPU cores.
 - **Stills** use `REMOTION_GL` (default `angle`) and optionally `REMOTION_BROWSER` (a Chrome path).
 
-## 5. What's inside
+## 6. What's inside
 
 | Path | Contents |
 |---|---|
@@ -98,13 +115,15 @@ Say **"render directly"** to skip the approval stop. The agent still runs every 
 | `docs/research/` | Frame study, camera and lighting measurements, script craft |
 | `src/Lps/` | Shared library: characters, wardrobe, faces, hands, bio kit, physics kit, textures, lights, captions, sheets, thumbnails |
 | `src/LpsEp54…57/` | Four finished episodes (EP57 is the template) |
+| `src/LpsEp58/` | EP58 Columbo vs Hannibal, planned + mixed, ready for the animation polish and render |
+| `reference/` | The style reference frames (Polystick) |
 | `src/LpsEp02`, `src/LpsEp03`, `src/InkMan`, `src/Ep42` | Shared motion, FK, set types, the camera rig and the physics core the episodes import |
 | `scripts/` | Voice, timing, stills, PDF, mix (one per episode), QA, scaffolder |
 | `blender/lps/` | Storyboard sources (pure Python data; Blender is not needed) and the premium PDF builder |
 | `public/lps54…57/` | Scripts, word timings, mixes |
 | `examples/` | The final EP57 video, premium PDFs (EP54, EP55, EP57), model sheets, hand sheet, thumbnails, contact sheet, voice override files |
 
-## 6. Tips
+## 7. Tips
 
 - Keep EP57 untouched as the reference. Every new episode is a clone you rewrite.
 - When something looks wrong, ask the agent to check `.agents/rules/09-lessons-pitfalls.md`. Most problems have already

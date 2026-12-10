@@ -4,7 +4,8 @@
 // frame study (docs/lps/06-frame-study.md): ~6.6 heads tall, long thin tube
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
-export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster" | "jane" | "dexter" | "detective" | "alfred" | "bruce" | "light55" | "doctor" | "puppet" | "l56" | "johan56" | "watari" | "vic1" | "vic2" | "vic3" | "dd" | "scp096" | "mtf";
+export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster" | "jane" | "dexter" | "detective" | "alfred" | "bruce" | "light55" | "doctor" | "puppet" | "l56" | "johan56" | "watari" | "vic1" | "vic2" | "vic3" | "dd" | "scp096" | "mtf"
+  | "columbo" | "hannibal" | "guest1" | "guest2" | "guest3" | "guest4";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -66,7 +67,7 @@ export type Look = {
   // ---- EP06 "Could Johan Liebert Outsmart Walter White?"
   goatee?: string; // moustache + chin beard drawn on the face
   // worn wardrobe (rule since EP06): separate garment shells over the body, never painted on
-  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama" | "suit3" | "suit" | "tailcoat" | "tee";
+  wear?: "coat" | "shirt" | "tactical" | "jacket" | "hazmat" | "batsuit" | "doomarmor" | "hakama" | "suit3" | "suit" | "tailcoat" | "tee" | "gown";
   // ---- EP07 "Could Batman Outsmart Makima?"
   cowl?: string; // Batman's cowl: a separate 3D mask shell with ears + white lenses (value = cowl colour)
   ringEyes?: string; // Makima's ringed eyes (value = ring colour)
@@ -318,7 +319,41 @@ export const LOOKS: Record<CharId, Look> = {
   mtf: {
     id: "mtf", height: 1.82, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#2E3428", top2: "#3A4232",
     sleeve: "#2E3428", pants: "#2E3428", shoes: "#141614", nose: "#C98E78", hairStyle: "none", wear: "tactical", cap: "helmet", glove: "#1A1C18",
+  },  // ---- EP58 "Could Columbo Catch Hannibal Without Ever Meeting Him?"
+  // Columbo: short, hunched, messy dark hair, the rumpled beige raincoat over a wrinkled brown-grey suit, white shirt,
+  // the loosened dark tie, a cigar always in one hand; the gentle squint (one lid lower than the other)
+  columbo: {
+    id: "columbo", height: 1.68, skin: "#E2B796", hair: "#2A221C", brow: "#2A221C", top: "#6E6656", top2: "#F0EEE6",
+    sleeve: "#6E6656", pants: "#6E6656", shoes: "#3A2A20", nose: "#D69E84", hairStyle: "messy", wear: "coat", coat: "#C4B086",
+    tie: "#34302A", iris: "#5A4030",
   },
+  // Hannibal: distinguished, hair slicked back, maroon-brown calm eyes, an impeccable charcoal three-piece suit, a
+  // burgundy silk tie, a gold watch; warm candlelight on him at all times
+  hannibal: {
+    id: "hannibal", height: 1.8, skin: "#EED2BA", hair: "#3A322C", brow: "#3A322C", top: "#2C2E36", top2: "#F4F0E8",
+    sleeve: "#2C2E36", pants: "#2C2E36", shoes: "#141416", nose: "#E2AA96", hairStyle: "slick", wear: "suit3", coat: "#2C2E36",
+    vest: "#3A2E30", tie: "#6E1A28", watch: "#C9A84A", iris: "#7A2E26", irisRim: "#3A1410",
+  },
+  // the dinner guests: evening wear around the candlelit table, warm and completely unaware
+  guest1: {
+    id: "guest1", height: 1.83, skin: "#E8C4A4", hair: "#8A8A90", brow: "#7A7A80", top: "#121216", top2: "#F4F4F0",
+    sleeve: "#121216", pants: "#16161A", shoes: "#0C0C0E", nose: "#DCA690", hairStyle: "neat", wear: "tailcoat", coat: "#121216",
+    vest: "#F0EEE8", bowtie: "#0C0C0E", moustache: "#8A8A90",
+  },
+  guest2: {
+    id: "guest2", height: 1.7, skin: "#F2D4BC", hair: "#E2C27A", brow: "#C8A860", top: "#1E6A4E", top2: "#D8B860",
+    sleeve: "#1E6A4E", pants: "#1E6A4E", shoes: "#C8A860", nose: "#E8AE9E", hairStyle: "bob", wear: "gown", iris: "#4A8A6A",
+  },
+  guest3: {
+    id: "guest3", height: 1.78, skin: "#C8946E", hair: "#1E1A18", brow: "#1E1A18", top: "#1E2A44", top2: "#F2F0EA",
+    sleeve: "#1E2A44", pants: "#1E2A44", shoes: "#141416", nose: "#B8806A", hairStyle: "short", wear: "suit", coat: "#1E2A44",
+    tie: "#8A6A2A", glasses: true,
+  },
+  guest4: {
+    id: "guest4", height: 1.68, skin: "#E6BC9C", hair: "#3A1E16", brow: "#3A1E16", top: "#8A1A2A", top2: "#C9A84A",
+    sleeve: "#8A1A2A", pants: "#8A1A2A", shoes: "#3A0E14", nose: "#D8A08A", hairStyle: "braid", wear: "gown", iris: "#6A3A2A",
+  },
+
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
     sleeve: "#7A2E2E", pants: "#2E2E34", shoes: "#111", nose: "#C98E78", hairStyle: "short",
@@ -348,6 +383,19 @@ export const EXPRESSIONS: Record<string, Expr> = {
   dd_pain: { lidL: 0.7, lidR: 0.7, mouth: "open", browAng: 0.5 },
   dd_listen: { lidL: 0.35, lidR: 0.35, mouth: "flat", browAng: 0.2 },
   mtf_shut: { lidL: 1, lidR: 1, mouth: "tch", browAng: -0.2 },
+  // EP58
+  col_squint: { lidL: 0.32, lidR: 0.5, mouth: "flat", browAng: -0.12, browY: 0.004, gaze: [0, -0.05] },
+  col_think: { lidL: 0.38, lidR: 0.55, mouth: "tch", browAng: -0.2, browY: 0.008, gaze: [0.25, 0.3] },
+  col_sorry: { lidL: 0.3, lidR: 0.48, mouth: "smile", browAng: -0.28, browY: 0.01 },
+  col_onemore: { lidL: 0.25, lidR: 0.45, mouth: "o", browAng: -0.15, browY: 0.012, gaze: [-0.1, 0] },
+  han_calm: { lidL: 0.22, lidR: 0.22, mouth: "smirk", browAng: 0.05, pupil: 0.8 },
+  han_read: { lidL: 0.4, lidR: 0.4, mouth: "flat", browAng: 0.18, pupil: 0.7, gaze: [0.1, 0] },
+  han_wait: { lidL: 0.3, lidR: 0.3, mouth: "flat", browAng: 0.02, pupil: 0.75, gaze: [0.4, 0] },
+  han_cold: { lidL: 0.45, lidR: 0.45, mouth: "flat", browAng: 0.25, pupil: 0.6 },
+  guest_laugh: { lidL: 0, lidR: 0, mouth: "grin", closedArc: true, blush: 0.3 },
+  guest_happy: { lidL: 0.1, lidR: 0.1, mouth: "smile", blush: 0.2 },
+  guest_puzzled: { lidL: 0.15, lidR: 0.15, mouth: "frown", browAng: -0.3, browY: 0.01, gaze: [0.3, 0.3] },
+  cop_stern: { lidL: 0.25, lidR: 0.25, mouth: "flat", browAng: 0.25 },
   mtf_open: { lidL: 0, lidR: 0, mouth: "o", pupil: 0.55, browY: 0.006 },
   scp_none: { lidL: 0, lidR: 0, mouth: "none" },
   // EP56
