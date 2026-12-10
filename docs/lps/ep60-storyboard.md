@@ -21,7 +21,7 @@
 - **Line:** And the price wasn't his soul.
 - **Caption:** and the price wasn't his soul
 - **Picture:** Darkness. A red-gloved hand turns a plain gold wedding ring in a single cold top light. The face stays hidden.
-- **Camera:** 55 mm on `spidey.hand_r`, az 0°, el 6°, 0.42 m · move: push 0.08
+- **Camera:** 50 mm on `spidey.hand_r`, az 15°, el 58°, 0.5 m · move: push 0.08
 - **Animation keys:** **spidey** @ v.spidey: f0 spidey_ring (peter_numb)
 - **Body + hand mechanics:** Thumb rolls the ring a quarter turn; the hand trembles once.
 - **Effects:** one top light
@@ -32,7 +32,7 @@
 - **Line:** It was the happiest part of his life.
 - **Caption:** it was the happiest part
 - **Picture:** MATCH CUT: the same ring, now on the bride's hand in warm gold light; their hands joined under the flower arch.
-- **Camera:** 50 mm on `w.hands`, az 0°, el 8°, 0.75 m · move: push 0.06
+- **Camera:** 40 mm on `w.hands`, az 0°, el 22°, 1.25 m · move: push 0.06
 - **Animation keys:** **peterwed** @ w.peter: f0 wed_hold (peter_happy); **mjwed** @ w.mj: f0 wed_hold (mj_love)
 - **Body + hand mechanics:** Fingers interlace; petals drift through the frame.
 - **Effects:** golden light; petals
@@ -57,7 +57,7 @@
 - **Line:** A bullet meant for Peter leaves Aunt May dying in a hospital bed.
 - **Caption:** a bullet meant for peter
 - **Picture:** The rooftop at night: a muzzle flash from the dark across the street; he turns too late.
-- **Camera:** 30 mm on `spidey.chest`, az 160°, el 10°, 4.2 m · move: push 0.04
+- **Camera:** 30 mm on `spidey.chest`, az 25°, el 8°, 4.2 m · move: push 0.04
 - **Animation keys:** **spidey** @ r.spidey: f0 spidey_mask (peter_numb)
 - **Body + hand mechanics:** A sharp head turn toward the flash.
 - **Effects:** muzzle flash
@@ -69,7 +69,7 @@
 - **Caption:** leaves aunt may dying in a hospital bed
 - **Picture:** A dim hospital room at night: one bed, a heart monitor with a slow green line, the visitor's chair, a tall window of city lights, one corner in full shadow.
 - **Camera:** 26 mm on `h.center`, az 20°, el 22°, 4.2 m · move: push 0.04
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired)
 - **Body + hand mechanics:** Only the monitor line moves; Peter hunched on the chair.
 - **Effects:** monitor line; cold blue
 - **Sound:** monitor beep; low cello note
@@ -79,8 +79,8 @@
 - **Line:** He holds her hand as the heartbeat beside him grows weaker.
 - **Caption:** he holds her hand
 - **Picture:** Close on May's thin hand inside Peter's.
-- **Camera:** 45 mm on `h.hands`, az 70°, el 30°, 0.75 m · move: push 0.06
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired)
+- **Camera:** 32 mm on `peter.hand_r`, az 225°, el 50°, 1.4 m · move: push 0.08
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired)
 - **Body + hand mechanics:** His thumb strokes her knuckles, slow.
 - **Effects:** —
 - **Sound:** monitor beep
@@ -91,7 +91,7 @@
 - **Caption:** the heartbeat beside him
 - **Picture:** The monitor: the green line, each peak a little lower and further apart.
 - **Camera:** 45 mm on `h.monitor`, az 0°, el 0°, 0.9 m · move: push 0.05
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired)
 - **Body + hand mechanics:** The trace slows.
 - **Effects:** live trace
 - **Sound:** monitor beep (slower)
@@ -102,7 +102,7 @@
 - **Caption:** grows weaker
 - **Picture:** Peter's face, the green monitor glint in his wet eyes; the discarded mask on the bedside table behind him.
 - **Camera:** 48 mm on `peter.head`, az -40°, el 2°, 0.95 m · move: push 0.05
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief)
 - **Body + hand mechanics:** Eyes flick to the monitor and back.
 - **Effects:** green glint
 - **Sound:** —
@@ -112,8 +112,8 @@
 - **Line:** The man who saves everyone... can't save the woman who raised him.
 - **Caption:** the man who saves everyone
 - **Picture:** May's face on the pillow: pale, the oxygen tube, eyes closed.
-- **Camera:** 45 mm on `may.head`, az 90°, el 50°, 0.95 m · move: push 0.05
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired)
+- **Camera:** 45 mm on `may.head`, az 0°, el 68°, 0.85 m · move: push 0.05
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired)
 - **Body + hand mechanics:** A shallow breath lifts the blanket.
 - **Effects:** cannula
 - **Sound:** breath (soft)
@@ -124,7 +124,7 @@
 - **Caption:** can't save the woman who raised him
 - **Picture:** He folds forward over his hands. The red mask lies face-up on the table, staring at nothing.
 - **Camera:** 36 mm on `peter.chest`, az 30°, el 8°, 1.9 m · move: push 0.04
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief) → f24 peter_sit_bow (peter_grief)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief) → f24 peter_sit_bow (peter_grief)
 - **Body + hand mechanics:** Shoulders curl; head drops onto his knuckles.
 - **Effects:** —
 - **Sound:** low cello note
@@ -137,7 +137,7 @@
 - **Line:** He begs doctors. Heroes. Anyone.
 - **Caption:** he begs doctors
 - **Picture:** Corridor: a doctor with a clipboard shakes his head slowly; Peter's pleading hands in the foreground.
-- **Camera:** 40 mm on `doctor.head`, az 15°, el 4°, 1.8 m · move: locked
+- **Camera:** 40 mm on `doctor.head`, az 42°, el 4°, 2.0 m · move: locked
 - **Animation keys:** **doctor** @ c.doc1: f0 doc_stand (doc_sorry); **peter** @ c.beg: f0 peter_beg (peter_grief)
 - **Body + hand mechanics:** A slow head shake.
 - **Effects:** —
@@ -196,7 +196,7 @@
 - **Caption:** until something steps out of the darkness
 - **Picture:** Back in the room: the lights flicker; the dark corner by the door seems deeper.
 - **Camera:** 34 mm on `h.corner`, az 0°, el 4°, 2.8 m · move: push 0.05
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired)
 - **Body + hand mechanics:** The light stutters twice.
 - **Effects:** flicker
 - **Sound:** room tone drops out; reversed swell
@@ -217,7 +217,7 @@
 - **Line:** Mephisto.
 - **Caption:** mephisto
 - **Picture:** He steps into the cold light: deep red skin, slicked black hair, the high red collar, a small patient smile.
-- **Camera:** 50 mm on `mephisto.head`, az 15°, el 2°, 0.95 m · move: push 0.06
+- **Camera:** 50 mm on `mephisto.head`, az 15°, el 2°, 1.35 m · move: push 0.06
 - **Animation keys:** **mephisto** @ h.meph: f0 meph_stand (meph_smile)
 - **Body + hand mechanics:** One step forward; the smile arrives late.
 - **Effects:** —
@@ -262,7 +262,7 @@
 - **Caption:** live
 - **Picture:** Peter looks up: hope.
 - **Camera:** 48 mm on `peter.head`, az -30°, el 2°, 0.95 m · move: locked
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_hope)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_hope)
 - **Body + hand mechanics:** Brows lift; a breath in.
 - **Effects:** —
 - **Sound:** —
@@ -297,7 +297,7 @@
 - **Line:** Their wedding. Their laughter. Every moment they shared.
 - **Caption:** their laughter
 - **Picture:** Breakfast: they laugh across the little table, mugs and toast.
-- **Camera:** 38 mm on `k.table`, az 20°, el 12°, 2.0 m · move: locked
+- **Camera:** 36 mm on `k.table`, az 20°, el 8°, 2.5 m · move: locked
 - **Animation keys:** **peterhome** @ k.peter: f0 guest_laugh (peter_laugh); **mjhome** @ k.mj: f0 guest_laugh (mj_laugh)
 - **Body + hand mechanics:** Shoulders shake with laughter.
 - **Effects:** —
@@ -345,7 +345,7 @@
 - **Caption:** peter knows may would never want this
 - **Picture:** Peter looks away from May, ashamed.
 - **Camera:** 36 mm on `peter.chest`, az 40°, el 8°, 1.8 m · move: locked
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief)
 - **Body + hand mechanics:** His head turns away slowly.
 - **Effects:** —
 - **Sound:** heartbeat (soft)
@@ -355,8 +355,8 @@
 - **Line:** But he can't bring himself to let go.
 - **Caption:** but he can't bring himself to let go
 - **Picture:** His grip tightens on her hand; his fingers tremble.
-- **Camera:** 48 mm on `h.hands`, az 70°, el 30°, 0.7 m · move: push 0.06
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief)
+- **Camera:** 34 mm on `peter.hand_r`, az 225°, el 50°, 1.25 m · move: push 0.08
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief)
 - **Body + hand mechanics:** Fingers squeeze and shake.
 - **Effects:** —
 - **Sound:** breath
@@ -367,7 +367,7 @@
 - **Caption:** then mary jane reaches
 - **Picture:** Mary Jane beside him, the calmest person in the room, reaches down.
 - **Camera:** 36 mm on `mj.chest`, az 20°, el 6°, 2.2 m · move: locked
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired); **mj** @ h.mj: f0 mj_stand (mj_calm) → f14 mj_reach (mj_calm)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired); **mj** @ h.mj: f0 mj_stand (mj_calm) → f14 mj_reach (mj_calm)
 - **Body + hand mechanics:** She bends; her hand travels to his.
 - **Effects:** —
 - **Sound:** —
@@ -377,8 +377,8 @@
 - **Line:** Then Mary Jane reaches for his trembling hand.
 - **Caption:** for his trembling hand
 - **Picture:** Her hand closes over his trembling fingers. HOLD on the ring on her finger.
-- **Camera:** 48 mm on `h.mjhand`, az 30°, el 40°, 0.7 m · move: push 0.05
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief); **mj** @ h.mj: f0 mj_reach (mj_calm)
+- **Camera:** 45 mm on `mj.hand_r`, az 0°, el 70°, 0.72 m · move: push 0.05
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief); **mj** @ h.mj: f0 mj_reach (mj_calm)
 - **Body + hand mechanics:** His trembling stops under her hand.
 - **Effects:** the ring
 - **Sound:** heartbeat
@@ -411,7 +411,7 @@
 - **Caption:** so they make the deal
 - **Picture:** Mephisto closes his offered hand. The warm lamp drains out of the frame; everything goes grey-blue.
 - **Camera:** 28 mm on `h.center`, az -15°, el 18°, 4.0 m · move: locked
-- **Animation keys:** **may** @ h.may: f0 lie_bed (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired); **mj** @ h.mj: f0 mj_reach (mj_yes); **mephisto** @ h.meph2: f0 meph_offer (meph_smile)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired); **mj** @ h.mj: f0 mj_reach (mj_yes); **mephisto** @ h.meph2: f0 meph_offer (meph_smile)
 - **Body + hand mechanics:** His fingers close; the lamp dies.
 - **Effects:** warmth drains
 - **Sound:** muted low impact
@@ -559,7 +559,7 @@
 - **Line:** He destroyed his own.
 - **Caption:** he destroyed his own
 - **Picture:** MATCH CUT TO THE OPENING: the same red-gloved hand in the same top light, now empty. Cut to black.
-- **Camera:** 55 mm on `spidey.hand_r`, az 0°, el 6°, 0.42 m · move: push 0.06
+- **Camera:** 50 mm on `spidey.hand_r`, az 15°, el 58°, 0.5 m · move: push 0.06
 - **Animation keys:** **spidey** @ v.spidey: f0 spidey_ring (peter_numb)
 - **Body + hand mechanics:** The empty fingers close on nothing.
 - **Effects:** callback; cut to black

@@ -28,14 +28,14 @@ export const ANCHORS: Record<string, Anchor> = {
   "h.center": { p: [0, 1.2, -0.7], yaw: 0 },
   "h.may": { p: [0, 0.62, -0.4], yaw: 0 },
   "h.maysit": { p: [0, 0.2, -1.5], yaw: 0 },
-  "h.peter": { p: [0.85, 0, -1.25], yaw: -90 },
+  "h.peter": { p: [1.0, 0, -1.25], yaw: -90 },
   "h.hands": { p: [0.3, 0.74, -1.3], yaw: 0 },
   "h.mjhand": { p: [0.36, 0.78, -1.32], yaw: 0 },
   "h.monitor": { p: [-0.85, 1.45, -1.85], yaw: 35 },
   "h.corner": { p: [-1.75, 1.35, 1.5], yaw: 135 },
   "h.meph": { p: [-1.65, 0, 1.4], yaw: 135 },
   "h.meph2": { p: [-0.75, 0, 0.5], yaw: 140 },
-  "h.mj": { p: [1.3, 0, -0.75], yaw: -125 },
+  "h.mj": { p: [0.76, 0, -0.75], yaw: -160 },
   "c.center": { p: [0, 1.4, -0.6], yaw: 0 },
   "c.beg": { p: [0.35, 0, 1.2], yaw: 180 },
   "c.doc1": { p: [0.1, 0, 0.1], yaw: 0 },
@@ -48,7 +48,7 @@ export const ANCHORS: Record<string, Anchor> = {
   "c.pass": { p: [0, 1.35, -0.2], yaw: 0 },
   "c.walkp2": { p: [0.4, 0, -2.6], yaw: 180 },
   "c.walkm2": { p: [-0.4, 0, 1.4], yaw: 0 },
-  "k.table": { p: [0, 1.0, 0], yaw: 0 },
+  "k.table": { p: [0, 1.15, 0], yaw: 0 },
   "k.peter": { p: [-0.62, 0, 0], yaw: 90 },
   "k.mj": { p: [0.62, 0, 0], yaw: -90 },
   "k.mjwin": { p: [0.5, 0, -1.45], yaw: 20 },
@@ -458,7 +458,7 @@ const Hospital: React.FC<SetProps> = ({ shot, lf, len, f }) => {
   const night = time === "night";
   const [per, amp, hr] = ecgFor(shot, lf, len);
   // the light flickers when the devil arrives; the one warm lamp dies with the deal
-  const flick = shot === "D17" ? (Math.floor(lf / 3) % 7 === 3 || (lf > len * 0.6 && Math.floor(lf / 2) % 5 === 1) ? 0.25 : 1) : shot === "D18" ? 0.55 : 1;
+  const flick = shot === "D17" ? (Math.floor(lf / 3) % 7 === 3 || (lf > len * 0.6 && Math.floor(lf / 2) % 5 === 1) ? 0.25 : 1) : shot === "D18" ? 0.1 : 1;
   const lamp = at(shot, "D37") ? 0 : shot === "D36" ? 1 - clamp01((lf - len * 0.35) / (len * 0.4)) : 1;
   const vision = shot === "D22";
   return (
@@ -474,9 +474,9 @@ const Hospital: React.FC<SetProps> = ({ shot, lf, len, f }) => {
         {[0.3, 0.42].map((y) => <Cy key={y} p={[-0.5, 0.6 + y * 0.3, -1.25]} r={0.012} h={1.4} c="#C8CED4" m={0.8} rough={0.3} rot={[Math.PI / 2, 0, 0]} />)}
         {[-0.4, 0.4].map((x) => [-2.15, -0.35].map((z) => <Cy key={`${x}${z}`} p={[x, 0.07, z]} r={0.05} h={0.08} c="#2A2E34" rot={[0, 0, Math.PI / 2]} />))}
         {night ? <Bx p={[0, 0.66, -1.95]} s={[0.62, 0.12, 0.36]} c="#F6F8FA" r={0.9} /> : <Bx p={[0, 0.82, -1.98]} s={[0.66, 0.5, 0.18]} c="#F6F8FA" r={0.9} rot={[0.5, 0, 0]} />}
-        <Bx p={[0, 0.82, -0.78]} s={[0.96, 0.07, 1.06]} c={night ? "#8AA8C8" : "#A8BED4"} r={0.95} />
-        <Bx p={[0, 0.84, -1.28]} s={[0.96, 0.08, 0.08]} c="#F2F4F6" r={0.9} />
-        {[-1, 1].map((sd) => <Bx key={sd} p={[sd * 0.49, 0.66, -0.78]} s={[0.03, 0.3, 1.06]} c={night ? "#8AA8C8" : "#A8BED4"} r={0.95} />)}
+        <Bx p={[0, 0.8, -0.6]} s={[0.96, 0.07, 0.7]} c={night ? "#8AA8C8" : "#A8BED4"} r={0.95} />
+        <Bx p={[0, 0.82, -0.96]} s={[0.96, 0.08, 0.08]} c="#F2F4F6" r={0.9} />
+        {[-1, 1].map((sd) => <Bx key={sd} p={[sd * 0.49, 0.66, -0.6]} s={[0.03, 0.3, 0.7]} c={night ? "#8AA8C8" : "#A8BED4"} r={0.95} />)}
       </group>
       {/* the heart monitor on its stand (live trace), the IV stand with its bag */}
       <group position={[-0.85, 0, -1.85]} rotation={[0, (35 * Math.PI) / 180, 0]}>
@@ -492,8 +492,8 @@ const Hospital: React.FC<SetProps> = ({ shot, lf, len, f }) => {
         <Cy p={[0.12, 1.2, 0.2]} r={0.004} h={1.1} c="#E4F0F4" rot={[0.5, 0, -0.2]} o={0.8} />
       </group>
       {/* the visitor's chair; the bedside table with the red mask, a cup, wilted flowers and the one warm lamp */}
-      <Chair p={[0.92, 0, -1.25]} ry={-Math.PI / 2} c="#5A6A7A" />
-      <group position={[0.85, 0, -2.0]}>
+      <Chair p={[1.07, 0, -1.25]} ry={-Math.PI / 2} c="#5A6A7A" />
+      <group position={[1.05, 0, -2.0]}>
         <Bx p={[0, 0.3, 0]} s={[0.46, 0.6, 0.4]} c="#C8B8A0" r={0.6} />
         <Bx p={[0, 0.61, 0]} s={[0.48, 0.03, 0.42]} c="#D8CCB8" r={0.5} />
         {!at(shot, "D38") ? <Mask p={[-0.06, 0.66, 0.06]} rot={[-1.45, 0, 0.5]} /> : null}

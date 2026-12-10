@@ -54,10 +54,10 @@ export const SHOTS: Shot[] = [
   "size": "ECU",
   "cam": {
    "target": "spidey.hand_r",
-   "az": 0,
-   "el": 6,
-   "dist": 0.42,
-   "lens": 55,
+   "az": 15,
+   "el": 58,
+   "dist": 0.5,
+   "lens": 50,
    "move": {
     "push": 0.08
    }
@@ -96,9 +96,9 @@ export const SHOTS: Shot[] = [
   "cam": {
    "target": "w.hands",
    "az": 0,
-   "el": 8,
-   "dist": 0.75,
-   "lens": 50,
+   "el": 22,
+   "dist": 1.25,
+   "lens": 40,
    "move": {
     "push": 0.06
    }
@@ -199,8 +199,8 @@ export const SHOTS: Shot[] = [
   "size": "WIDE",
   "cam": {
    "target": "spidey.chest",
-   "az": 160,
-   "el": 10,
+   "az": 25,
+   "el": 8,
    "dist": 4.2,
    "lens": 30,
    "move": {
@@ -255,7 +255,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -292,13 +292,13 @@ export const SHOTS: Shot[] = [
   "set": "hospital",
   "size": "INSERT",
   "cam": {
-   "target": "h.hands",
-   "az": 70,
-   "el": 30,
-   "dist": 0.75,
-   "lens": 45,
+   "target": "peter.hand_r",
+   "az": 225,
+   "el": 50,
+   "dist": 1.4,
+   "lens": 32,
    "move": {
-    "push": 0.06
+    "push": 0.08
    }
   },
   "cast": [
@@ -309,7 +309,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -359,7 +359,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -411,7 +411,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -445,9 +445,9 @@ export const SHOTS: Shot[] = [
   "size": "CU",
   "cam": {
    "target": "may.head",
-   "az": 90,
-   "el": 50,
-   "dist": 0.95,
+   "az": 0,
+   "el": 68,
+   "dist": 0.85,
    "lens": 45,
    "move": {
     "push": 0.05
@@ -461,7 +461,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -513,7 +513,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -552,9 +552,9 @@ export const SHOTS: Shot[] = [
   "size": "MS",
   "cam": {
    "target": "doctor.head",
-   "az": 15,
+   "az": 42,
    "el": 4,
-   "dist": 1.8,
+   "dist": 2,
    "lens": 40,
    "move": {}
   },
@@ -755,7 +755,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -834,7 +834,7 @@ export const SHOTS: Shot[] = [
    "target": "mephisto.head",
    "az": 15,
    "el": 2,
-   "dist": 0.95,
+   "dist": 1.35,
    "lens": 50,
    "move": {
     "push": 0.06
@@ -1009,7 +1009,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -1130,9 +1130,9 @@ export const SHOTS: Shot[] = [
   "cam": {
    "target": "k.table",
    "az": 20,
-   "el": 12,
-   "dist": 2,
-   "lens": 38,
+   "el": 8,
+   "dist": 2.5,
+   "lens": 36,
    "move": {}
   },
   "cast": [
@@ -1291,7 +1291,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -1324,13 +1324,13 @@ export const SHOTS: Shot[] = [
   "set": "hospital",
   "size": "CU",
   "cam": {
-   "target": "h.hands",
-   "az": 70,
-   "el": 30,
-   "dist": 0.7,
-   "lens": 48,
+   "target": "peter.hand_r",
+   "az": 225,
+   "el": 50,
+   "dist": 1.25,
+   "lens": 34,
    "move": {
-    "push": 0.06
+    "push": 0.08
    }
   },
   "cast": [
@@ -1341,7 +1341,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -1389,7 +1389,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -1437,11 +1437,11 @@ export const SHOTS: Shot[] = [
   "set": "hospital",
   "size": "INSERT",
   "cam": {
-   "target": "h.mjhand",
-   "az": 30,
-   "el": 40,
-   "dist": 0.7,
-   "lens": 48,
+   "target": "mj.hand_r",
+   "az": 0,
+   "el": 70,
+   "dist": 0.72,
+   "lens": 45,
    "move": {
     "push": 0.05
    }
@@ -1454,7 +1454,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -1590,7 +1590,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "lie_bed",
+      "lie_may",
       "may_sleep"
      ]
     ]
@@ -2107,10 +2107,10 @@ export const SHOTS: Shot[] = [
   "size": "ECU",
   "cam": {
    "target": "spidey.hand_r",
-   "az": 0,
-   "el": 6,
-   "dist": 0.42,
-   "lens": 55,
+   "az": 15,
+   "el": 58,
+   "dist": 0.5,
+   "lens": 50,
    "move": {
     "push": 0.06
    }

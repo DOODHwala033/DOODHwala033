@@ -31,7 +31,7 @@ MA = lambda at, *keys, yaw=999: P_("may", at, *keys, yaw=yaw)
 ME = lambda at, *keys, yaw=999: P_("mephisto", at, *keys, yaw=yaw)
 MG = lambda at, *keys, yaw=999: P_("mephg", at, *keys, yaw=yaw)       # Mephisto with the eyes glowing in the dark
 DO = lambda c, at, *keys, yaw=999: P_(c, at, *keys, yaw=yaw)
-MAY_BED = MA("h.may", (0, "lie_bed", "may_sleep"))
+MAY_BED = MA("h.may", (0, "lie_may", "may_sleep"))
 PETER_BED = PE("h.peter", (0, "peter_sit_hold", "peter_tired"))
 
 SHOTS = [
@@ -40,11 +40,11 @@ SHOTS = [
    [SP("r.spidey", (0, "spidey_mask", "peter_numb"))],
    "SPLIT FACE-OFF. Top: Spider-Man on a night rooftop, mask off, hanging from his hand. Bottom: Mephisto in the dark, smiling.",
    "Top: a slow breath, eyes down to the city. Bottom: a patient head tilt.", ["split screen", "city lights"], ["sub-bass swell (short)"]),
- S("D02", 1, 2, 2.0, "void", "ECU", "and the price wasn't his soul", C("spidey.hand_r", 0, 6, 0.42, 55, push=0.08),
+ S("D02", 1, 2, 2.0, "void", "ECU", "and the price wasn't his soul", C("spidey.hand_r", 15, 58, 0.5, 50, push=0.08),
    [SP("v.spidey", (0, "spidey_ring", "peter_numb"))],
    "Darkness. A red-gloved hand turns a plain gold wedding ring in a single cold top light. The face stays hidden.",
    "Thumb rolls the ring a quarter turn; the hand trembles once.", ["one top light"], ["metal ring (short)", "drop on 'soul'"]),
- S("D03", 1, 3, 1.4, "wedding", "INSERT", "it was the happiest part", C("w.hands", 0, 8, 0.75, 50, push=0.06),
+ S("D03", 1, 3, 1.4, "wedding", "INSERT", "it was the happiest part", C("w.hands", 0, 22, 1.25, 40, push=0.06),
    [PW("w.peter", (0, "wed_hold", "peter_happy")), MW("w.mj", (0, "wed_hold", "mj_love"))],
    "MATCH CUT: the same ring, now on the bride's hand in warm gold light; their hands joined under the flower arch.",
    "Fingers interlace; petals drift through the frame.", ["golden light", "petals"], ["felt piano: the motif (3 notes)"]),
@@ -53,7 +53,7 @@ SHOTS = [
    "Peter and Mary Jane face to face under the arch, string lights, sunset. They lean in... FREEZE before the kiss.",
    "Both lean in a few cm, then everything stops (the frame freezes for the last 8 frames).", ["freeze", "string lights"], []),
  # ================================================================ C2 · the hospital (L4-L6): cold blue-white
- S("D05", 2, 4, 1.4, "roof", "WIDE", "a bullet meant for peter", C("spidey.chest", 160, 10, 4.2, 30, push=0.04),
+ S("D05", 2, 4, 1.4, "roof", "WIDE", "a bullet meant for peter", C("spidey.chest", 25, 8, 4.2, 30, push=0.04),
    [SP("r.spidey", (0, "spidey_mask", "peter_numb"))],
    "The rooftop at night: a muzzle flash from the dark across the street; he turns too late.",
    "A sharp head turn toward the flash.", ["muzzle flash"], ["gunshot (dry, short)"]),
@@ -61,7 +61,7 @@ SHOTS = [
    [MAY_BED, PETER_BED],
    "A dim hospital room at night: one bed, a heart monitor with a slow green line, the visitor's chair, a tall window of city lights, one corner in full shadow.",
    "Only the monitor line moves; Peter hunched on the chair.", ["monitor line", "cold blue"], ["monitor beep", "low cello note"]),
- S("D07", 2, 5, 1.6, "hospital", "INSERT", "he holds her hand", C("h.hands", 70, 30, 0.75, 45, push=0.06),
+ S("D07", 2, 5, 1.6, "hospital", "INSERT", "he holds her hand", C("peter.hand_r", 225, 50, 1.4, 32, push=0.08),
    [MAY_BED, PETER_BED],
    "Close on May's thin hand inside Peter's.", "His thumb strokes her knuckles, slow.", [], ["monitor beep"]),
  S("D08", 2, 5, 1.3, "hospital", "INSERT", "the heartbeat beside him", C("h.monitor", 0, 0, 0.9, 45, push=0.05),
@@ -70,14 +70,14 @@ SHOTS = [
  S("D09", 2, 5, 1.6, "hospital", "CU", "grows weaker", C("peter.head", -40, 2, 0.95, 48, push=0.05),
    [MAY_BED, PE("h.peter", (0, "peter_sit_hold", "peter_grief"))],
    "Peter's face, the green monitor glint in his wet eyes; the discarded mask on the bedside table behind him.", "Eyes flick to the monitor and back.", ["green glint"], []),
- S("D10", 2, 6, 1.7, "hospital", "CU", "the man who saves everyone", C("may.head", 90, 50, 0.95, 45, push=0.05),
+ S("D10", 2, 6, 1.7, "hospital", "CU", "the man who saves everyone", C("may.head", 0, 68, 0.85, 45, push=0.05),
    [MAY_BED, PETER_BED],
    "May's face on the pillow: pale, the oxygen tube, eyes closed.", "A shallow breath lifts the blanket.", ["cannula"], ["breath (soft)"]),
  S("D11", 2, 6, 1.9, "hospital", "MS", "can't save the woman who raised him", C("peter.chest", 30, 8, 1.9, 36, push=0.04),
    [MAY_BED, PE("h.peter", (0, "peter_sit_hold", "peter_grief"), (24, "peter_sit_bow", "peter_grief"))],
    "He folds forward over his hands. The red mask lies face-up on the table, staring at nothing.", "Shoulders curl; head drops onto his knuckles.", [], ["low cello note"]),
  # ================================================================ C3 · every door closes (L7-L8): the montage
- S("D12", 3, 7, 1.1, "corridor", "MS", "he begs doctors", C("doctor.head", 15, 4, 1.8, 40),
+ S("D12", 3, 7, 1.1, "corridor", "MS", "he begs doctors", C("doctor.head", 42, 4, 2.0, 40),
    [DO("doctor", "c.doc1", (0, "doc_stand", "doc_sorry")), PE("c.beg", (0, "peter_beg", "peter_grief"))],
    "Corridor: a doctor with a clipboard shakes his head slowly; Peter's pleading hands in the foreground.", "A slow head shake.", [], ["pulse"]),
  S("D13", 3, 7, 1.0, "corridor", "CU", "heroes", C("peter.head", 25, 2, 1.0, 46),
@@ -99,7 +99,7 @@ SHOTS = [
  S("D18", 4, 9, 1.5, "hospital", "CU", "darkness", C("mephg.head", 0, 0, 1.4, 45, push=0.08),
    [MG("h.meph", (0, "meph_stand", "meph_calm"))],
    "Two yellow eyes open in the shadow. Nothing else is visible yet.", "The eyes open; a slow blink.", ["yellow eyes"], ["low dissonant note"]),
- S("D19", 4, 10, 2.0, "hospital", "CU", "mephisto", C("mephisto.head", 15, 2, 0.95, 50, push=0.06),
+ S("D19", 4, 10, 2.0, "hospital", "CU", "mephisto", C("mephisto.head", 15, 2, 1.35, 50, push=0.06),
    [ME("h.meph", (0, "meph_stand", "meph_smile"))],
    "He steps into the cold light: deep red skin, slicked black hair, the high red collar, a small patient smile.", "One step forward; the smile arrives late.", [], []),
  S("D20", 4, 11, 1.8, "hospital", "MS", "he doesn't want peter's life", C("mephisto.chest", -30, 6, 2.4, 36),
@@ -121,7 +121,7 @@ SHOTS = [
  S("D25", 5, 15, 1.0, "wedding", "MS", "their wedding", C("w.center", 25, 4, 2.4, 40),
    [PW("w.peter", (0, "wed_hold", "peter_happy")), MW("w.mj", (0, "wed_hold", "mj_love"))],
    "The wedding again, under the arch.", "Their hands swing gently.", ["petals"], []),
- S("D26", 5, 15, 1.1, "home", "MS", "their laughter", C("k.table", 20, 12, 2.0, 38),
+ S("D26", 5, 15, 1.1, "home", "MS", "their laughter", C("k.table", 20, 8, 2.5, 36),
    [P_("peterhome", "k.peter", (0, "guest_laugh", "peter_laugh")), MH("k.mj", (0, "guest_laugh", "mj_laugh"))],
    "Breakfast: they laugh across the little table, mugs and toast.", "Shoulders shake with laughter.", [], []),
  S("D27", 5, 15, 1.7, "home", "MS", "every moment they shared", C("k.hug", 30, 6, 1.8, 38, push=0.05),
@@ -137,13 +137,13 @@ SHOTS = [
  S("D30", 6, 18, 1.8, "hospital", "MS", "peter knows may would never want this", C("peter.chest", 40, 8, 1.8, 36),
    [MAY_BED, PE("h.peter", (0, "peter_sit_hold", "peter_grief"))],
    "Peter looks away from May, ashamed.", "His head turns away slowly.", [], ["heartbeat (soft)"]),
- S("D31", 6, 19, 2.0, "hospital", "CU", "but he can't bring himself to let go", C("h.hands", 70, 30, 0.7, 48, push=0.06),
+ S("D31", 6, 19, 2.0, "hospital", "CU", "but he can't bring himself to let go", C("peter.hand_r", 225, 50, 1.25, 34, push=0.08),
    [MAY_BED, PE("h.peter", (0, "peter_sit_hold", "peter_grief"))],
    "His grip tightens on her hand; his fingers tremble.", "Fingers squeeze and shake.", [], ["breath"]),
  S("D32", 6, 20, 1.6, "hospital", "MS", "then mary jane reaches", C("mj.chest", 20, 6, 2.2, 36),
    [MAY_BED, PETER_BED, MJ("h.mj", (0, "mj_stand", "mj_calm"), (14, "mj_reach", "mj_calm"))],
    "Mary Jane beside him, the calmest person in the room, reaches down.", "She bends; her hand travels to his.", [], []),
- S("D33", 6, 20, 1.5, "hospital", "INSERT", "for his trembling hand", C("h.mjhand", 30, 40, 0.7, 48, push=0.05),
+ S("D33", 6, 20, 1.5, "hospital", "INSERT", "for his trembling hand", C("mj.hand_r", 0, 70, 0.72, 45, push=0.05),
    [MAY_BED, PE("h.peter", (0, "peter_sit_hold", "peter_grief")), MJ("h.mj", (0, "mj_reach", "mj_calm"))],
    "Her hand closes over his trembling fingers. HOLD on the ring on her finger.", "His trembling stops under her hand.", ["the ring"], ["heartbeat"]),
  S("D34", 6, 21, 1.7, "hospital", "CU", "she knows what they'll lose", C("mj.head", 15, 2, 1.0, 48, push=0.05),
@@ -193,7 +193,7 @@ SHOTS = [
  S("D48", 8, 32, 1.4, "void", "INSERT", "but this time", C("mephisto.hand_r", 0, 30, 0.6, 50),
    [ME("v.meph", (0, "meph_palm", "meph_smile"))],
    "His fingers close over the ring.", "Fingers curl shut, slow.", [], ["(everything stripped away)"]),
- S("D49", 8, 33, 2.0, "void", "ECU", "he destroyed his own", C("spidey.hand_r", 0, 6, 0.42, 55, push=0.06),
+ S("D49", 8, 33, 2.0, "void", "ECU", "he destroyed his own", C("spidey.hand_r", 15, 58, 0.5, 50, push=0.06),
    [SP("v.spidey", (0, "spidey_ring", "peter_numb"))],
    "MATCH CUT TO THE OPENING: the same red-gloved hand in the same top light, now empty. Cut to black.", "The empty fingers close on nothing.", ["callback", "cut to black"], ["(silence)"]),
 ]

@@ -66,8 +66,10 @@ const SPLIT: Record<string, { set: string; cam: Shot["cam"]; cast: Shot["cast"] 
 const propsFor = (shot: string, c: string, pose: string): { L?: Prop; R?: Prop } => {
   if (c === "spidey" && pose === "spidey_mask") return { R: "spidermask" };
   if (c === "spidey" && pose === "spidey_ring" && shot !== "D49") return { R: "ring" };
-  if (c === "mephisto" && pose === "meph_palm") return { R: "ring" };
+  if (c === "mephisto" && pose === "meph_palm") return { R: "ringpalm" };
   if (c === "may" && pose === "may_tea") return { R: "teacup" };
+  if (c === "mjwed" && shot === "D03") return { L: "ring" };
+  if (c === "mj" && shot === "D33") return { R: "ring" };
   if (c === "peter" && pose === "peter_phone") return { R: "phone" };
   return {};
 };
@@ -86,7 +88,7 @@ const POSE_GRIPS: Record<string, { L?: Grip; R?: Grip; talkR?: number }> = {
   mj_stand: { L: "relaxed", R: "relaxed" },
   mj_reach: { L: "relaxed", R: "cradle" },
   may_tea: { L: "cradle", R: "power" },
-  lie_bed: { L: "relaxed", R: "relaxed" },
+  lie_may: { L: "relaxed", R: "relaxed" },
   meph_stand: { L: "relaxed", R: "relaxed" },
   meph_offer: { L: "relaxed", R: "open" },
   meph_palm: { L: "relaxed", R: "open" },
@@ -174,7 +176,7 @@ const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act 
     if (shot === "D22") return { pose: { headPitch: (base.headPitch ?? 0) - 0.1 * ss(lf / 20) } };
   }
   if (c === "mephisto" || c === "mephg") {
-    if (shot === "D19") return { move: 0.45 * ss(lf / 22), pose: { headRoll: (base.headRoll ?? 0) + 0.06 * ss((lf - 10) / 20) } };
+    if (shot === "D19") return { move: 0.12 * ss(lf / 22), pose: { headRoll: (base.headRoll ?? 0) + 0.06 * ss((lf - 10) / 20) } };
     if (shot === "D20") return { pose: { spine: (base.spine ?? 0) + 0.12 * Math.sin(Math.PI * ss((lf - 8) / 26)), headPitch: (base.headPitch ?? 0) + 0.1 * Math.sin(Math.PI * ss((lf - 8) / 26)) } };
     if (shot === "D36") return { pose: { armR: grip(base.armR, "fist", ss((lf - len * 0.3) / (len * 0.3))) } };
     if (shot === "D48") return { pose: { armR: grip(base.armR, "fist", ss((lf - 4) / (len * 0.6))) } };
@@ -276,6 +278,9 @@ const KEYWORDS: Record<string, string> = {
   happiest: "#FFD27A", laughter: "#FFD27A", erased: "#9A6AE8", destroyed: "#E0283A", yes: "#FFE45C", alive: "#7AD0A0", live: "#7AD0A0", life: "#7AD0A0",
   bullet: "#E0283A", dying: "#E0283A", door: "#9A9AA8",
 };
+// the devil in the dark corner: almost no key light, only his eyes and a faint red edge
+const SHOT_K: Record<string, number> = { D18: 0.08 };
+
 // ---------------------------------------------------------------- one 3D view (a shot, or one pane of a split screen)
 const SceneView: React.FC<{ s: Shot; setId: string; f: number; lf: number; len: number; w: number; h: number; camShot?: Shot["cam"]; cast?: Shot["cast"] }> = ({ s, setId, f, lf, len, w, h, camShot, cast: castOver }) => {
   CUR_SHOT = s.id;
@@ -290,7 +295,7 @@ const SceneView: React.FC<{ s: Shot; setId: string; f: number; lf: number; len: 
   return (
     <ThreeCanvas width={w} height={h} shadows gl={{ alpha: true }}>
       <CamRig2 cam={cam} shake={shakeAt(s.id, lf)} t={f} />
-      <LpsLights k={light.k} rim={light.rim} />
+      <LpsLights k={light.k * (SHOT_K[s.id] ?? 1)} rim={light.rim} />
       {light.fill ? <ambientLight intensity={light.fill} color="#C8CCD8" /> : null}
       <SetView f={f} shot={s.id} lf={lf} len={len} screens={screens} />
         {castList.map((c, i) => {

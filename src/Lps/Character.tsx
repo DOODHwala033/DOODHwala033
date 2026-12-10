@@ -139,7 +139,7 @@ export const DeathNoteBook: React.FC<{ p: V3; rot?: V3; s?: number }> = ({ p, ro
 );
 
 // ---------------------------------------------------------------- hands
-export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | "teacup" | "donutbox" | "vial" | "cuffs" | "tray" | "teapot" | "handset" | "flute" | "sugar" | "file" | "letter" | "cigar" | "wineglass" | "card" | "ring" | "spidermask" | undefined;
+export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | "teacup" | "donutbox" | "vial" | "cuffs" | "tray" | "teapot" | "handset" | "flute" | "sugar" | "file" | "letter" | "cigar" | "wineglass" | "card" | "ring" | "ringpalm" | "spidermask" | undefined;
 // ---------------------------------------------------------------- the hand (hand kit, EP56)
 // Three phalanges per finger with knuckle balls (no gaps when bent), real proportions (middle longest, pinky short),
 // a natural curl cascade (proximal joint < middle joint > tip), fingers fanning with `spread`, a two-segment thumb
@@ -409,6 +409,13 @@ export const LpsHand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop
       {prop === "ring" ? (
         // EP60 the wedding ring: one plain gold band pinched between thumb and index
         <mesh position={[-sx * 0.012, -0.108, 0.034]} rotation={[0.2, 0.5, 0]} castShadow>
+          <torusGeometry args={[0.0115, 0.0032, 10, 32]} />
+          <meshStandardMaterial color="#E8B848" metalness={0.95} roughness={0.18} />
+        </mesh>
+      ) : null}
+      {prop === "ringpalm" ? (
+        // EP60 the ring resting flat in an open palm (closing fingers cover it)
+        <mesh position={[sx * 0.004, -0.07, 0.04]} rotation={[0, 0, 0]} castShadow>
           <torusGeometry args={[0.0115, 0.0032, 10, 32]} />
           <meshStandardMaterial color="#E8B848" metalness={0.95} roughness={0.18} />
         </mesh>

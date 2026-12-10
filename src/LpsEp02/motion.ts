@@ -420,7 +420,7 @@ const stand60 = { legL: { lift: 0.02, out: 0.08, knee: 0.05 }, legR: { lift: -0.
 Object.assign(EXTRA_POSES, {
   // Peter at the bedside: hunched on the visitor's chair, his right hand reaching forward to hold May's; bowed over his
   // clasped hands; standing slumped; the phone at his ear; pleading with both open hands
-  peter_sit_hold: { ...seatLegs(0.4), armL: { lift: 0.42, out: 0.02, elbow: 1.35, curl: 0.45, twist: -0.3 }, armR: { lift: 0.95, out: -0.04, elbow: 0.55, curl: 0.35, twist: -0.2 }, spine: 0.38, headPitch: 0.22 },
+  peter_sit_hold: { ...seatLegs(0.4), armL: { lift: 0.3, out: 0.04, elbow: 0.85, curl: 0.45, twist: -0.3 }, armR: { lift: 1.35, out: -0.04, elbow: 0.35, curl: 0.35, twist: -0.2 }, spine: 0.3, headPitch: 0.3 },
   peter_sit_bow: { ...seatLegs(0.4), armL: { lift: 0.95, out: -0.16, elbow: 2.05, curl: 0.7, twist: -0.55 }, armR: { lift: 0.95, out: -0.16, elbow: 2.05, curl: 0.7, twist: -0.55 }, spine: 0.52, headPitch: 0.42 },
   peter_stand: { ...stand60, armL: { lift: 0.06, out: 0.1, elbow: 0.22, curl: 0.5 }, armR: { lift: 0.06, out: 0.1, elbow: 0.22, curl: 0.5 }, spine: 0.08, headPitch: 0.14 },
   peter_phone: { ...stand60, armL: { lift: 0.1, out: 0.12, elbow: 0.3, curl: 0.55 }, armR: { lift: 0.62, out: -0.06, elbow: 2.35, curl: 0.6, twist: -0.6, thumb: 0.7 }, spine: 0.1, headPitch: 0.12, headRoll: -0.1 },
@@ -433,7 +433,9 @@ Object.assign(EXTRA_POSES, {
   hug: { ...stand60, armL: { lift: 1.15, out: 0.22, elbow: 1.55, curl: 0.5, twist: -0.9 }, armR: { lift: 1.1, out: 0.24, elbow: 1.5, curl: 0.5, twist: -0.9 }, spine: 0.06, headPitch: 0.05, headRoll: 0.18 },
   // Mary Jane: standing calm; reaching down for Peter's hand (beside the chair)
   mj_stand: { ...stand60, armL: { lift: 0.28, out: -0.2, elbow: 1.15, curl: 0.4, twist: -0.6 }, armR: { lift: 0.28, out: -0.2, elbow: 1.2, curl: 0.4, twist: -0.6 }, spine: 0.02, headPitch: 0.04, headRoll: 0.06 },
-  mj_reach: { ...stand60, armL: { lift: 0.2, out: 0.06, elbow: 0.6, curl: 0.4 }, armR: { lift: 0.82, out: -0.08, elbow: 0.45, curl: 0.35, twist: -0.2 }, spine: 0.24, headPitch: 0.2, headRoll: 0.08 },
+  mj_reach: { ...stand60, armL: { lift: 0.2, out: 0.06, elbow: 0.6, curl: 0.4 }, armR: { lift: 0.95, out: -0.08, elbow: 0.35, curl: 0.35, twist: -0.2 }, spine: 0.55, headPitch: 0.1, headRoll: 0.08 },
+  // Aunt May lying in the bed, arms resting flat along her sides (lying: "lift" would point the arm at the ceiling)
+  lie_may: { legL: { lift: 0.03, out: 0.04, knee: 0.05 }, legR: { lift: 0.03, out: 0.04, knee: 0.05 }, armL: { lift: -0.02, out: 0.3, elbow: 0.12, curl: 0.35 }, armR: { lift: -0.02, out: 0.12, elbow: 0.12, curl: 0.35 }, headPitch: -0.06, headRoll: 0.14 },
   // Aunt May sitting up in the bed (legs straight under the blanket, back on the pillows), the tea in both hands
   may_tea: { legL: { lift: 1.55, out: 0.06, knee: 0.04 }, legR: { lift: 1.55, out: 0.06, knee: 0.04 }, hipDrop: 0.42, armL: { lift: 0.62, out: -0.22, elbow: 1.62, curl: 0.5, twist: -0.4 }, armR: { lift: 0.66, out: -0.2, elbow: 1.55, curl: 0.7, twist: -0.4 }, spine: -0.16, headPitch: 0.02 },
   // Mephisto: upright, hands loosely clasped at the waist; one hand offered palm up (the pen for a signature); the palm
