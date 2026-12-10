@@ -76,7 +76,7 @@ cover = f"""
   <div class="ticks">{ticks}</div>
   <img class="sheet" src="{img64(os.path.join(REPO, SHEET), 'image/png')}"/>
   <div class="cols">
-    <div><h3>Story spine (one VO line per beat)</h3><table class="spine{' dense' if len(LINES) > 13 else ''}">{spine}</table></div>
+    <div><h3>Story spine (one VO line per beat)</h3><table class="spine{' xdense' if len(LINES) > 24 else ' dense' if len(LINES) > 13 else ''}">{spine}</table></div>
     <div><h3>{esc(meta.get('devices_title', 'JoJo storytelling devices used'))}</h3><ul class="dev">{devices}</ul></div>
   </div>
 </section>"""
@@ -154,6 +154,8 @@ h3 { margin: 0 0 10px; font-size: 24px; }
 .spine { border-collapse: collapse; font-size: 15px; } .spine td { border-bottom: 1px solid #DDD6C8; padding: 5px 7px; vertical-align: top; }
 .spine .ln { font-weight: 800; color: #7A3FD0; } .spine .bt { font-weight: 800; width: 37%; } .spine .vo { color: #555; font-style: italic; }
 .spine.dense { font-size: 13px; } .spine.dense td { padding: 3px 6px; }
+.spine.xdense { font-size: 10.5px; line-height: 1.12; } .spine.xdense td { padding: 1px 4px; } .spine.xdense .bt { width: 34%; }
+.spine.dense td.vo, .spine.xdense td.vo { font-size: inherit; padding: 1px 4px; margin: 0; border: 0; border-bottom: 1px solid #DDD6C8; border-radius: 0; background: none; }
 .dev { font-size: 16px; line-height: 1.4; padding-left: 20px; } .dev b { color: #7A3FD0; }
 .clipbar { color: #FFF; font-size: 34px; font-weight: 800; padding: 16px 24px; border-radius: 16px; border: 4px solid #111; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
 .clipbar span { float: right; font-size: 22px; padding-top: 8px; }

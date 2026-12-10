@@ -19,6 +19,8 @@ import sfxlib as L
 SR = L.SR
 FPS = 30
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out/lps55_mix.wav"
+import os  # noqa: E402
+os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
 PUB, SRCD = "public/lps55", "src/LpsEp55"
 src = open(f"{SRCD}/timing.ts").read()
 END = int(re.search(r"export const END = (\d+);", src).group(1))
