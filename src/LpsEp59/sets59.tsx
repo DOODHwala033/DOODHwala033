@@ -208,13 +208,16 @@ const drawPage = (st: PageState) => (g: CanvasRenderingContext2D, W: number, H: 
     }
   });
 };
-const NoteBook: React.FC<{ p: V3; ry?: number; rx?: number; open: boolean; st: PageState; pen?: V3 | null }> = ({ p, ry = 0, rx = 0, open, st, pen }) => (
+// openK: 0 = closed, 1 = flat open; between, the front cover (with its first page) swings over the spine (no snap)
+const NoteBook: React.FC<{ p: V3; ry?: number; rx?: number; open: boolean; openK?: number; st: PageState; pen?: V3 | null }> = ({ p, ry = 0, rx = 0, open, openK = 1, st, pen }) => (
   <group position={p} rotation={[rx, ry, 0]}>
     {open ? (
       <>
-        <Bx p={[-0.17, 0.004, 0]} s={[0.34, 0.008, 0.46]} c="#0C0C10" r={0.5} />
+        <group rotation={[0, 0, -(1 - openK) * Math.PI * 0.985]}>
+          <Bx p={[-0.17, 0.004, 0]} s={[0.34, 0.008, 0.46]} c="#0C0C10" r={0.5} />
+          <mesh position={[-0.165, 0.016, 0]} rotation={[-Math.PI / 2, 0.02, 0]}><planeGeometry args={[0.32, 0.44]} /><meshStandardMaterial color="#E8E0CC" roughness={0.9} /></mesh>
+        </group>
         <Bx p={[0.17, 0.004, 0]} s={[0.34, 0.008, 0.46]} c="#0C0C10" r={0.5} />
-        <mesh position={[-0.165, 0.016, 0]} rotation={[-Math.PI / 2, 0.02, 0]}><planeGeometry args={[0.32, 0.44]} /><meshStandardMaterial color="#E8E0CC" roughness={0.9} /></mesh>
         <Screen p={[0.165, 0.016, 0]} rot={[-Math.PI / 2, 0, 0]} w={0.32} h={0.44} glow={0.08} draw={drawPage(st)} />
         <Cy p={[0, 0.012, 0]} r={0.008} h={0.46} c="#0C0C10" rot={[Math.PI / 2, 0, 0]} />
       </>
@@ -315,7 +318,8 @@ const Room59: React.FC<SetProps> = ({ shot, lf, len, f }) => {
   const writing = ["I02", "I06", "I07", "I08", "I20", "I22"].includes(shot);
   const k = clamp01(lf / (len * 0.8));
   const penP: V3 | null = writing ? [0.035 + ((k * 4) % 1) * 0.24, 0.022, -0.22 + Math.min(10, st.lines.length + 1) * 0.0367] : [0.36, 0.012, 0.12];
-  const open = !(shot === "I04" || (shot === "I05" && lf < len * 0.35));
+  const open = shot !== "I04";
+  const openK = shot === "I05" ? clamp01((lf - len * 0.15) / (len * 0.55)) ** 2 * (3 - 2 * clamp01((lf - len * 0.15) / (len * 0.55))) : 1;
   const sun = time === "day" ? 1 : time === "dusk" ? 0.55 : 0;
   return (
     <group>
@@ -327,7 +331,7 @@ const Room59: React.FC<SetProps> = ({ shot, lf, len, f }) => {
         <Bx p={[0.58, 0.38, 0]} s={[0.42, 0.74, 0.64]} c="#5A3E26" r={0.5} />
         {[0.2, 0.42, 0.62].map((y) => <Bx key={y} p={[0.58, y, 0.325]} s={[0.36, 0.16, 0.01]} c="#4A321E" r={0.5} />)}
         <Bx p={[-0.75, 0.38, 0]} s={[0.06, 0.74, 0.64]} c="#5A3E26" r={0.5} />
-        <NoteBook p={[0.05, 0.79, 0.02]} open={open} st={st} pen={penP} />
+        <NoteBook p={[0.05, 0.79, 0.02]} open={open} openK={openK} st={st} pen={shot === "I05" ? null : penP} />
         <group position={[-0.55, 0.785, -0.15]}>
           <Cy p={[0, 0.015, 0]} r={0.08} h={0.03} c="#1A1A1E" m={0.6} />
           <Cy p={[0, 0.22, 0]} r={0.01} h={0.42} c="#2A2A2E" m={0.7} rot={[0, 0, 0.25]} />
@@ -711,7 +715,9 @@ const MisaRoom: React.FC<SetProps> = ({ f }) => {
 // ---------------------------------------------------------------- WAREHOUSE (where gods end)
 const Warehouse: React.FC<SetProps> = ({ shot, lf, len, f }) => {
   const st = pageState(shot, lf, len);
-  const open = !(shot === "I41" && lf < len * 0.4);
+  const open = true;
+  const ok = shot === "I41" ? clamp01((lf - len * 0.2) / (len * 0.5)) : 1;
+  const openK = ok * ok * (3 - 2 * ok);
   const writing = shot === "I42" || shot === "I44";
   const k = clamp01(lf / (len * 0.8));
   return (
@@ -739,7 +745,7 @@ const Warehouse: React.FC<SetProps> = ({ shot, lf, len, f }) => {
       <mesh position={[0, 0.006, 0.3]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 1.5, 1]}><circleGeometry args={[1.2, 32]} /><meshBasicMaterial color="#9AAAC0" transparent opacity={0.22} /></mesh>
       <Motes f={f} n={60} seed={11} box={[[-1.2, 0.2, -3.5], [1.2, 5.0, 1.2]]} vel={[0.01, -0.02, 0.02]} c="#E4ECF8" o={0.6} />
       {/* Ryuk's notebook, open in his hands at the edge of the light */}
-      <NoteBook p={[-1.32, 1.18, -0.62]} ry={(55 * Math.PI) / 180} rx={-0.5} open={open} st={st} pen={writing ? [0.035 + k * 0.24, 0.022, -0.22 + 1 * 0.0367] : null} />
+      <NoteBook p={[-1.32, 1.18, -0.62]} ry={(55 * Math.PI) / 180} rx={-0.5} open={open} openK={openK} st={st} pen={writing ? [0.035 + k * 0.24, 0.022, -0.22 + 1 * 0.0367] : null} />
       <hemisphereLight args={["#1A2440", "#000000", 0.25]} />
     </group>
   );
