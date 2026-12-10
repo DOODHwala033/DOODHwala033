@@ -80,9 +80,9 @@ The agent then works through the phases:
 
 Say **"render directly"** to skip the approval stop. The agent still runs every check.
 
-## 4. EP58 (Columbo vs Hannibal) is ready to continue
+## 4. EP58 (Columbo vs Hannibal)
 
-EP58 is built to the approval stage:
+EP58 is rendered: `examples/EP58_final.mp4` (72.8 s, QA clean). Use it as the target for the next episode. The build stages were:
 - **Done:** voice (checked word for word), cast (new evening-gown wardrobe, cigar, wine glass, invitation card), five
   dressed sets, a 47-shot storyboard, the premium PDF (`examples/EP58_storyboard_premium.pdf`), the model sheet, and a
   clean sound mix.

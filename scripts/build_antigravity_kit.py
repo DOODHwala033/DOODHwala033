@@ -106,6 +106,8 @@ cp("reference")  # the style reference frames (YouTube storyboard sprites + thum
 # 8. examples (renders)
 ex = {
     "out/lps_ep57_final.mp4": "examples/EP57_final.mp4",
+    "out/lps_ep58_final.mp4": "examples/EP58_final.mp4",
+    "out/lps58_contact.png": "examples/EP58_contact_sheet.png",
     "out/lps_ep57_storyboard_premium.pdf": "examples/EP57_storyboard_premium.pdf",
     "out/lps_ep58_storyboard_premium.pdf": "examples/EP58_storyboard_premium.pdf",
     "docs/lps/ep58_refcompare.png": "examples/EP58_vs_reference.png",

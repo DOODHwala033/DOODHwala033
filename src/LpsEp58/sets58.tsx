@@ -55,7 +55,7 @@ export const ANCHORS: Record<string, Anchor> = {
   "st.center": { p: [0, 1.4, 0], yaw: 0 },
   "st.col": { p: [0.2, 0, 1.0], yaw: 0 },
   "st.colOut": { p: [-0.9, 0, 1.2], yaw: 20 },
-  "st.walk": { p: [-2.4, 0, 1.1], yaw: 90 },
+  "st.walk": { p: [-1.65, 0, 1.1], yaw: 90 },
   "st.house": { p: [0, 1.6, -3.2], yaw: 0 },
   "st.ped1": { p: [2.2, 0, 1.6], yaw: -90 },
   "st.ped2": { p: [-3.0, 0, 1.9], yaw: 90 },
