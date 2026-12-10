@@ -109,6 +109,8 @@ ex = {
     "out/lps_ep57_final.mp4": "examples/EP57_final.mp4",
     "out/lps_ep58_final.mp4": "examples/EP58_final.mp4",
     "out/lps58_contact.png": "examples/EP58_contact_sheet.png",
+    "out/lps_ep59_final.mp4": "examples/EP59_final.mp4",
+    "out/lps59_contact.png": "examples/EP59_contact_sheet.png",
     "out/lps_ep57_storyboard_premium.pdf": "examples/EP57_storyboard_premium.pdf",
     "out/lps_ep58_storyboard_premium.pdf": "examples/EP58_storyboard_premium.pdf",
     "out/lps_ep59_storyboard_premium.pdf": "examples/EP59_storyboard_premium.pdf",

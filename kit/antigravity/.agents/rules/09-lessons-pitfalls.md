@@ -77,3 +77,7 @@ description: "Apply when debugging or QA-ing anything (visual glitches, framing 
   Never re-render the whole video for one shot.
 - QA spikes that are planned (a hard cut to black, a camera flash, a head snap) are listed in the plan. Everything else on
   the spike list is a bug until proven otherwise.
+- Props that change state (a notebook that opens, a door, a lid) must animate between states over several frames. A
+  prop that swaps from closed to open between two frames shows up as a QA spike and reads as a glitch (EP59 I05). Give it
+  a 0..1 driver (`openK`) eased over at least 0.3 of the shot. A fast swing of a dark cover over a white page still
+  causes small spikes. That is real motion and is fine; a one-frame jump is not.
