@@ -3,7 +3,7 @@
 // neck, high narrow shoulders, long tube arms, mitten hands with 4 sausage
 // fingers + thumb. FK groups: a limb points down (-Y); character faces +Z.
 import { useMemo } from "react";
-import { AdditiveBlending, BackSide, CanvasTexture, FrontSide, Quaternion, SRGBColorSpace, Vector3 } from "three";
+import { AdditiveBlending, BackSide, CanvasTexture, FrontSide, Quaternion, RepeatWrapping, SRGBColorSpace, Vector3 } from "three";
 import {
   EGG_Y, FOREARM, HEAD_CY, HEAD_R, HIP_X, HIP_Y, NECK_BASE, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM,
   type Arm, type Expr, type Leg, type Look, type Pose,
@@ -48,6 +48,41 @@ const Ring: React.FC<{ r: number; t: number; c: string; p?: V3; rot?: V3; s?: V3
 
 // phone screen: the followers' tell, a tiny red smiley wallpaper (one shared texture)
 let PHONE_TEX: CanvasTexture | null = null;
+// EP60 the spider mask: red with a black web (radiating seams + concentric arcs around the eye line)
+let MASK_TEX: CanvasTexture | null = null;
+const maskTex = () => {
+  if (MASK_TEX) return MASK_TEX;
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 128;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#B81C26";
+  g.fillRect(0, 0, 256, 128);
+  g.strokeStyle = "#1A0A0C";
+  g.lineWidth = 1.6;
+  // the web's centre sits on the face (u = 0.25 is the front of a sphere's default UV)
+  const cx = 64, cy = 58;
+  for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * Math.PI * 2;
+    g.beginPath();
+    g.moveTo(cx, cy);
+    g.lineTo(cx + Math.cos(a) * 200, cy + Math.sin(a) * 120);
+    g.stroke();
+  }
+  for (let r = 8; r < 200; r += 11) {
+    g.beginPath();
+    for (let k = 0; k <= 16; k++) {
+      const a = (k / 16) * Math.PI * 2;
+      const rr = r * (k % 2 ? 0.93 : 1);
+      const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr * 0.6;
+      if (k) g.lineTo(x, y); else g.moveTo(x, y);
+    }
+    g.stroke();
+  }
+  MASK_TEX = new CanvasTexture(c);
+  MASK_TEX.wrapS = RepeatWrapping;
+  return MASK_TEX;
+};
 const phoneTex = () => {
   if (PHONE_TEX) return PHONE_TEX;
   const c = document.createElement("canvas");
@@ -104,7 +139,7 @@ export const DeathNoteBook: React.FC<{ p: V3; rot?: V3; s?: number }> = ({ p, ro
 );
 
 // ---------------------------------------------------------------- hands
-export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | "teacup" | "donutbox" | "vial" | "cuffs" | "tray" | "teapot" | "handset" | "flute" | "sugar" | "file" | "letter" | "cigar" | "wineglass" | "card" | undefined;
+export type Prop = "bucket" | "brush" | "knife" | "phone" | "cake" | "pen" | "apple" | "gun" | "deathnote" | "flask" | "photo" | "rifle" | "collar" | "teacup" | "donutbox" | "vial" | "cuffs" | "tray" | "teapot" | "handset" | "flute" | "sugar" | "file" | "letter" | "cigar" | "wineglass" | "card" | "ring" | "spidermask" | undefined;
 // ---------------------------------------------------------------- the hand (hand kit, EP56)
 // Three phalanges per finger with knuckle balls (no gaps when bent), real proportions (middle longest, pinky short),
 // a natural curl cascade (proximal joint < middle joint > tip), fingers fanning with `spread`, a two-segment thumb
@@ -369,6 +404,28 @@ export const LpsHand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop
         <group position={[-sx * 0.03, -0.1, 0.05]} rotation={[-0.3, 0, 0]}>
           <Box s={[0.13, 0.18, 0.004]} c="#C9A040" p={[0, 0, 0]} rough={0.3} />
           <Box s={[0.12, 0.17, 0.006]} c="#F2E8D2" p={[0, 0, 0]} rough={0.8} />
+        </group>
+      ) : null}
+      {prop === "ring" ? (
+        // EP60 the wedding ring: one plain gold band pinched between thumb and index
+        <mesh position={[-sx * 0.012, -0.108, 0.034]} rotation={[0.2, 0.5, 0]} castShadow>
+          <torusGeometry args={[0.0115, 0.0032, 10, 32]} />
+          <meshStandardMaterial color="#E8B848" metalness={0.95} roughness={0.18} />
+        </mesh>
+      ) : null}
+      {prop === "spidermask" ? (
+        // EP60 the spider mask held by its crown: an empty red head shell with the black web and two white lenses
+        <group position={[-sx * 0.015, -0.2, 0.03]} rotation={[0.15, sx * 0.4, 0]}>
+          <mesh scale={[1, 1.18, 0.95]} castShadow>
+            <sphereGeometry args={[0.1, 32, 20]} />
+            <meshStandardMaterial color="#FFFFFF" map={maskTex()} roughness={0.55} />
+          </mesh>
+          {[-1, 1].map((e) => (
+            <group key={e} position={[e * 0.04, 0.02, 0.085]} rotation={[0, e * 0.45, e * -0.5]}>
+              <mesh scale={[1, 1.5, 0.35]}><sphereGeometry args={[0.024, 14, 10]} /><meshStandardMaterial color="#141416" roughness={0.4} /></mesh>
+              <mesh position={[0, 0, 0.004]} scale={[0.82, 1.32, 0.35]}><sphereGeometry args={[0.024, 14, 10]} /><meshStandardMaterial color="#F4F6F8" roughness={0.2} /></mesh>
+            </group>
+          ))}
         </group>
       ) : null}
       {prop === "flute" ? (
@@ -1222,6 +1279,56 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
           ))}
         </>
       ) : null}
+      {look.hairStyle === "long" ? (
+        <>
+          {/* EP60 Mary Jane: long loose hair; a soft crown with a side part, a full curtain falling down the back past
+              the shoulders, and two front locks resting over the collarbones */}
+          <group scale={[1, EGG_Y, 0.97]}>
+            <mesh rotation={[0.18, 0, 0.08]}>
+              <sphereGeometry args={[R * 1.08, 40, 24, 0, Math.PI * 2, 0, 1.05]} />
+              <M c={look.hair} r={0.5} />
+            </mesh>
+            <mesh>
+              <sphereGeometry args={[R * 1.085, 40, 24, Math.PI * 0.86, Math.PI * 1.28, 0, 2.25]} />
+              <meshStandardMaterial color={look.hair} roughness={0.5} side={2} />
+            </mesh>
+          </group>
+          <mesh position={[0, -R * 1.45, -R * 0.22]} castShadow>
+            <cylinderGeometry args={[R * 1.0, R * 1.3, R * 2.3, 28, 1, true, Math.PI * 0.56, Math.PI * 0.88]} />
+            <meshStandardMaterial color={look.hair} roughness={0.5} side={2} />
+          </mesh>
+          {[-1, 1].map((sd) => (
+            <mesh key={sd} position={[sd * R * 0.98, -R * 1.25, R * 0.12]} rotation={[0.12, 0, sd * 0.1]} castShadow>
+              <cylinderGeometry args={[0.032, 0.018, R * 1.9, 10]} />
+              <M c={look.hair} r={0.5} />
+            </mesh>
+          ))}
+        </>
+      ) : null}
+      {look.hairStyle === "bun" ? (
+        <>
+          {/* EP60 Aunt May: silver hair combed back into a soft bun, a few loose strands at the temples */}
+          <group scale={[1, EGG_Y, 0.97]}>
+            <mesh rotation={[-0.1, 0, 0]}>
+              <sphereGeometry args={[R * 1.06, 40, 24, 0, Math.PI * 2, 0, 1.2]} />
+              <M c={look.hair} r={0.6} />
+            </mesh>
+            <mesh>
+              <sphereGeometry args={[R * 1.055, 40, 24, Math.PI * 0.85, Math.PI * 1.3, 0, 1.85]} />
+              <meshStandardMaterial color={look.hair} roughness={0.6} side={2} />
+            </mesh>
+          </group>
+          <Ball r={0.062} c={look.hair} p={[0, R * EGG_Y * 0.45, -R * 1.02]} s={[1.1, 0.95, 0.9]} />
+          <Ring r={0.045} t={0.012} c={look.hair} p={[0, R * EGG_Y * 0.45, -R * 0.95]} rot={[0.3, 0, 0]} />
+        </>
+      ) : null}
+      {look.cannula ? (
+        // EP60 the oxygen cannula: a thin clear tube under the nose, looping back over the ears
+        <mesh position={[0, egg(sph(0.5, NOSE_V, R))[1] - 0.022, -0.005]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[R * 1.06, 0.0032, 6, 40, Math.PI]} />
+          <meshStandardMaterial color={look.cannula} roughness={0.2} transparent opacity={0.85} />
+        </mesh>
+      ) : null}
       {look.headband ? <Ring r={R * 1.03} t={0.012} c={look.headband} p={[0, R * EGG_Y * 0.45, 0]} rot={[Math.PI / 2 - 0.15, 0, 0]} s={[1, 0.96, 1]} /> : null}
       {look.jojoCap ? (
         <>
@@ -1465,6 +1572,13 @@ export const LpsCharacter: React.FC<{
                 </group>
               ))
             : null}
+          {look.highCollar ? (
+            // EP60 Mephisto: an old-world devil's stand-up collar, flaring up and out behind the neck (open at the front)
+            <mesh position={[0, NECK_BASE - HIP_Y + 0.08, -0.012]} castShadow>
+              <cylinderGeometry args={[0.14, 0.075, 0.22, 28, 1, true, Math.PI * 0.58, Math.PI * 0.84]} />
+              <meshStandardMaterial color={look.highCollar} roughness={0.55} side={2} />
+            </mesh>
+          ) : null}
           {look.collar ? <Cyl r={0.062} r2={0.07} h={0.13} c={look.collar} p={[0, NECK_BASE - HIP_Y + 0.05, 0]} open rough={0.6} /> : null}
           {look.collar ? <Box s={[0.006, 0.3, 0.01]} c="#C9A43A" p={[0, 0.33, 0.1]} rough={0.3} /> : null}
           {look.hood ? <Cyl r={0.075} r2={0.205} h={0.15} c={look.hood} p={[0, NECK_BASE - HIP_Y - 0.02, -0.005]} s={[1, 1, 0.8]} rough={0.85} /> : null}

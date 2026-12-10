@@ -5,7 +5,8 @@
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
 export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster" | "jane" | "dexter" | "detective" | "alfred" | "bruce" | "light55" | "doctor" | "puppet" | "l56" | "johan56" | "watari" | "vic1" | "vic2" | "vic3" | "dd" | "scp096" | "mtf"
-  | "columbo" | "hannibal" | "guest1" | "guest2" | "guest3" | "guest4" | "misa";
+  | "columbo" | "hannibal" | "guest1" | "guest2" | "guest3" | "guest4" | "misa"
+  | "peter" | "spidey" | "mj" | "may" | "mephisto";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -37,7 +38,7 @@ export type Look = {
   nose: string;
   silhouette?: boolean;
   mask?: boolean;
-  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "neat" | "braid" | "curly" | "slick" | "pigtails" | "none";
+  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "neat" | "braid" | "curly" | "slick" | "pigtails" | "long" | "bun" | "none";
   eyeBags?: boolean; // L's insomnia rings
   barefoot?: boolean;
   tie?: string;
@@ -91,13 +92,16 @@ export type Look = {
   // ---- EP56 "Could L Catch Johan Without Becoming His Pawn?"
   turtleneck?: string; // a rolled turtleneck under an open jacket (Johan); value = knit colour
   // ---- EP57 "Could Daredevil Survive SCP-096?"
-  emblem?: "bat" | "dd" | "none"; // chest emblem on the armoured suit (wear "batsuit"); dd = no forearm fins
+  emblem?: "bat" | "dd" | "spider" | "none"; // chest emblem on the armoured suit (wear "batsuit"); dd = no forearm fins
   cowlHorns?: boolean; // the cowl has two short horns instead of pointed ears (Daredevil)
   lensColor?: string; // cowl lens colour (default white)
   blankFace?: boolean; // SCP-096: no features but two faint hollows (the face is never shown)
   armLen?: number; // arm length multiplier (096's long arms)
   // ---- EP59
   eyeGlow?: string; // glowing eyes (the Shinigami eye deal): additive glow colour over each eye
+  // ---- EP60 "Spider-Man's Deal With the Devil"
+  cannula?: string; // oxygen tube under the nose (hospital); value = tube colour
+  highCollar?: string; // a flared stand-up collar behind the neck (Mephisto)
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -362,6 +366,34 @@ export const LOOKS: Record<CharId, Look> = {
     sleeve: "#16161C", pants: "#16161C", shoes: "#16161C", nose: "#EDB4A4", hairStyle: "pigtails", wear: "gown", iris: "#7A5A3A",
   },
 
+  // ---- EP60 "Spider-Man's Deal With the Devil": Peter (messy brown hair, tired kind eyes, rumpled blue shirt with the
+  // sleeves pushed up, jeans), Peter in the suit (red + blue, mask off, in his hand), Mary Jane (long red hair, green eyes,
+  // a cream blouse + dark trousers), Aunt May (silver bun, pale blue hospital gown, the cannula), Mephisto (deep red skin,
+  // slicked black hair, yellow eyes, black suit, the high red collar)
+  peter: {
+    id: "peter", height: 1.78, skin: "#F0CDB0", hair: "#5A3A24", brow: "#4A2E1C", top: "#5A7AA8", top2: "#4A6A96",
+    sleeve: "#5A7AA8", pants: "#34486A", shoes: "#3A2E26", nose: "#E2A894", hairStyle: "messy", wear: "shirt", shortSleeve: true,
+    eyeBags: true, iris: "#6A4A2E",
+  },
+  spidey: {
+    id: "spidey", height: 1.78, skin: "#F0CDB0", hair: "#5A3A24", brow: "#4A2E1C", top: "#B81C26", top2: "#1E3A8A",
+    sleeve: "#B81C26", pants: "#1E3A8A", shoes: "#B81C26", nose: "#E2A894", hairStyle: "messy", wear: "batsuit", emblem: "spider",
+    glove: "#B81C26", belt: "#1E3A8A", iris: "#6A4A2E",
+  },
+  mj: {
+    id: "mj", height: 1.7, skin: "#F6DDCC", hair: "#B8381E", brow: "#9A3018", top: "#EFE6D6", top2: "#E2D6C2",
+    sleeve: "#EFE6D6", pants: "#2E2E36", shoes: "#2A2020", nose: "#EDB4A4", hairStyle: "long", wear: "shirt", iris: "#3A9A5A", irisRim: "#1E5A34",
+  },
+  may: {
+    id: "may", height: 1.6, skin: "#EED2C0", hair: "#D8D8DE", brow: "#C8C8CE", top: "#A8C4D8", top2: "#94B2C8",
+    sleeve: "#A8C4D8", pants: "#A8C4D8", shoes: "#E8E8EA", nose: "#E2AE9C", hairStyle: "bun", wear: "tee", eyeBags: true, cannula: "#DDEEF4",
+    iris: "#6A8AA8",
+  },
+  mephisto: {
+    id: "mephisto", height: 1.96, skin: "#9A1E1E", hair: "#0E0A0C", brow: "#0E0A0C", top: "#141216", top2: "#E8E4DC",
+    sleeve: "#141216", pants: "#141216", shoes: "#0A0A0C", nose: "#7A1414", hairStyle: "slick", wear: "suit", coat: "#141216", tie: "#7A0E14",
+    iris: "#FFD028", irisRim: "#A86A00", highCollar: "#8A1018", goatee: "#0E0A0C",
+  },
 
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
@@ -405,6 +437,24 @@ export const EXPRESSIONS: Record<string, Expr> = {
   guest_happy: { lidL: 0.1, lidR: 0.1, mouth: "smile", blush: 0.2 },
   guest_puzzled: { lidL: 0.15, lidR: 0.15, mouth: "frown", browAng: -0.3, browY: 0.01, gaze: [0.3, 0.3] },
   cop_stern: { lidL: 0.25, lidR: 0.25, mouth: "flat", browAng: 0.25 },
+  // EP60
+  peter_tired: { lidL: 0.42, lidR: 0.42, mouth: "flat", browAng: -0.22, browY: 0.006, gaze: [0, 0.25] },
+  peter_grief: { lidL: 0.35, lidR: 0.35, mouth: "frown", browAng: -0.5, browY: 0.012, tears: 0.55, gaze: [0, 0.2] },
+  peter_hope: { lidL: 0.05, lidR: 0.05, mouth: "o", browAng: -0.3, browY: 0.012, pupil: 1.1, tears: 0.3 },
+  peter_numb: { lidL: 0.3, lidR: 0.3, mouth: "flat", browAng: -0.12, pupil: 0.8 },
+  peter_lost: { lidL: 0.1, lidR: 0.1, mouth: "o", browAng: -0.4, browY: 0.01, pupil: 0.75, tears: 0.35 },
+  peter_happy: { lidL: 0.05, lidR: 0.05, mouth: "smile", blush: 0.25 },
+  peter_laugh: { lidL: 0, lidR: 0, mouth: "grin", closedArc: true, blush: 0.25 },
+  mj_calm: { lidL: 0.22, lidR: 0.22, mouth: "smile", browAng: -0.18, browY: 0.004, tears: 0.25 },
+  mj_love: { lidL: 0.08, lidR: 0.08, mouth: "smile", blush: 0.35 },
+  mj_laugh: { lidL: 0, lidR: 0, mouth: "grin", closedArc: true, blush: 0.35 },
+  mj_yes: { lidL: 0.45, lidR: 0.45, mouth: "smile", browAng: -0.3, browY: 0.008, tears: 0.5 },
+  mj_flat: { lidL: 0.15, lidR: 0.15, mouth: "flat", browAng: 0.0, gaze: [0.5, 0] },
+  may_sleep: { lidL: 0.92, lidR: 0.92, mouth: "flat", browAng: -0.1 },
+  may_smile: { lidL: 0.2, lidR: 0.2, mouth: "smile", blush: 0.25 },
+  meph_smile: { lidL: 0.28, lidR: 0.28, mouth: "smirk", browAng: 0.18, pupil: 0.55 },
+  meph_calm: { lidL: 0.3, lidR: 0.3, mouth: "smile", browAng: 0.1, pupil: 0.55 },
+  doc_sorry: { lidL: 0.35, lidR: 0.35, mouth: "frown", browAng: -0.35, browY: 0.008, gaze: [0, 0.3] },
   // EP59
   light_beg: { lidL: 0, lidR: 0, pupil: 0.55, mouth: "open", browAng: -0.45, browY: 0.012, tears: 0.6 },
   light_cold: { lidL: 0.35, lidR: 0.35, mouth: "flat", browAng: 0.22, pupil: 0.7 },

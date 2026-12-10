@@ -414,3 +414,33 @@ Object.assign(EXTRA_POSES, {
   misa_sign: { legL: { lift: 0.0, out: 0.05, knee: 0.03 }, legR: { lift: 0.0, out: 0.05, knee: 0.06 }, armL: { lift: 0.75, out: -0.15, elbow: 1.5, curl: 0.5, twist: -0.6 }, armR: { lift: 0.8, out: -0.1, elbow: 1.45, curl: 0.7, twist: -0.4 }, spine: 0.15, headPitch: 0.35 },
 });
 
+
+// ---- EP60 "Spider-Man's Deal With the Devil"
+const stand60 = { legL: { lift: 0.02, out: 0.08, knee: 0.05 }, legR: { lift: -0.02, out: 0.08, knee: 0.04 } };
+Object.assign(EXTRA_POSES, {
+  // Peter at the bedside: hunched on the visitor's chair, his right hand reaching forward to hold May's; bowed over his
+  // clasped hands; standing slumped; the phone at his ear; pleading with both open hands
+  peter_sit_hold: { ...seatLegs(0.4), armL: { lift: 0.42, out: 0.02, elbow: 1.35, curl: 0.45, twist: -0.3 }, armR: { lift: 0.95, out: -0.04, elbow: 0.55, curl: 0.35, twist: -0.2 }, spine: 0.38, headPitch: 0.22 },
+  peter_sit_bow: { ...seatLegs(0.4), armL: { lift: 0.95, out: -0.16, elbow: 2.05, curl: 0.7, twist: -0.55 }, armR: { lift: 0.95, out: -0.16, elbow: 2.05, curl: 0.7, twist: -0.55 }, spine: 0.52, headPitch: 0.42 },
+  peter_stand: { ...stand60, armL: { lift: 0.06, out: 0.1, elbow: 0.22, curl: 0.5 }, armR: { lift: 0.06, out: 0.1, elbow: 0.22, curl: 0.5 }, spine: 0.08, headPitch: 0.14 },
+  peter_phone: { ...stand60, armL: { lift: 0.1, out: 0.12, elbow: 0.3, curl: 0.55 }, armR: { lift: 0.62, out: -0.06, elbow: 2.35, curl: 0.6, twist: -0.6, thumb: 0.7 }, spine: 0.1, headPitch: 0.12, headRoll: -0.1 },
+  peter_beg: { ...stand60, armL: { lift: 0.85, out: -0.08, elbow: 0.95, curl: 0.2, twist: 0.4 }, armR: { lift: 0.85, out: -0.08, elbow: 0.95, curl: 0.2, twist: 0.4 }, spine: 0.12, headPitch: -0.04 },
+  // Spider-Man on the roof, the mask hanging from his right hand; the hand raised to the face holding the ring
+  spidey_mask: { ...stand60, armL: { lift: 0.08, out: 0.14, elbow: 0.3, curl: 0.6 }, armR: { lift: 0.18, out: 0.12, elbow: 0.4, curl: 0.75 }, spine: 0.06, headPitch: 0.3 },
+  spidey_ring: { ...stand60, armL: { lift: 0.08, out: 0.14, elbow: 0.3, curl: 0.6 }, armR: { lift: 1.05, out: -0.12, elbow: 1.7, curl: 0.55, twist: -0.35, thumb: 0.8 }, spine: 0.1, headPitch: 0.35 },
+  // the couple: hands joined at the wedding (both hands forward); the embrace (arms round each other)
+  wed_hold: { ...stand60, armL: { lift: 0.62, out: -0.06, elbow: 0.7, curl: 0.5, twist: -0.3 }, armR: { lift: 0.62, out: -0.06, elbow: 0.7, curl: 0.5, twist: -0.3 }, spine: 0.04, headPitch: -0.02 },
+  hug: { ...stand60, armL: { lift: 1.15, out: 0.22, elbow: 1.55, curl: 0.5, twist: -0.9 }, armR: { lift: 1.1, out: 0.24, elbow: 1.5, curl: 0.5, twist: -0.9 }, spine: 0.06, headPitch: 0.05, headRoll: 0.18 },
+  // Mary Jane: standing calm; reaching down for Peter's hand (beside the chair)
+  mj_stand: { ...stand60, armL: { lift: 0.28, out: -0.2, elbow: 1.15, curl: 0.4, twist: -0.6 }, armR: { lift: 0.28, out: -0.2, elbow: 1.2, curl: 0.4, twist: -0.6 }, spine: 0.02, headPitch: 0.04, headRoll: 0.06 },
+  mj_reach: { ...stand60, armL: { lift: 0.2, out: 0.06, elbow: 0.6, curl: 0.4 }, armR: { lift: 0.82, out: -0.08, elbow: 0.45, curl: 0.35, twist: -0.2 }, spine: 0.24, headPitch: 0.2, headRoll: 0.08 },
+  // Aunt May sitting up in the bed (legs straight under the blanket, back on the pillows), the tea in both hands
+  may_tea: { legL: { lift: 1.55, out: 0.06, knee: 0.04 }, legR: { lift: 1.55, out: 0.06, knee: 0.04 }, hipDrop: 0.42, armL: { lift: 0.62, out: -0.22, elbow: 1.62, curl: 0.5, twist: -0.4 }, armR: { lift: 0.66, out: -0.2, elbow: 1.55, curl: 0.7, twist: -0.4 }, spine: -0.16, headPitch: 0.02 },
+  // Mephisto: upright, hands loosely clasped at the waist; one hand offered palm up (the pen for a signature); the palm
+  // lower, the ring resting in it
+  meph_stand: { legL: { lift: 0.0, out: 0.07, knee: 0.02 }, legR: { lift: 0.0, out: 0.07, knee: 0.02 }, armL: { lift: 0.32, out: -0.24, elbow: 1.28, curl: 0.4, twist: -0.6 }, armR: { lift: 0.32, out: -0.24, elbow: 1.3, curl: 0.4, twist: -0.6 }, spine: -0.05, headPitch: -0.04, headRoll: 0.06 },
+  meph_offer: { legL: { lift: 0.04, out: 0.07, knee: 0.04 }, legR: { lift: -0.02, out: 0.07, knee: 0.02 }, armL: { lift: 0.3, out: -0.24, elbow: 1.25, curl: 0.4, twist: -0.6 }, armR: { lift: 1.08, out: -0.02, elbow: 0.45, curl: 0.15, twist: 1.25 }, spine: 0.02, headPitch: -0.02, headRoll: 0.08 },
+  meph_palm: { legL: { lift: 0.0, out: 0.07, knee: 0.02 }, legR: { lift: 0.0, out: 0.07, knee: 0.02 }, armL: { lift: 0.3, out: -0.24, elbow: 1.25, curl: 0.4, twist: -0.6 }, armR: { lift: 0.75, out: -0.1, elbow: 1.05, curl: 0.15, twist: 1.25 }, spine: 0.0, headPitch: 0.25 },
+  // the doctors: standing with a clipboard held at the chest
+  doc_stand: { ...stand60, armL: { lift: 0.6, out: -0.18, elbow: 1.6, curl: 0.5, twist: -0.6 }, armR: { lift: 0.1, out: 0.1, elbow: 0.3, curl: 0.5 }, spine: 0.04, headPitch: 0.1 },
+});

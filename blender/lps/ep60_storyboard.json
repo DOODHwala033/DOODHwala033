@@ -1,0 +1,2488 @@
+{
+ "fps": 30,
+ "title": "Spider-Man's Deal With the Devil",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "D01",
+   "clip": 1,
+   "line": 1,
+   "dur": 2.2,
+   "set": "roof",
+   "size": "CU",
+   "caption": "spider man once made a deal with the devil",
+   "cam": {
+    "target": "spidey.head",
+    "az": 0,
+    "el": 4,
+    "dist": 1.1,
+    "lens": 48,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "spidey",
+     "at": "r.spidey",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "spidey_mask",
+       "peter_numb"
+      ]
+     ]
+    }
+   ],
+   "action": "SPLIT FACE-OFF. Top: Spider-Man on a night rooftop, mask off, hanging from his hand. Bottom: Mephisto in the dark, smiling.",
+   "mech": "Top: a slow breath, eyes down to the city. Bottom: a patient head tilt.",
+   "fx": [
+    "split screen",
+    "city lights"
+   ],
+   "sfx": [
+    "sub-bass swell (short)"
+   ],
+   "handoff": "",
+   "bg": "A city rooftop at night: tar roof, a low parapet, a water tower, AC units and vents, a skyline of lit windows below, a pale moon.",
+   "t": [
+    0.0,
+    2.2
+   ]
+  },
+  {
+   "id": "D02",
+   "clip": 1,
+   "line": 2,
+   "dur": 2.0,
+   "set": "void",
+   "size": "ECU",
+   "caption": "and the price wasn't his soul",
+   "cam": {
+    "target": "spidey.hand_r",
+    "az": 0,
+    "el": 6,
+    "dist": 0.42,
+    "lens": 55,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "spidey",
+     "at": "v.spidey",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "spidey_ring",
+       "peter_numb"
+      ]
+     ]
+    }
+   ],
+   "action": "Darkness. A red-gloved hand turns a plain gold wedding ring in a single cold top light. The face stays hidden.",
+   "mech": "Thumb rolls the ring a quarter turn; the hand trembles once.",
+   "fx": [
+    "one top light"
+   ],
+   "sfx": [
+    "metal ring (short)",
+    "drop on 'soul'"
+   ],
+   "handoff": "",
+   "bg": "Pure black, one cold white light from directly above, a faint pool on a glossy black floor.",
+   "t": [
+    2.2,
+    4.2
+   ]
+  },
+  {
+   "id": "D03",
+   "clip": 1,
+   "line": 3,
+   "dur": 1.4,
+   "set": "wedding",
+   "size": "INSERT",
+   "caption": "it was the happiest part",
+   "cam": {
+    "target": "w.hands",
+    "az": 0,
+    "el": 8,
+    "dist": 0.75,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "peterwed",
+     "at": "w.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "wed_hold",
+       "peter_happy"
+      ]
+     ]
+    },
+    {
+     "c": "mjwed",
+     "at": "w.mj",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "wed_hold",
+       "mj_love"
+      ]
+     ]
+    }
+   ],
+   "action": "MATCH CUT: the same ring, now on the bride's hand in warm gold light; their hands joined under the flower arch.",
+   "mech": "Fingers interlace; petals drift through the frame.",
+   "fx": [
+    "golden light",
+    "petals"
+   ],
+   "sfx": [
+    "felt piano: the motif (3 notes)"
+   ],
+   "handoff": "",
+   "bg": "A small garden wedding at sunset: a white flower arch, string lights, two rows of white chairs, a wooden deck, petals in the air, warm amber sky.",
+   "t": [
+    4.2,
+    5.6
+   ]
+  },
+  {
+   "id": "D04",
+   "clip": 1,
+   "line": 3,
+   "dur": 1.6,
+   "set": "wedding",
+   "size": "MS",
+   "caption": "of his life",
+   "cam": {
+    "target": "w.center",
+    "az": 0,
+    "el": 4,
+    "dist": 2.4,
+    "lens": 40,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "peterwed",
+     "at": "w.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "wed_hold",
+       "peter_happy"
+      ]
+     ]
+    },
+    {
+     "c": "mjwed",
+     "at": "w.mj",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "wed_hold",
+       "mj_love"
+      ]
+     ]
+    }
+   ],
+   "action": "Peter and Mary Jane face to face under the arch, string lights, sunset. They lean in... FREEZE before the kiss.",
+   "mech": "Both lean in a few cm, then everything stops (the frame freezes for the last 8 frames).",
+   "fx": [
+    "freeze",
+    "string lights"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A small garden wedding at sunset: a white flower arch, string lights, two rows of white chairs, a wooden deck, petals in the air, warm amber sky.",
+   "t": [
+    5.6,
+    7.2
+   ]
+  },
+  {
+   "id": "D05",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.4,
+   "set": "roof",
+   "size": "WIDE",
+   "caption": "a bullet meant for peter",
+   "cam": {
+    "target": "spidey.chest",
+    "az": 160,
+    "el": 10,
+    "dist": 4.2,
+    "lens": 30,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "spidey",
+     "at": "r.spidey",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "spidey_mask",
+       "peter_numb"
+      ]
+     ]
+    }
+   ],
+   "action": "The rooftop at night: a muzzle flash from the dark across the street; he turns too late.",
+   "mech": "A sharp head turn toward the flash.",
+   "fx": [
+    "muzzle flash"
+   ],
+   "sfx": [
+    "gunshot (dry, short)"
+   ],
+   "handoff": "",
+   "bg": "A city rooftop at night: tar roof, a low parapet, a water tower, AC units and vents, a skyline of lit windows below, a pale moon.",
+   "t": [
+    7.2,
+    8.6
+   ]
+  },
+  {
+   "id": "D06",
+   "clip": 2,
+   "line": 4,
+   "dur": 2.0,
+   "set": "hospital",
+   "size": "WIDE",
+   "caption": "leaves aunt may dying in a hospital bed",
+   "cam": {
+    "target": "h.center",
+    "az": 20,
+    "el": 22,
+    "dist": 4.2,
+    "lens": 26,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_tired"
+      ]
+     ]
+    }
+   ],
+   "action": "A dim hospital room at night: one bed, a heart monitor with a slow green line, the visitor's chair, a tall window of city lights, one corner in full shadow.",
+   "mech": "Only the monitor line moves; Peter hunched on the chair.",
+   "fx": [
+    "monitor line",
+    "cold blue"
+   ],
+   "sfx": [
+    "monitor beep",
+    "low cello note"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    8.6,
+    10.6
+   ]
+  },
+  {
+   "id": "D07",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.6,
+   "set": "hospital",
+   "size": "INSERT",
+   "caption": "he holds her hand",
+   "cam": {
+    "target": "h.hands",
+    "az": 70,
+    "el": 30,
+    "dist": 0.75,
+    "lens": 45,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_tired"
+      ]
+     ]
+    }
+   ],
+   "action": "Close on May's thin hand inside Peter's.",
+   "mech": "His thumb strokes her knuckles, slow.",
+   "fx": [],
+   "sfx": [
+    "monitor beep"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    10.6,
+    12.2
+   ]
+  },
+  {
+   "id": "D08",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.3,
+   "set": "hospital",
+   "size": "INSERT",
+   "caption": "the heartbeat beside him",
+   "cam": {
+    "target": "h.monitor",
+    "az": 0,
+    "el": 0,
+    "dist": 0.9,
+    "lens": 45,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_tired"
+      ]
+     ]
+    }
+   ],
+   "action": "The monitor: the green line, each peak a little lower and further apart.",
+   "mech": "The trace slows.",
+   "fx": [
+    "live trace"
+   ],
+   "sfx": [
+    "monitor beep (slower)"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    12.2,
+    13.5
+   ]
+  },
+  {
+   "id": "D09",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.6,
+   "set": "hospital",
+   "size": "CU",
+   "caption": "grows weaker",
+   "cam": {
+    "target": "peter.head",
+    "az": -40,
+    "el": 2,
+    "dist": 0.95,
+    "lens": 48,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_grief"
+      ]
+     ]
+    }
+   ],
+   "action": "Peter's face, the green monitor glint in his wet eyes; the discarded mask on the bedside table behind him.",
+   "mech": "Eyes flick to the monitor and back.",
+   "fx": [
+    "green glint"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    13.5,
+    15.1
+   ]
+  },
+  {
+   "id": "D10",
+   "clip": 2,
+   "line": 6,
+   "dur": 1.7,
+   "set": "hospital",
+   "size": "CU",
+   "caption": "the man who saves everyone",
+   "cam": {
+    "target": "may.head",
+    "az": 90,
+    "el": 50,
+    "dist": 0.95,
+    "lens": 45,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_tired"
+      ]
+     ]
+    }
+   ],
+   "action": "May's face on the pillow: pale, the oxygen tube, eyes closed.",
+   "mech": "A shallow breath lifts the blanket.",
+   "fx": [
+    "cannula"
+   ],
+   "sfx": [
+    "breath (soft)"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    15.1,
+    16.8
+   ]
+  },
+  {
+   "id": "D11",
+   "clip": 2,
+   "line": 6,
+   "dur": 1.9,
+   "set": "hospital",
+   "size": "MS",
+   "caption": "can't save the woman who raised him",
+   "cam": {
+    "target": "peter.chest",
+    "az": 30,
+    "el": 8,
+    "dist": 1.9,
+    "lens": 36,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_grief"
+      ],
+      [
+       24,
+       "peter_sit_bow",
+       "peter_grief"
+      ]
+     ]
+    }
+   ],
+   "action": "He folds forward over his hands. The red mask lies face-up on the table, staring at nothing.",
+   "mech": "Shoulders curl; head drops onto his knuckles.",
+   "fx": [],
+   "sfx": [
+    "low cello note"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    16.8,
+    18.7
+   ]
+  },
+  {
+   "id": "D12",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.1,
+   "set": "corridor",
+   "size": "MS",
+   "caption": "he begs doctors",
+   "cam": {
+    "target": "doctor.head",
+    "az": 15,
+    "el": 4,
+    "dist": 1.8,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doctor",
+     "at": "c.doc1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "doc_stand",
+       "doc_sorry"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "c.beg",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_beg",
+       "peter_grief"
+      ]
+     ]
+    }
+   ],
+   "action": "Corridor: a doctor with a clipboard shakes his head slowly; Peter's pleading hands in the foreground.",
+   "mech": "A slow head shake.",
+   "fx": [],
+   "sfx": [
+    "pulse"
+   ],
+   "handoff": "",
+   "bg": "A long hospital corridor: pale green-grey walls, doors with small windows, benches, handrails, fluorescent panels down the ceiling, vinyl floor reflecting the lights.",
+   "t": [
+    18.7,
+    19.8
+   ]
+  },
+  {
+   "id": "D13",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.0,
+   "set": "corridor",
+   "size": "CU",
+   "caption": "heroes",
+   "cam": {
+    "target": "peter.head",
+    "az": 25,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 46,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "peter",
+     "at": "c.phone",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_phone",
+       "peter_grief"
+      ]
+     ]
+    }
+   ],
+   "action": "Peter on the phone against the wall. CALLING... then NO ANSWER.",
+   "mech": "Phone pressed hard to the ear; eyes shut.",
+   "fx": [
+    "CALLING..."
+   ],
+   "sfx": [
+    "dial tone (short)"
+   ],
+   "handoff": "",
+   "bg": "A long hospital corridor: pale green-grey walls, doors with small windows, benches, handrails, fluorescent panels down the ceiling, vinyl floor reflecting the lights.",
+   "t": [
+    19.8,
+    20.8
+   ]
+  },
+  {
+   "id": "D14",
+   "clip": 3,
+   "line": 7,
+   "dur": 1.0,
+   "set": "corridor",
+   "size": "MS",
+   "caption": "anyone",
+   "cam": {
+    "target": "doctor2.chest",
+    "az": 160,
+    "el": 6,
+    "dist": 2.2,
+    "lens": 34,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "doctor2",
+     "at": "c.doc2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "doc_stand",
+       "doc_sorry"
+      ]
+     ]
+    }
+   ],
+   "action": "A second doctor walks away down the corridor without turning.",
+   "mech": "Back to camera, walking.",
+   "fx": [],
+   "sfx": [
+    "footsteps"
+   ],
+   "handoff": "",
+   "bg": "A long hospital corridor: pale green-grey walls, doors with small windows, benches, handrails, fluorescent panels down the ceiling, vinyl floor reflecting the lights.",
+   "t": [
+    20.8,
+    21.8
+   ]
+  },
+  {
+   "id": "D15",
+   "clip": 3,
+   "line": 8,
+   "dur": 1.1,
+   "set": "corridor",
+   "size": "MS",
+   "caption": "but every door",
+   "cam": {
+    "target": "c.door",
+    "az": 0,
+    "el": 4,
+    "dist": 2.2,
+    "lens": 36,
+    "move": {}
+   },
+   "cast": [],
+   "action": "A door swings shut in Peter's face.",
+   "mech": "The door swings on its hinge and slams.",
+   "fx": [
+    "door"
+   ],
+   "sfx": [
+    "door impact"
+   ],
+   "handoff": "",
+   "bg": "A long hospital corridor: pale green-grey walls, doors with small windows, benches, handrails, fluorescent panels down the ceiling, vinyl floor reflecting the lights.",
+   "t": [
+    21.8,
+    22.9
+   ]
+  },
+  {
+   "id": "D16",
+   "clip": 3,
+   "line": 8,
+   "dur": 1.3,
+   "set": "corridor",
+   "size": "WIDE",
+   "caption": "closes",
+   "cam": {
+    "target": "peter.chest",
+    "az": 180,
+    "el": 8,
+    "dist": 5.2,
+    "lens": 28,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "peter",
+     "at": "c.alone",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_stand",
+       "peter_lost"
+      ]
+     ]
+    }
+   ],
+   "action": "Peter alone in the long empty corridor; the ceiling lights hum.",
+   "mech": "He stands; nothing comes.",
+   "fx": [
+    "long corridor"
+   ],
+   "sfx": [
+    "door impact (distant)"
+   ],
+   "handoff": "",
+   "bg": "A long hospital corridor: pale green-grey walls, doors with small windows, benches, handrails, fluorescent panels down the ceiling, vinyl floor reflecting the lights.",
+   "t": [
+    22.9,
+    24.2
+   ]
+  },
+  {
+   "id": "D17",
+   "clip": 4,
+   "line": 9,
+   "dur": 1.8,
+   "set": "hospital",
+   "size": "MS",
+   "caption": "until something steps out of the darkness",
+   "cam": {
+    "target": "h.corner",
+    "az": 0,
+    "el": 4,
+    "dist": 2.8,
+    "lens": 34,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_tired"
+      ]
+     ]
+    }
+   ],
+   "action": "Back in the room: the lights flicker; the dark corner by the door seems deeper.",
+   "mech": "The light stutters twice.",
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    "room tone drops out",
+    "reversed swell"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    24.2,
+    26.0
+   ]
+  },
+  {
+   "id": "D18",
+   "clip": 4,
+   "line": 9,
+   "dur": 1.5,
+   "set": "hospital",
+   "size": "CU",
+   "caption": "darkness",
+   "cam": {
+    "target": "mephg.head",
+    "az": 0,
+    "el": 0,
+    "dist": 1.4,
+    "lens": 45,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [
+    {
+     "c": "mephg",
+     "at": "h.meph",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "meph_stand",
+       "meph_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Two yellow eyes open in the shadow. Nothing else is visible yet.",
+   "mech": "The eyes open; a slow blink.",
+   "fx": [
+    "yellow eyes"
+   ],
+   "sfx": [
+    "low dissonant note"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    26.0,
+    27.5
+   ]
+  },
+  {
+   "id": "D19",
+   "clip": 4,
+   "line": 10,
+   "dur": 2.0,
+   "set": "hospital",
+   "size": "CU",
+   "caption": "mephisto",
+   "cam": {
+    "target": "mephisto.head",
+    "az": 15,
+    "el": 2,
+    "dist": 0.95,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "mephisto",
+     "at": "h.meph",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "meph_stand",
+       "meph_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "He steps into the cold light: deep red skin, slicked black hair, the high red collar, a small patient smile.",
+   "mech": "One step forward; the smile arrives late.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    27.5,
+    29.5
+   ]
+  },
+  {
+   "id": "D20",
+   "clip": 4,
+   "line": 11,
+   "dur": 1.8,
+   "set": "hospital",
+   "size": "MS",
+   "caption": "he doesn't want peter's life",
+   "cam": {
+    "target": "mephisto.chest",
+    "az": -30,
+    "el": 6,
+    "dist": 2.4,
+    "lens": 36,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mephisto",
+     "at": "h.meph2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "meph_stand",
+       "meph_calm"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_lost"
+      ]
+     ]
+    }
+   ],
+   "action": "Mephisto stands at the foot of the bed, polite as a lawyer; Peter turns his head to him.",
+   "mech": "A courteous half bow.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    29.5,
+    31.3
+   ]
+  },
+  {
+   "id": "D21",
+   "clip": 4,
+   "line": 12,
+   "dur": 2.0,
+   "set": "hospital",
+   "size": "CU",
+   "caption": "he wants the life peter built",
+   "cam": {
+    "target": "mephisto.hand_r",
+    "az": 20,
+    "el": 10,
+    "dist": 1.1,
+    "lens": 42,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "mephisto",
+     "at": "h.meph2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "meph_stand",
+       "meph_calm"
+      ],
+      [
+       8,
+       "meph_offer",
+       "meph_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "He opens his hand, palm up, the way a man offers a pen for a signature.",
+   "mech": "The arm extends; the palm turns up and opens.",
+   "fx": [],
+   "sfx": [
+    "soft consonant piano chord"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    31.3,
+    33.3
+   ]
+  },
+  {
+   "id": "D22",
+   "clip": 4,
+   "line": 13,
+   "dur": 1.1,
+   "set": "hospital",
+   "size": "MS",
+   "caption": "may will",
+   "cam": {
+    "target": "may.head",
+    "az": 20,
+    "el": 14,
+    "dist": 1.6,
+    "lens": 40,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.maysit",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "may_tea",
+       "may_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "THE VISION: May sitting upright in the bed, healthy, smiling (a soft halo around the frame).",
+   "mech": "She lifts her chin to the light.",
+   "fx": [
+    "vision halo"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    33.3,
+    34.4
+   ]
+  },
+  {
+   "id": "D23",
+   "clip": 4,
+   "line": 13,
+   "dur": 1.0,
+   "set": "hospital",
+   "size": "CU",
+   "caption": "live",
+   "cam": {
+    "target": "peter.head",
+    "az": -30,
+    "el": 2,
+    "dist": 0.95,
+    "lens": 48,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_hope"
+      ]
+     ]
+    }
+   ],
+   "action": "Peter looks up: hope.",
+   "mech": "Brows lift; a breath in.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    34.4,
+    35.4
+   ]
+  },
+  {
+   "id": "D24",
+   "clip": 5,
+   "line": 14,
+   "dur": 2.4,
+   "set": "home",
+   "size": "MS",
+   "caption": "but the woman peter wakes up beside every morning",
+   "cam": {
+    "target": "mjhome.head",
+    "az": -20,
+    "el": 4,
+    "dist": 1.5,
+    "lens": 40,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "mjhome",
+     "at": "k.mjwin",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "mj_stand",
+       "mj_love"
+      ]
+     ]
+    }
+   ],
+   "action": "Morning at home: Mary Jane at the sunny kitchen window in an oversized sweater, glancing back with a sleepy smile.",
+   "mech": "Hair sways as she turns her head.",
+   "fx": [
+    "golden morning"
+   ],
+   "sfx": [
+    "felt piano motif returns"
+   ],
+   "handoff": "",
+   "bg": "Their apartment kitchen in the morning: a sunny window with plants, a little round table with mugs and toast, two chairs, open shelves, a fridge with photos, warm wood.",
+   "t": [
+    35.4,
+    37.8
+   ]
+  },
+  {
+   "id": "D25",
+   "clip": 5,
+   "line": 15,
+   "dur": 1.0,
+   "set": "wedding",
+   "size": "MS",
+   "caption": "their wedding",
+   "cam": {
+    "target": "w.center",
+    "az": 25,
+    "el": 4,
+    "dist": 2.4,
+    "lens": 40,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "peterwed",
+     "at": "w.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "wed_hold",
+       "peter_happy"
+      ]
+     ]
+    },
+    {
+     "c": "mjwed",
+     "at": "w.mj",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "wed_hold",
+       "mj_love"
+      ]
+     ]
+    }
+   ],
+   "action": "The wedding again, under the arch.",
+   "mech": "Their hands swing gently.",
+   "fx": [
+    "petals"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A small garden wedding at sunset: a white flower arch, string lights, two rows of white chairs, a wooden deck, petals in the air, warm amber sky.",
+   "t": [
+    37.8,
+    38.8
+   ]
+  },
+  {
+   "id": "D26",
+   "clip": 5,
+   "line": 15,
+   "dur": 1.1,
+   "set": "home",
+   "size": "MS",
+   "caption": "their laughter",
+   "cam": {
+    "target": "k.table",
+    "az": 20,
+    "el": 12,
+    "dist": 2.0,
+    "lens": 38,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "peterhome",
+     "at": "k.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_laugh",
+       "peter_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "mjhome",
+     "at": "k.mj",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "guest_laugh",
+       "mj_laugh"
+      ]
+     ]
+    }
+   ],
+   "action": "Breakfast: they laugh across the little table, mugs and toast.",
+   "mech": "Shoulders shake with laughter.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Their apartment kitchen in the morning: a sunny window with plants, a little round table with mugs and toast, two chairs, open shelves, a fridge with photos, warm wood.",
+   "t": [
+    38.8,
+    39.9
+   ]
+  },
+  {
+   "id": "D27",
+   "clip": 5,
+   "line": 15,
+   "dur": 1.7,
+   "set": "home",
+   "size": "MS",
+   "caption": "every moment they shared",
+   "cam": {
+    "target": "k.hug",
+    "az": 30,
+    "el": 6,
+    "dist": 1.8,
+    "lens": 38,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "peterhome",
+     "at": "k.hugp",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "hug",
+       "peter_happy"
+      ]
+     ]
+    },
+    {
+     "c": "mjhome",
+     "at": "k.hugm",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "hug",
+       "mj_love"
+      ]
+     ]
+    }
+   ],
+   "action": "A slow embrace in the window light; the frame begins to burn away into gold dust from the edges.",
+   "mech": "They sway together; the image dissolves before it completes.",
+   "fx": [
+    "dissolve to gold dust"
+   ],
+   "sfx": [
+    "piano detunes"
+   ],
+   "handoff": "",
+   "bg": "Their apartment kitchen in the morning: a sunny window with plants, a little round table with mugs and toast, two chairs, open shelves, a fridge with photos, warm wood.",
+   "t": [
+    39.9,
+    41.6
+   ]
+  },
+  {
+   "id": "D28",
+   "clip": 5,
+   "line": 16,
+   "dur": 1.5,
+   "set": "void",
+   "size": "WIDE",
+   "caption": "erased",
+   "cam": {
+    "target": "v.center",
+    "az": 0,
+    "el": 0,
+    "dist": 3.0,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [],
+   "action": "Black. The last golden dust drifts up and goes out. HARD SILENCE.",
+   "mech": "Particles fade to nothing.",
+   "fx": [
+    "gold dust out"
+   ],
+   "sfx": [
+    "(hard silence)"
+   ],
+   "handoff": "",
+   "bg": "Pure black, one cold white light from directly above, a faint pool on a glossy black floor.",
+   "t": [
+    41.6,
+    43.1
+   ]
+  },
+  {
+   "id": "D29",
+   "clip": 5,
+   "line": 17,
+   "dur": 2.0,
+   "set": "wedding",
+   "size": "WIDE",
+   "caption": "as if they had never fallen in love",
+   "cam": {
+    "target": "w.center",
+    "az": 0,
+    "el": 8,
+    "dist": 4.4,
+    "lens": 30,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [],
+   "action": "The wedding arch, empty. Chairs, petals still falling, nobody there.",
+   "mech": "Only petals move.",
+   "fx": [
+    "empty arch"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A small garden wedding at sunset: a white flower arch, string lights, two rows of white chairs, a wooden deck, petals in the air, warm amber sky.",
+   "t": [
+    43.1,
+    45.1
+   ]
+  },
+  {
+   "id": "D30",
+   "clip": 6,
+   "line": 18,
+   "dur": 1.8,
+   "set": "hospital",
+   "size": "MS",
+   "caption": "peter knows may would never want this",
+   "cam": {
+    "target": "peter.chest",
+    "az": 40,
+    "el": 8,
+    "dist": 1.8,
+    "lens": 36,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_grief"
+      ]
+     ]
+    }
+   ],
+   "action": "Peter looks away from May, ashamed.",
+   "mech": "His head turns away slowly.",
+   "fx": [],
+   "sfx": [
+    "heartbeat (soft)"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    45.1,
+    46.9
+   ]
+  },
+  {
+   "id": "D31",
+   "clip": 6,
+   "line": 19,
+   "dur": 2.0,
+   "set": "hospital",
+   "size": "CU",
+   "caption": "but he can't bring himself to let go",
+   "cam": {
+    "target": "h.hands",
+    "az": 70,
+    "el": 30,
+    "dist": 0.7,
+    "lens": 48,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_grief"
+      ]
+     ]
+    }
+   ],
+   "action": "His grip tightens on her hand; his fingers tremble.",
+   "mech": "Fingers squeeze and shake.",
+   "fx": [],
+   "sfx": [
+    "breath"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    46.9,
+    48.9
+   ]
+  },
+  {
+   "id": "D32",
+   "clip": 6,
+   "line": 20,
+   "dur": 1.6,
+   "set": "hospital",
+   "size": "MS",
+   "caption": "then mary jane reaches",
+   "cam": {
+    "target": "mj.chest",
+    "az": 20,
+    "el": 6,
+    "dist": 2.2,
+    "lens": 36,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_tired"
+      ]
+     ]
+    },
+    {
+     "c": "mj",
+     "at": "h.mj",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "mj_stand",
+       "mj_calm"
+      ],
+      [
+       14,
+       "mj_reach",
+       "mj_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Mary Jane beside him, the calmest person in the room, reaches down.",
+   "mech": "She bends; her hand travels to his.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    48.9,
+    50.5
+   ]
+  },
+  {
+   "id": "D33",
+   "clip": 6,
+   "line": 20,
+   "dur": 1.5,
+   "set": "hospital",
+   "size": "INSERT",
+   "caption": "for his trembling hand",
+   "cam": {
+    "target": "h.mjhand",
+    "az": 30,
+    "el": 40,
+    "dist": 0.7,
+    "lens": 48,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_grief"
+      ]
+     ]
+    },
+    {
+     "c": "mj",
+     "at": "h.mj",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "mj_reach",
+       "mj_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Her hand closes over his trembling fingers. HOLD on the ring on her finger.",
+   "mech": "His trembling stops under her hand.",
+   "fx": [
+    "the ring"
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    50.5,
+    52.0
+   ]
+  },
+  {
+   "id": "D34",
+   "clip": 6,
+   "line": 21,
+   "dur": 1.7,
+   "set": "hospital",
+   "size": "CU",
+   "caption": "she knows what they'll lose",
+   "cam": {
+    "target": "mj.head",
+    "az": 15,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 48,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "mj",
+     "at": "h.mj",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "mj_reach",
+       "mj_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Her face: steady green eyes, wet, already saying goodbye.",
+   "mech": "A slow blink; a small breath.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    52.0,
+    53.7
+   ]
+  },
+  {
+   "id": "D35",
+   "clip": 6,
+   "line": 22,
+   "dur": 1.5,
+   "set": "hospital",
+   "size": "CU",
+   "caption": "and she says yes",
+   "cam": {
+    "target": "mj.head",
+    "az": 0,
+    "el": 0,
+    "dist": 0.9,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "mj",
+     "at": "h.mj",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "mj_reach",
+       "mj_yes"
+      ]
+     ]
+    }
+   ],
+   "action": "She nods once.",
+   "mech": "One small nod.",
+   "fx": [],
+   "sfx": [
+    "(music recedes)"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    53.7,
+    55.2
+   ]
+  },
+  {
+   "id": "D36",
+   "clip": 6,
+   "line": 23,
+   "dur": 1.6,
+   "set": "hospital",
+   "size": "WIDE",
+   "caption": "so they make the deal",
+   "cam": {
+    "target": "h.center",
+    "az": -15,
+    "el": 18,
+    "dist": 4.0,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.may",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "lie_bed",
+       "may_sleep"
+      ]
+     ]
+    },
+    {
+     "c": "peter",
+     "at": "h.peter",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_sit_hold",
+       "peter_tired"
+      ]
+     ]
+    },
+    {
+     "c": "mj",
+     "at": "h.mj",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "mj_reach",
+       "mj_yes"
+      ]
+     ]
+    },
+    {
+     "c": "mephisto",
+     "at": "h.meph2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "meph_offer",
+       "meph_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Mephisto closes his offered hand. The warm lamp drains out of the frame; everything goes grey-blue.",
+   "mech": "His fingers close; the lamp dies.",
+   "fx": [
+    "warmth drains"
+   ],
+   "sfx": [
+    "muted low impact"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    55.2,
+    56.8
+   ]
+  },
+  {
+   "id": "D37",
+   "clip": 6,
+   "line": 23,
+   "dur": 1.0,
+   "set": "void",
+   "size": "INSERT",
+   "caption": "deal",
+   "cam": {
+    "target": "v.ring",
+    "az": 0,
+    "el": 6,
+    "dist": 0.6,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [],
+   "action": "The ring alone in the dark, spinning slowly, then it breaks into gold dust and is gone.",
+   "mech": "Spin, then dissolve.",
+   "fx": [
+    "ring dissolves"
+   ],
+   "sfx": [
+    "(silence)"
+   ],
+   "handoff": "",
+   "bg": "Pure black, one cold white light from directly above, a faint pool on a glossy black floor.",
+   "t": [
+    56.8,
+    57.8
+   ]
+  },
+  {
+   "id": "D38",
+   "clip": 7,
+   "line": 24,
+   "dur": 1.7,
+   "set": "hospital",
+   "size": "MS",
+   "caption": "the next morning",
+   "cam": {
+    "target": "may.chest",
+    "az": 25,
+    "el": 10,
+    "dist": 1.8,
+    "lens": 38,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.maysit",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "may_tea",
+       "may_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "The same room, cold daylight: May sits up in bed with her tea, alive.",
+   "mech": "She lifts the cup; a teaspoon chimes.",
+   "fx": [
+    "cold daylight"
+   ],
+   "sfx": [
+    "teaspoon on cup"
+   ],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    57.8,
+    59.5
+   ]
+  },
+  {
+   "id": "D39",
+   "clip": 7,
+   "line": 24,
+   "dur": 1.3,
+   "set": "hospital",
+   "size": "CU",
+   "caption": "may is alive",
+   "cam": {
+    "target": "may.head",
+    "az": 15,
+    "el": 4,
+    "dist": 0.95,
+    "lens": 46,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "may",
+     "at": "h.maysit",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "may_tea",
+       "may_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Close: she smiles like a morning at home.",
+   "mech": "A sip, a contented breath.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A dim hospital room: one bed with rails, a heart monitor with a live green trace, IV stand, visitor's chair, bedside table with the red mask, a tall window of city lights, the corner by the door in full shadow. NIGHT = cold blue; MORNING = cold flat daylight.",
+   "t": [
+    59.5,
+    60.8
+   ]
+  },
+  {
+   "id": "D40",
+   "clip": 7,
+   "line": 25,
+   "dur": 1.8,
+   "set": "corridor",
+   "size": "MS",
+   "caption": "peter walks into the corridor",
+   "cam": {
+    "target": "peter.chest",
+    "az": 20,
+    "el": 6,
+    "dist": 3.0,
+    "lens": 34,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "peter",
+     "at": "c.walkp",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_stand",
+       "peter_numb"
+      ]
+     ]
+    }
+   ],
+   "action": "Peter walks into the cold, flat-lit corridor.",
+   "mech": "A slow walk; arms heavy.",
+   "fx": [
+    "flat light"
+   ],
+   "sfx": [
+    "footsteps (left)"
+   ],
+   "handoff": "",
+   "bg": "A long hospital corridor: pale green-grey walls, doors with small windows, benches, handrails, fluorescent panels down the ceiling, vinyl floor reflecting the lights.",
+   "t": [
+    60.8,
+    62.6
+   ]
+  },
+  {
+   "id": "D41",
+   "clip": 7,
+   "line": 26,
+   "dur": 1.8,
+   "set": "corridor",
+   "size": "MS",
+   "caption": "mary jane walks past him",
+   "cam": {
+    "target": "c.pass",
+    "az": 90,
+    "el": 6,
+    "dist": 3.4,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "peter",
+     "at": "c.walkp",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_stand",
+       "peter_numb"
+      ]
+     ]
+    },
+    {
+     "c": "mj",
+     "at": "c.walkm",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "mj_stand",
+       "mj_flat"
+      ]
+     ]
+    }
+   ],
+   "action": "MIRROR OF THE WEDDING FRAME: the same profile two-shot, but they move apart. She walks past without breaking stride.",
+   "mech": "Two walks cross; neither slows.",
+   "fx": [
+    "mirror composition"
+   ],
+   "sfx": [
+    "footsteps (right)"
+   ],
+   "handoff": "",
+   "bg": "A long hospital corridor: pale green-grey walls, doors with small windows, benches, handrails, fluorescent panels down the ceiling, vinyl floor reflecting the lights.",
+   "t": [
+    62.6,
+    64.4
+   ]
+  },
+  {
+   "id": "D42",
+   "clip": 7,
+   "line": 27,
+   "dur": 1.5,
+   "set": "corridor",
+   "size": "CU",
+   "caption": "no smile no embrace",
+   "cam": {
+    "target": "mj.head",
+    "az": -20,
+    "el": 2,
+    "dist": 1.1,
+    "lens": 46,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mj",
+     "at": "c.walkm",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "mj_stand",
+       "mj_flat"
+      ]
+     ]
+    }
+   ],
+   "action": "Her face: polite, flat, a stranger's.",
+   "mech": "Eyes forward; no recognition.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A long hospital corridor: pale green-grey walls, doors with small windows, benches, handrails, fluorescent panels down the ceiling, vinyl floor reflecting the lights.",
+   "t": [
+    64.4,
+    65.9
+   ]
+  },
+  {
+   "id": "D43",
+   "clip": 7,
+   "line": 27,
+   "dur": 1.6,
+   "set": "corridor",
+   "size": "WIDE",
+   "caption": "not even a second glance",
+   "cam": {
+    "target": "c.center",
+    "az": 0,
+    "el": 10,
+    "dist": 5.5,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "peter",
+     "at": "c.walkp2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_stand",
+       "peter_lost"
+      ]
+     ]
+    },
+    {
+     "c": "mj",
+     "at": "c.walkm2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "mj_stand",
+       "mj_flat"
+      ]
+     ]
+    }
+   ],
+   "action": "Wide: they walk away from each other down the corridor. Neither looks back.",
+   "mech": "Two figures shrink apart.",
+   "fx": [],
+   "sfx": [
+    "footsteps separate L/R"
+   ],
+   "handoff": "",
+   "bg": "A long hospital corridor: pale green-grey walls, doors with small windows, benches, handrails, fluorescent panels down the ceiling, vinyl floor reflecting the lights.",
+   "t": [
+    65.9,
+    67.5
+   ]
+  },
+  {
+   "id": "D44",
+   "clip": 8,
+   "line": 28,
+   "dur": 2.0,
+   "set": "corridor",
+   "size": "CU",
+   "caption": "he saved the woman who taught him how to love",
+   "cam": {
+    "target": "peter.head",
+    "az": 20,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 48,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "peter",
+     "at": "c.alone",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_stand",
+       "peter_lost"
+      ]
+     ]
+    }
+   ],
+   "action": "Peter alone, his head turning slowly after her.",
+   "mech": "The head follows late, then stops.",
+   "fx": [],
+   "sfx": [
+    "distant piano (incomplete)"
+   ],
+   "handoff": "",
+   "bg": "A long hospital corridor: pale green-grey walls, doors with small windows, benches, handrails, fluorescent panels down the ceiling, vinyl floor reflecting the lights.",
+   "t": [
+    67.5,
+    69.5
+   ]
+  },
+  {
+   "id": "D45",
+   "clip": 8,
+   "line": 29,
+   "dur": 1.8,
+   "set": "corridor",
+   "size": "WIDE",
+   "caption": "by losing the woman he loved",
+   "cam": {
+    "target": "peter.chest",
+    "az": 180,
+    "el": 10,
+    "dist": 6.0,
+    "lens": 26,
+    "move": {
+     "push": 0.03
+    }
+   },
+   "cast": [
+    {
+     "c": "peter",
+     "at": "c.alone",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "peter_stand",
+       "peter_lost"
+      ]
+     ]
+    }
+   ],
+   "action": "Very wide: one small figure in the long corridor.",
+   "mech": "Stillness.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A long hospital corridor: pale green-grey walls, doors with small windows, benches, handrails, fluorescent panels down the ceiling, vinyl floor reflecting the lights.",
+   "t": [
+    69.5,
+    71.3
+   ]
+  },
+  {
+   "id": "D46",
+   "clip": 8,
+   "line": 30,
+   "dur": 2.0,
+   "set": "void",
+   "size": "CU",
+   "caption": "and somewhere in the darkness the devil smiles",
+   "cam": {
+    "target": "mephisto.head",
+    "az": 10,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 48,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "mephisto",
+     "at": "v.meph",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "meph_stand",
+       "meph_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Mephisto in the dark, the small patient smile widening by one notch.",
+   "mech": "The smile grows; the head tilts.",
+   "fx": [],
+   "sfx": [
+    "low cello"
+   ],
+   "handoff": "",
+   "bg": "Pure black, one cold white light from directly above, a faint pool on a glossy black floor.",
+   "t": [
+    71.3,
+    73.3
+   ]
+  },
+  {
+   "id": "D47",
+   "clip": 8,
+   "line": 31,
+   "dur": 2.0,
+   "set": "void",
+   "size": "INSERT",
+   "caption": "because spider man saved another life",
+   "cam": {
+    "target": "mephisto.hand_r",
+    "az": 0,
+    "el": 30,
+    "dist": 0.55,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "mephisto",
+     "at": "v.meph",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "meph_palm",
+       "meph_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "His open red palm: the gold ring resting in it, lit cold white from above, like a coin he has just been paid.",
+   "mech": "The ring catches the cold light.",
+   "fx": [
+    "cold-lit gold"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Pure black, one cold white light from directly above, a faint pool on a glossy black floor.",
+   "t": [
+    73.3,
+    75.3
+   ]
+  },
+  {
+   "id": "D48",
+   "clip": 8,
+   "line": 32,
+   "dur": 1.4,
+   "set": "void",
+   "size": "INSERT",
+   "caption": "but this time",
+   "cam": {
+    "target": "mephisto.hand_r",
+    "az": 0,
+    "el": 30,
+    "dist": 0.6,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "mephisto",
+     "at": "v.meph",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "meph_palm",
+       "meph_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "His fingers close over the ring.",
+   "mech": "Fingers curl shut, slow.",
+   "fx": [],
+   "sfx": [
+    "(everything stripped away)"
+   ],
+   "handoff": "",
+   "bg": "Pure black, one cold white light from directly above, a faint pool on a glossy black floor.",
+   "t": [
+    75.3,
+    76.7
+   ]
+  },
+  {
+   "id": "D49",
+   "clip": 8,
+   "line": 33,
+   "dur": 2.0,
+   "set": "void",
+   "size": "ECU",
+   "caption": "he destroyed his own",
+   "cam": {
+    "target": "spidey.hand_r",
+    "az": 0,
+    "el": 6,
+    "dist": 0.42,
+    "lens": 55,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "spidey",
+     "at": "v.spidey",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "spidey_ring",
+       "peter_numb"
+      ]
+     ]
+    }
+   ],
+   "action": "MATCH CUT TO THE OPENING: the same red-gloved hand in the same top light, now empty. Cut to black.",
+   "mech": "The empty fingers close on nothing.",
+   "fx": [
+    "callback",
+    "cut to black"
+   ],
+   "sfx": [
+    "(silence)"
+   ],
+   "handoff": "",
+   "bg": "Pure black, one cold white light from directly above, a faint pool on a glossy black floor.",
+   "t": [
+    76.7,
+    78.7
+   ]
+  }
+ ]
+}

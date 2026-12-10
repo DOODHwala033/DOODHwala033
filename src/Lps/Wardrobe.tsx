@@ -647,6 +647,20 @@ export const BatTorso: React.FC<{ look: Look; loose: number }> = ({ look, loose 
             <meshStandardMaterial color={shade(c, 0.55)} roughness={0.35} metalness={0.2} />
           </mesh>
         ))
+      ) : look.emblem === "spider" ? (
+        // EP60 the spider: a black two-part body with four bent legs a side, flat on the chest plate
+        <group position={[0, 0.375, frontZ(0.37, loose) * 1.08 + 0.004]}>
+          <mesh position={[0, 0.012, 0]} scale={[0.011, 0.014, 0.004]}><sphereGeometry args={[1, 12, 8]} /><meshStandardMaterial color="#0C0C0E" roughness={0.35} /></mesh>
+          <mesh position={[0, -0.016, 0]} scale={[0.014, 0.022, 0.004]}><sphereGeometry args={[1, 12, 8]} /><meshStandardMaterial color="#0C0C0E" roughness={0.35} /></mesh>
+          {[-1, 1].flatMap((sd) =>
+            [0.7, 0.25, -0.25, -0.7].map((a, i) => (
+              <group key={`${sd}${i}`} position={[sd * 0.008, 0.004 - i * 0.006, 0]} rotation={[0, 0, sd * (Math.PI / 2 - a)]}>
+                <Blk s={[0.0028, 0.028, 0.003]} c="#0C0C0E" p={[0, 0.014, 0]} />
+                <group position={[0, 0.028, 0]} rotation={[0, 0, sd * (i < 2 ? -0.7 : 0.7)]}><Blk s={[0.0026, 0.024, 0.003]} c="#0C0C0E" p={[0, 0.012, 0]} /></group>
+              </group>
+            )),
+          )}
+        </group>
       ) : look.emblem === "none" ? null : (
         <mesh position={[0, 0.37, frontZ(0.37, loose) * 1.08 + 0.006]} scale={[0.09, 0.09, 1]} castShadow>
           <extrudeGeometry args={[batShape, { depth: 0.006, bevelEnabled: false }]} />

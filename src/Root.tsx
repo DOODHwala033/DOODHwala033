@@ -32,7 +32,9 @@ import { LpsEp55, LPS55_DURATION, LPS55_FPS, lps55Schema } from "./LpsEp55/Episo
 import { LpsEp56, LPS56_DURATION, LPS56_FPS, lps56Schema } from "./LpsEp56/Episode";
 import { LpsEp57, LPS57_DURATION, LPS57_FPS, lps57Schema } from "./LpsEp57/Episode";
 import { LpsEp59, LPS59_DURATION, LPS59_FPS, lps59Schema } from "./LpsEp59/Episode";
+import { LpsEp60, LPS60_DURATION, LPS60_FPS, lps60Schema } from "./LpsEp60/Episode";
 import { LpsSheetEp59, SHEET59_W, SHEET59_H } from "./Lps/SheetEp59";
+import { LpsSheetEp60, SHEET60_W, SHEET60_H } from "./Lps/SheetEp60";
 import { LpsEp58, LPS58_DURATION, LPS58_FPS, lps58Schema } from "./LpsEp58/Episode";
 import { LpsSheetEp58, SHEET58_W, SHEET58_H } from "./Lps/SheetEp58";
 import { LpsEp53CaptionReel, REEL_DURATION } from "./LpsEp53/CaptionReel";
@@ -311,6 +313,8 @@ export const RemotionRoot: React.FC = () => {
         <Still id="LpsSheetEp58" component={LpsSheetEp58} width={SHEET58_W} height={SHEET58_H} />
         <Composition id="LpsEp59" component={LpsEp59} durationInFrames={LPS59_DURATION} fps={LPS59_FPS} width={1080} height={1920} schema={lps59Schema} defaultProps={{ audioFile: "lps59/mix.mp3", captionStyle: "pop" as const }} />
         <Still id="LpsSheetEp59" component={LpsSheetEp59} width={SHEET59_W} height={SHEET59_H} />
+        <Composition id="LpsEp60" component={LpsEp60} durationInFrames={LPS60_DURATION} fps={LPS60_FPS} width={1080} height={1920} schema={lps60Schema} defaultProps={{ audioFile: "lps60/mix.mp3", captionStyle: "pop" as const }} />
+        <Still id="LpsSheetEp60" component={LpsSheetEp60} width={SHEET60_W} height={SHEET60_H} />
         <Composition id="LpsEp57" component={LpsEp57} durationInFrames={LPS57_DURATION} fps={LPS57_FPS} width={1080} height={1920} schema={lps57Schema} defaultProps={{ audioFile: "lps57/mix.mp3", captionStyle: "pop" as const }} />
         <Composition id="LpsEp56" component={LpsEp56} durationInFrames={LPS56_DURATION} fps={LPS56_FPS} width={1080} height={1920} schema={lps56Schema} defaultProps={{ audioFile: "lps56/mix.mp3", captionStyle: "pop" as const }} />
         <Composition id="LpsEp55" component={LpsEp55} durationInFrames={LPS55_DURATION} fps={LPS55_FPS} width={1080} height={1920} schema={lps55Schema} defaultProps={{ audioFile: "lps55/mix.mp3", captionStyle: "pop" as const }} />
