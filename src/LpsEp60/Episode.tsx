@@ -143,9 +143,9 @@ const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act 
     if (shot === "D33") return { pose: { armR: { ...base.armR, wrist: (base.armR.wrist ?? 0) + 0.025 * Math.sin(lf * 2.2) * (1 - ss((lf - 14) / 8)) } } };
     if (shot === "D12") return { pose: { armL: { ...base.armL, lift: base.armL.lift + 0.06 * Math.sin(lf * 0.5) }, armR: { ...base.armR, lift: base.armR.lift + 0.06 * Math.sin(lf * 0.5 + 0.6) } } };
     if (shot === "D13") return { pose: { headPitch: (base.headPitch ?? 0) + 0.1 * ss((lf - len * 0.5) / 8) }, expr: lf > len * 0.5 ? { lidL: 0.85, lidR: 0.85 } : {} };
-    if (shot === "D40") return walk(base, (ff) => (ff / 30) * 0.85 - 0.75, lf, c, 0.5, 0.6);
-    if (shot === "D41") return walk(base, (ff) => (ff / 30) * 1.0 - 0.9, lf, c, 0.52, 0.5);
-    if (shot === "D43") return walk(base, (ff) => (ff / 30) * 0.95, lf, c, 0.5, 0.6);
+    if (shot === "D40") return walk(base, (ff) => (ff / 30) * 0.9 - 0.8, lf, c, 0.36, 0.6);
+    if (shot === "D41") return walk(base, (ff) => (ff / 30) * 1.0 - 0.9, lf, c, 0.38, 0.5);
+    if (shot === "D43") return walk(base, (ff) => (ff / 30) * 0.95, lf, c, 0.36, 0.6);
     if (shot === "D44") return { pose: { headYaw: (base.headYaw ?? 0) + 0.55 * ss((lf - 10) / 26), headPitch: (base.headPitch ?? 0) - 0.05 }, expr: { gaze: [0.7 * ss((lf - 4) / 10), 0] } };
     if (shot === "D26") return { pose: laugh(base, lf, 1) };
     if (shot === "D27") return { pose: { headRoll: (base.headRoll ?? 0) + 0.05 * Math.sin(lf * 0.08) }, off: [0, 0, 0.012 * Math.sin(lf * 0.08)] };
@@ -156,9 +156,9 @@ const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act 
     if (shot === "D27") return { pose: { headRoll: (base.headRoll ?? 0) - 0.05 * Math.sin(lf * 0.08) }, off: [0, 0, -0.012 * Math.sin(lf * 0.08)] };
     if (shot === "D35") return { pose: { headPitch: (base.headPitch ?? 0) + 0.14 * Math.sin(Math.PI * ss((lf - len * 0.3) / 14)) } };
     if (shot === "D34") return { pose: { headRoll: (base.headRoll ?? 0) + 0.04 * Math.sin(lf * 0.1) } };
-    if (shot === "D41") return walk(base, (ff) => (ff / 30) * 1.15 - 1.0, lf, c, 0.56, 0);
-    if (shot === "D42") return walk(base, (ff) => (ff / 30) * 0.5 - 0.35, lf, c, 0.5, 0);
-    if (shot === "D43") return walk(base, (ff) => (ff / 30) * 1.1, lf, c, 0.56, 0);
+    if (shot === "D41") return walk(base, (ff) => (ff / 30) * 1.2 - 1.05, lf, c, 0.4, 0);
+    if (shot === "D42") return walk(base, (ff) => (ff / 30) * 1.15 - 0.85, lf, c, 0.4, 0);
+    if (shot === "D43") return walk(base, (ff) => (ff / 30) * 1.2, lf, c, 0.4, 0);
   }
   if (c === "may") {
     if (shot === "D10") return { pose: { spine: (base.spine ?? 0) + 0.01 * Math.sin(lf * 0.16) } };
@@ -173,7 +173,7 @@ const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act 
     if (shot === "D46" || shot === "D01") return { pose: { headRoll: (base.headRoll ?? 0) + 0.1 * ss(lf / 40) } };
   }
   if ((c === "doctor") && shot === "D12") return { pose: { headYaw: (base.headYaw ?? 0) + 0.22 * Math.sin(lf * 0.28) * ss(lf / 6) } };
-  if (c === "doctor2" && shot === "D14") return walk(base, (ff) => (ff / 30) * 1.1, lf, c, 0.6, 0);
+  if (c === "doctor2" && shot === "D14") return walk(base, (ff) => (ff / 30) * 1.15 - 0.6, lf, c, 0.42, 0);
   return {};
 };
 // head twitches: + = hard jerks, - = calm tilt
@@ -211,6 +211,27 @@ const rotY = (v: [number, number, number], yawDeg: number): [number, number, num
 };
 const fovOf = (lens: number) => (2 * Math.atan(36 / (2 * lens)) * 180) / Math.PI;
 
+// camera tables from the frame-by-frame reference study (docs/lps/28-ep60-reference-frame-study.md)
+const CAM_TRACK: Record<string, number> = { D14: 0.85, D40: 0.9, D42: 1 };
+const SNAP: Record<string, [number, number]> = { D19: [18, 0.22], D23: [8, 0.2], D44: [16, 0.18], D46: [16, 0.15], D35: [12, 0.12] };
+// per-beat expression accents: [from local frame, partial expression] (sweat drops, shock eyes, eyes shut on the nod)
+const EXPR_FX: Record<string, Record<string, [number, Partial<Expr>][]>> = {
+  D13: { peter: [[18, { sweat: 0.8 }]] },
+  D20: { peter: [[6, { sweat: 0.9, eyeScale: 1.08 }]] },
+  D23: { peter: [[8, { eyeScale: 1.16, pupil: 0.8 }]] },
+  D44: { peter: [[16, { eyeScale: 1.2, pupil: 0.55 }]] },
+  D19: { mephisto: [[18, { lidL: 0.42, lidR: 0.18 }]] },
+  D46: { mephisto: [[18, { lidL: 0.45, lidR: 0.2 }]] },
+  D35: { mj: [[16, { lidL: 0.9, lidR: 0.9 }], [26, { lidL: 0.45, lidR: 0.45 }]] },
+  D42: { mj: [[0, { gaze: [0.35, 0] }]] },
+};
+const fxAt = (shot: string, c: string, lf: number): Partial<Expr> => {
+  const list = EXPR_FX[shot]?.[c];
+  if (!list) return {};
+  let out: Partial<Expr> = {};
+  for (const [f0, e] of list) if (lf >= f0) out = { ...out, ...e };
+  return out;
+};
 const camFor = (s: Shot, lf: number, len: number) => {
   const cam = { ...s.cam, ...(CAM_FIX[s.id] ?? {}) };
   const [who, part] = cam.target.split(".");
@@ -244,11 +265,21 @@ const camFor = (s: Shot, lf: number, len: number) => {
     T = a.p;
     yaw = a.yaw;
   }
+  // tracking dolly (the reference keeps a walker centred while the set slides past): follow the target's walk
+  const tr = CAM_TRACK[s.id];
+  if (tr && castMember) {
+    const keys = (KEY_FIX[s.id]?.[who] ?? castMember.keys) as Key[];
+    const m = act(s.id, who, lf, len, samplePose(keys, lf, len / (s.dur * FPS))).move ?? 0;
+    const o = rotY([0, 0, m * tr], yawOf(castMember));
+    T = [T[0] + o[0], T[1], T[2] + o[2]];
+  }
   const k = ease(lf / Math.max(1, len - 1));
   // every locked shot drifts a little (a slow 3% push), so no frame is ever a dead still
   const mv = Object.keys(cam.move).length ? cam.move : { push: 0.03 };
   const az = cam.az + (mv.orbit ?? 0) * k;
-  const dist = cam.dist * (1 - (mv.push ?? 0) * k);
+  // snap zoom on a reaction beat (the reference punches in over ~6 frames on the word)
+  const sn = SNAP[s.id];
+  const dist = cam.dist * (1 - (mv.push ?? 0) * k) * (sn ? 1 - sn[1] * ss((lf - sn[0]) / 6) : 1);
   const el = (Math.min(cam.el, 89) * Math.PI) / 180;
   const dir = rotY([0, 0, 1], yaw + az);
   // handheld: a slow deterministic drift (a camera operator breathing), scaled with distance, never a jitter
@@ -350,7 +381,13 @@ const SceneView: React.FC<{ s: Shot; setId: string; f: number; lf: number; len: 
             };
             pose = { ...pose, cape: capeChain(lf, drive, 4, i) };
           }
-          let expr: Expr = { ...sampleExpr(keys, lf, scale), ...(a.expr ?? {}) };
+          let expr: Expr = { ...sampleExpr(keys, lf, scale), ...(a.expr ?? {}), ...fxAt(s.id, c.c, lf) };
+          // eye darts between beats in close-ups (the reference: a quick saccade every 6-10 frames, small amplitude)
+          if ((s.size === "CU" || s.size === "ECU") && !isLying(keys[0][1]) && !a.expr?.gaze && !EXPR_FX[s.id]?.[c.c]?.some(([, e]) => e.gaze)) {
+            const n = Math.floor((lf + i * 5) / 8);
+            const g0 = expr.gaze ?? [0, 0];
+            expr = { ...expr, gaze: [g0[0] + (hash(n * 1.7 + i) - 0.5) * 0.32, g0[1] + (hash(n * 2.9 + 3) - 0.5) * 0.12] };
+          }
           if (tw && tw.spike > 0.05) expr = { ...expr, lidL: Math.min(0.9, (expr.lidL ?? 0) + 0.35 * tw.spike), browAng: (expr.browAng ?? 0) + 0.18 * tw.spike, pupil: (expr.pupil ?? 1) * (1 - 0.15 * tw.spike) };
           if (tw) {
             const g0 = expr.gaze ?? [0, 0];

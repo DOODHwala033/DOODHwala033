@@ -418,6 +418,9 @@ export type Expr = {
   tears?: number;
   glow?: boolean; // eyes only (Red John reveal on the black silhouette)
   closedArc?: boolean; // happy "^ ^" eyes
+  // EP60 refinement (from the Polystick references, frame by frame)
+  sweat?: number; // a blue sweat drop on the forehead (nervous beats); 0..1 = size/opacity
+  eyeScale?: number; // shock eyes: the whole eye grows (1 = normal; 1.2 = the reference's "snap wide" reaction)
 };
 
 export const EXPRESSIONS: Record<string, Expr> = {

@@ -18,6 +18,36 @@ const Tag: React.FC<{ n: string; text: string; x: number; y: number; k: number; 
     </div>
   ) : null;
 
+// the reference impact: a white flash disc on the contact frame, then a yellow 8-point star inside a thin ring that
+// shrinks away over ~10 frames (frame-by-frame from the Polystick punches)
+const Burst: React.FC<{ x: number; y: number; lf: number; at: number; s?: number }> = ({ x, y, lf, at, s = 150 }) => {
+  const t = lf - at;
+  if (t < 0 || t > 12) return null;
+  const k = t < 2 ? 1 : 1 - (t - 2) / 10;
+  const star = Array.from({ length: 16 }).map((_, i) => {
+    const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
+    const r = i % 2 ? 0.22 : 0.5;
+    return `${50 + Math.cos(a) * r * 100},${50 + Math.sin(a) * r * 100}`;
+  }).join(" ");
+  return (
+    <svg style={{ position: "absolute", left: x - s / 2, top: y - s / 2 }} width={s} height={s} viewBox="0 0 100 100">
+      {t < 2 ? <circle cx={50} cy={50} r={44} fill="#FFFFFF" opacity={0.9} /> : null}
+      <circle cx={50} cy={50} r={46 * (0.8 + 0.2 * (1 - k))} fill="none" stroke="#FFFFFF" strokeWidth={2} opacity={k} />
+      <g transform={`translate(50 50) scale(${0.55 + 0.45 * k}) translate(-50 -50)`} opacity={Math.min(1, k * 1.4)}>
+        <polygon points={star} fill="#FFE45C" stroke="#1A1A1A" strokeWidth={3} strokeLinejoin="round" />
+      </g>
+    </svg>
+  );
+};
+// the reference's beat icons: a bold "!" or "?" that pops (overshoot) above a head and bobs
+const Icon: React.FC<{ ch: string; x: number; y: number; lf: number; at: number; c?: string }> = ({ ch, x, y, lf, at, c = "#FFE45C" }) => {
+  const k = popK(lf, at, 5);
+  if (k <= 0) return null;
+  return (
+    <div style={{ position: "absolute", left: x, top: y + 6 * Math.sin((lf - at) * 0.25), transform: `translate(-50%,-50%) scale(${k})`, fontFamily: "Inter", fontWeight: 800, fontSize: 180, color: c, WebkitTextStroke: "12px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,0.35)" }}>{ch}</div>
+  );
+};
+
 export const Overlays: React.FC<{ shot: string; lf: number; len: number; w: number; h: number }> = ({ shot, lf, len, w, h }) => {
   switch (shot) {
     case "D01":
@@ -43,7 +73,18 @@ export const Overlays: React.FC<{ shot: string; lf: number; len: number; w: numb
       );
     }
     case "D05":
-      return lf >= 10 && lf < 13 ? <div style={{ position: "absolute", inset: 0, background: "#FFF2D0", opacity: 0.6 * (1 - (lf - 10) / 3) }} /> : null;
+      return (
+        <>
+          {lf >= 10 && lf < 13 ? <div style={{ position: "absolute", inset: 0, background: "#FFF2D0", opacity: 0.6 * (1 - (lf - 10) / 3) }} /> : null}
+          <Burst x={w * 0.8} y={h * 0.34} lf={lf} at={10} s={130} />
+        </>
+      );
+    case "D15":
+      return <Burst x={w * 0.58} y={h * 0.5} lf={lf} at={Math.round(2 + len * 0.45)} s={190} />;
+    case "D23":
+      return <Icon ch="!" x={w * 0.66} y={h * 0.12} lf={lf} at={8} />;
+    case "D42":
+      return <Icon ch="?" x={w * 0.68} y={h * 0.13} lf={lf} at={Math.round(len * 0.45)} c="#FFFFFF" />;
     case "D13":
       return lf < len * 0.5 ? <Tag n="📞" text="CALLING..." x={w * 0.5} y={h * 0.15} k={popK(lf, 2)} c="#3A8A5A" /> : <Tag n="✕" text="NO ANSWER" x={w * 0.5} y={h * 0.15} k={popK(lf, Math.round(len * 0.5))} c={RED} />;
     case "D22":

@@ -258,8 +258,34 @@ export const drawFace = (g: CanvasRenderingContext2D, look: Look, e: Expr) => {
     return;
   }
   if (!look.headWings) {
-    eye(g, FW / 2 - ex, ey, e.lidR ?? 0, e, look, -1);
-    eye(g, FW / 2 + ex, ey, e.lidL ?? 0, e, look, 1);
+    const k = e.eyeScale ?? 1;
+    for (const [cx, lid, sd] of [[FW / 2 - ex, e.lidR ?? 0, -1], [FW / 2 + ex, e.lidL ?? 0, 1]] as const) {
+      g.save();
+      if (k !== 1) {
+        g.translate(cx, ey);
+        g.scale(k, k);
+        g.translate(-cx, -ey);
+      }
+      eye(g, cx, ey, lid, e, look, sd);
+      g.restore();
+    }
+  }
+  if (e.sweat) {
+    // the reference's sweat drop: a blue teardrop with a white glint, high on the forehead beside the brow
+    const x = FW / 2 + ex + RX + 34, y = ey - 48, r = 20 * (0.7 + 0.3 * e.sweat);
+    g.fillStyle = `rgba(110,190,255,${0.95 * Math.min(1, e.sweat * 1.4)})`;
+    g.strokeStyle = "rgba(30,70,140,0.9)";
+    g.lineWidth = 4;
+    g.beginPath();
+    g.moveTo(x, y - r * 1.9);
+    g.quadraticCurveTo(x + r * 1.1, y - r * 0.2, x, y + r);
+    g.quadraticCurveTo(x - r * 1.1, y - r * 0.2, x, y - r * 1.9);
+    g.fill();
+    g.stroke();
+    g.fillStyle = "rgba(255,255,255,0.85)";
+    g.beginPath();
+    g.ellipse(x - r * 0.3, y - r * 0.1, r * 0.22, r * 0.35, 0, 0, Math.PI * 2);
+    g.fill();
   }
   if (e.tears) {
     g.fillStyle = `rgba(120,190,255,${0.9 * e.tears})`;

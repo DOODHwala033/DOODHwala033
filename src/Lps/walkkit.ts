@@ -58,7 +58,7 @@ export const plantedWalk = (base: Pose, dist: number, scale: number, stride = 0.
   const ik = (l: { dz: number; up: number; pitch: number }) => legIK(l.dz * a, hipH - (ANKLE_Y + l.up * a), l.pitch * a);
   const lL = ik(L);
   const lR = ik(R);
-  const swing = Math.sin(2 * Math.PI * ph) * (0.32 - 0.12 * heavy) * a; // arms opposite the legs
+  const swing = Math.sin(2 * Math.PI * ph) * (0.22 - 0.08 * heavy) * a; // small, like the reference walks // arms opposite the legs
   const twist = Math.sin(2 * Math.PI * ph) * 0.07 * a; // pelvis/shoulder counter-rotation
   return {
     bob,

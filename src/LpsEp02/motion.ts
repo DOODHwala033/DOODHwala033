@@ -425,7 +425,7 @@ Object.assign(EXTRA_POSES, {
   peter_sit_knee: { ...seatLegs(0.4), armL: { lift: 0.3, out: 0.04, elbow: 0.85, curl: 0.45, twist: -0.3 }, armR: { lift: 0.75, out: -0.05, elbow: 1.0, curl: 0.45, twist: -0.3 }, spine: 0.3, headPitch: 0.3 },
   peter_sit_bow: { ...seatLegs(0.4), armL: { lift: 0.95, out: -0.16, elbow: 2.05, curl: 0.7, twist: -0.55 }, armR: { lift: 0.95, out: -0.16, elbow: 2.05, curl: 0.7, twist: -0.55 }, spine: 0.52, headPitch: 0.42 },
   peter_stand: { ...stand60, armL: { lift: 0.06, out: 0.1, elbow: 0.22, curl: 0.5 }, armR: { lift: 0.06, out: 0.1, elbow: 0.22, curl: 0.5 }, spine: 0.08, headPitch: 0.14 },
-  peter_phone: { ...stand60, armL: { lift: 0.1, out: 0.12, elbow: 0.3, curl: 0.55 }, armR: { lift: 0.62, out: -0.06, elbow: 2.35, curl: 0.6, twist: -0.6, thumb: 0.7 }, spine: 0.1, headPitch: 0.12, headRoll: -0.1 },
+  peter_phone: { ...stand60, armL: { lift: 0.1, out: 0.12, elbow: 0.3, curl: 0.55 }, armR: { lift: 1.9, out: -0.7, elbow: 2.2, curl: 0.6, twist: 0, thumb: 0.7 }, spine: 0.1, headPitch: 0.12, headRoll: -0.1 },
   peter_beg: { ...stand60, armL: { lift: 0.85, out: -0.08, elbow: 0.95, curl: 0.2, twist: 0.4 }, armR: { lift: 0.85, out: -0.08, elbow: 0.95, curl: 0.2, twist: 0.4 }, spine: 0.12, headPitch: -0.04 },
   // Spider-Man on the roof, the mask hanging from his right hand; the hand raised to the face holding the ring
   spidey_mask: { ...stand60, armL: { lift: 0.08, out: 0.14, elbow: 0.3, curl: 0.6 }, armR: { lift: 0.18, out: 0.12, elbow: 0.4, curl: 0.75 }, spine: 0.06, headPitch: 0.3 },

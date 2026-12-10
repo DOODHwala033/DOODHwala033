@@ -891,6 +891,7 @@ pan(cello(33, 0.4), at("D19", 0.1))
 pan(felt(57, 0.35), at("D21", 0.45))  # one consonant chord tone for the offer
 pan(felt(64, 0.25), at("D21", 0.47))
 pan(felt(69, 0.2), at("D22", 0.1))
+pan(pop(0.12, 1400), atf("D23", 8), 0.3)  # the "!" icon pops (reference-style beat icon)
 # C5 the price: the motif returns, fragments, detunes; HARD SILENCE on "Erased."
 motif(at("D24", 0.1), 0.45)
 motif(at("D26", 0.05), 0.22, n=2, detune=-0.25)
@@ -915,6 +916,7 @@ for k in range(3):
 for k in range(3):
     pan(step_l(0.3 - k * 0.07), at("D43", 0.1 + k * 0.3), -0.75)
     pan(step_l(0.28 - k * 0.07), at("D43", 0.24 + k * 0.3), 0.75)
+pan(pop(0.35, 520), atf("D42", round(ln("D42") * 30 * 0.45)), 0.35)  # the "?" over Mary Jane (she doesn't know him)
 # C8 the verdict: the motif, incomplete (two notes, never the third), low cello, then nothing
 motif(at("D44", 0.3), 0.3, n=2, detune=-0.3, gap=0.6)
 pan(cello(36, 0.4), at("D46", 0.15))
