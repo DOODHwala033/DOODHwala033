@@ -44,4 +44,16 @@ Frame metrics come from `scripts/lps_refcompare.py` and the metric script.
 | Reference (64 frames) | 34.7 | 12.1 | 67.5 | 0.31 | 11.8 |
 | EP57 (horror, dark by design) | 23.0 | 3.8 | 50.2 | 0.50 | 16.2 |
 | EP56 | 38.2 | 8.4 | 76.0 | 0.31 | 10.0 |
-| EP58 board (47 frames) | see `docs/lps/ep58-board-metrics.txt` | | | | |
+| EP58 board, first pass | 50.9 | 12.4 | 89.0 | 0.40 | 18.9 |
+| EP58 board, after the light pass (47 frames) | 47.6 | 10.2 | 86.3 | 0.43 | 18.5 |
+
+**Reading the numbers:**
+- **Matched:** EP58 holds the reference's lifted shadow floor (p5 10–12).
+- **Still brighter and more colourful than the reference:** L* +13, saturation +0.1. Half the shots are Hannibal's
+  burgundy, candlelit dining room, which the script asks for ("warm candlelight, elegance": the two-world contrast).
+- **Next polish pass, if the user wants it closer:**
+  - lower the dining rig `k` to about 0.35;
+  - desaturate the damask tint by about 15%;
+  - put a slight purple-blue night ambience on the porches, like the reference's carnival nights.
+- **Caveat:** the reference figures come from YouTube's small preview frames. Compression softens their highlights and
+  colourfulness a little, so the true gap is smaller than the table shows.
