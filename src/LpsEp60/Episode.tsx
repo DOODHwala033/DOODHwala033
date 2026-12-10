@@ -4,6 +4,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
+import { CanvasTexture } from "three";
 import { CamRig2 } from "../InkMan/ep/stage";
 import { LpsCharacter, type Prop } from "../Lps/Character";
 import { LOOKS, type Expr, type Look, type Pose } from "../Lps/design";
@@ -11,6 +12,7 @@ import { LpsLights } from "../Lps/Lights";
 import { bioPose, FEEL_HEAVY, FEEL_HUMAN, type Feel } from "../Lps/biokit";
 import { capeChain, springTo } from "../Lps/physkit";
 import { grip, holdSway, lifeHands, type Grip } from "../Lps/handkit";
+import { plantedWalk } from "../Lps/walkkit";
 import { blinkLid, ease, samplePose, sampleExpr, withLife, type Key } from "../LpsEp02/motion";
 import { partWorld } from "../LpsEp02/fk";
 import { Overlays } from "./overlays";
@@ -78,6 +80,7 @@ const propsFor = (shot: string, c: string, pose: string): { L?: Prop; R?: Prop }
 const POSE_GRIPS: Record<string, { L?: Grip; R?: Grip; talkR?: number }> = {
   peter_sit_hold: { L: "relaxed", R: "power" }, // holding May's hand
   peter_sit_bow: { L: "fist", R: "cradle" },
+  peter_sit_knee: { L: "relaxed", R: "relaxed" },
   peter_stand: { L: "relaxed", R: "relaxed" },
   peter_phone: { L: "relaxed", R: "power" },
   peter_beg: { L: "open", R: "open" },
@@ -100,27 +103,14 @@ const keyName = (keys: Key[], ff: number, scale: number) => keys.filter(([k]) =>
 const ss = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 
 // ---------------------------------------------------------------- shot acting (pure functions of the local frame)
-type Act = { pose?: Partial<Pose>; expr?: Partial<Expr>; move?: number; lift?: number; turn?: number; fall?: number; hide?: boolean; wind?: number; recline?: number; off?: [number, number, number]; spin?: number };
-const gait = (base: Pose, dist: number, speed: number, stride: number): { pose: Partial<Pose>; lift: number } => {
-  const ph = (dist / stride) * Math.PI * 2;
-  const a = Math.min(1, speed * 1.4);
-  const sw = Math.sin(ph) * (stride > 1.3 ? 0.6 : 0.36) * a;
-  const kn = (x: number) => Math.max(0, x) * (stride > 1.3 ? 1.0 : 0.65) * a + 0.12;
-  return {
-    pose: {
-      legL: { ...base.legL, lift: (base.legL?.lift ?? 0) * (1 - a) + sw, knee: kn(Math.cos(ph)) },
-      legR: { ...base.legR, lift: (base.legR?.lift ?? 0) * (1 - a) - sw, knee: kn(-Math.cos(ph)) },
-      armL: { ...base.armL, lift: base.armL.lift - sw * 0.5 },
-      armR: { ...base.armR, lift: base.armR.lift + sw * 0.5 },
-    },
-    lift: Math.abs(Math.cos(ph)) * (stride > 1.3 ? 0.05 : 0.014) * a,
-  };
-};
-const walk = (base: Pose, move: (ff: number) => number, lf: number, stride = 1.0): Act => {
+type Act = { pose?: Partial<Pose>; expr?: Partial<Expr>; move?: number; lift?: number; turn?: number; fall?: number; hide?: boolean; wind?: number; recline?: number; off?: [number, number, number]; spin?: number; plant?: boolean };
+// walks: the foot-locked walk kit (src/Lps/walkkit.ts). The distance the body travels drives the legs, so the planted
+// foot never slides; the legs bypass the joint springs (`plant`) because any lag would make the feet skate.
+const walk = (base: Pose, move: (ff: number) => number, lf: number, c: string, stride = 0.55, heavy = 0): Act => {
   const m = move(lf);
   const v = (Math.abs(move(lf + 1) - move(Math.max(0, lf - 1))) / 2) * 30;
-  const g = gait(base, Math.abs(m - move(0)), v, stride);
-  return { move: m, pose: g.pose, lift: g.lift };
+  const w = plantedWalk(base, Math.abs(m - move(0)), (LOOK[c]?.height ?? 1.8) / 1.8, stride, v, heavy);
+  return { move: m, pose: w.pose, plant: true };
 };
 const laugh = (base: Pose, lf: number, seed: number, k = 1): Partial<Pose> => {
   const b = Math.max(0, Math.sin(lf * 0.55 + seed)) * k;
@@ -153,9 +143,9 @@ const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act 
     if (shot === "D33") return { pose: { armR: { ...base.armR, wrist: (base.armR.wrist ?? 0) + 0.025 * Math.sin(lf * 2.2) * (1 - ss((lf - 14) / 8)) } } };
     if (shot === "D12") return { pose: { armL: { ...base.armL, lift: base.armL.lift + 0.06 * Math.sin(lf * 0.5) }, armR: { ...base.armR, lift: base.armR.lift + 0.06 * Math.sin(lf * 0.5 + 0.6) } } };
     if (shot === "D13") return { pose: { headPitch: (base.headPitch ?? 0) + 0.1 * ss((lf - len * 0.5) / 8) }, expr: lf > len * 0.5 ? { lidL: 0.85, lidR: 0.85 } : {} };
-    if (shot === "D40") return walk(base, (ff) => (ff / 30) * 0.9 - 0.8, lf, 0.9);
-    if (shot === "D41") return walk(base, (ff) => (ff / 30) * 1.15 - 1.0, lf, 0.9);
-    if (shot === "D43") return walk(base, (ff) => (ff / 30) * 1.0, lf, 0.9);
+    if (shot === "D40") return walk(base, (ff) => (ff / 30) * 0.85 - 0.75, lf, c, 0.5, 0.6);
+    if (shot === "D41") return walk(base, (ff) => (ff / 30) * 1.0 - 0.9, lf, c, 0.52, 0.5);
+    if (shot === "D43") return walk(base, (ff) => (ff / 30) * 0.95, lf, c, 0.5, 0.6);
     if (shot === "D44") return { pose: { headYaw: (base.headYaw ?? 0) + 0.55 * ss((lf - 10) / 26), headPitch: (base.headPitch ?? 0) - 0.05 }, expr: { gaze: [0.7 * ss((lf - 4) / 10), 0] } };
     if (shot === "D26") return { pose: laugh(base, lf, 1) };
     if (shot === "D27") return { pose: { headRoll: (base.headRoll ?? 0) + 0.05 * Math.sin(lf * 0.08) }, off: [0, 0, 0.012 * Math.sin(lf * 0.08)] };
@@ -166,9 +156,9 @@ const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act 
     if (shot === "D27") return { pose: { headRoll: (base.headRoll ?? 0) - 0.05 * Math.sin(lf * 0.08) }, off: [0, 0, -0.012 * Math.sin(lf * 0.08)] };
     if (shot === "D35") return { pose: { headPitch: (base.headPitch ?? 0) + 0.14 * Math.sin(Math.PI * ss((lf - len * 0.3) / 14)) } };
     if (shot === "D34") return { pose: { headRoll: (base.headRoll ?? 0) + 0.04 * Math.sin(lf * 0.1) } };
-    if (shot === "D41") return walk(base, (ff) => (ff / 30) * 1.15 - 1.0, lf, 0.85);
-    if (shot === "D42") return walk(base, (ff) => (ff / 30) * 0.3 - 0.2, lf, 0.85);
-    if (shot === "D43") return walk(base, (ff) => (ff / 30) * 1.0, lf, 0.85);
+    if (shot === "D41") return walk(base, (ff) => (ff / 30) * 1.15 - 1.0, lf, c, 0.56, 0);
+    if (shot === "D42") return walk(base, (ff) => (ff / 30) * 0.5 - 0.35, lf, c, 0.5, 0);
+    if (shot === "D43") return walk(base, (ff) => (ff / 30) * 1.1, lf, c, 0.56, 0);
   }
   if (c === "may") {
     if (shot === "D10") return { pose: { spine: (base.spine ?? 0) + 0.01 * Math.sin(lf * 0.16) } };
@@ -183,7 +173,7 @@ const act = (shot: string, c: string, lf: number, len: number, base: Pose): Act 
     if (shot === "D46" || shot === "D01") return { pose: { headRoll: (base.headRoll ?? 0) + 0.1 * ss(lf / 40) } };
   }
   if ((c === "doctor") && shot === "D12") return { pose: { headYaw: (base.headYaw ?? 0) + 0.22 * Math.sin(lf * 0.28) * ss(lf / 6) } };
-  if (c === "doctor2" && shot === "D14") return walk(base, (ff) => (ff / 30) * 1.1, lf, 0.9);
+  if (c === "doctor2" && shot === "D14") return walk(base, (ff) => (ff / 30) * 1.1, lf, c, 0.6, 0);
   return {};
 };
 // head twitches: + = hard jerks, - = calm tilt
@@ -212,7 +202,7 @@ const twitchAt = (shot: string, c: string, lf: number, seed: number) => {
   const gaze: [number, number] = calm ? [0, 0] : [(hash(m + seed * 2) - 0.5) * 0.55 * amp, (hash(m * 1.7 + 9) - 0.5) * 0.25 * amp];
   return { gaze, calm, yaw: amp * jerk * r1 * (calm ? 0.08 : 0.26), roll: tilt + amp * jerk * r2 * (calm ? 0.06 : 0.2), pitch: amp * jerk * (calm ? 0.02 : 0.06), spike: amp * jerk };
 };
-const shakeAt = (shot: string, lf: number) => (shot === "D15" ? 0.035 * Math.exp(-Math.max(0, lf - 12) / 5) * (lf >= 12 ? 1 : 0) : shot === "D05" ? 0.02 * Math.exp(-Math.max(0, lf - 10) / 4) * (lf >= 10 ? 1 : 0) : 0);
+const shakeAt = (shot: string, lf: number) => (shot === "D02" ? 0.012 * Math.exp(-Math.max(0, lf - 33) / 4) * (lf >= 33 ? 1 : 0) : shot === "D36" ? 0.02 * Math.exp(-Math.max(0, lf - 22) / 5) * (lf >= 22 ? 1 : 0) : shot === "D15" ? 0.035 * Math.exp(-Math.max(0, lf - 12) / 5) * (lf >= 12 ? 1 : 0) : shot === "D05" ? 0.02 * Math.exp(-Math.max(0, lf - 10) / 4) * (lf >= 10 ? 1 : 0) : 0);
 
 // ---------------------------------------------------------------- camera + targets
 const rotY = (v: [number, number, number], yawDeg: number): [number, number, number] => {
@@ -261,7 +251,11 @@ const camFor = (s: Shot, lf: number, len: number) => {
   const dist = cam.dist * (1 - (mv.push ?? 0) * k);
   const el = (Math.min(cam.el, 89) * Math.PI) / 180;
   const dir = rotY([0, 0, 1], yaw + az);
-  const p: [number, number, number] = [T[0] + dir[0] * dist * Math.cos(el), T[1] + dist * Math.sin(el) + (mv.crane ?? 0) * k, T[2] + dir[2] * dist * Math.cos(el)];
+  // handheld: a slow deterministic drift (a camera operator breathing), scaled with distance, never a jitter
+  const hh = 0.006 * Math.min(4, dist) * (s.size === "ECU" || s.size === "INSERT" ? 0.5 : 1);
+  const hx = hh * (Math.sin(lf * 0.071 + s.line) + 0.5 * Math.sin(lf * 0.163 + 2));
+  const hy = hh * 0.7 * (Math.sin(lf * 0.053 + 1.3 + s.line) + 0.4 * Math.sin(lf * 0.131));
+  const p: [number, number, number] = [T[0] + dir[0] * dist * Math.cos(el) + hx * dir[2], T[1] + dist * Math.sin(el) + (mv.crane ?? 0) * k + hy, T[2] + dir[2] * dist * Math.cos(el) - hx * dir[0]];
   const panK = Math.tan(((mv.pan ?? 0) * Math.PI * k) / 180) * dist;
   const right = rotY([1, 0, 0], yaw + az);
   const t: [number, number, number] = [T[0] + right[0] * panK, T[1], T[2] + right[2] * panK];
@@ -280,6 +274,23 @@ const KEYWORDS: Record<string, string> = {
 };
 // the devil in the dark corner: almost no key light, only his eyes and a faint red edge
 const SHOT_K: Record<string, number> = { D18: 0.08 };
+
+// a radial soft-shadow texture (made once)
+let BLOB: CanvasTexture | null = null;
+const blobTex = () => {
+  if (BLOB) return BLOB;
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 128;
+  const g = cv.getContext("2d")!;
+  const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+  gr.addColorStop(0, "rgba(0,0,0,0.85)");
+  gr.addColorStop(0.45, "rgba(0,0,0,0.45)");
+  gr.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 128, 128);
+  BLOB = new CanvasTexture(cv);
+  return BLOB;
+};
 
 // ---------------------------------------------------------------- one 3D view (a shot, or one pane of a split screen)
 const SceneView: React.FC<{ s: Shot; setId: string; f: number; lf: number; len: number; w: number; h: number; camShot?: Shot["cam"]; cast?: Shot["cast"] }> = ({ s, setId, f, lf, len, w, h, camShot, cast: castOver }) => {
@@ -316,6 +327,8 @@ const SceneView: React.FC<{ s: Shot; setId: string; f: number; lf: number; len: 
             return { ...p, ...(act(s.id, c.c, ff, len, p).pose ?? {}) };
           };
           let pose = frozen ? poseAt(0) : bioPose(lf, poseAt, FEEL[c.c] ?? FEEL_HUMAN);
+          // planted walk: the legs and the pelvis height come straight from the IK (no spring lag = no skating feet)
+          if (a.plant && a.pose) pose = { ...pose, legL: a.pose.legL ?? pose.legL, legR: a.pose.legR ?? pose.legR, hipDrop: a.pose.hipDrop ?? pose.hipDrop };
           pose = withLife(pose, f, i + c.c.length, frozen || isLying(keys[0][1]));
           // finger life (never frozen) + a talking hand's rolling wave
           const talkR = POSE_GRIPS[keyName(keys, lf, scale)]?.talkR ?? 0;
@@ -356,6 +369,13 @@ const SceneView: React.FC<{ s: Shot; setId: string; f: number; lf: number; len: 
           return (
             <group key={c.c} position={[an.p[0] + fwd[0] + off[0], an.p[1] + (a.lift ?? 0) + off[1], an.p[2] + fwd[2] + off[2]]} rotation={[0, ((cy + (a.spin ?? 0)) * Math.PI) / 180, 0]}>
               {/* lying: laid on the back (head toward -Z), 13 cm up for the body's thickness; recline: tipped back about the hips */}
+              {/* contact shadow: a soft dark pool on the floor under the body (grounds the feet; follows the walk) */}
+              {!lying && an.p[1] === 0 && setId !== "void" ? (
+                <mesh position={[0, 0.006 - (a.lift ?? 0), 0.03]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.8, 1]} renderOrder={1}>
+                  <circleGeometry args={[0.36, 32]} />
+                  <meshBasicMaterial map={blobTex()} transparent depthWrite={false} opacity={0.55} />
+                </mesh>
+              ) : null}
               <group position={[0, lying ? 0.13 : 0, 0]} rotation={[lying ? -Math.PI / 2 : (a.recline ?? 0), 0, 0]}>
                 {/* topple pivots at the feet: the body falls as a rigid pendulum */}
                 <group rotation={[-(a.fall ?? 0), 0, 0]}>

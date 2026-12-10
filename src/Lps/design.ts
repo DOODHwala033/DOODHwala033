@@ -102,6 +102,9 @@ export type Look = {
   // ---- EP60 "Spider-Man's Deal With the Devil"
   cannula?: string; // oxygen tube under the nose (hospital); value = tube colour
   highCollar?: string; // a flared stand-up collar behind the neck (Mephisto)
+  // ---- EP60 refinement (reference body shape): narrow SLOPED shoulders (a trapezius slope from the neck instead of a
+  // shoulder ball), slimmer arms, a fuller neck, a narrower chest. Geometry only: joint pivots (and FK) are unchanged.
+  slim?: boolean;
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -371,26 +374,26 @@ export const LOOKS: Record<CharId, Look> = {
   // a cream blouse + dark trousers), Aunt May (silver bun, pale blue hospital gown, the cannula), Mephisto (deep red skin,
   // slicked black hair, yellow eyes, black suit, the high red collar)
   peter: {
-    id: "peter", height: 1.78, skin: "#F0CDB0", hair: "#5A3A24", brow: "#4A2E1C", top: "#5A7AA8", top2: "#4A6A96",
+    id: "peter", slim: true, height: 1.78, skin: "#F0CDB0", hair: "#5A3A24", brow: "#4A2E1C", top: "#5A7AA8", top2: "#4A6A96",
     sleeve: "#5A7AA8", pants: "#34486A", shoes: "#3A2E26", nose: "#E2A894", hairStyle: "messy", wear: "shirt", shortSleeve: true,
     eyeBags: true, iris: "#6A4A2E",
   },
   spidey: {
-    id: "spidey", height: 1.78, skin: "#F0CDB0", hair: "#5A3A24", brow: "#4A2E1C", top: "#B81C26", top2: "#1E3A8A",
+    id: "spidey", slim: true, height: 1.78, skin: "#F0CDB0", hair: "#5A3A24", brow: "#4A2E1C", top: "#B81C26", top2: "#1E3A8A",
     sleeve: "#B81C26", pants: "#1E3A8A", shoes: "#B81C26", nose: "#E2A894", hairStyle: "messy", wear: "batsuit", emblem: "spider",
     glove: "#B81C26", belt: "#1E3A8A", iris: "#6A4A2E",
   },
   mj: {
-    id: "mj", height: 1.7, skin: "#F6DDCC", hair: "#B8381E", brow: "#9A3018", top: "#EFE6D6", top2: "#E2D6C2",
+    id: "mj", slim: true, height: 1.7, skin: "#F6DDCC", hair: "#B8381E", brow: "#9A3018", top: "#EFE6D6", top2: "#E2D6C2",
     sleeve: "#EFE6D6", pants: "#2E2E36", shoes: "#2A2020", nose: "#EDB4A4", hairStyle: "long", wear: "shirt", iris: "#3A9A5A", irisRim: "#1E5A34",
   },
   may: {
-    id: "may", height: 1.6, skin: "#EED2C0", hair: "#D8D8DE", brow: "#C8C8CE", top: "#A8C4D8", top2: "#94B2C8",
+    id: "may", slim: true, height: 1.6, skin: "#EED2C0", hair: "#D8D8DE", brow: "#C8C8CE", top: "#A8C4D8", top2: "#94B2C8",
     sleeve: "#A8C4D8", pants: "#A8C4D8", shoes: "#E8E8EA", nose: "#E2AE9C", hairStyle: "bun", wear: "tee", eyeBags: true, cannula: "#DDEEF4",
     iris: "#6A8AA8",
   },
   mephisto: {
-    id: "mephisto", height: 1.96, skin: "#9A1E1E", hair: "#0E0A0C", brow: "#0E0A0C", top: "#141216", top2: "#E8E4DC",
+    id: "mephisto", slim: true, height: 1.96, skin: "#9A1E1E", hair: "#0E0A0C", brow: "#0E0A0C", top: "#141216", top2: "#E8E4DC",
     sleeve: "#141216", pants: "#141216", shoes: "#0A0A0C", nose: "#7A1414", hairStyle: "slick", wear: "suit", coat: "#141216", tie: "#7A0E14",
     iris: "#FFD028", irisRim: "#A86A00", highCollar: "#8A1018", goatee: "#0E0A0C",
   },

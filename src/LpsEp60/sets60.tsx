@@ -35,7 +35,7 @@ export const ANCHORS: Record<string, Anchor> = {
   "h.corner": { p: [-1.75, 1.35, 1.5], yaw: 135 },
   "h.meph": { p: [-1.65, 0, 1.4], yaw: 135 },
   "h.meph2": { p: [-0.75, 0, 0.5], yaw: 140 },
-  "h.mj": { p: [0.76, 0, -0.75], yaw: -160 },
+  "h.mj": { p: [0.55, 0, -0.81], yaw: -160 },
   "c.center": { p: [0, 1.4, -0.6], yaw: 0 },
   "c.beg": { p: [0.35, 0, 1.2], yaw: 180 },
   "c.doc1": { p: [0.1, 0, 0.1], yaw: 0 },

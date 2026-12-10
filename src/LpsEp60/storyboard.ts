@@ -244,7 +244,8 @@ export const SHOTS: Shot[] = [
    "dist": 4.2,
    "lens": 26,
    "move": {
-    "push": 0.04
+    "push": 0.05,
+    "orbit": -8
    }
   },
   "cast": [
@@ -704,7 +705,7 @@ export const SHOTS: Shot[] = [
    "dist": 5.2,
    "lens": 28,
    "move": {
-    "push": 0.04
+    "push": 0.1
    }
   },
   "cast": [
@@ -848,6 +849,11 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
+      "meph_stand",
+      "meph_calm"
+     ],
+     [
+      20,
       "meph_stand",
       "meph_smile"
      ]
@@ -1021,6 +1027,11 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
+      "peter_sit_hold",
+      "peter_grief"
+     ],
+     [
+      8,
       "peter_sit_hold",
       "peter_hope"
      ]
@@ -1257,7 +1268,8 @@ export const SHOTS: Shot[] = [
    "dist": 4.4,
    "lens": 30,
    "move": {
-    "push": 0.04
+    "push": 0.06,
+    "crane": -0.4
    }
   },
   "cast": [],
@@ -1303,6 +1315,11 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
+      "peter_sit_hold",
+      "peter_tired"
+     ],
+     [
+      14,
       "peter_sit_hold",
       "peter_grief"
      ]
@@ -1375,10 +1392,10 @@ export const SHOTS: Shot[] = [
   "size": "MS",
   "cam": {
    "target": "mj.chest",
-   "az": 20,
-   "el": 6,
-   "dist": 2.2,
-   "lens": 36,
+   "az": -9,
+   "el": 18,
+   "dist": 1.35,
+   "lens": 28,
    "move": {}
   },
   "cast": [
@@ -1401,8 +1418,8 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "peter_sit_hold",
-      "peter_tired"
+      "peter_sit_knee",
+      "peter_grief"
      ]
     ]
    },
@@ -1466,7 +1483,7 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
-      "peter_sit_hold",
+      "peter_sit_knee",
       "peter_grief"
      ]
     ]
@@ -1555,6 +1572,11 @@ export const SHOTS: Shot[] = [
      [
       0,
       "mj_reach",
+      "mj_calm"
+     ],
+     [
+      12,
+      "mj_reach",
       "mj_yes"
      ]
     ]
@@ -1580,7 +1602,10 @@ export const SHOTS: Shot[] = [
    "el": 18,
    "dist": 4,
    "lens": 28,
-   "move": {}
+   "move": {
+    "push": 0.06,
+    "orbit": 6
+   }
   },
   "cast": [
    {
@@ -1732,6 +1757,11 @@ export const SHOTS: Shot[] = [
      [
       0,
       "may_tea",
+      "may_sleep"
+     ],
+     [
+      8,
+      "may_tea",
       "may_smile"
      ]
     ]
@@ -1789,10 +1819,10 @@ export const SHOTS: Shot[] = [
   "size": "MS",
   "cam": {
    "target": "c.pass",
-   "az": 90,
+   "az": 0,
    "el": 6,
-   "dist": 3.4,
-   "lens": 32,
+   "dist": 3.8,
+   "lens": 30,
    "move": {}
   },
   "cast": [
@@ -1938,6 +1968,11 @@ export const SHOTS: Shot[] = [
      [
       0,
       "peter_stand",
+      "peter_numb"
+     ],
+     [
+      16,
+      "peter_stand",
       "peter_lost"
      ]
     ]
@@ -1964,7 +1999,7 @@ export const SHOTS: Shot[] = [
    "dist": 6,
    "lens": 26,
    "move": {
-    "push": 0.03
+    "push": -0.12
    }
   },
   "cast": [
@@ -2011,6 +2046,11 @@ export const SHOTS: Shot[] = [
     "keys": [
      [
       0,
+      "meph_stand",
+      "meph_calm"
+     ],
+     [
+      18,
       "meph_stand",
       "meph_smile"
      ]

@@ -68,7 +68,7 @@
 - **Line:** A bullet meant for Peter leaves Aunt May dying in a hospital bed.
 - **Caption:** leaves aunt may dying in a hospital bed
 - **Picture:** A dim hospital room at night: one bed, a heart monitor with a slow green line, the visitor's chair, a tall window of city lights, one corner in full shadow.
-- **Camera:** 26 mm on `h.center`, az 20°, el 22°, 4.2 m · move: push 0.04
+- **Camera:** 26 mm on `h.center`, az 20°, el 22°, 4.2 m · move: push 0.05, orbit -8
 - **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired)
 - **Body + hand mechanics:** Only the monitor line moves; Peter hunched on the chair.
 - **Effects:** monitor line; cold blue
@@ -181,7 +181,7 @@
 - **Line:** But every door closes.
 - **Caption:** closes
 - **Picture:** Peter alone in the long empty corridor; the ceiling lights hum.
-- **Camera:** 28 mm on `peter.chest`, az 180°, el 8°, 5.2 m · move: push 0.04
+- **Camera:** 28 mm on `peter.chest`, az 180°, el 8°, 5.2 m · move: push 0.1
 - **Animation keys:** **peter** @ c.alone: f0 peter_stand (peter_lost)
 - **Body + hand mechanics:** He stands; nothing comes.
 - **Effects:** long corridor
@@ -218,7 +218,7 @@
 - **Caption:** mephisto
 - **Picture:** He steps into the cold light: deep red skin, slicked black hair, the high red collar, a small patient smile.
 - **Camera:** 50 mm on `mephisto.head`, az 15°, el 2°, 1.35 m · move: push 0.06
-- **Animation keys:** **mephisto** @ h.meph: f0 meph_stand (meph_smile)
+- **Animation keys:** **mephisto** @ h.meph: f0 meph_stand (meph_calm) → f20 meph_stand (meph_smile)
 - **Body + hand mechanics:** One step forward; the smile arrives late.
 - **Effects:** —
 - **Sound:** —
@@ -262,7 +262,7 @@
 - **Caption:** live
 - **Picture:** Peter looks up: hope.
 - **Camera:** 48 mm on `peter.head`, az -30°, el 2°, 0.95 m · move: locked
-- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_hope)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief) → f8 peter_sit_hold (peter_hope)
 - **Body + hand mechanics:** Brows lift; a breath in.
 - **Effects:** —
 - **Sound:** —
@@ -330,7 +330,7 @@
 - **Line:** As if they had never fallen in love.
 - **Caption:** as if they had never fallen in love
 - **Picture:** The wedding arch, empty. Chairs, petals still falling, nobody there.
-- **Camera:** 30 mm on `w.center`, az 0°, el 8°, 4.4 m · move: push 0.04
+- **Camera:** 30 mm on `w.center`, az 0°, el 8°, 4.4 m · move: push 0.06, crane -0.4
 - **Animation keys:** —
 - **Body + hand mechanics:** Only petals move.
 - **Effects:** empty arch
@@ -345,7 +345,7 @@
 - **Caption:** peter knows may would never want this
 - **Picture:** Peter looks away from May, ashamed.
 - **Camera:** 36 mm on `peter.chest`, az 40°, el 8°, 1.8 m · move: locked
-- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired) → f14 peter_sit_hold (peter_grief)
 - **Body + hand mechanics:** His head turns away slowly.
 - **Effects:** —
 - **Sound:** heartbeat (soft)
@@ -366,8 +366,8 @@
 - **Line:** Then Mary Jane reaches for his trembling hand.
 - **Caption:** then mary jane reaches
 - **Picture:** Mary Jane beside him, the calmest person in the room, reaches down.
-- **Camera:** 36 mm on `mj.chest`, az 20°, el 6°, 2.2 m · move: locked
-- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired); **mj** @ h.mj: f0 mj_stand (mj_calm) → f14 mj_reach (mj_calm)
+- **Camera:** 28 mm on `mj.chest`, az -9°, el 18°, 1.35 m · move: locked
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_knee (peter_grief); **mj** @ h.mj: f0 mj_stand (mj_calm) → f14 mj_reach (mj_calm)
 - **Body + hand mechanics:** She bends; her hand travels to his.
 - **Effects:** —
 - **Sound:** —
@@ -378,7 +378,7 @@
 - **Caption:** for his trembling hand
 - **Picture:** Her hand closes over his trembling fingers. HOLD on the ring on her finger.
 - **Camera:** 45 mm on `mj.hand_r`, az 0°, el 70°, 0.72 m · move: push 0.05
-- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_grief); **mj** @ h.mj: f0 mj_reach (mj_calm)
+- **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_knee (peter_grief); **mj** @ h.mj: f0 mj_reach (mj_calm)
 - **Body + hand mechanics:** His trembling stops under her hand.
 - **Effects:** the ring
 - **Sound:** heartbeat
@@ -400,7 +400,7 @@
 - **Caption:** and she says yes
 - **Picture:** She nods once.
 - **Camera:** 50 mm on `mj.head`, az 0°, el 0°, 0.9 m · move: push 0.06
-- **Animation keys:** **mj** @ h.mj: f0 mj_reach (mj_yes)
+- **Animation keys:** **mj** @ h.mj: f0 mj_reach (mj_calm) → f12 mj_reach (mj_yes)
 - **Body + hand mechanics:** One small nod.
 - **Effects:** —
 - **Sound:** (music recedes)
@@ -410,7 +410,7 @@
 - **Line:** So they make the deal.
 - **Caption:** so they make the deal
 - **Picture:** Mephisto closes his offered hand. The warm lamp drains out of the frame; everything goes grey-blue.
-- **Camera:** 28 mm on `h.center`, az -15°, el 18°, 4.0 m · move: locked
+- **Camera:** 28 mm on `h.center`, az -15°, el 18°, 4.0 m · move: push 0.06, orbit 6
 - **Animation keys:** **may** @ h.may: f0 lie_may (may_sleep); **peter** @ h.peter: f0 peter_sit_hold (peter_tired); **mj** @ h.mj: f0 mj_reach (mj_yes); **mephisto** @ h.meph2: f0 meph_offer (meph_smile)
 - **Body + hand mechanics:** His fingers close; the lamp dies.
 - **Effects:** warmth drains
@@ -447,7 +447,7 @@
 - **Caption:** may is alive
 - **Picture:** Close: she smiles like a morning at home.
 - **Camera:** 46 mm on `may.head`, az 15°, el 4°, 0.95 m · move: locked
-- **Animation keys:** **may** @ h.maysit: f0 may_tea (may_smile)
+- **Animation keys:** **may** @ h.maysit: f0 may_tea (may_sleep) → f8 may_tea (may_smile)
 - **Body + hand mechanics:** A sip, a contented breath.
 - **Effects:** —
 - **Sound:** —
@@ -468,7 +468,7 @@
 - **Line:** Mary Jane walks past him.
 - **Caption:** mary jane walks past him
 - **Picture:** MIRROR OF THE WEDDING FRAME: the same profile two-shot, but they move apart. She walks past without breaking stride.
-- **Camera:** 32 mm on `c.pass`, az 90°, el 6°, 3.4 m · move: locked
+- **Camera:** 30 mm on `c.pass`, az 0°, el 6°, 3.8 m · move: locked
 - **Animation keys:** **peter** @ c.walkp: f0 peter_stand (peter_numb); **mj** @ c.walkm: f0 mj_stand (mj_flat)
 - **Body + hand mechanics:** Two walks cross; neither slows.
 - **Effects:** mirror composition
@@ -505,7 +505,7 @@
 - **Caption:** he saved the woman who taught him how to love
 - **Picture:** Peter alone, his head turning slowly after her.
 - **Camera:** 48 mm on `peter.head`, az 20°, el 2°, 1.0 m · move: push 0.05
-- **Animation keys:** **peter** @ c.alone: f0 peter_stand (peter_lost)
+- **Animation keys:** **peter** @ c.alone: f0 peter_stand (peter_numb) → f16 peter_stand (peter_lost)
 - **Body + hand mechanics:** The head follows late, then stops.
 - **Effects:** —
 - **Sound:** distant piano (incomplete)
@@ -515,7 +515,7 @@
 - **Line:** By losing the woman he loved.
 - **Caption:** by losing the woman he loved
 - **Picture:** Very wide: one small figure in the long corridor.
-- **Camera:** 26 mm on `peter.chest`, az 180°, el 10°, 6.0 m · move: push 0.03
+- **Camera:** 26 mm on `peter.chest`, az 180°, el 10°, 6.0 m · move: push -0.12
 - **Animation keys:** **peter** @ c.alone: f0 peter_stand (peter_lost)
 - **Body + hand mechanics:** Stillness.
 - **Effects:** —
@@ -527,7 +527,7 @@
 - **Caption:** and somewhere in the darkness the devil smiles
 - **Picture:** Mephisto in the dark, the small patient smile widening by one notch.
 - **Camera:** 48 mm on `mephisto.head`, az 10°, el 2°, 1.0 m · move: push 0.06
-- **Animation keys:** **mephisto** @ v.meph: f0 meph_stand (meph_smile)
+- **Animation keys:** **mephisto** @ v.meph: f0 meph_stand (meph_calm) → f18 meph_stand (meph_smile)
 - **Body + hand mechanics:** The smile grows; the head tilts.
 - **Effects:** —
 - **Sound:** low cello

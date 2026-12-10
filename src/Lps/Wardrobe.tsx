@@ -100,6 +100,22 @@ const frontZ = (y: number, loose = 1) => {
 };
 
 // ---------------------------------------------------------------- torso garments (inside the spine group)
+// EP60 refinement: the trapezius slope (neck base -> shoulder) that gives narrow, sloped shoulders
+export const ShoulderSlope: React.FC<{ c: string; r?: number }> = ({ c, r = 0.046 }) => (
+  <>
+    {[-1, 1].map((s) => {
+      const ax = s * 0.04, ay = SHOULDER_Y - HIP_Y + 0.07, bx = s * SHOULDER_X * 0.9, by = SHOULDER_Y - HIP_Y - 0.004;
+      const L = Math.hypot(bx - ax, by - ay);
+      return (
+        <mesh key={s} position={[(ax + bx) / 2, (ay + by) / 2, -0.004]} rotation={[0, 0, Math.atan2(-(bx - ax), by - ay)]} scale={[1, 1, 0.85]} castShadow>
+          <capsuleGeometry args={[r, L, 6, 14]} />
+          <Fab c={c} />
+        </mesh>
+      );
+    })}
+  </>
+);
+
 export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
   const w = look.wear;
   if (!w) return null;
@@ -114,7 +130,7 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
   const upper = torsoProf(loose).filter(([, y]) => y >= 0.2);
   const lower = torsoProf(loose).filter(([, y]) => y <= 0.24);
   const shoulderPads = [-1, 1].map((s) => (
-    <mesh key={s} position={[s * SHOULDER_X, SHY + 0.016, 0]} scale={w === "shirt" || w === "jacket" ? [1.04, 0.7, 1.0] : [1.12, 0.84, 1.06]} castShadow>
+    <mesh key={s} position={[s * SHOULDER_X, SHY + (look.slim ? -0.002 : 0.016), 0]} scale={(w === "shirt" || w === "jacket" ? [1.04, 0.7, 1.0] : [1.12, 0.84, 1.06]).map((v, i) => (look.slim ? v * [0.86, 0.62, 0.9][i] : v)) as [number, number, number]} castShadow>
       <sphereGeometry args={[(w === "hazmat" ? 0.078 : w === "batsuit" || w === "tactical" ? 0.07 : 0.064), 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
       <Fab c={c} />
     </mesh>
@@ -226,6 +242,7 @@ export const TorsoWear: React.FC<{ look: Look }> = ({ look }) => {
         </>
       )}
       {shoulderPads}
+      {look.slim ? <ShoulderSlope c={c} r={0.05} /> : null}
       {look.stetho ? (
         <group>
           {/* stethoscope: tubing hung round the back of the neck, two drops down the chest, a steel chest piece */}

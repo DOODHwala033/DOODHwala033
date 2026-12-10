@@ -8,10 +8,15 @@ import {
   EGG_Y, FOREARM, HEAD_CY, HEAD_R, HIP_X, HIP_Y, NECK_BASE, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM,
   type Arm, type Expr, type Leg, type Look, type Pose,
 } from "./design";
-import { CapeWear, ElbowSleeve, ForeSleeve, KneeWear, ShinWear, SkirtWear, ThighWear, TorsoWear, underColours, UpperSleeve, WaistWear } from "./Wardrobe";
+import { CapeWear, ShoulderSlope, ElbowSleeve, ForeSleeve, KneeWear, ShinWear, SkirtWear, ThighWear, TorsoWear, underColours, UpperSleeve, WaistWear } from "./Wardrobe";
 import { drawFace, drawIronMask, drawMask, drawSymbolMask, EYE_DU, EYE_V, FACE_PATCH, FW, NOSE_V, sph } from "./face";
 
 type V3 = [number, number, number];
+const shadeHex = (hex: string, k: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, "0");
+  return `#${f((n >> 16) & 255)}${f((n >> 8) & 255)}${f(n & 255)}`;
+};
 const M: React.FC<{ c: string; r?: number; e?: string; ei?: number }> = ({ c, r = 0.62, e, ei = 0 }) => (
   <meshStandardMaterial color={c} roughness={r} metalness={0} emissive={e ?? "#000000"} emissiveIntensity={ei} />
 );
@@ -480,7 +485,7 @@ export const LpsHand: React.FC<{ sx: number; arm: Arm; skin: string; prop?: Prop
 const ArmChain: React.FC<{ sx: number; arm: Arm; look: Look; prop?: Prop; plate?: boolean }> = ({ sx, arm, look, prop, plate }) => {
   const sl = look.wear ? underColours(look).arm : look.sleeve;
   return (
-  <group position={[sx * SHOULDER_X * (look.bulk ?? 1), SHOULDER_Y - HIP_Y, 0]} rotation={[-arm.lift, sx * (arm.twist ?? 0), sx * arm.out]} rotation-order="XZY" scale={[look.bulk ?? 1, look.armLen ?? 1, look.bulk ?? 1]}>
+  <group position={[sx * SHOULDER_X * (look.bulk ?? 1), SHOULDER_Y - HIP_Y, 0]} rotation={[-arm.lift, sx * (arm.twist ?? 0), sx * arm.out]} rotation-order="XZY" scale={[(look.bulk ?? 1) * (look.slim ? 0.86 : 1), look.armLen ?? 1, (look.bulk ?? 1) * (look.slim ? 0.86 : 1)]}>
     <Cap r={0.046} len={UPPER_ARM - 0.06} c={sl} p={[0, -UPPER_ARM / 2, 0]} />
     <UpperSleeve look={look} />
     {plate ? <Box s={[0.012, 0.07, 0.07]} c="#B8BEC7" p={[sx * 0.036, -0.09, 0]} rough={0.3} /> : null}
@@ -490,7 +495,7 @@ const ArmChain: React.FC<{ sx: number; arm: Arm; look: Look; prop?: Prop; plate?
       <ElbowSleeve look={look} arm={arm} />
       <ForeSleeve look={look} sx={sx} />
       {look.id === "shika" ? <Cyl r={0.044} h={0.035} c="#3A4258" p={[0, -FOREARM + 0.03, 0]} /> : null}
-      <group position={[0, -FOREARM, 0]} scale={[1.15, 1.15, 1.15]}>
+      <group position={[0, -FOREARM, 0]} scale={[look.slim ? 1.15 / 0.86 : 1.15, 1.15, look.slim ? 1.15 / 0.86 : 1.15]}>
         <LpsHand sx={sx} arm={arm} skin={look.glove ?? look.skin} prop={prop} gloved={!!look.glove || !!look.silhouette} />
       </group>
     </group>
@@ -856,6 +861,13 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
           <sphereGeometry args={[R, 48, 32]} />
           <M c={look.skin} r={look.silhouette ? 0.85 : 0.6} />
         </mesh>
+        {look.slim ? (
+          // EP60 refinement: a thin inverted-hull outline round the head (cartoon 3D read, like an ink line)
+          <mesh scale={[1.028, 1.024, 1.028]}>
+            <sphereGeometry args={[R, 40, 24]} />
+            <meshBasicMaterial color="#2A1A16" side={BackSide} />
+          </mesh>
+        ) : null}
         {showFace || masked ? (
           <mesh>
             <sphereGeometry args={[R * (masked ? 1.03 : 1.003), 48, 32, FACE_PATCH.phi0, FACE_PATCH.phiL, FACE_PATCH.th0, FACE_PATCH.thL]} />
@@ -1310,6 +1322,22 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
               <M c={look.hair} r={0.5} />
             </mesh>
           ))}
+          {/* EP60 refinement: hair texture: tapered locks over the curtain (two tones), a sheen band on the crown */}
+          {Array.from({ length: 13 }).map((_, i) => {
+            const a = Math.PI * (0.62 + (i / 12) * 0.76); // round the back
+            const r = R * 1.12;
+            const len = R * (2.0 + ((i * 37) % 5) * 0.12);
+            return (
+              <mesh key={`lk${i}`} position={[Math.sin(a) * r, -R * 1.25 - (len - R * 2) * 0.5, Math.cos(a) * r - R * 0.22]} rotation={[Math.cos(a) * -0.08, 0, Math.sin(a) * 0.06]} scale={[1, 1, 0.55]} castShadow>
+                <cylinderGeometry args={[0.03, 0.012, len, 8]} />
+                <M c={i % 3 === 1 ? shadeHex(look.hair, 1.12) : shadeHex(look.hair, 0.86)} r={0.45} />
+              </mesh>
+            );
+          })}
+          <mesh position={[0, R * EGG_Y * 0.45, 0]} rotation={[Math.PI / 2 - 0.35, 0, 0]} scale={[1, 1, 1]}>
+            <torusGeometry args={[R * 0.86, 0.008, 6, 40, Math.PI * 1.1]} />
+            <meshStandardMaterial color={shadeHex(look.hair, 1.35)} roughness={0.25} transparent opacity={0.6} />
+          </mesh>
         </>
       ) : null}
       {look.hairStyle === "bun" ? (
@@ -1511,11 +1539,12 @@ export const LpsCharacter: React.FC<{
           <group scale={[look.bulk ?? 1, 1, look.bulk ?? 1]}>
           <Cap r={0.11} len={0.1} c={torsoC} p={[0, 0.14, 0]} s={[1.18, 1, 0.78]} rough={look.silhouette ? 0.85 : 0.65} />
           <group scale={[br, br, br]} position={[0, 0.31, 0]}>
-            <Cap r={0.135} len={0.14} c={torsoC} s={[1.45, 1, 0.74]} rough={look.silhouette ? 0.85 : 0.65} />
+            <Cap r={0.135} len={0.14} c={torsoC} s={[look.slim ? 1.36 : 1.45, 1, 0.74]} rough={look.silhouette ? 0.85 : 0.65} />
           </group>
           {[-1, 1].map((s) => (
-            <Ball key={s} r={0.064} c={torsoC} p={[s * SHOULDER_X, SHOULDER_Y - HIP_Y + 0.012, 0]} s={[1.05, 0.9, 1]} />
+            <Ball key={s} r={look.slim ? 0.05 : 0.064} c={torsoC} p={[s * SHOULDER_X, SHOULDER_Y - HIP_Y + (look.slim ? -0.006 : 0.012), 0]} s={look.slim ? [1, 0.85, 0.95] : [1.05, 0.9, 1]} />
           ))}
+          {look.slim && !look.wear ? <ShoulderSlope c={torsoC} /> : null}
           <group scale={[br, br, br]} position={[0, 0.31 * (1 - br), 0]}>
             <TorsoWear look={look} />
           </group>
@@ -1624,7 +1653,7 @@ export const LpsCharacter: React.FC<{
           ) : null}
 
           {/* long thin tube neck */}
-          <Cyl r={0.036} r2={0.04} h={0.26} c={look.skin} p={[0, NECK_BASE - HIP_Y + 0.11, 0]} rough={look.silhouette ? 0.85 : 0.6} />
+          <Cyl r={look.slim ? 0.045 : 0.036} r2={look.slim ? 0.054 : 0.04} h={0.26} c={look.skin} p={[0, NECK_BASE - HIP_Y + 0.11, 0]} rough={look.silhouette ? 0.85 : 0.6} />
           {props.R === "file" ? (
             // held open in both hands at the chest, tilted up toward his eyes
             <group position={[0, 0.27, 0.31]} rotation={[0.96, Math.PI, 0]} scale={[1.25, 1.25, 1.25]}>
