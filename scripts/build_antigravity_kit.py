@@ -120,6 +120,8 @@ ex = {
     "out/LpsThumbEp59.png": "examples/EP59_thumbnail.png",
     "out/LpsThumbEp59Wide.png": "examples/EP59_thumbnail_wide.png",
     "out/lps_ep60_storyboard_premium.pdf": "examples/EP60_storyboard_premium.pdf",
+    "out/lps_ep60_final.mp4": "examples/EP60_final.mp4",
+    "out/lps60_contact.png": "examples/EP60_contact_sheet.png",
     "out/LpsThumbEp60.png": "examples/EP60_thumbnail.png",
     "out/LpsThumbEp60Wide.png": "examples/EP60_thumbnail_wide.png",
     "docs/lps/ep58_refcompare.png": "examples/EP58_vs_reference.png",

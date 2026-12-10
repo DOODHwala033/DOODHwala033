@@ -20,8 +20,8 @@ EP58 and EP59 are rendered (`examples/EP58_final.mp4`, `examples/EP59_final.mp4`
 - the `pigtails` hairstyle and the `eyeGlow` look field;
 - a recurring sound and picture motif (the pen touch at I02/I06/I42/I44).
 
-**EP60 "Spider-Man's Deal With the Devil" (`src/LpsEp60`)** is planned and mixed, ready for `/lps-render-qa`. It is the
-worked example of:
+**EP60 "Spider-Man's Deal With the Devil" (`src/LpsEp60`)** is rendered (`examples/EP60_final.mp4`). It is the worked
+example of:
 - a colour script graded per set (`GRADE(clip, set)`: memories warm, hospital cold, everything desaturated after the deal);
 - a per-shot freeze frame (`FREEZE`) and a per-shot key-light scale (`SHOT_K`, the devil's dark corner);
 - a score built only from one-shots (the felt-piano `motif()` and `cello()` in `scripts/lps60_audio.py`);

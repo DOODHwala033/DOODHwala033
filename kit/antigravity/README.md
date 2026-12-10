@@ -109,8 +109,9 @@ The style reference is the Polystick video you chose.
   - the clean sound mix;
   - thumbnails (`examples/EP59_thumbnail*.png`).
 
-### EP60 (Spider-Man: "Spider-Man's Deal With the Devil"): ready to render
-- **Done:**
+### EP60 (Spider-Man: "Spider-Man's Deal With the Devil"): rendered
+- **Final:** `examples/EP60_final.mp4` (82.0 s, contact sheet `examples/EP60_contact_sheet.png`).
+- **Built:**
   - the voice (Kokoro 1.2x, slower for a tragedy), checked word for word, with grief pauses: a hard silence on
     "Erased." and 1.0 s before "So they make the deal";
   - the cast: Peter (plain clothes + the suit with a spider emblem, mask in hand), Mary Jane (new `long` hair), Aunt May
@@ -122,8 +123,6 @@ The style reference is the Polystick video you chose.
   - the premium PDF (`examples/EP60_storyboard_premium.pdf`) and the model sheet;
   - the clean mix: the felt-piano motif as one-shot notes (whole once, then fragments, never resolved after the deal);
   - thumbnails (`examples/EP60_thumbnail*.png`).
-- **Next:**
-  > /lps-render-qa EP60 (optionally /lps-build-scenes first for an extra animation polish)
 
 ## 5. Render settings
 
@@ -145,7 +144,7 @@ The style reference is the Polystick video you chose.
 | `src/LpsEp54…57/` | Four finished episodes (EP57 is the template) |
 | `src/LpsEp58/` | EP58 Columbo vs Hannibal (rendered: `examples/EP58_final.mp4`) |
 | `src/LpsEp59/` | EP59 Light (rendered: `examples/EP59_final.mp4`) |
-| `src/LpsEp60/` | EP60 Spider-Man's deal (planned + mixed, ready to render) |
+| `src/LpsEp60/` | EP60 Spider-Man's deal (rendered: `examples/EP60_final.mp4`) |
 | `reference/` | The style reference frames (Polystick) |
 | `src/LpsEp02`, `src/LpsEp03`, `src/InkMan`, `src/Ep42` | Shared motion, FK, set types, the camera rig and the physics core the episodes import |
 | `scripts/` | Voice, timing, stills, PDF, mix (one per episode), QA, scaffolder |
