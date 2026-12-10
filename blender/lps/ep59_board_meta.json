@@ -1,0 +1,51 @@
+{
+  "title": "Could Light Win Without Losing His Humanity?",
+  "code": "EP59 · InkRush · The Cost of Being a Hero #1",
+  "logline": "Light saves the world with a black notebook: crime falls, wars stop, people worship Kira. He refuses the death god's price, half his life, because his life is too valuable. Then the notebook takes his humanity one name at a time: twelve agents, a man on live TV. Misa pays the price he refused, twice, and he lets her. In the end the god is on his knees, and Ryuk writes one name: Light Yagami.",
+  "format": "9:16 Short · 1080×1920 · 30 fps · Kokoro VO (am_michael, 1.3×; Yagami / Kira / Ryuk / Misa / FBI overrides; holds after 'Remember that.' and before the verdict) · WORD POP captions · 44 shots, 71.5 s · the grade darkens beat by beat · cut to black on the name",
+  "devices_title": "Psychological storytelling devices used",
+  "clips": {
+    "1": ["THE CONTRADICTION", "#8A6A1A"],
+    "2": ["THE BIRTH OF A GOD", "#8A4A1A"],
+    "3": ["THE HIDDEN PRICE", "#7A2A3A"],
+    "4": ["HUMANITY, ONE NAME AT A TIME", "#2A3A5A"],
+    "5": ["SOMEONE ELSE PAYS", "#4A2A6A"],
+    "6": ["THE DEATH OF A GOD", "#1A1A22"]
+  },
+  "beats": {
+    "1": "HOOK: imagine saving the world (sunlit schoolboy; split with the fallen god)", "2": "the contradiction: the one it needs saving from",
+    "3": "the notebook opens", "4": "MOTIF: one name, one death", "5": "another, then hundreds",
+    "6": "the world improves (-70% crime, wars stop, a new god)", "7": "KIRA",
+    "8": "TURN: a god's price", "9": "the death god's offer", "10": "the cost: half his life", "11": "he refuses", "12": "his life is too valuable",
+    "13": "OPEN LOOP: remember that (hold)", "14": "the notebook takes humanity slowly", "15": "one name at a time",
+    "16": "the twelve FBI agents", "17": "Gone.", "18": "the live challenger", "19": "Gone.", "20": "the boy who punished evil punishes anyone",
+    "21": "Misa", "22": "she pays half her life", "23": "not once", "24": "twice", "25": "the price he refused", "26": "PAYOFF: he lets her pay",
+    "27": "collapse: the god on his knees, begging", "28": "Ryuk opens his notebook", "29": "CALLBACK: one name, one death", "30": "but this time", "31": "VERDICT: the name is Light Yagami"
+  },
+  "devices": [
+    ["Frame-0 face-off (reference)", "I01 splits the screen: the sunlit schoolboy over the fallen god on his knees in the warehouse (the whole arc in one frame)"],
+    ["Recurring motif", "'One name. One death.': the same page angle and the same pen-touch sound at I02/I06 and I42/I44"],
+    ["Open loop", "'Remember that.' (I19) holds in silence; it pays off at 'The price Light refused to pay... He lets her pay instead.'"],
+    ["Progressive grade", "daylight (C1-C2) -> dusk (C3) -> night (C4) -> violet candlelight (C5) -> near-black warehouse, desaturated (C6)"],
+    ["Escalation in pairs", "'Gone.' twice (the board, the studio); 'Not once. Twice.' (Misa's eyes)"],
+    ["Verdict ending", "0.9 s of silence, 'The name is Light Yagami' written on the page, cut to black"]
+  ],
+  "design": [
+    ["Worn wardrobe (rule)", "Light's tan school blazer over a white shirt and red tie (suit shell), later a dark suit with the tie loosened; Misa's gothic black gown (gown wear: bodice, straps, dark-red sash, floor-length panels); the agent's and the anchor's suits"],
+    ["Light · THE GOD", "1.79 m, light-brown hair, sharp brown eyes, the trusted face; the polite smile that turns wrong; on his knees at the end, tears, one hand reaching"],
+    ["Ryuk · THE DEATH GOD", "2.2 m, wild spiky black hair, huge yellow eyes, stitched grin, grey skin, black feathered wings, the red apple; always amused, always too close"],
+    ["Misa · THE GIRL WHO PAID", "1.60 m, blonde twin pigtails (new 'pigtails' hair), black gothic gown; after the deal her eyes GLOW RED (new eyeGlow)"],
+    ["Light's room (day/dusk/night)", "The desk under the window (lamp, textbooks, the notebook with live handwriting), sun shaft with dust, bed, bookcase, poster, TV (live challenge -> static)"],
+    ["The plaza", "Cobbles, the stone tower with the giant KIRA screen, brick shopfronts with awnings, trees, benches, planters, pigeons, a crowd looking up"],
+    ["The board · the studio", "Twelve FBI photos crossed out one by one; a live studio with skyline backdrop, curved desk, LIVE light, cameras, lights"],
+    ["Misa's room · the warehouse", "Violet damask, moon window, lace, candelabras, vanity; the warehouse: concrete, steel, tall windows, crates, one shaft of cold light with dust"]
+  ],
+  "sfx_focus": {
+    "I01": "Birdsong chirp", "I02": "PEN TOUCH (the motif)", "I03": "Low tone", "I04": "Notebook thump", "I05": "Page creak", "I06": "Pen touch + heartbeat",
+    "I07": "Page flips", "I08": "Page flips", "I09": "Town bell", "I12": "Low hit on 'Kira'", "I13": "Hum swell", "I14": "Wings rustle", "I16": "Apple crunch",
+    "I17": "Chair creak", "I19": "(silence)", "I20": "Pen", "I22": "Pen x3", "I24": "Marker squeaks x4", "I25": "Low hit", "I26": "Studio hum",
+    "I28": "Static burst + low hit", "I30": "Low tone", "I31": "Soft chime", "I32": "Pen", "I33": "Rising tone", "I34": "Heartbeat", "I35": "Heartbeat",
+    "I37": "Low tone", "I38": "Hum swell", "I40": "Breath", "I41": "Page", "I42": "PEN TOUCH (callback)", "I43": "Heartbeat", "I44": "Pen touch, low hit, black"
+  },
+  "twitch": {"I08": "light sharp", "I15": "light sharp", "I19": "light calm", "I21": "light calm", "I30": "light calm", "I36": "light calm", "I40": "light sharp", "I43": "light sharp"}
+}

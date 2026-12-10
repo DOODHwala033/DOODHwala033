@@ -1,0 +1,1 @@
+stills: n=44  L* 43.0  p5 11.4  p95 74.5  sat 0.34  warm +0.087  colourfulness 14.3

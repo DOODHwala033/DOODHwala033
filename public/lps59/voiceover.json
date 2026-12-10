@@ -1,0 +1,1421 @@
+[
+{
+"text": "imagine",
+"startMs": 275,
+"endMs": 675,
+"timestampMs": 275,
+"confidence": null
+},
+{
+"text": " saving",
+"startMs": 675,
+"endMs": 962,
+"timestampMs": 675,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 962,
+"endMs": 1038,
+"timestampMs": 962,
+"confidence": null
+},
+{
+"text": " entire",
+"startMs": 1038,
+"endMs": 1475,
+"timestampMs": 1038,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "world",
+"startMs": 1475,
+"endMs": 2075,
+"timestampMs": 1475,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "only",
+"startMs": 2575,
+"endMs": 2850,
+"timestampMs": 2575,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 2850,
+"endMs": 2938,
+"timestampMs": 2850,
+"confidence": null
+},
+{
+"text": " become",
+"startMs": 2938,
+"endMs": 3238,
+"timestampMs": 2938,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 3238,
+"endMs": 3325,
+"timestampMs": 3238,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 3325,
+"endMs": 3550,
+"timestampMs": 3325,
+"confidence": null
+},
+{
+"text": " person",
+"startMs": 3550,
+"endMs": 4163,
+"timestampMs": 3550,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 4163,
+"endMs": 4262,
+"timestampMs": 4163,
+"confidence": null
+},
+{
+"text": " needs",
+"startMs": 4262,
+"endMs": 4512,
+"timestampMs": 4262,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "saving",
+"startMs": 4512,
+"endMs": 4900,
+"timestampMs": 4512,
+"confidence": null
+},
+{
+"text": " from",
+"startMs": 4900,
+"endMs": 5375,
+"timestampMs": 4900,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "light",
+"startMs": 5575,
+"endMs": 5775,
+"timestampMs": 5575,
+"confidence": null
+},
+{
+"text": " yagami",
+"startMs": 5775,
+"endMs": 6362,
+"timestampMs": 5775,
+"confidence": null
+},
+{
+"text": " opens",
+"startMs": 6362,
+"endMs": 6687,
+"timestampMs": 6362,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 6687,
+"endMs": 6750,
+"timestampMs": 6687,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "black",
+"startMs": 6750,
+"endMs": 7075,
+"timestampMs": 6750,
+"confidence": null
+},
+{
+"text": " notebook",
+"startMs": 7075,
+"endMs": 7725,
+"timestampMs": 7075,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 7925,
+"endMs": 8150,
+"timestampMs": 7925,
+"confidence": null
+},
+{
+"text": " name",
+"startMs": 8150,
+"endMs": 8450,
+"timestampMs": 8150,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 8500,
+"endMs": 8750,
+"timestampMs": 8500,
+"confidence": null
+},
+{
+"text": " death",
+"startMs": 8750,
+"endMs": 9275,
+"timestampMs": 8750,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "then",
+"startMs": 9475,
+"endMs": 9587,
+"timestampMs": 9475,
+"confidence": null
+},
+{
+"text": " another",
+"startMs": 9587,
+"endMs": 10025,
+"timestampMs": 9587,
+"confidence": null
+},
+{
+"text": " then",
+"startMs": 10125,
+"endMs": 10350,
+"timestampMs": 10125,
+"confidence": null
+},
+{
+"text": " hundreds",
+"startMs": 10350,
+"endMs": 11050,
+"timestampMs": 10350,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "crime",
+"startMs": 11250,
+"endMs": 11525,
+"timestampMs": 11250,
+"confidence": null
+},
+{
+"text": " falls",
+"startMs": 11525,
+"endMs": 11875,
+"timestampMs": 11525,
+"confidence": null
+},
+{
+"text": " by",
+"startMs": 11875,
+"endMs": 12037,
+"timestampMs": 11875,
+"confidence": null
+},
+{
+"text": " seventy",
+"startMs": 12037,
+"endMs": 12400,
+"timestampMs": 12037,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "percent",
+"startMs": 12400,
+"endMs": 13000,
+"timestampMs": 12400,
+"confidence": null
+},
+{
+"text": " wars",
+"startMs": 13112,
+"endMs": 13400,
+"timestampMs": 13112,
+"confidence": null
+},
+{
+"text": " stop",
+"startMs": 13400,
+"endMs": 13925,
+"timestampMs": 13400,
+"confidence": null
+},
+{
+"text": " people",
+"startMs": 14025,
+"endMs": 14312,
+"timestampMs": 14025,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "begin",
+"startMs": 14312,
+"endMs": 14513,
+"timestampMs": 14312,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 14513,
+"endMs": 14587,
+"timestampMs": 14513,
+"confidence": null
+},
+{
+"text": " believe",
+"startMs": 14587,
+"endMs": 14963,
+"timestampMs": 14587,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 14963,
+"endMs": 15037,
+"timestampMs": 14963,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 15037,
+"endMs": 15100,
+"timestampMs": 15037,
+"confidence": null
+},
+{
+"text": " new",
+"startMs": 15100,
+"endMs": 15275,
+"timestampMs": 15100,
+"confidence": null
+},
+{
+"text": " god",
+"startMs": 15275,
+"endMs": 15850,
+"timestampMs": 15275,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "kira",
+"startMs": 16250,
+"endMs": 16775,
+"timestampMs": 16250,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 17225,
+"endMs": 17337,
+"timestampMs": 17225,
+"confidence": null
+},
+{
+"text": " becoming",
+"startMs": 17337,
+"endMs": 17725,
+"timestampMs": 17337,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 17725,
+"endMs": 17837,
+"timestampMs": 17725,
+"confidence": null
+},
+{
+"text": " god",
+"startMs": 17837,
+"endMs": 18200,
+"timestampMs": 17837,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "comes",
+"startMs": 18200,
+"endMs": 18463,
+"timestampMs": 18200,
+"confidence": null
+},
+{
+"text": " with",
+"startMs": 18463,
+"endMs": 18563,
+"timestampMs": 18463,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 18563,
+"endMs": 18625,
+"timestampMs": 18563,
+"confidence": null
+},
+{
+"text": " price",
+"startMs": 18625,
+"endMs": 19225,
+"timestampMs": 18625,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 19425,
+"endMs": 19500,
+"timestampMs": 19425,
+"confidence": null
+},
+{
+"text": " death",
+"startMs": 19500,
+"endMs": 19750,
+"timestampMs": 19500,
+"confidence": null
+},
+{
+"text": " god",
+"startMs": 19750,
+"endMs": 20100,
+"timestampMs": 19750,
+"confidence": null
+},
+{
+"text": " offers",
+"startMs": 20100,
+"endMs": 20450,
+"timestampMs": 20100,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "light",
+"startMs": 20450,
+"endMs": 20638,
+"timestampMs": 20450,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 20638,
+"endMs": 20725,
+"timestampMs": 20638,
+"confidence": null
+},
+{
+"text": " power",
+"startMs": 20725,
+"endMs": 21013,
+"timestampMs": 20725,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 21013,
+"endMs": 21100,
+"timestampMs": 21013,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "see",
+"startMs": 21100,
+"endMs": 21300,
+"timestampMs": 21100,
+"confidence": null
+},
+{
+"text": " anyone's",
+"startMs": 21300,
+"endMs": 21675,
+"timestampMs": 21300,
+"confidence": null
+},
+{
+"text": " name",
+"startMs": 21675,
+"endMs": 22250,
+"timestampMs": 21675,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 22450,
+"endMs": 22550,
+"timestampMs": 22450,
+"confidence": null
+},
+{
+"text": " cost",
+"startMs": 22550,
+"endMs": 22925,
+"timestampMs": 22550,
+"confidence": null
+},
+{
+"text": " half",
+"startMs": 23000,
+"endMs": 23212,
+"timestampMs": 23000,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 23212,
+"endMs": 23375,
+"timestampMs": 23212,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "remaining",
+"startMs": 23375,
+"endMs": 23825,
+"timestampMs": 23375,
+"confidence": null
+},
+{
+"text": " life",
+"startMs": 23825,
+"endMs": 24375,
+"timestampMs": 23825,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "light",
+"startMs": 24775,
+"endMs": 24963,
+"timestampMs": 24775,
+"confidence": null
+},
+{
+"text": " refuses",
+"startMs": 24963,
+"endMs": 25775,
+"timestampMs": 24963,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "his",
+"startMs": 25975,
+"endMs": 26150,
+"timestampMs": 25975,
+"confidence": null
+},
+{
+"text": " life",
+"startMs": 26150,
+"endMs": 26425,
+"timestampMs": 26150,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 26425,
+"endMs": 26588,
+"timestampMs": 26425,
+"confidence": null
+},
+{
+"text": " too",
+"startMs": 26588,
+"endMs": 26800,
+"timestampMs": 26588,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "valuable",
+"startMs": 26800,
+"endMs": 27575,
+"timestampMs": 26800,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "remember",
+"startMs": 27775,
+"endMs": 28175,
+"timestampMs": 27775,
+"confidence": null
+},
+{
+"text": " that",
+"startMs": 28175,
+"endMs": 28675,
+"timestampMs": 28175,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "because",
+"startMs": 29525,
+"endMs": 29825,
+"timestampMs": 29525,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 29825,
+"endMs": 29925,
+"timestampMs": 29825,
+"confidence": null
+},
+{
+"text": " notebook",
+"startMs": 29925,
+"endMs": 30350,
+"timestampMs": 29925,
+"confidence": null
+},
+{
+"text": " doesn't",
+"startMs": 30350,
+"endMs": 30625,
+"timestampMs": 30350,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "take",
+"startMs": 30625,
+"endMs": 30837,
+"timestampMs": 30625,
+"confidence": null
+},
+{
+"text": " away",
+"startMs": 30837,
+"endMs": 31087,
+"timestampMs": 30837,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 31087,
+"endMs": 31225,
+"timestampMs": 31087,
+"confidence": null
+},
+{
+"text": " humanity",
+"startMs": 31225,
+"endMs": 31750,
+"timestampMs": 31225,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "all",
+"startMs": 31750,
+"endMs": 31913,
+"timestampMs": 31750,
+"confidence": null
+},
+{
+"text": " at",
+"startMs": 31913,
+"endMs": 32000,
+"timestampMs": 31913,
+"confidence": null
+},
+{
+"text": " once",
+"startMs": 32000,
+"endMs": 32600,
+"timestampMs": 32000,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "it",
+"startMs": 32800,
+"endMs": 32925,
+"timestampMs": 32800,
+"confidence": null
+},
+{
+"text": " takes",
+"startMs": 32925,
+"endMs": 33187,
+"timestampMs": 32925,
+"confidence": null
+},
+{
+"text": " it",
+"startMs": 33187,
+"endMs": 33300,
+"timestampMs": 33187,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 33300,
+"endMs": 33525,
+"timestampMs": 33300,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "name",
+"startMs": 33525,
+"endMs": 33787,
+"timestampMs": 33525,
+"confidence": null
+},
+{
+"text": " at",
+"startMs": 33787,
+"endMs": 33862,
+"timestampMs": 33787,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 33862,
+"endMs": 33925,
+"timestampMs": 33862,
+"confidence": null
+},
+{
+"text": " time",
+"startMs": 33925,
+"endMs": 34550,
+"timestampMs": 33925,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "twelve",
+"startMs": 34750,
+"endMs": 35062,
+"timestampMs": 34750,
+"confidence": null
+},
+{
+"text": " fbi",
+"startMs": 35062,
+"endMs": 35675,
+"timestampMs": 35062,
+"confidence": null
+},
+{
+"text": " agents",
+"startMs": 35675,
+"endMs": 36250,
+"timestampMs": 35675,
+"confidence": null
+},
+{
+"text": " men",
+"startMs": 36362,
+"endMs": 36587,
+"timestampMs": 36362,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "who",
+"startMs": 36587,
+"endMs": 36687,
+"timestampMs": 36587,
+"confidence": null
+},
+{
+"text": " were",
+"startMs": 36687,
+"endMs": 36800,
+"timestampMs": 36687,
+"confidence": null
+},
+{
+"text": " simply",
+"startMs": 36800,
+"endMs": 37125,
+"timestampMs": 36800,
+"confidence": null
+},
+{
+"text": " doing",
+"startMs": 37125,
+"endMs": 37362,
+"timestampMs": 37125,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "their",
+"startMs": 37362,
+"endMs": 37500,
+"timestampMs": 37362,
+"confidence": null
+},
+{
+"text": " jobs",
+"startMs": 37500,
+"endMs": 38150,
+"timestampMs": 37500,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "gone",
+"startMs": 38600,
+"endMs": 39125,
+"timestampMs": 38600,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 39325,
+"endMs": 39400,
+"timestampMs": 39325,
+"confidence": null
+},
+{
+"text": " man",
+"startMs": 39400,
+"endMs": 39712,
+"timestampMs": 39400,
+"confidence": null
+},
+{
+"text": " challenges",
+"startMs": 39712,
+"endMs": 40187,
+"timestampMs": 39712,
+"confidence": null
+},
+{
+"text": " him",
+"startMs": 40187,
+"endMs": 40475,
+"timestampMs": 40187,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "on",
+"startMs": 40475,
+"endMs": 40625,
+"timestampMs": 40475,
+"confidence": null
+},
+{
+"text": " live",
+"startMs": 40625,
+"endMs": 40925,
+"timestampMs": 40625,
+"confidence": null
+},
+{
+"text": " television",
+"startMs": 40925,
+"endMs": 41750,
+"timestampMs": 40925,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "gone",
+"startMs": 42200,
+"endMs": 42725,
+"timestampMs": 42200,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 42925,
+"endMs": 43000,
+"timestampMs": 42925,
+"confidence": null
+},
+{
+"text": " boy",
+"startMs": 43000,
+"endMs": 43237,
+"timestampMs": 43000,
+"confidence": null
+},
+{
+"text": " who",
+"startMs": 43237,
+"endMs": 43350,
+"timestampMs": 43237,
+"confidence": null
+},
+{
+"text": " once",
+"startMs": 43350,
+"endMs": 43575,
+"timestampMs": 43350,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "punished",
+"startMs": 43575,
+"endMs": 43950,
+"timestampMs": 43575,
+"confidence": null
+},
+{
+"text": " evil",
+"startMs": 43950,
+"endMs": 44375,
+"timestampMs": 43950,
+"confidence": null
+},
+{
+"text": " now",
+"startMs": 44375,
+"endMs": 44737,
+"timestampMs": 44375,
+"confidence": null
+},
+{
+"text": " punishes",
+"startMs": 44737,
+"endMs": 45200,
+"timestampMs": 44737,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "anyone",
+"startMs": 45200,
+"endMs": 45550,
+"timestampMs": 45200,
+"confidence": null
+},
+{
+"text": " standing",
+"startMs": 45550,
+"endMs": 45987,
+"timestampMs": 45550,
+"confidence": null
+},
+{
+"text": " in",
+"startMs": 45987,
+"endMs": 46062,
+"timestampMs": 45987,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 46062,
+"endMs": 46225,
+"timestampMs": 46062,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "way",
+"startMs": 46225,
+"endMs": 46775,
+"timestampMs": 46225,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 47275,
+"endMs": 47387,
+"timestampMs": 47275,
+"confidence": null
+},
+{
+"text": " then",
+"startMs": 47387,
+"endMs": 47575,
+"timestampMs": 47387,
+"confidence": null
+},
+{
+"text": " comes",
+"startMs": 47575,
+"endMs": 47900,
+"timestampMs": 47575,
+"confidence": null
+},
+{
+"text": " misa",
+"startMs": 47900,
+"endMs": 48475,
+"timestampMs": 47900,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "a",
+"startMs": 48675,
+"endMs": 48750,
+"timestampMs": 48675,
+"confidence": null
+},
+{
+"text": " girl",
+"startMs": 48750,
+"endMs": 49087,
+"timestampMs": 48750,
+"confidence": null
+},
+{
+"text": " who",
+"startMs": 49087,
+"endMs": 49225,
+"timestampMs": 49087,
+"confidence": null
+},
+{
+"text": " loves",
+"startMs": 49225,
+"endMs": 49462,
+"timestampMs": 49225,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "him",
+"startMs": 49462,
+"endMs": 49587,
+"timestampMs": 49462,
+"confidence": null
+},
+{
+"text": " enough",
+"startMs": 49587,
+"endMs": 49825,
+"timestampMs": 49587,
+"confidence": null
+},
+{
+"text": " to",
+"startMs": 49825,
+"endMs": 49950,
+"timestampMs": 49825,
+"confidence": null
+},
+{
+"text": " sacrifice",
+"startMs": 49950,
+"endMs": 50712,
+"timestampMs": 49950,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "half",
+"startMs": 50712,
+"endMs": 50962,
+"timestampMs": 50712,
+"confidence": null
+},
+{
+"text": " her",
+"startMs": 50962,
+"endMs": 51075,
+"timestampMs": 50962,
+"confidence": null
+},
+{
+"text": " remaining",
+"startMs": 51075,
+"endMs": 51525,
+"timestampMs": 51075,
+"confidence": null
+},
+{
+"text": " life",
+"startMs": 51525,
+"endMs": 52100,
+"timestampMs": 51525,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "not",
+"startMs": 52300,
+"endMs": 52500,
+"timestampMs": 52300,
+"confidence": null
+},
+{
+"text": " once",
+"startMs": 52500,
+"endMs": 53025,
+"timestampMs": 52500,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "twice",
+"startMs": 53525,
+"endMs": 54075,
+"timestampMs": 53525,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 54275,
+"endMs": 54350,
+"timestampMs": 54275,
+"confidence": null
+},
+{
+"text": " price",
+"startMs": 54350,
+"endMs": 54625,
+"timestampMs": 54350,
+"confidence": null
+},
+{
+"text": " light",
+"startMs": 54625,
+"endMs": 54837,
+"timestampMs": 54625,
+"confidence": null
+},
+{
+"text": " refused",
+"startMs": 54837,
+"endMs": 55212,
+"timestampMs": 54837,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "to",
+"startMs": 55212,
+"endMs": 55300,
+"timestampMs": 55212,
+"confidence": null
+},
+{
+"text": " pay",
+"startMs": 55300,
+"endMs": 55850,
+"timestampMs": 55300,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "he",
+"startMs": 56600,
+"endMs": 56700,
+"timestampMs": 56600,
+"confidence": null
+},
+{
+"text": " lets",
+"startMs": 56700,
+"endMs": 56887,
+"timestampMs": 56700,
+"confidence": null
+},
+{
+"text": " her",
+"startMs": 56887,
+"endMs": 57000,
+"timestampMs": 56887,
+"confidence": null
+},
+{
+"text": " pay",
+"startMs": 57000,
+"endMs": 57237,
+"timestampMs": 57000,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "instead",
+"startMs": 57237,
+"endMs": 57900,
+"timestampMs": 57237,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "and",
+"startMs": 58350,
+"endMs": 58462,
+"timestampMs": 58350,
+"confidence": null
+},
+{
+"text": " when",
+"startMs": 58462,
+"endMs": 58587,
+"timestampMs": 58462,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 58587,
+"endMs": 58750,
+"timestampMs": 58587,
+"confidence": null
+},
+{
+"text": " perfect",
+"startMs": 58750,
+"endMs": 59150,
+"timestampMs": 58750,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "world",
+"startMs": 59150,
+"endMs": 59500,
+"timestampMs": 59150,
+"confidence": null
+},
+{
+"text": " finally",
+"startMs": 59500,
+"endMs": 59875,
+"timestampMs": 59500,
+"confidence": null
+},
+{
+"text": " collapses",
+"startMs": 59875,
+"endMs": 60650,
+"timestampMs": 59875,
+"confidence": null
+},
+{
+"text": " the",
+"startMs": 60750,
+"endMs": 60850,
+"timestampMs": 60750,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "mighty",
+"startMs": 60850,
+"endMs": 61125,
+"timestampMs": 60850,
+"confidence": null
+},
+{
+"text": " kira",
+"startMs": 61125,
+"endMs": 61425,
+"timestampMs": 61125,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 61425,
+"endMs": 61550,
+"timestampMs": 61425,
+"confidence": null
+},
+{
+"text": " on",
+"startMs": 61550,
+"endMs": 61687,
+"timestampMs": 61550,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "his",
+"startMs": 61687,
+"endMs": 61850,
+"timestampMs": 61687,
+"confidence": null
+},
+{
+"text": " knees",
+"startMs": 61850,
+"endMs": 62400,
+"timestampMs": 61850,
+"confidence": null
+},
+{
+"text": " begging",
+"startMs": 62500,
+"endMs": 62850,
+"timestampMs": 62500,
+"confidence": null
+},
+{
+"text": " for",
+"startMs": 62850,
+"endMs": 62962,
+"timestampMs": 62850,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "his",
+"startMs": 62962,
+"endMs": 63125,
+"timestampMs": 62962,
+"confidence": null
+},
+{
+"text": " life",
+"startMs": 63125,
+"endMs": 63725,
+"timestampMs": 63125,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "ryuk",
+"startMs": 64225,
+"endMs": 64512,
+"timestampMs": 64225,
+"confidence": null
+},
+{
+"text": " opens",
+"startMs": 64512,
+"endMs": 64837,
+"timestampMs": 64512,
+"confidence": null
+},
+{
+"text": " his",
+"startMs": 64837,
+"endMs": 65000,
+"timestampMs": 64837,
+"confidence": null
+},
+{
+"text": " notebook",
+"startMs": 65000,
+"endMs": 65650,
+"timestampMs": 65000,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "one",
+"startMs": 65850,
+"endMs": 66075,
+"timestampMs": 65850,
+"confidence": null
+},
+{
+"text": " name",
+"startMs": 66075,
+"endMs": 66375,
+"timestampMs": 66075,
+"confidence": null
+},
+{
+"text": " one",
+"startMs": 66425,
+"endMs": 66675,
+"timestampMs": 66425,
+"confidence": null
+},
+{
+"text": " death",
+"startMs": 66675,
+"endMs": 67200,
+"timestampMs": 66675,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "but",
+"startMs": 67580,
+"endMs": 67705,
+"timestampMs": 67580,
+"confidence": null
+},
+{
+"text": " this",
+"startMs": 67705,
+"endMs": 67905,
+"timestampMs": 67705,
+"confidence": null
+},
+{
+"text": " time",
+"startMs": 67905,
+"endMs": 68505,
+"timestampMs": 67905,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "the",
+"startMs": 69405,
+"endMs": 69480,
+"timestampMs": 69405,
+"confidence": null
+},
+{
+"text": " name",
+"startMs": 69480,
+"endMs": 69780,
+"timestampMs": 69480,
+"confidence": null
+},
+{
+"text": " is",
+"startMs": 69780,
+"endMs": 69942,
+"timestampMs": 69780,
+"confidence": null
+},
+{
+"text": " light",
+"startMs": 69942,
+"endMs": 70205,
+"timestampMs": 69942,
+"confidence": null,
+"pageBreakAfter": true
+},
+{
+"text": "yagami",
+"startMs": 70205,
+"endMs": 71005,
+"timestampMs": 70205,
+"confidence": null,
+"pageBreakAfter": true
+}
+]

@@ -15,7 +15,11 @@ the five dressed sets, the 47-shot storyboard, the premium PDF and the sound mix
 - the `gown` wear;
 - the `cigar`, `wineglass` and `card` props.
 
-Continue it with `/lps-build-scenes` (an animation polish pass), then `/lps-render-qa`.
+EP58 is rendered (`examples/EP58_final.mp4`). **EP59 "Could Light Win Without Losing His Humanity?" (`src/LpsEp59`)** is
+planned and mixed, ready for `/lps-render-qa`. It is the worked example of:
+- a progressive grade (`GRADE` per clip);
+- the `pigtails` hairstyle and the `eyeGlow` look field;
+- a recurring sound and picture motif (the pen touch at I02/I06/I42/I44).
 
 **Style reference:** the Polystick (Low Poly Stick) channel. The study is `docs/research/24-reference-polystick-study.md`
 and the rules are `.agents/rules/10-reference-style.md`. Its frames are in `reference/`. Compare boards side by side with

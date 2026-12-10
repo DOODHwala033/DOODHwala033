@@ -398,3 +398,19 @@ Object.assign(EXTRA_POSES, {
   guest_door: { legL: { lift: 0.03, out: 0.07, knee: 0.04 }, legR: { lift: -0.02, out: 0.07, knee: 0.03 }, armL: { lift: 0.2, out: 0.05, elbow: 0.6, curl: 0.35 }, armR: { lift: 0.55, out: 0.12, elbow: 1.25, curl: 0.2, twist: 0.4 }, spine: 0.02, headPitch: 0.04 },
   cop_stand: { legL: { lift: 0.0, out: 0.1, knee: 0.04 }, legR: { lift: 0.0, out: 0.1, knee: 0.04 }, armL: { lift: 0.08, out: 0.12, elbow: 0.25, curl: 0.6 }, armR: { lift: 0.08, out: 0.12, elbow: 0.25, curl: 0.6 }, spine: 0.0, headPitch: 0.0 },
 });
+
+// ---- EP59 "Could Light Win Without Losing His Humanity?"
+Object.assign(EXTRA_POSES, {
+  // Light: standing with the notebook held at the chest; watching (arms folded, chin up); on his knees, one hand reaching
+  light_hold: { legL: { lift: 0.02, out: 0.07, knee: 0.04 }, legR: { lift: -0.02, out: 0.07, knee: 0.03 }, armL: { lift: 0.62, out: -0.2, elbow: 1.55, curl: 0.5, twist: -0.6 }, armR: { lift: 0.1, out: 0.1, elbow: 0.3, curl: 0.4 }, spine: 0.0, headPitch: 0.05 },
+  light_watch: { legL: { lift: 0.0, out: 0.08, knee: 0.03 }, legR: { lift: 0.0, out: 0.08, knee: 0.03 }, armL: { lift: 0.55, out: -0.3, elbow: 2.0, curl: 0.5, twist: -0.8 }, armR: { lift: 0.5, out: -0.32, elbow: 2.05, curl: 0.5, twist: -0.8 }, spine: -0.04, headPitch: -0.06 },
+  light_kneel: { legL: { lift: 1.45, out: 0.12, knee: 2.5, foot: 0.4 }, legR: { lift: 0.2, out: 0.12, knee: 2.35, foot: 0.4 }, hipDrop: 0.52, armL: { lift: 0.3, out: 0.1, elbow: 0.6, curl: 0.6 }, armR: { lift: 1.25, out: 0.0, elbow: 0.25, curl: 0.25 }, spine: 0.25, headPitch: -0.2 },
+  // Ryuk: hunched over the notebook, writing
+  ryuk_write: { legL: { lift: 0.05, out: 0.12, knee: 0.15 }, legR: { lift: -0.05, out: 0.12, knee: 0.12 }, armL: { lift: 0.75, out: -0.1, elbow: 1.45, curl: 0.5, twist: -0.5 }, armR: { lift: 0.82, out: -0.08, elbow: 1.5, curl: 0.7, twist: -0.4 }, spine: 0.45, headPitch: 0.4 },
+  // Misa: standing, hands clasped, devoted; signing the page standing (notebook in the left hand, pen in the right)
+  // the TV challenger: seated at the news desk, then the heart attack (slumped over the desk)
+  anchor_slump: { legL: { lift: 1.45, out: 0.12, knee: 1.5 }, legR: { lift: 1.45, out: 0.12, knee: 1.5 }, hipDrop: 0.42, armL: { lift: 0.9, out: 0.1, elbow: 0.6, curl: 0.6 }, armR: { lift: 0.75, out: -0.15, elbow: 1.9, curl: 0.95, twist: -0.4 }, spine: 0.85, headPitch: 0.5, headRoll: 0.25 },
+  misa_stand: { legL: { lift: 0.0, out: 0.05, knee: 0.03 }, legR: { lift: 0.0, out: 0.05, knee: 0.06 }, armL: { lift: 0.3, out: -0.2, elbow: 1.2, curl: 0.4, twist: -0.6 }, armR: { lift: 0.3, out: -0.2, elbow: 1.25, curl: 0.4, twist: -0.6 }, spine: 0.04, headPitch: 0.06, headRoll: 0.1 },
+  misa_sign: { legL: { lift: 0.0, out: 0.05, knee: 0.03 }, legR: { lift: 0.0, out: 0.05, knee: 0.06 }, armL: { lift: 0.75, out: -0.15, elbow: 1.5, curl: 0.5, twist: -0.6 }, armR: { lift: 0.8, out: -0.1, elbow: 1.45, curl: 0.7, twist: -0.4 }, spine: 0.15, headPitch: 0.35 },
+});
+

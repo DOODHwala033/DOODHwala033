@@ -3,7 +3,7 @@
 // neck, high narrow shoulders, long tube arms, mitten hands with 4 sausage
 // fingers + thumb. FK groups: a limb points down (-Y); character faces +Z.
 import { useMemo } from "react";
-import { BackSide, CanvasTexture, FrontSide, Quaternion, SRGBColorSpace, Vector3 } from "three";
+import { AdditiveBlending, BackSide, CanvasTexture, FrontSide, Quaternion, SRGBColorSpace, Vector3 } from "three";
 import {
   EGG_Y, FOREARM, HEAD_CY, HEAD_R, HIP_X, HIP_Y, NECK_BASE, SHIN, SHOULDER_X, SHOULDER_Y, THIGH, UPPER_ARM,
   type Arm, type Expr, type Leg, type Look, type Pose,
@@ -827,6 +827,18 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
       ))}
       {showFace && !masked && !iron && !look.cowl ? (
         <>
+          {/* EP59 eyeGlow: the Shinigami eyes; a hot core + a soft additive halo over each eye */}
+          {look.eyeGlow
+            ? [-1, 1].map((s) => {
+                const p = egg(sph(0.5 + s * EYE_DU, EYE_V, R * 1.03));
+                return (
+                  <group key={`eg${s}`} position={p}>
+                    <mesh><sphereGeometry args={[0.012, 10, 8]} /><meshBasicMaterial color={look.eyeGlow} transparent opacity={0.85} blending={AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
+                    <mesh><sphereGeometry args={[0.034, 12, 10]} /><meshBasicMaterial color={look.eyeGlow} transparent opacity={0.28} blending={AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
+                  </group>
+                );
+              })
+            : null}
           {/* nose bump + pink tip */}
           {(() => {
             const n = egg(sph(0.5, NOSE_V, R));
@@ -1182,6 +1194,31 @@ export const LpsHead: React.FC<{ look: Look; expr: Expr; masked?: boolean }> = (
           </group>
           {[-1, 1].map((s) => (
             <Ball key={s} r={0.04} c={hairDark} p={[s * R * 0.95, R * EGG_Y * 0.55, -R * 0.2]} />
+          ))}
+        </>
+      ) : null}
+      {look.hairStyle === "pigtails" ? (
+        <>
+          {/* EP59 Misa: a smooth crown with straight bangs, two long pigtails tied high on the sides, hanging to the shoulders */}
+          <group scale={[1, EGG_Y, 0.96]}>
+            <mesh>
+              <sphereGeometry args={[R * 1.08, 40, 24, Math.PI * 0.78, Math.PI * 1.44, 0, 1.75]} />
+              <meshStandardMaterial color={look.hair} roughness={0.5} side={2} />
+            </mesh>
+            <mesh rotation={[0.3, 0, 0]}>
+              <sphereGeometry args={[R * 1.07, 40, 24, 0, Math.PI * 2, 0, 0.92]} />
+              <M c={look.hair} r={0.5} />
+            </mesh>
+          </group>
+          {[-1, 1].map((s) => (
+            <group key={s} position={[s * R * 0.92, R * EGG_Y * 0.62, -R * 0.2]} rotation={[0.18, 0, s * 0.22]}>
+              <Ball r={0.03} c="#141418" p={[0, 0, 0]} />
+              <Ball r={0.05} c={look.hair} p={[s * 0.01, -0.05, 0]} />
+              <mesh position={[s * 0.01, -0.24, 0]} castShadow>
+                <cylinderGeometry args={[0.045, 0.012, 0.38, 12]} />
+                <M c={look.hair} r={0.5} />
+              </mesh>
+            </group>
           ))}
         </>
       ) : null}

@@ -97,6 +97,19 @@ The style reference is the Polystick video you chose.
   colourfulness measured under each frame.
 - **For true frame-by-frame comparison:** put the reference MP4 in `reference/` and follow the study doc.
 
+### EP59 (Light: "Could Light Win Without Losing His Humanity?"): ready to render
+- **Done:**
+  - the voice, checked word for word;
+  - the cast: new Misa with pigtails, a gown and glowing red Shinigami eyes; Light's dark-suit variant;
+  - six dressed sets, progressively darker: the sunlit room, the KIRA plaza, the task-force board, the TV studio,
+    Misa's room, the warehouse;
+  - the 44-shot storyboard with a split-screen frame 0;
+  - the premium PDF (`examples/EP59_storyboard_premium.pdf`) and the model sheet;
+  - the clean sound mix;
+  - thumbnails (`examples/EP59_thumbnail*.png`).
+- **Next:**
+  > /lps-render-qa EP59 (optionally /lps-build-scenes first for an extra animation polish)
+
 ## 5. Render settings
 
 - **A desktop with a GPU:** `npx remotion render LpsEpNN out/lps_epNN_video.mp4 --muted`.
@@ -115,7 +128,8 @@ The style reference is the Polystick video you chose.
 | `docs/research/` | Frame study, camera and lighting measurements, script craft |
 | `src/Lps/` | Shared library: characters, wardrobe, faces, hands, bio kit, physics kit, textures, lights, captions, sheets, thumbnails |
 | `src/LpsEp54…57/` | Four finished episodes (EP57 is the template) |
-| `src/LpsEp58/` | EP58 Columbo vs Hannibal, planned + mixed, ready for the animation polish and render |
+| `src/LpsEp58/` | EP58 Columbo vs Hannibal (rendered: `examples/EP58_final.mp4`) |
+| `src/LpsEp59/` | EP59 Light (planned + mixed, ready to render) |
 | `reference/` | The style reference frames (Polystick) |
 | `src/LpsEp02`, `src/LpsEp03`, `src/InkMan`, `src/Ep42` | Shared motion, FK, set types, the camera rig and the physics core the episodes import |
 | `scripts/` | Voice, timing, stills, PDF, mix (one per episode), QA, scaffolder |

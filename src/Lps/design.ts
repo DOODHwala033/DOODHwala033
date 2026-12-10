@@ -5,7 +5,7 @@
 // neck (~0.65 head), high narrow shoulders, smooth shading everywhere.
 
 export type CharId = "shika" | "redjohn" | "follower" | "lawl" | "cop" | "labtech" | "fbi" | "student" | "sheriff" | "gojo" | "doom" | "doombot" | "kid" | "thug" | "light" | "ryuk" | "jotaro" | "starplat" | "doll" | "guard" | "player" | "oldman" | "johan" | "walter" | "henchman" | "batman" | "makima" | "swat" | "citizen" | "doom53" | "mahoraga" | "tsmaster" | "jane" | "dexter" | "detective" | "alfred" | "bruce" | "light55" | "doctor" | "puppet" | "l56" | "johan56" | "watari" | "vic1" | "vic2" | "vic3" | "dd" | "scp096" | "mtf"
-  | "columbo" | "hannibal" | "guest1" | "guest2" | "guest3" | "guest4";
+  | "columbo" | "hannibal" | "guest1" | "guest2" | "guest3" | "guest4" | "misa";
 
 export const H = 1.8; // reference height (m); each character scales from it
 export const HEADS = 6.6;
@@ -37,7 +37,7 @@ export type Look = {
   nose: string;
   silhouette?: boolean;
   mask?: boolean;
-  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "neat" | "braid" | "curly" | "slick" | "none";
+  hairStyle?: "ponytail" | "messy" | "short" | "spiky" | "flow" | "bob" | "neat" | "braid" | "curly" | "slick" | "pigtails" | "none";
   eyeBags?: boolean; // L's insomnia rings
   barefoot?: boolean;
   tie?: string;
@@ -96,6 +96,8 @@ export type Look = {
   lensColor?: string; // cowl lens colour (default white)
   blankFace?: boolean; // SCP-096: no features but two faint hollows (the face is never shown)
   armLen?: number; // arm length multiplier (096's long arms)
+  // ---- EP59
+  eyeGlow?: string; // glowing eyes (the Shinigami eye deal): additive glow colour over each eye
 };
 
 export const LOOKS: Record<CharId, Look> = {
@@ -352,7 +354,14 @@ export const LOOKS: Record<CharId, Look> = {
   guest4: {
     id: "guest4", height: 1.68, skin: "#E6BC9C", hair: "#3A1E16", brow: "#3A1E16", top: "#8A1A2A", top2: "#C9A84A",
     sleeve: "#8A1A2A", pants: "#8A1A2A", shoes: "#3A0E14", nose: "#D8A08A", hairStyle: "braid", wear: "gown", iris: "#6A3A2A",
+  },  // ---- EP59 "Could Light Win Without Losing His Humanity?"
+  // Misa: long blonde hair in two high pigtails, big eyes (red after the deal: episode variant), the gothic black gown
+  // with a dark-red sash
+  misa: {
+    id: "misa", height: 1.6, skin: "#F6E0D0", hair: "#F2D48A", brow: "#D8B86A", top: "#16161C", top2: "#6A0E1C",
+    sleeve: "#16161C", pants: "#16161C", shoes: "#16161C", nose: "#EDB4A4", hairStyle: "pigtails", wear: "gown", iris: "#7A5A3A",
   },
+
 
   thug: {
     id: "thug", height: 1.86, skin: "#D7A983", hair: "#1C1C1C", brow: "#1C1C1C", top: "#7A2E2E", top2: "#5E2222",
@@ -396,6 +405,12 @@ export const EXPRESSIONS: Record<string, Expr> = {
   guest_happy: { lidL: 0.1, lidR: 0.1, mouth: "smile", blush: 0.2 },
   guest_puzzled: { lidL: 0.15, lidR: 0.15, mouth: "frown", browAng: -0.3, browY: 0.01, gaze: [0.3, 0.3] },
   cop_stern: { lidL: 0.25, lidR: 0.25, mouth: "flat", browAng: 0.25 },
+  // EP59
+  light_beg: { lidL: 0, lidR: 0, pupil: 0.55, mouth: "open", browAng: -0.45, browY: 0.012, tears: 0.6 },
+  light_cold: { lidL: 0.35, lidR: 0.35, mouth: "flat", browAng: 0.22, pupil: 0.7 },
+  light_wrong: { lidL: 0.3, lidR: 0.3, mouth: "grin", browAng: 0.3, pupil: 0.6 },
+  misa_smile: { lidL: 0.05, lidR: 0.05, mouth: "smile", blush: 0.35 },
+  misa_love: { lidL: 0, lidR: 0, mouth: "smile", closedArc: true, blush: 0.45 },
   mtf_open: { lidL: 0, lidR: 0, mouth: "o", pupil: 0.55, browY: 0.006 },
   scp_none: { lidL: 0, lidR: 0, mouth: "none" },
   // EP56

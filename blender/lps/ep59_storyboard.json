@@ -1,0 +1,2130 @@
+{
+ "fps": 30,
+ "title": "Could Light Win Without Losing His Humanity?",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": "I01",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.6,
+   "set": "room",
+   "size": "MS",
+   "caption": "imagine saving the entire world",
+   "cam": {
+    "target": "light.head",
+    "az": 60,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "Warm sunlight through the window: an innocent student at his desk, textbooks, the shaft of sun with dust.",
+   "mech": "Pen poised; a slow breath; sunlight on his face.",
+   "fx": [
+    "sun shaft",
+    "dust"
+   ],
+   "sfx": [
+    "birdsong chirp (short)"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    0.0,
+    1.6
+   ]
+  },
+  {
+   "id": "I02",
+   "clip": 1,
+   "line": 1,
+   "dur": 1.2,
+   "set": "room",
+   "size": "INSERT",
+   "caption": "the entire world",
+   "cam": {
+    "target": "r.page",
+    "az": 10,
+    "el": 60,
+    "dist": 0.5,
+    "lens": 45,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "The pen touches the white page.",
+   "mech": "The nib lands: the motif sound.",
+   "fx": [
+    "blank page"
+   ],
+   "sfx": [
+    "pen touch (the motif)"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    1.6,
+    2.8
+   ]
+  },
+  {
+   "id": "I03",
+   "clip": 1,
+   "line": 2,
+   "dur": 1.8,
+   "set": "room",
+   "size": "CU",
+   "caption": "only to become the one person it needs saving from",
+   "cam": {
+    "target": "light.head",
+    "az": 20,
+    "el": 2,
+    "dist": 0.9,
+    "lens": 50,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ],
+      [
+       24,
+       "light_write",
+       "light_wrong"
+      ]
+     ]
+    }
+   ],
+   "action": "Close on his face: the polite smile slowly turns wrong.",
+   "mech": "The smile widens one notch too far; eyes narrow.",
+   "fx": [],
+   "sfx": [
+    "low tone"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    2.8,
+    4.6
+   ]
+  },
+  {
+   "id": "I04",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.2,
+   "set": "room",
+   "size": "MS",
+   "caption": "light yagami opens a black notebook",
+   "cam": {
+    "target": "light.chest",
+    "az": -30,
+    "el": 12,
+    "dist": 1.8,
+    "lens": 36,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "He lays the black notebook on the desk, cover closed.",
+   "mech": "Hands set it square.",
+   "fx": [],
+   "sfx": [
+    "notebook thump"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    4.6,
+    5.8
+   ]
+  },
+  {
+   "id": "I05",
+   "clip": 2,
+   "line": 3,
+   "dur": 1.0,
+   "set": "room",
+   "size": "INSERT",
+   "caption": "black notebook",
+   "cam": {
+    "target": "r.note",
+    "az": 180,
+    "el": 60,
+    "dist": 0.7,
+    "lens": 42,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_calm"
+      ]
+     ]
+    }
+   ],
+   "action": "The cover opens: aged off-white pages.",
+   "mech": "The cover swings open.",
+   "fx": [],
+   "sfx": [
+    "page creak"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    5.8,
+    6.8
+   ]
+  },
+  {
+   "id": "I06",
+   "clip": 2,
+   "line": 4,
+   "dur": 1.6,
+   "set": "room",
+   "size": "ECU",
+   "caption": "one name one death",
+   "cam": {
+    "target": "r.page",
+    "az": 10,
+    "el": 60,
+    "dist": 0.45,
+    "lens": 50,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "kira_focus"
+      ]
+     ]
+    }
+   ],
+   "action": "ONE NAME: the pen writes a line on the page.",
+   "mech": "The nib draws the line.",
+   "fx": [
+    "live handwriting"
+   ],
+   "sfx": [
+    "pen scratch",
+    "heartbeat"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    6.8,
+    8.4
+   ]
+  },
+  {
+   "id": "I07",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.0,
+   "set": "room",
+   "size": "INSERT",
+   "caption": "then another",
+   "cam": {
+    "target": "r.page",
+    "az": -10,
+    "el": 55,
+    "dist": 0.55,
+    "lens": 45,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "kira_focus"
+      ]
+     ]
+    }
+   ],
+   "action": "Another name, then the page fills.",
+   "mech": "Faster strokes.",
+   "fx": [],
+   "sfx": [
+    "pen scratch x2"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    8.4,
+    9.4
+   ]
+  },
+  {
+   "id": "I08",
+   "clip": 2,
+   "line": 5,
+   "dur": 1.0,
+   "set": "room",
+   "size": "CU",
+   "caption": "then hundreds",
+   "cam": {
+    "target": "light.head",
+    "az": -25,
+    "el": 6,
+    "dist": 0.9,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "kira_focus"
+      ]
+     ]
+    }
+   ],
+   "action": "His face lit from below by the page, writing faster.",
+   "mech": "Shoulder drives the writing rhythm.",
+   "fx": [],
+   "sfx": [
+    "page flips"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    9.4,
+    10.4
+   ]
+  },
+  {
+   "id": "I09",
+   "clip": 2,
+   "line": 6,
+   "dur": 1.6,
+   "set": "city",
+   "size": "WIDE",
+   "caption": "crime falls by seventy percent",
+   "cam": {
+    "target": "c.center",
+    "az": 0,
+    "el": 10,
+    "dist": 7.0,
+    "lens": 26,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "p1",
+     "at": "c.walk1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "p2",
+     "at": "c.walk2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "p3",
+     "at": "c.walk3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    }
+   ],
+   "action": "A peaceful sunny plaza: people stroll, flowers, pigeons. Overlay: CRIME -70%.",
+   "mech": "People walk at ease.",
+   "fx": [
+    "-70%"
+   ],
+   "sfx": [
+    "town bell (short)"
+   ],
+   "handoff": "",
+   "bg": "A sunny plaza: cobbles with petals and pigeons, a stone tower with the giant KIRA screen, brick shopfronts with awnings, trees, benches, flower planters, lamp posts, a crowd.",
+   "t": [
+    10.4,
+    12.0
+   ]
+  },
+  {
+   "id": "I10",
+   "clip": 2,
+   "line": 6,
+   "dur": 1.0,
+   "set": "city",
+   "size": "MS",
+   "caption": "wars stop",
+   "cam": {
+    "target": "p4.chest",
+    "az": 20,
+    "el": 4,
+    "dist": 2.6,
+    "lens": 34,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "p4",
+     "at": "c.crowd2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_laugh"
+      ]
+     ]
+    },
+    {
+     "c": "p5",
+     "at": "c.crowd3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    }
+   ],
+   "action": "People laugh together on the plaza.",
+   "mech": "Relaxed shoulders, small laughs.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A sunny plaza: cobbles with petals and pigeons, a stone tower with the giant KIRA screen, brick shopfronts with awnings, trees, benches, flower planters, lamp posts, a crowd.",
+   "t": [
+    12.0,
+    13.0
+   ]
+  },
+  {
+   "id": "I11",
+   "clip": 2,
+   "line": 6,
+   "dur": 1.8,
+   "set": "city",
+   "size": "LOW WIDE",
+   "caption": "people begin to believe in a new god",
+   "cam": {
+    "target": "c.screen",
+    "az": 0,
+    "el": -22,
+    "dist": 9.6,
+    "lens": 22,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "p1",
+     "at": "c.crowd0",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "p2",
+     "at": "c.crowd1",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "p3",
+     "at": "c.crowd2",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "p4",
+     "at": "c.crowd3",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "p5",
+     "at": "c.crowd4",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "p6",
+     "at": "c.crowd5",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "p7",
+     "at": "c.crowd6",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "p8",
+     "at": "c.crowd7",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "p9",
+     "at": "c.crowd8",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    },
+    {
+     "c": "p10",
+     "at": "c.crowd9",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "guest_happy"
+      ]
+     ]
+    }
+   ],
+   "action": "From behind the crowd: everyone looks up at the giant screen on the tower.",
+   "mech": "Heads tilt up, one by one.",
+   "fx": [
+    "giant screen"
+   ],
+   "sfx": [
+    "crowd murmur (short)"
+   ],
+   "handoff": "",
+   "bg": "A sunny plaza: cobbles with petals and pigeons, a stone tower with the giant KIRA screen, brick shopfronts with awnings, trees, benches, flower planters, lamp posts, a crowd.",
+   "t": [
+    13.0,
+    14.8
+   ]
+  },
+  {
+   "id": "I12",
+   "clip": 2,
+   "line": 7,
+   "dur": 1.1,
+   "set": "city",
+   "size": "ECU",
+   "caption": "kira",
+   "cam": {
+    "target": "c.screen",
+    "az": 0,
+    "el": 0,
+    "dist": 3.4,
+    "lens": 40,
+    "move": {
+     "push": 0.08
+    }
+   },
+   "cast": [],
+   "action": "KIRA fills the screen.",
+   "mech": "Slow push.",
+   "fx": [
+    "KIRA"
+   ],
+   "sfx": [
+    "low hit"
+   ],
+   "handoff": "",
+   "bg": "A sunny plaza: cobbles with petals and pigeons, a stone tower with the giant KIRA screen, brick shopfronts with awnings, trees, benches, flower planters, lamp posts, a crowd.",
+   "t": [
+    14.8,
+    15.9
+   ]
+  },
+  {
+   "id": "I13",
+   "clip": 3,
+   "line": 8,
+   "dur": 1.6,
+   "set": "room",
+   "size": "WIDE",
+   "caption": "but becoming a god comes with a price",
+   "cam": {
+    "target": "r.center",
+    "az": 20,
+    "el": 18,
+    "dist": 3.6,
+    "lens": 26,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_listen"
+      ]
+     ]
+    }
+   ],
+   "action": "Dusk: orange light, long shadows; the corner behind him is dark.",
+   "mech": "He stops writing; the room goes quiet.",
+   "fx": [
+    "sunset"
+   ],
+   "sfx": [
+    "low drone (short)"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    15.9,
+    17.5
+   ]
+  },
+  {
+   "id": "I14",
+   "clip": 3,
+   "line": 9,
+   "dur": 1.6,
+   "set": "room",
+   "size": "MS",
+   "caption": "a death god offers light the power",
+   "cam": {
+    "target": "light.head",
+    "az": -90,
+    "el": 6,
+    "dist": 2.6,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_listen"
+      ]
+     ]
+    },
+    {
+     "c": "ryuk",
+     "at": "r.ryuk",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "ryuk_laugh",
+       "ryuk_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "Ryuk leans out of the shadow behind him, grinning.",
+   "mech": "Ryuk unfolds forward; Light stays still.",
+   "fx": [
+    "shadow"
+   ],
+   "sfx": [
+    "feathers rustle"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    17.5,
+    19.1
+   ]
+  },
+  {
+   "id": "I15",
+   "clip": 3,
+   "line": 9,
+   "dur": 1.2,
+   "set": "room",
+   "size": "CU",
+   "caption": "to see anyone's name",
+   "cam": {
+    "target": "light.head",
+    "az": 30,
+    "el": 4,
+    "dist": 1.0,
+    "lens": 48,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "Light's eyes slide toward the shadow.",
+   "mech": "Eyes move first, head follows late.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    19.1,
+    20.3
+   ]
+  },
+  {
+   "id": "I16",
+   "clip": 3,
+   "line": 10,
+   "dur": 1.8,
+   "set": "room",
+   "size": "CU",
+   "caption": "the cost half his remaining life",
+   "cam": {
+    "target": "ryuk.head",
+    "az": 10,
+    "el": 2,
+    "dist": 1.2,
+    "lens": 45,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "ryuk",
+     "at": "r.ryuk",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "ryuk_apple",
+       "ryuk_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "Ryuk's huge yellow eyes and stitched grin, the apple. Overlay: ½ LIFE.",
+   "mech": "He tilts his head, amused.",
+   "fx": [
+    "½ LIFE"
+   ],
+   "sfx": [
+    "apple crunch"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    20.3,
+    22.1
+   ]
+  },
+  {
+   "id": "I17",
+   "clip": 3,
+   "line": 11,
+   "dur": 1.1,
+   "set": "room",
+   "size": "MS",
+   "caption": "light refuses",
+   "cam": {
+    "target": "light.chest",
+    "az": 10,
+    "el": 4,
+    "dist": 1.8,
+    "lens": 38,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "He turns his back on the offer.",
+   "mech": "A sharp head turn away; the hand flattens on the page.",
+   "fx": [],
+   "sfx": [
+    "chair creak"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    22.1,
+    23.2
+   ]
+  },
+  {
+   "id": "I18",
+   "clip": 3,
+   "line": 12,
+   "dur": 1.4,
+   "set": "room",
+   "size": "MS",
+   "caption": "his life is too valuable",
+   "cam": {
+    "target": "light.chest",
+    "az": 0,
+    "el": 4,
+    "dist": 2.0,
+    "lens": 36,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.window",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_watch",
+       "light_smirk"
+      ]
+     ]
+    }
+   ],
+   "action": "Arms folded against the sunset window, the smug smile.",
+   "mech": "Chin lifts.",
+   "fx": [
+    "sunset"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    23.2,
+    24.6
+   ]
+  },
+  {
+   "id": "I19",
+   "clip": 3,
+   "line": 13,
+   "dur": 1.6,
+   "set": "room",
+   "size": "ECU",
+   "caption": "remember that",
+   "cam": {
+    "target": "light.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.5,
+    "lens": 55,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.window",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_watch",
+       "light_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "His eyes, close. HOLD.",
+   "mech": "Nothing moves but a slow blink.",
+   "fx": [],
+   "sfx": [
+    "(silence)"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    24.6,
+    26.2
+   ]
+  },
+  {
+   "id": "I20",
+   "clip": 4,
+   "line": 14,
+   "dur": 1.8,
+   "set": "room",
+   "size": "WIDE",
+   "caption": "because the notebook doesn't take away his humanity all at once",
+   "cam": {
+    "target": "r.center",
+    "az": 35,
+    "el": 16,
+    "dist": 3.4,
+    "lens": 28,
+    "move": {
+     "push": 0.04
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "kira_focus"
+      ]
+     ]
+    },
+    {
+     "c": "ryuk",
+     "at": "r.ryuk",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "ryuk_apple",
+       "ryuk_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "Night: one lamp, Light writing; Ryuk behind him eating an apple.",
+   "mech": "Steady writing; Ryuk chews.",
+   "fx": [
+    "lamp"
+   ],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    26.2,
+    28.0
+   ]
+  },
+  {
+   "id": "I21",
+   "clip": 4,
+   "line": 14,
+   "dur": 1.2,
+   "set": "room",
+   "size": "CU",
+   "caption": "all at once",
+   "cam": {
+    "target": "light.head",
+    "az": 15,
+    "el": 4,
+    "dist": 0.95,
+    "lens": 48,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "His face lamp-lit from below, calm.",
+   "mech": "Eyes track the pen.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    28.0,
+    29.2
+   ]
+  },
+  {
+   "id": "I22",
+   "clip": 4,
+   "line": 15,
+   "dur": 1.6,
+   "set": "room",
+   "size": "INSERT",
+   "caption": "it takes it one name at a time",
+   "cam": {
+    "target": "r.page",
+    "az": 10,
+    "el": 60,
+    "dist": 0.5,
+    "lens": 48,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "kira_focus"
+      ]
+     ]
+    }
+   ],
+   "action": "Names appear one at a time down the page.",
+   "mech": "One stroke, a pause, another.",
+   "fx": [
+    "live handwriting"
+   ],
+   "sfx": [
+    "pen scratch x3"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    29.2,
+    30.8
+   ]
+  },
+  {
+   "id": "I23",
+   "clip": 4,
+   "line": 16,
+   "dur": 1.6,
+   "set": "board",
+   "size": "WIDE",
+   "caption": "twelve fbi agents",
+   "cam": {
+    "target": "b.board",
+    "az": 0,
+    "el": 4,
+    "dist": 3.4,
+    "lens": 30,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "agent",
+     "at": "b.agent",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "cop_stand",
+       "light_listen"
+      ]
+     ]
+    }
+   ],
+   "action": "The task-force room: twelve FBI photographs pinned in two rows.",
+   "mech": "An agent stares at the board.",
+   "fx": [
+    "the twelve"
+   ],
+   "sfx": [
+    "pin"
+   ],
+   "handoff": "",
+   "bg": "The task-force room: twelve FBI photos on a cork board (crossed out in red one by one), desks with monitors and files, blinds over the night windows, fluorescent fixtures.",
+   "t": [
+    30.8,
+    32.4
+   ]
+  },
+  {
+   "id": "I24",
+   "clip": 4,
+   "line": 16,
+   "dur": 1.8,
+   "set": "board",
+   "size": "CU",
+   "caption": "men who were simply doing their jobs",
+   "cam": {
+    "target": "b.board",
+    "az": 0,
+    "el": 0,
+    "dist": 1.8,
+    "lens": 40,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [],
+   "action": "One by one, red crosses strike through the faces.",
+   "mech": "Each cross lands on a beat.",
+   "fx": [
+    "red crosses"
+   ],
+   "sfx": [
+    "marker squeak x4"
+   ],
+   "handoff": "",
+   "bg": "The task-force room: twelve FBI photos on a cork board (crossed out in red one by one), desks with monitors and files, blinds over the night windows, fluorescent fixtures.",
+   "t": [
+    32.4,
+    34.2
+   ]
+  },
+  {
+   "id": "I25",
+   "clip": 4,
+   "line": 17,
+   "dur": 0.9,
+   "set": "board",
+   "size": "MS",
+   "caption": "gone",
+   "cam": {
+    "target": "b.board",
+    "az": 15,
+    "el": 2,
+    "dist": 2.4,
+    "lens": 36,
+    "move": {}
+   },
+   "cast": [],
+   "action": "All twelve crossed out.",
+   "mech": "Hold.",
+   "fx": [
+    "GONE"
+   ],
+   "sfx": [
+    "low hit"
+   ],
+   "handoff": "",
+   "bg": "The task-force room: twelve FBI photos on a cork board (crossed out in red one by one), desks with monitors and files, blinds over the night windows, fluorescent fixtures.",
+   "t": [
+    34.2,
+    35.1
+   ]
+  },
+  {
+   "id": "I26",
+   "clip": 4,
+   "line": 18,
+   "dur": 1.4,
+   "set": "studio",
+   "size": "WIDE",
+   "caption": "a man challenges him on live television",
+   "cam": {
+    "target": "t.center",
+    "az": 10,
+    "el": 8,
+    "dist": 4.2,
+    "lens": 28,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "anchor",
+     "at": "t.anchor",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sit",
+       "light_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "A live TV studio: skyline backdrop, LIVE light, cameras; a man at the desk staring into the lens.",
+   "mech": "He leans in to the camera.",
+   "fx": [
+    "LIVE"
+   ],
+   "sfx": [
+    "studio hum (short)"
+   ],
+   "handoff": "",
+   "bg": "A live TV studio: skyline backdrop, curved anchor desk with a blue stripe, LIVE light, two cameras on tripods, studio lights on stands, marble floor.",
+   "t": [
+    35.1,
+    36.5
+   ]
+  },
+  {
+   "id": "I27",
+   "clip": 4,
+   "line": 18,
+   "dur": 1.0,
+   "set": "studio",
+   "size": "CU",
+   "caption": "live television",
+   "cam": {
+    "target": "anchor.head",
+    "az": 0,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 48,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "anchor",
+     "at": "t.anchor",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sit",
+       "light_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "Close: he dares Kira, finger raised.",
+   "mech": "A finger jab at the camera.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A live TV studio: skyline backdrop, curved anchor desk with a blue stripe, LIVE light, two cameras on tripods, studio lights on stands, marble floor.",
+   "t": [
+    36.5,
+    37.5
+   ]
+  },
+  {
+   "id": "I28",
+   "clip": 4,
+   "line": 19,
+   "dur": 1.0,
+   "set": "studio",
+   "size": "MS",
+   "caption": "gone",
+   "cam": {
+    "target": "anchor.chest",
+    "az": 0,
+    "el": 6,
+    "dist": 1.8,
+    "lens": 38,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "anchor",
+     "at": "t.anchor",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "dex_sit",
+       "light_shock"
+      ],
+      [
+       6,
+       "anchor_slump",
+       "light_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "He clutches his chest and slumps forward. The picture breaks into static.",
+   "mech": "Collapse through the springs.",
+   "fx": [
+    "static"
+   ],
+   "sfx": [
+    "static burst"
+   ],
+   "handoff": "",
+   "bg": "A live TV studio: skyline backdrop, curved anchor desk with a blue stripe, LIVE light, two cameras on tripods, studio lights on stands, marble floor.",
+   "t": [
+    37.5,
+    38.5
+   ]
+  },
+  {
+   "id": "I29",
+   "clip": 4,
+   "line": 20,
+   "dur": 1.8,
+   "set": "room",
+   "size": "MS",
+   "caption": "the boy who once punished evil",
+   "cam": {
+    "target": "light.chest",
+    "az": 70,
+    "el": 8,
+    "dist": 1.7,
+    "lens": 36,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "Back in his room, the TV hisses static; he watches it, calm.",
+   "mech": "Head turns slowly to the TV.",
+   "fx": [
+    "static glow"
+   ],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    38.5,
+    40.3
+   ]
+  },
+  {
+   "id": "I30",
+   "clip": 4,
+   "line": 20,
+   "dur": 1.8,
+   "set": "room",
+   "size": "ECU",
+   "caption": "now punishes anyone standing in his way",
+   "cam": {
+    "target": "light.head",
+    "az": 10,
+    "el": 0,
+    "dist": 0.7,
+    "lens": 52,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "light",
+     "at": "r.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_write",
+       "light_wrong"
+      ]
+     ]
+    }
+   ],
+   "action": "The disturbingly calm face, static light flickering on it.",
+   "mech": "The smile appears.",
+   "fx": [],
+   "sfx": [
+    "low tone"
+   ],
+   "handoff": "",
+   "bg": "Light's bedroom: oak boards, cream walls, the desk under the window (lamp, textbooks, pencil cup, the black notebook with live handwriting), bed with blue sheets, bookcase, poster, school bag, TV; window shows sky / sunset / night town.",
+   "t": [
+    40.3,
+    42.1
+   ]
+  },
+  {
+   "id": "I31",
+   "clip": 5,
+   "line": 21,
+   "dur": 1.4,
+   "set": "misa",
+   "size": "MS",
+   "caption": "and then comes misa",
+   "cam": {
+    "target": "misa.chest",
+    "az": 10,
+    "el": 6,
+    "dist": 2.0,
+    "lens": 35,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "misa",
+     "at": "m.misa",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "misa_stand",
+       "misa_love"
+      ]
+     ]
+    }
+   ],
+   "action": "Misa in her gothic room, beaming.",
+   "mech": "Pigtails swing as she bounces on her toes.",
+   "fx": [
+    "candles",
+    "moon window"
+   ],
+   "sfx": [
+    "soft chime"
+   ],
+   "handoff": "",
+   "bg": "Misa's gothic room: violet damask, black parquet, a round moon window with black lace, candelabras, a vanity with a round mirror and perfume, silver crosses, a bed with a plush bear, dark petals.",
+   "t": [
+    42.1,
+    43.5
+   ]
+  },
+  {
+   "id": "I32",
+   "clip": 5,
+   "line": 22,
+   "dur": 1.6,
+   "set": "misa",
+   "size": "MS",
+   "caption": "a girl who loves him enough",
+   "cam": {
+    "target": "misa.chest",
+    "az": -15,
+    "el": 6,
+    "dist": 1.7,
+    "lens": 38,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "misa",
+     "at": "m.misa",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "misa_sign",
+       "misa_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "She signs the deal in her notebook, smiling.",
+   "mech": "Pen strokes; she glances up at him.",
+   "fx": [],
+   "sfx": [
+    "pen scratch"
+   ],
+   "handoff": "",
+   "bg": "Misa's gothic room: violet damask, black parquet, a round moon window with black lace, candelabras, a vanity with a round mirror and perfume, silver crosses, a bed with a plush bear, dark petals.",
+   "t": [
+    43.5,
+    45.1
+   ]
+  },
+  {
+   "id": "I33",
+   "clip": 5,
+   "line": 22,
+   "dur": 1.4,
+   "set": "misa",
+   "size": "CU",
+   "caption": "to sacrifice half her remaining life",
+   "cam": {
+    "target": "misared.head",
+    "az": 10,
+    "el": 2,
+    "dist": 1.0,
+    "lens": 48,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "misared",
+     "at": "m.misa",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "misa_stand",
+       "misa_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "Her eyes begin to glow red.",
+   "mech": "The glow rises; she keeps smiling.",
+   "fx": [
+    "red eyes"
+   ],
+   "sfx": [
+    "rising tone"
+   ],
+   "handoff": "",
+   "bg": "Misa's gothic room: violet damask, black parquet, a round moon window with black lace, candelabras, a vanity with a round mirror and perfume, silver crosses, a bed with a plush bear, dark petals.",
+   "t": [
+    45.1,
+    46.5
+   ]
+  },
+  {
+   "id": "I34",
+   "clip": 5,
+   "line": 23,
+   "dur": 0.9,
+   "set": "misa",
+   "size": "ECU",
+   "caption": "not once",
+   "cam": {
+    "target": "misared.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.55,
+    "lens": 55,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "misared",
+     "at": "m.misa",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "misa_stand",
+       "misa_smile"
+      ]
+     ]
+    }
+   ],
+   "action": "The red eyes, close.",
+   "mech": "One blink.",
+   "fx": [
+    "x1"
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "handoff": "",
+   "bg": "Misa's gothic room: violet damask, black parquet, a round moon window with black lace, candelabras, a vanity with a round mirror and perfume, silver crosses, a bed with a plush bear, dark petals.",
+   "t": [
+    46.5,
+    47.4
+   ]
+  },
+  {
+   "id": "I35",
+   "clip": 5,
+   "line": 24,
+   "dur": 0.9,
+   "set": "misa",
+   "size": "ECU",
+   "caption": "twice",
+   "cam": {
+    "target": "misared.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.45,
+    "lens": 60,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "misared",
+     "at": "m.misa",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "misa_stand",
+       "misa_love"
+      ]
+     ]
+    }
+   ],
+   "action": "Closer, brighter. Overlay: x2.",
+   "mech": "Hold.",
+   "fx": [
+    "x2"
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "handoff": "",
+   "bg": "Misa's gothic room: violet damask, black parquet, a round moon window with black lace, candelabras, a vanity with a round mirror and perfume, silver crosses, a bed with a plush bear, dark petals.",
+   "t": [
+    47.4,
+    48.3
+   ]
+  },
+  {
+   "id": "I36",
+   "clip": 5,
+   "line": 25,
+   "dur": 1.6,
+   "set": "misa",
+   "size": "MS",
+   "caption": "the price light refused to pay",
+   "cam": {
+    "target": "lightk.chest",
+    "az": 15,
+    "el": 6,
+    "dist": 2.0,
+    "lens": 36,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "lightk",
+     "at": "m.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_watch",
+       "light_cold"
+      ]
+     ]
+    },
+    {
+     "c": "misared",
+     "at": "m.misa",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "misa_stand",
+       "misa_love"
+      ]
+     ]
+    }
+   ],
+   "action": "Light in the doorway shadow, arms folded, watching her pay.",
+   "mech": "Stillness; he doesn't stop her.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "Misa's gothic room: violet damask, black parquet, a round moon window with black lace, candelabras, a vanity with a round mirror and perfume, silver crosses, a bed with a plush bear, dark petals.",
+   "t": [
+    48.3,
+    49.9
+   ]
+  },
+  {
+   "id": "I37",
+   "clip": 5,
+   "line": 26,
+   "dur": 1.8,
+   "set": "misa",
+   "size": "MS",
+   "caption": "he lets her pay instead",
+   "cam": {
+    "target": "misared.head",
+    "az": 160,
+    "el": 6,
+    "dist": 2.6,
+    "lens": 36,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "misared",
+     "at": "m.misa",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "misa_stand",
+       "misa_love"
+      ]
+     ]
+    },
+    {
+     "c": "lightk",
+     "at": "m.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_watch",
+       "light_cold"
+      ]
+     ]
+    }
+   ],
+   "action": "Over Misa's shoulder: she smiles at him with red eyes; he looks away.",
+   "mech": "His head turns away.",
+   "fx": [],
+   "sfx": [
+    "low tone"
+   ],
+   "handoff": "",
+   "bg": "Misa's gothic room: violet damask, black parquet, a round moon window with black lace, candelabras, a vanity with a round mirror and perfume, silver crosses, a bed with a plush bear, dark petals.",
+   "t": [
+    49.9,
+    51.7
+   ]
+  },
+  {
+   "id": "I38",
+   "clip": 6,
+   "line": 27,
+   "dur": 1.8,
+   "set": "warehouse",
+   "size": "WIDE",
+   "caption": "and when his perfect world finally collapses",
+   "cam": {
+    "target": "w.center",
+    "az": 10,
+    "el": 14,
+    "dist": 7.5,
+    "lens": 26,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [
+    {
+     "c": "lightk",
+     "at": "w.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_kneel",
+       "light_beg"
+      ]
+     ]
+    },
+    {
+     "c": "ryuk",
+     "at": "w.ryuk",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "ryuk_write",
+       "ryuk_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "A huge dark warehouse; one shaft of cold light; a man kneels in it; a tall shadow at its edge.",
+   "mech": "Dust drifts in the shaft.",
+   "fx": [
+    "light shaft",
+    "dust"
+   ],
+   "sfx": [
+    "low drone (short)"
+   ],
+   "handoff": "",
+   "bg": "A huge empty warehouse at night: concrete, steel-plate walls, steel columns and beam, tall dark windows, crates; one diagonal shaft of cold light with dust; a pool of light on the floor.",
+   "t": [
+    51.7,
+    53.5
+   ]
+  },
+  {
+   "id": "I39",
+   "clip": 6,
+   "line": 27,
+   "dur": 1.4,
+   "set": "warehouse",
+   "size": "MS",
+   "caption": "the mighty kira is on his knees",
+   "cam": {
+    "target": "lightk.chest",
+    "az": 0,
+    "el": 10,
+    "dist": 2.2,
+    "lens": 34,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "lightk",
+     "at": "w.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_kneel",
+       "light_beg"
+      ]
+     ]
+    }
+   ],
+   "action": "Kira on his knees, one hand reaching out.",
+   "mech": "The reaching hand trembles.",
+   "fx": [],
+   "sfx": [],
+   "handoff": "",
+   "bg": "A huge empty warehouse at night: concrete, steel-plate walls, steel columns and beam, tall dark windows, crates; one diagonal shaft of cold light with dust; a pool of light on the floor.",
+   "t": [
+    53.5,
+    54.9
+   ]
+  },
+  {
+   "id": "I40",
+   "clip": 6,
+   "line": 27,
+   "dur": 1.4,
+   "set": "warehouse",
+   "size": "CU",
+   "caption": "begging for his life",
+   "cam": {
+    "target": "lightk.head",
+    "az": 10,
+    "el": 0,
+    "dist": 0.95,
+    "lens": 48,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "lightk",
+     "at": "w.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_kneel",
+       "light_beg"
+      ]
+     ]
+    }
+   ],
+   "action": "Close: tears, the face of a frightened boy.",
+   "mech": "Sob hitches in the shoulders.",
+   "fx": [],
+   "sfx": [
+    "breath"
+   ],
+   "handoff": "",
+   "bg": "A huge empty warehouse at night: concrete, steel-plate walls, steel columns and beam, tall dark windows, crates; one diagonal shaft of cold light with dust; a pool of light on the floor.",
+   "t": [
+    54.9,
+    56.3
+   ]
+  },
+  {
+   "id": "I41",
+   "clip": 6,
+   "line": 28,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "LOW",
+   "caption": "ryuk opens his notebook",
+   "cam": {
+    "target": "ryuk.chest",
+    "az": 20,
+    "el": -10,
+    "dist": 2.4,
+    "lens": 32,
+    "move": {}
+   },
+   "cast": [
+    {
+     "c": "ryuk",
+     "at": "w.ryuk",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "ryuk_write",
+       "ryuk_grin"
+      ]
+     ]
+    }
+   ],
+   "action": "Ryuk at the edge of the light opens his notebook.",
+   "mech": "The cover swings open in his long fingers.",
+   "fx": [],
+   "sfx": [
+    "page creak"
+   ],
+   "handoff": "",
+   "bg": "A huge empty warehouse at night: concrete, steel-plate walls, steel columns and beam, tall dark windows, crates; one diagonal shaft of cold light with dust; a pool of light on the floor.",
+   "t": [
+    56.3,
+    57.9
+   ]
+  },
+  {
+   "id": "I42",
+   "clip": 6,
+   "line": 29,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "ECU",
+   "caption": "one name one death",
+   "cam": {
+    "target": "w.note",
+    "az": 0,
+    "el": 50,
+    "dist": 0.5,
+    "lens": 50,
+    "move": {
+     "push": 0.05
+    }
+   },
+   "cast": [],
+   "action": "THE CALLBACK: the same page angle as the opening; the pen writes.",
+   "mech": "The nib draws the line.",
+   "fx": [
+    "callback"
+   ],
+   "sfx": [
+    "pen touch (the motif)"
+   ],
+   "handoff": "",
+   "bg": "A huge empty warehouse at night: concrete, steel-plate walls, steel columns and beam, tall dark windows, crates; one diagonal shaft of cold light with dust; a pool of light on the floor.",
+   "t": [
+    57.9,
+    59.5
+   ]
+  },
+  {
+   "id": "I43",
+   "clip": 6,
+   "line": 30,
+   "dur": 1.4,
+   "set": "warehouse",
+   "size": "ECU",
+   "caption": "but this time",
+   "cam": {
+    "target": "lightk.eyes",
+    "az": 0,
+    "el": 0,
+    "dist": 0.55,
+    "lens": 55,
+    "move": {
+     "push": 0.06
+    }
+   },
+   "cast": [
+    {
+     "c": "lightk",
+     "at": "w.light",
+     "yaw": 999,
+     "keys": [
+      [
+       0,
+       "light_kneel",
+       "light_shock"
+      ]
+     ]
+    }
+   ],
+   "action": "Light's eyes, wide, understanding.",
+   "mech": "Pupils shrink.",
+   "fx": [],
+   "sfx": [
+    "heartbeat"
+   ],
+   "handoff": "",
+   "bg": "A huge empty warehouse at night: concrete, steel-plate walls, steel columns and beam, tall dark windows, crates; one diagonal shaft of cold light with dust; a pool of light on the floor.",
+   "t": [
+    59.5,
+    60.9
+   ]
+  },
+  {
+   "id": "I44",
+   "clip": 6,
+   "line": 31,
+   "dur": 1.6,
+   "set": "warehouse",
+   "size": "ECU",
+   "caption": "the name is light yagami",
+   "cam": {
+    "target": "w.note",
+    "az": 0,
+    "el": 50,
+    "dist": 0.45,
+    "lens": 50,
+    "move": {}
+   },
+   "cast": [],
+   "action": "LIGHT YAGAMI is written on the page. Cut to black after the name.",
+   "mech": "The last stroke; black.",
+   "fx": [
+    "cut to black"
+   ],
+   "sfx": [
+    "pen touch",
+    "cut"
+   ],
+   "handoff": "",
+   "bg": "A huge empty warehouse at night: concrete, steel-plate walls, steel columns and beam, tall dark windows, crates; one diagonal shaft of cold light with dust; a pool of light on the floor.",
+   "t": [
+    60.9,
+    62.5
+   ]
+  }
+ ]
+}

@@ -19,7 +19,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 NAME = "inkrush-lps-kit"
 DST = os.path.join("out", NAME)
-EPS = ["54", "55", "56", "57", "58"]
+EPS = ["54", "55", "56", "57", "58", "59"]
 
 
 def cp(a, b=None):
@@ -65,7 +65,7 @@ for root, _, files in os.walk("kit/antigravity"):
 
 # 2. source: everything the four episodes, their sheets, the hand sheet, thumbnails and turntable import
 entries = [f"src/LpsEp{n}/Episode.tsx" for n in EPS] + [f"src/Lps/SheetEp{n}.tsx" for n in EPS] + [
-    "src/Lps/HandSheet.tsx", "src/Lps/ThumbEp54.tsx", "src/Lps/ThumbEp56.tsx", "src/Lps/Turntable.tsx"]
+    "src/Lps/HandSheet.tsx", "src/Lps/ThumbEp54.tsx", "src/Lps/ThumbEp56.tsx", "src/Lps/ThumbEp58.tsx", "src/Lps/ThumbEp59.tsx", "src/Lps/Turntable.tsx"]
 src = closure(entries)
 for f in src + ["src/index.ts"]:
     cp(f)
@@ -91,15 +91,16 @@ for n in EPS:
 for n in EPS:
     for f in ("script.txt", "voiceover.json", "mix.mp3", "voice.mp3"):
         cp(f"public/lps{n}/{f}")
-cp("public/lps58/voice.wav")  # EP58 is mid-build: its mix script needs the cleaned voice
+cp("public/lps58/voice.wav")  # mid-build episodes: their mix scripts need the cleaned voice
+cp("public/lps59/voice.wav")
 
 # 7. worked examples in docs
-for n, plan in zip(EPS, ["20-ep54-build-plan.md", "21-ep55-build-plan.md", "22-ep56-build-plan.md", "23-ep57-build-plan.md", "25-ep58-build-plan.md"]):
+for n, plan in zip(EPS, ["20-ep54-build-plan.md", "21-ep55-build-plan.md", "22-ep56-build-plan.md", "23-ep57-build-plan.md", "25-ep58-build-plan.md", "26-ep59-build-plan.md"]):
     cp(f"docs/lps/{plan}")  # worked build plans (same paths as the storyboard sources write to)
     cp(f"docs/lps/ep{n}-storyboard.md")
 for f in ("06-frame-study.md", "07-camera-lighting.md", "08-script-craft.md", "24-reference-polystick-study.md"):
     cp(f"docs/lps/{f}", f"docs/research/{f}")
-for f in ("ep58_refcompare.png", "ep58-board-metrics.txt"):
+for f in ("ep58_refcompare.png", "ep58-board-metrics.txt", "ep59-board-metrics.txt"):
     cp(f"docs/lps/{f}")
 cp("reference")  # the style reference frames (YouTube storyboard sprites + thumbnail of the user's reference video)
 
@@ -110,6 +111,11 @@ ex = {
     "out/lps58_contact.png": "examples/EP58_contact_sheet.png",
     "out/lps_ep57_storyboard_premium.pdf": "examples/EP57_storyboard_premium.pdf",
     "out/lps_ep58_storyboard_premium.pdf": "examples/EP58_storyboard_premium.pdf",
+    "out/lps_ep59_storyboard_premium.pdf": "examples/EP59_storyboard_premium.pdf",
+    "out/LpsThumbEp58.png": "examples/EP58_thumbnail.png",
+    "out/LpsThumbEp58Wide.png": "examples/EP58_thumbnail_wide.png",
+    "out/LpsThumbEp59.png": "examples/EP59_thumbnail.png",
+    "out/LpsThumbEp59Wide.png": "examples/EP59_thumbnail_wide.png",
     "docs/lps/ep58_refcompare.png": "examples/EP58_vs_reference.png",
     "out/lps_ep55_storyboard_premium.pdf": "examples/EP55_storyboard_premium.pdf",
     "out/lps_ep54_storyboard_premium.pdf": "examples/EP54_storyboard_premium.pdf",
